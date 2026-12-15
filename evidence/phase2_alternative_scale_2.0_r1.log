@@ -1,0 +1,20 @@
+2026-12-15T11:30:40Z start engine=alternative dataset=scale_2.0 scale=2.0 run_type=first run_n=1
+ Container kk-laptop-alternative-scale_2.0-r1 Creating 
+ Container kk-laptop-alternative-scale_2.0-r1 Created 
+limits cpu.max=200000 100000 memory.max=2147483648 swap.max=0
+script_sha256_before=3746bca7ddc940282fece0d180e2ca960572c20c858c89caaeeb80a920110804
+python=Python 3.13.14 pandas=2.2.3 pyarrow=24.0.0
+2026-12-15 11:30:44,692 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_alternative.py --data /home/jovyan/data/scale_2.0 --out /home/jovyan/work/reports/promo_baseline_alternative_scale_2.0.csv
+2026-12-15 11:30:45,778 INFO baseline_alternative START reference
+2026-12-15 11:30:45,850 INFO baseline_alternative END reference ok in 0.1s 
+2026-12-15 11:30:45,851 INFO baseline_alternative START events
+2026-12-15 11:31:29,293 INFO baseline_alternative /home/jovyan/data/scale_2.0/clickstream: 9253 files, 216001964 rows read, 16722022 rows in a promotion window
+2026-12-15 11:31:38,877 WARNING peak_rss_launcher child killed by signal 9
+2026-12-15 11:31:38,879 INFO peak_rss_launcher END child rc=-9 MAX_RSS_MIB=2108 LAUNCHER_RSS_MIB=12
+script_sha256_after=3746bca7ddc940282fece0d180e2ca960572c20c858c89caaeeb80a920110804
+EXIT_CODE=137
+SECONDS_WALL=54.4
+PEAK_MIB=2048
+OOM_KILLS=1
+
+2026-12-15T11:31:40Z end exit_code=137 seconds=54.4 cgroup_peak_mib=2048 max_rss_mib=2108 oom_kills=1

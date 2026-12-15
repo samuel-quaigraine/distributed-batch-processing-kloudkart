@@ -1,0 +1,24 @@
+2026-12-15T11:13:00Z start engine=alternative dataset=dev scale=0.02 run_type=repeat run_n=4
+ Container kk-laptop-alternative-dev-r4 Creating 
+ Container kk-laptop-alternative-dev-r4 Created 
+limits cpu.max=200000 100000 memory.max=2147483648 swap.max=0
+script_sha256_before=3746bca7ddc940282fece0d180e2ca960572c20c858c89caaeeb80a920110804
+python=Python 3.13.14 pandas=2.2.3 pyarrow=24.0.0
+2026-12-15 11:13:03,820 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_alternative.py --data /home/jovyan/data/dev --out /home/jovyan/work/reports/promo_baseline_alternative_dev.csv
+2026-12-15 11:13:04,878 INFO baseline_alternative START reference
+2026-12-15 11:13:04,947 INFO baseline_alternative END reference ok in 0.1s 
+2026-12-15 11:13:04,948 INFO baseline_alternative START events
+2026-12-15 11:13:23,084 INFO baseline_alternative /home/jovyan/data/dev/clickstream: 9198 files, 2165073 rows read, 165959 rows in a promotion window
+2026-12-15 11:13:23,282 INFO baseline_alternative END events ok in 18.3s rows_read=2165073 rows_kept=165959
+2026-12-15 11:13:23,285 INFO baseline_alternative START orders
+2026-12-15 11:13:23,538 INFO baseline_alternative /home/jovyan/data/dev/orders: 25 files, 106023 rows read, 7504 rows in a promotion window
+2026-12-15 11:13:23,552 INFO baseline_alternative END orders ok in 0.3s rows_read=106023 rows_kept=7504
+2026-12-15 11:13:23,554 INFO baseline_alternative START report
+2026-12-15 11:13:23,902 INFO baseline_alternative END report ok in 0.3s promotions=74
+2026-12-15 11:13:24,009 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=184 LAUNCHER_RSS_MIB=12
+script_sha256_after=3746bca7ddc940282fece0d180e2ca960572c20c858c89caaeeb80a920110804
+EXIT_CODE=0
+SECONDS_WALL=20.3
+PEAK_MIB=119
+OOM_KILLS=0
+2026-12-15T11:13:25Z end exit_code=0 seconds=20.3 cgroup_peak_mib=119 max_rss_mib=184 oom_kills=0

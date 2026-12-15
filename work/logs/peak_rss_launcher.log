@@ -1,0 +1,41 @@
+2026-12-15 10:55:37,079 INFO peak_rss_launcher START child -c x = bytearray(200 * 1024 * 1024); x[::4096] = b"\x01" * len(x[::4096])
+2026-12-15 10:55:37,255 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=212 LAUNCHER_RSS_MIB=168
+2026-12-15 10:55:39,660 INFO peak_rss_launcher START child -c import os, signal; os.kill(os.getpid(), signal.SIGKILL)
+2026-12-15 10:55:39,716 WARNING peak_rss_launcher child killed by signal 9
+2026-12-15 10:55:39,717 INFO peak_rss_launcher END child rc=-9 MAX_RSS_MIB=16 LAUNCHER_RSS_MIB=174
+2026-12-15 10:56:59,781 INFO peak_rss_launcher START child /home/jovyan/baseline/analyst_promo_report.py --data /home/jovyan/data/dev --out /home/jovyan/work/reports/promo_baseline_analyst_dev.csv
+2026-12-15 10:57:41,329 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=1514 LAUNCHER_RSS_MIB=12
+2026-12-15 10:57:47,304 INFO peak_rss_launcher START child /home/jovyan/baseline/analyst_promo_report.py --data /home/jovyan/data/scale_0.03 --out /home/jovyan/work/reports/promo_baseline_analyst_scale_0.03.csv
+2026-12-15 10:58:34,944 WARNING peak_rss_launcher child killed by signal 9
+2026-12-15 10:58:34,945 INFO peak_rss_launcher END child rc=-9 MAX_RSS_MIB=2108 LAUNCHER_RSS_MIB=12
+2026-12-15 10:58:41,085 INFO peak_rss_launcher START child /home/jovyan/baseline/analyst_promo_report.py --data /home/jovyan/data/scale_0.03 --out /home/jovyan/work/reports/promo_baseline_analyst_scale_0.03.csv
+2026-12-15 10:59:28,885 WARNING peak_rss_launcher child killed by signal 9
+2026-12-15 10:59:28,887 INFO peak_rss_launcher END child rc=-9 MAX_RSS_MIB=2108 LAUNCHER_RSS_MIB=12
+2026-12-15 10:59:35,446 INFO peak_rss_launcher START child /home/jovyan/baseline/analyst_promo_report.py --data /home/jovyan/data/scale_0.03 --out /home/jovyan/work/reports/promo_baseline_analyst_scale_0.03.csv
+2026-12-15 11:00:24,864 WARNING peak_rss_launcher child killed by signal 9
+2026-12-15 11:00:24,866 INFO peak_rss_launcher END child rc=-9 MAX_RSS_MIB=2108 LAUNCHER_RSS_MIB=12
+2026-12-15 11:02:42,318 INFO peak_rss_launcher START child /home/jovyan/baseline/analyst_promo_report.py --data /home/jovyan/data/dev --out /home/jovyan/work/reports/promo_baseline_analyst_dev.csv
+2026-12-15 11:03:22,716 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=1545 LAUNCHER_RSS_MIB=12
+2026-12-15 11:03:28,830 INFO peak_rss_launcher START child /home/jovyan/baseline/analyst_promo_report.py --data /home/jovyan/data/dev --out /home/jovyan/work/reports/promo_baseline_analyst_dev.csv
+2026-12-15 11:04:14,957 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=1560 LAUNCHER_RSS_MIB=12
+2026-12-15 11:11:47,027 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_alternative.py --data /home/jovyan/data/dev --out /home/jovyan/work/reports/promo_baseline_alternative_dev.csv
+2026-12-15 11:12:03,209 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=180 LAUNCHER_RSS_MIB=12
+2026-12-15 11:12:09,140 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_alternative.py --data /home/jovyan/data/dev --out /home/jovyan/work/reports/promo_baseline_alternative_dev.csv
+2026-12-15 11:12:29,743 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=181 LAUNCHER_RSS_MIB=12
+2026-12-15 11:12:36,266 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_alternative.py --data /home/jovyan/data/dev --out /home/jovyan/work/reports/promo_baseline_alternative_dev.csv
+2026-12-15 11:12:58,166 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=184 LAUNCHER_RSS_MIB=12
+2026-12-15 11:13:03,820 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_alternative.py --data /home/jovyan/data/dev --out /home/jovyan/work/reports/promo_baseline_alternative_dev.csv
+2026-12-15 11:13:24,009 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=184 LAUNCHER_RSS_MIB=12
+2026-12-15 11:13:29,891 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_alternative.py --data /home/jovyan/data/scale_0.03 --out /home/jovyan/work/reports/promo_baseline_alternative_scale_0.03.csv
+2026-12-15 11:13:51,980 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=199 LAUNCHER_RSS_MIB=12
+2026-12-15 11:14:16,239 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_alternative.py --data /home/jovyan/data/history --out /home/jovyan/work/reports/promo_baseline_alternative_history.csv
+2026-12-15 11:15:08,952 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=1295 LAUNCHER_RSS_MIB=12
+2026-12-15 11:19:51,633 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_alternative.py --data /home/jovyan/data/history --out /home/jovyan/work/reports/promo_baseline_alternative_history.csv
+2026-12-15 11:20:37,776 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=1265 LAUNCHER_RSS_MIB=12
+2026-12-15 11:20:43,253 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_alternative.py --data /home/jovyan/data/history --out /home/jovyan/work/reports/promo_baseline_alternative_history.csv
+2026-12-15 11:21:29,469 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=1201 LAUNCHER_RSS_MIB=12
+2026-12-15 11:21:35,094 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_alternative.py --data /home/jovyan/data/history --out /home/jovyan/work/reports/promo_baseline_alternative_history.csv
+2026-12-15 11:22:21,087 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=1303 LAUNCHER_RSS_MIB=12
+2026-12-15 11:30:44,692 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_alternative.py --data /home/jovyan/data/scale_2.0 --out /home/jovyan/work/reports/promo_baseline_alternative_scale_2.0.csv
+2026-12-15 11:31:38,877 WARNING peak_rss_launcher child killed by signal 9
+2026-12-15 11:31:38,879 INFO peak_rss_launcher END child rc=-9 MAX_RSS_MIB=2108 LAUNCHER_RSS_MIB=12

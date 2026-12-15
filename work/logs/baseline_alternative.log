@@ -1,0 +1,104 @@
+2026-12-15 11:08:04,489 INFO baseline_alternative START reference
+2026-12-15 11:08:04,528 INFO baseline_alternative END reference ok in 0.0s 
+2026-12-15 11:08:04,529 INFO baseline_alternative START events
+2026-12-15 11:08:19,254 INFO baseline_alternative /home/jovyan/data/dev/clickstream: 9198 files, 2165073 rows read, 165959 rows in a promotion window
+2026-12-15 11:08:19,303 INFO baseline_alternative END events ok in 14.8s rows_read=2165073 rows_kept=165959
+2026-12-15 11:08:19,306 INFO baseline_alternative START orders
+2026-12-15 11:08:19,457 INFO baseline_alternative /home/jovyan/data/dev/orders: 25 files, 106023 rows read, 7504 rows in a promotion window
+2026-12-15 11:08:19,468 INFO baseline_alternative END orders ok in 0.2s rows_read=106023 rows_kept=7504
+2026-12-15 11:08:19,469 INFO baseline_alternative START report
+2026-12-15 11:08:19,752 INFO baseline_alternative END report ok in 0.3s promotions=74
+2026-12-15 11:11:47,836 INFO baseline_alternative START reference
+2026-12-15 11:11:47,878 INFO baseline_alternative END reference ok in 0.0s 
+2026-12-15 11:11:47,879 INFO baseline_alternative START events
+2026-12-15 11:12:02,189 INFO baseline_alternative /home/jovyan/data/dev/clickstream: 9198 files, 2165073 rows read, 165959 rows in a promotion window
+2026-12-15 11:12:02,278 INFO baseline_alternative END events ok in 14.4s rows_read=2165073 rows_kept=165959
+2026-12-15 11:12:02,279 INFO baseline_alternative START orders
+2026-12-15 11:12:02,551 INFO baseline_alternative /home/jovyan/data/dev/orders: 25 files, 106023 rows read, 7504 rows in a promotion window
+2026-12-15 11:12:02,571 INFO baseline_alternative END orders ok in 0.3s rows_read=106023 rows_kept=7504
+2026-12-15 11:12:02,573 INFO baseline_alternative START report
+2026-12-15 11:12:03,095 INFO baseline_alternative END report ok in 0.5s promotions=74
+2026-12-15 11:12:10,164 INFO baseline_alternative START reference
+2026-12-15 11:12:10,236 INFO baseline_alternative END reference ok in 0.1s 
+2026-12-15 11:12:10,239 INFO baseline_alternative START events
+2026-12-15 11:12:28,903 INFO baseline_alternative /home/jovyan/data/dev/clickstream: 9198 files, 2165073 rows read, 165959 rows in a promotion window
+2026-12-15 11:12:29,018 INFO baseline_alternative END events ok in 18.8s rows_read=2165073 rows_kept=165959
+2026-12-15 11:12:29,020 INFO baseline_alternative START orders
+2026-12-15 11:12:29,241 INFO baseline_alternative /home/jovyan/data/dev/orders: 25 files, 106023 rows read, 7504 rows in a promotion window
+2026-12-15 11:12:29,262 INFO baseline_alternative END orders ok in 0.2s rows_read=106023 rows_kept=7504
+2026-12-15 11:12:29,264 INFO baseline_alternative START report
+2026-12-15 11:12:29,631 INFO baseline_alternative END report ok in 0.4s promotions=74
+2026-12-15 11:12:37,404 INFO baseline_alternative START reference
+2026-12-15 11:12:37,451 INFO baseline_alternative END reference ok in 0.0s 
+2026-12-15 11:12:37,453 INFO baseline_alternative START events
+2026-12-15 11:12:57,022 INFO baseline_alternative /home/jovyan/data/dev/clickstream: 9198 files, 2165073 rows read, 165959 rows in a promotion window
+2026-12-15 11:12:57,146 INFO baseline_alternative END events ok in 19.7s rows_read=2165073 rows_kept=165959
+2026-12-15 11:12:57,148 INFO baseline_alternative START orders
+2026-12-15 11:12:57,385 INFO baseline_alternative /home/jovyan/data/dev/orders: 25 files, 106023 rows read, 7504 rows in a promotion window
+2026-12-15 11:12:57,406 INFO baseline_alternative END orders ok in 0.3s rows_read=106023 rows_kept=7504
+2026-12-15 11:12:57,410 INFO baseline_alternative START report
+2026-12-15 11:12:58,000 INFO baseline_alternative END report ok in 0.6s promotions=74
+2026-12-15 11:13:04,878 INFO baseline_alternative START reference
+2026-12-15 11:13:04,947 INFO baseline_alternative END reference ok in 0.1s 
+2026-12-15 11:13:04,948 INFO baseline_alternative START events
+2026-12-15 11:13:23,084 INFO baseline_alternative /home/jovyan/data/dev/clickstream: 9198 files, 2165073 rows read, 165959 rows in a promotion window
+2026-12-15 11:13:23,282 INFO baseline_alternative END events ok in 18.3s rows_read=2165073 rows_kept=165959
+2026-12-15 11:13:23,285 INFO baseline_alternative START orders
+2026-12-15 11:13:23,538 INFO baseline_alternative /home/jovyan/data/dev/orders: 25 files, 106023 rows read, 7504 rows in a promotion window
+2026-12-15 11:13:23,552 INFO baseline_alternative END orders ok in 0.3s rows_read=106023 rows_kept=7504
+2026-12-15 11:13:23,554 INFO baseline_alternative START report
+2026-12-15 11:13:23,902 INFO baseline_alternative END report ok in 0.3s promotions=74
+2026-12-15 11:13:31,084 INFO baseline_alternative START reference
+2026-12-15 11:13:31,155 INFO baseline_alternative END reference ok in 0.1s 
+2026-12-15 11:13:31,158 INFO baseline_alternative START events
+2026-12-15 11:13:51,144 INFO baseline_alternative /home/jovyan/data/scale_0.03/clickstream: 9199 files, 3236230 rows read, 249822 rows in a promotion window
+2026-12-15 11:13:51,239 INFO baseline_alternative END events ok in 20.1s rows_read=3236230 rows_kept=249822
+2026-12-15 11:13:51,240 INFO baseline_alternative START orders
+2026-12-15 11:13:51,462 INFO baseline_alternative /home/jovyan/data/scale_0.03/orders: 25 files, 159680 rows read, 11727 rows in a promotion window
+2026-12-15 11:13:51,475 INFO baseline_alternative END orders ok in 0.2s rows_read=159680 rows_kept=11727
+2026-12-15 11:13:51,476 INFO baseline_alternative START report
+2026-12-15 11:13:51,872 INFO baseline_alternative END report ok in 0.4s promotions=74
+2026-12-15 11:14:16,967 INFO baseline_alternative START reference
+2026-12-15 11:14:17,013 INFO baseline_alternative END reference ok in 0.0s 
+2026-12-15 11:14:17,014 INFO baseline_alternative START events
+2026-12-15 11:14:52,230 INFO baseline_alternative /home/jovyan/data/history/clickstream: 9229 files, 107923388 rows read, 8358577 rows in a promotion window
+2026-12-15 11:14:53,430 INFO baseline_alternative END events ok in 36.4s rows_read=107923388 rows_kept=8358577
+2026-12-15 11:14:53,431 INFO baseline_alternative START orders
+2026-12-15 11:15:00,661 INFO baseline_alternative /home/jovyan/data/history/orders: 25 files, 5310290 rows read, 383032 rows in a promotion window
+2026-12-15 11:15:01,059 INFO baseline_alternative END orders ok in 7.6s rows_read=5310290 rows_kept=383032
+2026-12-15 11:15:01,061 INFO baseline_alternative START report
+2026-12-15 11:15:08,744 INFO baseline_alternative END report ok in 7.7s promotions=74
+2026-12-15 11:19:52,417 INFO baseline_alternative START reference
+2026-12-15 11:19:52,459 INFO baseline_alternative END reference ok in 0.0s 
+2026-12-15 11:19:52,460 INFO baseline_alternative START events
+2026-12-15 11:20:22,107 INFO baseline_alternative /home/jovyan/data/history/clickstream: 9229 files, 107923388 rows read, 8358577 rows in a promotion window
+2026-12-15 11:20:23,199 INFO baseline_alternative END events ok in 30.7s rows_read=107923388 rows_kept=8358577
+2026-12-15 11:20:23,200 INFO baseline_alternative START orders
+2026-12-15 11:20:29,667 INFO baseline_alternative /home/jovyan/data/history/orders: 25 files, 5310290 rows read, 383032 rows in a promotion window
+2026-12-15 11:20:29,994 INFO baseline_alternative END orders ok in 6.8s rows_read=5310290 rows_kept=383032
+2026-12-15 11:20:29,995 INFO baseline_alternative START report
+2026-12-15 11:20:37,559 INFO baseline_alternative END report ok in 7.6s promotions=74
+2026-12-15 11:20:44,076 INFO baseline_alternative START reference
+2026-12-15 11:20:44,147 INFO baseline_alternative END reference ok in 0.1s 
+2026-12-15 11:20:44,148 INFO baseline_alternative START events
+2026-12-15 11:21:14,259 INFO baseline_alternative /home/jovyan/data/history/clickstream: 9229 files, 107923388 rows read, 8358577 rows in a promotion window
+2026-12-15 11:21:15,395 INFO baseline_alternative END events ok in 31.2s rows_read=107923388 rows_kept=8358577
+2026-12-15 11:21:15,397 INFO baseline_alternative START orders
+2026-12-15 11:21:21,294 INFO baseline_alternative /home/jovyan/data/history/orders: 25 files, 5310290 rows read, 383032 rows in a promotion window
+2026-12-15 11:21:21,587 INFO baseline_alternative END orders ok in 6.2s rows_read=5310290 rows_kept=383032
+2026-12-15 11:21:21,589 INFO baseline_alternative START report
+2026-12-15 11:21:29,253 INFO baseline_alternative END report ok in 7.7s promotions=74
+2026-12-15 11:21:36,051 INFO baseline_alternative START reference
+2026-12-15 11:21:36,126 INFO baseline_alternative END reference ok in 0.1s 
+2026-12-15 11:21:36,128 INFO baseline_alternative START events
+2026-12-15 11:22:04,873 INFO baseline_alternative /home/jovyan/data/history/clickstream: 9229 files, 107923388 rows read, 8358577 rows in a promotion window
+2026-12-15 11:22:06,292 INFO baseline_alternative END events ok in 30.2s rows_read=107923388 rows_kept=8358577
+2026-12-15 11:22:06,296 INFO baseline_alternative START orders
+2026-12-15 11:22:13,044 INFO baseline_alternative /home/jovyan/data/history/orders: 25 files, 5310290 rows read, 383032 rows in a promotion window
+2026-12-15 11:22:13,376 INFO baseline_alternative END orders ok in 7.1s rows_read=5310290 rows_kept=383032
+2026-12-15 11:22:13,378 INFO baseline_alternative START report
+2026-12-15 11:22:20,853 INFO baseline_alternative END report ok in 7.5s promotions=74
+2026-12-15 11:30:45,778 INFO baseline_alternative START reference
+2026-12-15 11:30:45,850 INFO baseline_alternative END reference ok in 0.1s 
+2026-12-15 11:30:45,851 INFO baseline_alternative START events
+2026-12-15 11:31:29,293 INFO baseline_alternative /home/jovyan/data/scale_2.0/clickstream: 9253 files, 216001964 rows read, 16722022 rows in a promotion window

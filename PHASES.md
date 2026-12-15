@@ -119,7 +119,7 @@ Evidence: `evidence/phase0_generate_dev.txt` and `evidence/phase0_generate_histo
 2. Run at least one single-machine alternative (e.g. DuckDB or Polars) on the same data and output, pinned, timed, with peak memory.
 
 **Done when:** the three numbers and the alternative's numbers are in `evidence/measurements.csv`.
-**Status:** not started
+**Status:** done (2026-12-15). All runs on 2 CPU / 2 GB, recorded in `evidence/measurements.csv` (24 rows) with one log per run, numbers in `CLAIMS.md`. Analyst script unchanged (sha256 checked every run): on the full history it is killed 3 of 3 (exit 137) after 29–37 s while still reading the clickstream files; it survives scale 0.02 reliably (median 41.7 s, peak RSS ≤1,560 MiB), 0.03 is the breaking point (1 of 4) and 0.04 dies 3 of 3. The single-machine alternative is Pandas rewritten (`work/jobs/baseline_alternative.py`: needed columns only, batch reads, keep in-window rows; nothing installed), proved equal to the analyst's output on 74 of 74 promotions at 0.02 and 0.03. It runs the full history in a median 46.3 s (peak RSS ≤1,303 MiB) and is killed at 2× volume (scale 2.0, the generator maximum), so its limit on 2 GB lies between 1× and 2×. Peak memory is the script's own resident peak (`work/jobs/peak_rss_launcher.py`); the container counter also counts file cache. Generated copies `scale_0.03`, `scale_0.04` and `scale_2.0` sit beside `dev` and `history` in the data volume and are treated as read-only like them. The 3× point needs replicated data (Phase 4).
 
 ## Phase 3: Build
 **Graded under:** 2 Pipeline quality; 3 Table format operations.

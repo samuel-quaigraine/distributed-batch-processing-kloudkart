@@ -1,0 +1,2 @@
+2026-12-15 11:17:56,208 INFO compare_reports compared 74 analyst rows with 74 alternative rows: MATCH
+rc=0

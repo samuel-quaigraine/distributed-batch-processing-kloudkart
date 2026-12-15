@@ -1,0 +1,16 @@
+2026-12-15T10:51:06Z start engine=analyst dataset=scale_0.03 scale=0.03 run_type=first run_n=1
+ Container kk-laptop-analyst-scale_0.03-r1 Creating 
+ Container kk-laptop-analyst-scale_0.03-r1 Created 
+limits cpu.max=200000 100000 memory.max=2147483648 swap.max=0
+script_sha256_before=6e170a2e0bf41e1fff274d9102215fc526182db073a7d3f401762ae308f1a705
+python=Python 3.13.14 pandas=2.2.3 pyarrow=24.0.0
+reading 9,199 files from /home/jovyan/data/scale_0.03/clickstream
+reading 25 files from /home/jovyan/data/scale_0.03/orders
+loaded 3,236,230 events and 159,680 order lines in 47s
+wrote 74 promotions to /home/jovyan/work/reports/promo_baseline_analyst_scale_0.03.csv in 50s
+script_sha256_after=6e170a2e0bf41e1fff274d9102215fc526182db073a7d3f401762ae308f1a705
+EXIT_CODE=0
+SECONDS_WALL=50.8
+PEAK_MIB=2047
+OOM_KILLS=0
+2026-12-15T10:52:00Z end exit_code=0 seconds=50.8 peak_mib=2047 oom_kills=0
