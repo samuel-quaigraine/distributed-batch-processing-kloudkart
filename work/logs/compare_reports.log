@@ -1,0 +1,6 @@
+2026-12-15 11:08:22,783 INFO compare_reports compared 74 analyst rows with 74 alternative rows: MATCH
+2026-12-15 11:08:33,962 ERROR compare_reports MISMATCH FS2410B views: 842 != 843
+2026-12-15 11:08:33,963 ERROR compare_reports MISMATCH FS2411A revenue_ghs: 6759.75 vs 6759.8
+2026-12-15 11:08:33,963 INFO compare_reports compared 74 analyst rows with 74 alternative rows: 2 mismatches
+2026-12-15 11:17:52,948 INFO compare_reports compared 74 analyst rows with 74 alternative rows: MATCH
+2026-12-15 11:17:56,208 INFO compare_reports compared 74 analyst rows with 74 alternative rows: MATCH
