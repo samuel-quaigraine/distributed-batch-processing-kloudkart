@@ -1,0 +1,28 @@
+Phase 1 code-review follow-up checks, 2026-12-15 (history copy, read only)
+
+1. Do non-purchase events carry an order_id? (check_order_ts_shift.purchases takes min(ts) over all events with an order_id)
+   Source: work/reports/profile_history.json, key event_types_with_order_id (old and new platform)
+   old platform: purchase 1,672,489 ; no other event type
+   new platform: purchase 3,437,401 ; no other event type
+   Source: work/reports/order_ts_shift_history.json "minutes" (full histogram, 8 rows < limit 40):
+   app 61: 506,638 | app 1: 363,645 | app 60: 217,983 | app 0: 156,607
+   web 1: 949,898 | web 0: 409,213 | whatsapp 1: 203,043 | whatsapp 0: 87,183
+   => only 0/1 and 60/61 minute gaps exist; the missing event_type filter changed no number.
+
+2. Do promotion windows overlap? (an order in two windows would be counted twice per promo type)
+   Command (spark container, read only):
+     python3 -c "csv.DictReader(/home/jovyan/data/history/reference/promotions.csv) sorted by starts_at_local; pairs where next start < previous end"
+   Result: 74 promotions, overlapping pairs: []
+   => no order can fall in two windows; the promo_windows totals are not double counted.
+
+3. Rerun of check_order_ts_shift.py after the review fixes (explicit purchase filter,
+   min_by platform/app_version, "other" shift bucket, coverage nulls -> 0, fail-loud limits
+   and window-overlap check). 2026-12-15, spark container 4 CPU / 6 GB:
+     spark-submit /home/jovyan/work/jobs/profiling/check_order_ts_shift.py --dataset history
+     END history:order_ts_shift ok in 171.9s rows=2894210 unmatched=0
+   Compared with the previous work/reports/order_ts_shift_history.json:
+     minutes, affected_range, promo_windows, app_daily: identical
+     coverage: unmatched null -> 0 (matched unchanged: app 1,244,873; web 1,359,111; whatsapp 290,226)
+     shift_by_version: totals identical (plus_60 724,621; plus_0 1), versions 5.0.2..5.4.4;
+       per-version split moved slightly because first() was arbitrary; no published number uses it.
+     no "other" shift bucket appears.

@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kloud Kart: what is in the raw data</title><style>
+:root{color-scheme:light;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;
+--grid:#e7e7e7;--axis:#c2c2c2;--ring:rgba(11,11,11,.10);--s1:#257de0;--s2:#f47230;--s3:#00b894;
+--critical:#dc3c3d;--serious:#f18a59;--warning:#fbb315;--good:#0aac23;--accent:#1757ac}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;
+--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--ring:rgba(255,255,255,.10);
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--accent:#84b9f3}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);
+font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,#0e3d7e,#257de0);color:#fff;padding:36px 6vw 28px}
+header h1{margin:0 0 6px;font-size:28px}header p{margin:4px 0;opacity:.92;max-width:900px}
+nav{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--ring);
+padding:8px 6vw;display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
+nav a{color:var(--ink2);text-decoration:none}nav a:hover{color:var(--accent)}
+main{padding:8px 6vw 60px;max-width:1240px}
+section{margin-top:34px}h2{font-size:21px;margin:0 0 4px}
+.lede{color:var(--ink2);margin:0 0 16px;max-width:900px}
+.card{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:18px 20px;
+margin:14px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:14px 16px}
+.tile b{display:block;font-size:26px}.tile span{color:var(--ink2);font-size:13px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.callout{border-left:5px solid var(--critical)}.callout.high{border-left-color:var(--serious)}
+.callout h3{margin:4px 0 6px;font-size:17px}.big{font-size:30px;font-weight:700;margin:4px 0}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;
+color:#fff;background:var(--critical)}.badge.high{background:var(--serious);color:#0b0b0b}
+.badge.medium{background:var(--warning);color:#0b0b0b}.badge.low{background:var(--good)}
+.lean{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;
+border:1px solid var(--ring);color:var(--ink2);margin-left:6px}
+.finding{display:grid;grid-template-columns:150px 1fr;gap:6px 18px}
+.finding dt{color:var(--ink2);font-size:13px;padding-top:2px}.finding dd{margin:0}
+.chart h3{margin:0 0 2px;font-size:17px}.chart .sub{color:var(--ink2);font-size:13px;margin:0 0 10px}
+.chart .how{font-size:13px;color:var(--ink2);border-top:1px solid var(--grid);margin-top:10px;
+padding-top:8px}
+svg{width:100%;height:auto;display:block}
+svg .grid{stroke:var(--grid);stroke-width:1}svg .axis{stroke:var(--axis);stroke-width:1}
+svg .tick{fill:var(--ink2);font-size:11px;font-variant-numeric:tabular-nums}
+svg .rowlabel,svg .val{fill:var(--ink);font-size:13px}svg .val{font-weight:600}
+svg .ref{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:6 4}
+svg .reflabel{fill:var(--ink2);font-size:11px}
+svg path.s1{fill:var(--s1)}svg path.s2{fill:var(--s2)}svg path.s3{fill:var(--s3)}
+svg .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+svg .line.s1{stroke:var(--s1)}svg .line.s2{stroke:var(--s2)}
+svg .hit{fill:transparent;cursor:crosshair}svg .hit:hover,svg .hit:focus{fill:var(--ink);
+fill-opacity:.05;outline:none}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--ink2);margin:6px 0 0 64px}
+.key{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;
+vertical-align:-1px}.key.s1{background:var(--s1)}.key.s2{background:var(--s2)}
+.key.s3{background:var(--s3)}
+.key.line{height:3px;width:16px;border-radius:2px;vertical-align:3px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid var(--grid);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--ink2);font-weight:600;font-size:13px}
+td.num{text-align:right;font-variant-numeric:tabular-nums}td.neg{color:var(--critical)}
+details.tv{margin-top:8px;font-size:13px}details.tv summary{cursor:pointer;color:var(--accent)}
+details.tv table{margin-top:6px;font-variant-numeric:tabular-nums}
+.verdict{font-weight:600}.verdict.Confirmed{color:var(--critical)}
+.verdict.Ruled{color:var(--good)}.verdict.Mixed{color:var(--serious)}
+#tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--ink);
+border:1px solid var(--ring);border-radius:8px;padding:7px 10px;font-size:13px;
+white-space:pre-line;box-shadow:0 4px 16px rgba(0,0,0,.15);z-index:10;max-width:320px}
+#tip::first-line{font-weight:700}
+footer{color:var(--ink2);font-size:13px;margin-top:40px}code{font-size:13px}
+</style></head><body>
+<header id="top"><h1>Kloud Kart: what is in the raw data</h1>
+<p>Two years of clicks, orders and promotions, checked before anything is built, to answer one
+question for Nana: do flash sales pay for themselves?</p>
+<p>Full history, profiled 2026-12-15 · every number below was measured, not estimated.</p></header>
+<nav><a href="#top">Summary</a><a href="#glance">Data at a glance</a><a href="#findings">Problems, ranked</a><a href="#evidence">Charts</a><a href="#recon">Every row accounted for</a><a href="#decoys">Looks wrong, is fine</a><a href="#hyp">Early guesses</a><a href="#open">Not verified</a><a href="#method">How this was made</a></nav><main>
+<section id="summary"><h2>The short version</h2><p class="lede">Three problems would change Nana&#x27;s answer if left alone. The two critical ones push in opposite directions, so they can partly hide each other: neither side&#x27;s argument can be trusted until both are fixed.</p><div class="three"><div class="card callout critical"><span class="badge critical">Critical</span><span class="lean">error favours Marketing</span><h3>F-01 · Counted twice</h3><div class="big">×2</div><div>Black Friday 2025 and the November sales are counted twice, so sales look much better.</div></div><div class="card callout critical"><span class="badge critical">Critical</span><span class="lean">error favours Finance</span><h3>F-02 · Recorded an hour late</h3><div class="big">−9.8%</div><div>Flash-sale orders are undercounted (−23.5% on the app), so sales look worse.</div></div><div class="card callout high"><span class="badge high">High</span><span class="lean">error favours Marketing</span><h3>F-03 · Missing discounts</h3><div class="big">GHS 347,583</div><div>of discount was never recorded on app sale lines, so revenue looks higher.</div></div></div></section>
+<section id="glance"><h2>Data at a glance</h2><p class="lede">What the generator delivered for cohort_1.</p><div class="tiles"><div class="tile"><b>107.9M</b><span>clicks (events), both platforms</span></div><div class="tile"><b>5.31M</b><span>order lines in 25 monthly files</span></div><div class="tile"><b>2.89M</b><span>orders</span></div><div class="tile"><b>730</b><span>days, 1 Oct 2024 – 30 Sep 2026</span></div><div class="tile"><b>74</b><span>promotions (72 flash sales + 2 Black Fridays)</span></div><div class="tile"><b>9</b><span>problems found, 2 critical</span></div><div class="tile"><b>10</b><span>things that look wrong but are fine</span></div></div></section>
+<section id="findings"><h2>Problems, ranked by danger to the promotion answer</h2><p class="lede">Critical: would change the answer by itself. High: would move it noticeably. Medium: distorts some days or months. Low: no effect on promotion numbers.</p><div class="card"><span class="badge critical">Critical</span><span class="lean">error favours: Marketing</span><h3>F-01 · November 2025 orders were exported twice</h3><dl class="finding"><dt>In plain words</dt><dd>The order file for November 2025 arrived a second time on 2026-01-05. Read as-is, every November order counts twice.</dd><dt>Evidence</dt><dd>220,811 lines appear in both files: 189,799 identical, 31,012 differing only in status (all pending → delivered / cancelled / returned).</dd><dt>Effect on Nana&#x27;s numbers</dt><dd>Black Friday 2025 shows 30,064 lines instead of 15,032. The three November flash sales are doubled too.</dd><dt>What the pipeline does</dt><dd>Keep one row per order line: the one from the latest export.</dd><dt>Still uncertain</dt><dd>A future re-export with changed prices would need its own rule (none seen).</dd></dl></div><div class="card"><span class="badge critical">Critical</span><span class="lean">error favours: Finance</span><h3>F-02 · App order times are one hour late for 14 months</h3><dl class="finding"><dt>In plain words</dt><dd>From 2025-03-01 to 2026-04-30, the app&#x27;s order time is 60 minutes after the real purchase. A two-hour sale loses the orders from its last hour.</dd><dt>Evidence</dt><dd>724,621 of 724,622 app orders in the range are shifted; 0 of 520,251 outside it. Web and WhatsApp are never shifted.</dd><dt>Effect on Nana&#x27;s numbers</dt><dd>Flash-sale orders read 178,172 instead of 197,609 (−9.8%); app orders −23.5%.</dd><dt>What the pipeline does</dt><dd>Use the purchase event&#x27;s time as the order time; keep the recorded time for audit.</dd><dt>Still uncertain</dt><dd>The cause is unknown. Every order has a purchase event today, so the fix is exact.</dd></dl></div><div class="card"><span class="badge high">High</span><span class="lean">error favours: Marketing</span><h3>F-03 · App promotion lines missing their discount</h3><dl class="finding"><dt>In plain words</dt><dd>Finance found app promotion lines saved with no discount and sent a correction list.</dd><dt>Evidence</dt><dd>1,891 corrections: 1,886 match a line, 5 match no order, 2 lines are listed twice with the same value. Distinct lines fixed: 1,884.</dd><dt>Effect on Nana&#x27;s numbers</dt><dd>Without them, promotion revenue is overstated by GHS 347,582.51.</dd><dt>What the pipeline does</dt><dd>Apply each correction once, keeping the old value and the reason; reject the 5 orphans and tell Finance.</dd><dt>Still uncertain</dt><dd>The 5 refunds (GHS 1,136.00) point at orders that do not exist.</dd></dl></div><div class="card"><span class="badge high">High</span><span class="lean">error favours: Unclear</span><h3>F-04 · The platform move renamed events and changed prices</h3><dl class="finding"><dt>In plain words</dt><dd>In July 2025 the website moved to a new system. Page views became &#x27;view&#x27;, cart adds became &#x27;add_to_cart&#x27;, and prices moved from cedis to pesewas.</dd><dt>Evidence</dt><dd>Old platform: 35.3M events to 2025-07-12. New platform: 72.6M events from 2025-07-13. Schemas differ file by file.</dd><dt>Effect on Nana&#x27;s numbers</dt><dd>Read naively, 43 of 74 promotions show zero views and prices 100× too high.</dd><dt>What the pipeline does</dt><dd>One schema per platform; map names; store prices in pesewas.</dd><dt>Still uncertain</dt><dd>Low once tested.</dd></dl></div><div class="card"><span class="badge medium">Medium</span><span class="lean">error favours: Unclear</span><h3>F-05 · Repeated events in February 2026</h3><dl class="finding"><dt>In plain words</dt><dd>Some February 2026 clicks were saved in two daily files.</dd><dt>Evidence</dt><dd>429,495 identical repeats, all February 2026, each in exactly 2 files.</dd><dt>Effect on Nana&#x27;s numbers</dt><dd>Inflates February views and cart adds, for sales and their comparison days.</dd><dt>What the pipeline does</dt><dd>Keep one row per event ID.</dd><dt>Still uncertain</dt><dd>Low.</dd></dl></div><div class="card"><span class="badge medium">Medium</span><span class="lean">error favours: Marketing</span><h3>F-06 · A 47-hour outage at the switch</h3><dl class="finding"><dt>In plain words</dt><dd>Nothing was recorded for about two days while the platform switched.</dd><dt>Evidence</dt><dd>No events from 2025-07-12 00:35:57 to 2025-07-13 23:16:45. Orders: 36 on 07-12 (normal ≈ 3,300), 0 on 07-13.</dd><dt>Effect on Nana&#x27;s numbers</dt><dd>If used as &#x27;ordinary days&#x27;, they would make any sale look stronger.</dd><dt>What the pipeline does</dt><dd>Never use these days as comparison days.</dd><dt>Still uncertain</dt><dd>Sales lost in the outage cannot be recovered.</dd></dl></div><div class="card"><span class="badge medium">Medium</span><span class="lean">error favours: None</span><h3>F-07 · Clicks filed days after they happened</h3><dl class="finding"><dt>In plain words</dt><dd>Some clicks land in a folder dated up to 7 days later than the click.</dd><dt>Evidence</dt><dd>New platform: 9,678,736 events (13.3%) filed late; old platform: 158,061 in the next month&#x27;s folder.</dd><dt>Effect on Nana&#x27;s numbers</dt><dd>None if read by click time. A one-month rerun would miss month-end clicks.</dd><dt>What the pipeline does</dt><dd>Organise by click time; a month rerun reads 7 days past the month.</dd><dt>Still uncertain</dt><dd>Clicks later than 7 days would be missed.</dd></dl></div><div class="card"><span class="badge low">Low</span><span class="lean">error favours: None</span><h3>F-08 · A few clicks outside the two years</h3><dl class="finding"><dt>In plain words</dt><dd>A handful of clicks fall just before the start or just after the end.</dd><dt>Evidence</dt><dd>113 before 2024-10-01, 470 after 2026-09-30. No orders outside.</dd><dt>Effect on Nana&#x27;s numbers</dt><dd>None on any promotion.</dd><dt>What the pipeline does</dt><dd>Set aside with reason OUT_OF_HISTORY.</dd><dt>Still uncertain</dt><dd>None.</dd></dl></div><div class="card"><span class="badge low">Low</span><span class="lean">error favours: None</span><h3>F-09 · Customer IDs changed format</h3><dl class="finding"><dt>In plain words</dt><dd>Old customer numbers look like 266521; new ones look like C0063988.</dd><dt>Evidence</dt><dd>Integer up to the 2025-07-02 export, text from 2025-08-02.</dd><dt>Effect on Nana&#x27;s numbers</dt><dd>None on the promotion table (it does not count customers).</dd><dt>What the pipeline does</dt><dd>Store as text; do not merge the two forms.</dd><dt>Still uncertain</dt><dd>Whether old and new IDs are the same people is unknown.</dd></dl></div></section>
+<section id="evidence"><h2>The evidence, in charts</h2><p class="lede">Hover over any bar or point for its exact value; &#x27;Show the numbers&#x27; under each chart lists them all.</p><div class="card chart"><h3>F-01 · One month arrived twice</h3><p class="sub">Order lines in each monthly export file, labelled by the month of orders it holds, in delivery order. * = the file delivered on 2026-01-05.</p><svg viewBox="0 0 760 260" role="img" aria-label="Order lines per export file" preserveAspectRatio="xMidYMid meet"><line class="grid" x1="64" x2="740" y1="214.0" y2="214.0"/><text class="tick" x="56" y="218.0" text-anchor="end">0</text><line class="grid" x1="64" x2="740" y1="165.0" y2="165.0"/><text class="tick" x="56" y="169.0" text-anchor="end">100K</text><line class="grid" x1="64" x2="740" y1="116.0" y2="116.0"/><text class="tick" x="56" y="120.0" text-anchor="end">200K</text><line class="grid" x1="64" x2="740" y1="67.0" y2="67.0"/><text class="tick" x="56" y="71.0" text-anchor="end">300K</text><line class="grid" x1="64" x2="740" y1="18.0" y2="18.0"/><text class="tick" x="56" y="22.0" text-anchor="end">400K</text><line class="axis" x1="64" x2="740" y1="214" y2="214"/><path class="s1" d="M67.8,214.0V143.5Q67.8,139.5 71.8,139.5H83.3Q87.3,139.5 87.3,143.5V214.0Z"/><rect class="hit" x="64.0" y="18" width="27.0" height="196" data-tip="Oct 24
+152,021  Monthly export
+0  Second copy of Nov 2025"/><text class="tick" x="77.5" y="230" text-anchor="middle">Oct 24</text><path class="s1" d="M94.8,214.0V138.1Q94.8,134.1 98.8,134.1H110.3Q114.3,134.1 114.3,138.1V214.0Z"/><rect class="hit" x="91.0" y="18" width="27.0" height="196" data-tip="Nov 24
+162,997  Monthly export
+0  Second copy of Nov 2025"/><path class="s1" d="M121.9,214.0V101.7Q121.9,97.7 125.9,97.7H137.3Q141.3,97.7 141.3,101.7V214.0Z"/><rect class="hit" x="118.1" y="18" width="27.0" height="196" data-tip="Dec 24
+237,261  Monthly export
+0  Second copy of Nov 2025"/><text class="tick" x="131.6" y="230" text-anchor="middle">Dec 24</text><path class="s1" d="M148.9,214.0V141.3Q148.9,137.3 152.9,137.3H164.4Q168.4,137.3 168.4,141.3V214.0Z"/><rect class="hit" x="145.1" y="18" width="27.0" height="196" data-tip="Jan 25
+156,542  Monthly export
+0  Second copy of Nov 2025"/><path class="s1" d="M175.9,214.0V141.4Q175.9,137.4 179.9,137.4H191.4Q195.4,137.4 195.4,141.4V214.0Z"/><rect class="hit" x="172.2" y="18" width="27.0" height="196" data-tip="Feb 25
+156,374  Monthly export
+0  Second copy of Nov 2025"/><text class="tick" x="185.7" y="230" text-anchor="middle">Feb 25</text><path class="s1" d="M203.0,214.0V130.7Q203.0,126.7 207.0,126.7H218.5Q222.5,126.7 222.5,130.7V214.0Z"/><rect class="hit" x="199.2" y="18" width="27.0" height="196" data-tip="Mar 25
+178,108  Monthly export
+0  Second copy of Nov 2025"/><path class="s1" d="M230.0,214.0V131.0Q230.0,127.0 234.0,127.0H245.5Q249.5,127.0 249.5,131.0V214.0Z"/><rect class="hit" x="226.2" y="18" width="27.0" height="196" data-tip="Apr 25
+177,483  Monthly export
+0  Second copy of Nov 2025"/><text class="tick" x="239.8" y="230" text-anchor="middle">Apr 25</text><path class="s1" d="M257.1,214.0V125.6Q257.1,121.6 261.1,121.6H272.5Q276.5,121.6 276.5,125.6V214.0Z"/><rect class="hit" x="253.3" y="18" width="27.0" height="196" data-tip="May 25
+188,637  Monthly export
+0  Second copy of Nov 2025"/><path class="s1" d="M284.1,214.0V127.2Q284.1,123.2 288.1,123.2H299.6Q303.6,123.2 303.6,127.2V214.0Z"/><rect class="hit" x="280.3" y="18" width="27.0" height="196" data-tip="Jun 25
+185,349  Monthly export
+0  Second copy of Nov 2025"/><text class="tick" x="293.8" y="230" text-anchor="middle">Jun 25</text><path class="s1" d="M311.1,214.0V127.4Q311.1,123.4 315.1,123.4H326.6Q330.6,123.4 330.6,127.4V214.0Z"/><rect class="hit" x="307.4" y="18" width="27.0" height="196" data-tip="Jul 25
+184,916  Monthly export
+0  Second copy of Nov 2025"/><path class="s1" d="M338.2,214.0V118.2Q338.2,114.2 342.2,114.2H353.7Q357.7,114.2 357.7,118.2V214.0Z"/><rect class="hit" x="334.4" y="18" width="27.0" height="196" data-tip="Aug 25
+203,609  Monthly export
+0  Second copy of Nov 2025"/><text class="tick" x="347.9" y="230" text-anchor="middle">Aug 25</text><path class="s1" d="M365.2,214.0V120.5Q365.2,116.5 369.2,116.5H380.7Q384.7,116.5 384.7,120.5V214.0Z"/><rect class="hit" x="361.4" y="18" width="27.0" height="196" data-tip="Sep 25
+198,930  Monthly export
+0  Second copy of Nov 2025"/><path class="s1" d="M392.3,214.0V114.2Q392.3,110.2 396.3,110.2H407.7Q411.7,110.2 411.7,114.2V214.0Z"/><rect class="hit" x="388.5" y="18" width="27.0" height="196" data-tip="Oct 25
+211,854  Monthly export
+0  Second copy of Nov 2025"/><text class="tick" x="402.0" y="230" text-anchor="middle">Oct 25</text><path class="s1" d="M419.3,214.0V109.8Q419.3,105.8 423.3,105.8H434.8Q438.8,105.8 438.8,109.8V214.0Z"/><rect class="hit" x="415.5" y="18" width="27.0" height="196" data-tip="Nov 25
+220,811  Monthly export
+0  Second copy of Nov 2025"/><path class="s1" d="M446.3,214.0V60.5Q446.3,56.5 450.3,56.5H461.8Q465.8,56.5 465.8,60.5V214.0Z"/><rect class="hit" x="442.6" y="18" width="27.0" height="196" data-tip="Dec 25
+321,352  Monthly export
+0  Second copy of Nov 2025"/><text class="tick" x="456.1" y="230" text-anchor="middle">Dec 25</text><path class="s2" d="M473.4,214.0V109.8Q473.4,105.8 477.4,105.8H488.9Q492.9,105.8 492.9,109.8V214.0Z"/><rect class="hit" x="469.6" y="18" width="27.0" height="196" data-tip="Nov 25*
+0  Monthly export
+220,811  Second copy of Nov 2025"/><path class="s1" d="M500.4,214.0V114.0Q500.4,110.0 504.4,110.0H515.9Q519.9,110.0 519.9,114.0V214.0Z"/><rect class="hit" x="496.6" y="18" width="27.0" height="196" data-tip="Jan 26
+212,315  Monthly export
+0  Second copy of Nov 2025"/><text class="tick" x="510.2" y="230" text-anchor="middle">Jan 26</text><path class="s1" d="M527.5,214.0V115.5Q527.5,111.5 531.5,111.5H542.9Q546.9,111.5 546.9,115.5V214.0Z"/><rect class="hit" x="523.7" y="18" width="27.0" height="196" data-tip="Feb 26
+209,168  Monthly export
+0  Second copy of Nov 2025"/><path class="s1" d="M554.5,214.0V103.4Q554.5,99.4 558.5,99.4H570.0Q574.0,99.4 574.0,103.4V214.0Z"/><rect class="hit" x="550.7" y="18" width="27.0" height="196" data-tip="Mar 26
+233,853  Monthly export
+0  Second copy of Nov 2025"/><text class="tick" x="564.2" y="230" text-anchor="middle">Mar 26</text><path class="s1" d="M581.5,214.0V103.0Q581.5,99.0 585.5,99.0H597.0Q601.0,99.0 601.0,103.0V214.0Z"/><rect class="hit" x="577.8" y="18" width="27.0" height="196" data-tip="Apr 26
+234,760  Monthly export
+0  Second copy of Nov 2025"/><path class="s1" d="M608.6,214.0V96.7Q608.6,92.7 612.6,92.7H624.1Q628.1,92.7 628.1,96.7V214.0Z"/><rect class="hit" x="604.8" y="18" width="27.0" height="196" data-tip="May 26
+247,538  Monthly export
+0  Second copy of Nov 2025"/><text class="tick" x="618.3" y="230" text-anchor="middle">May 26</text><path class="s1" d="M635.6,214.0V100.0Q635.6,96.0 639.6,96.0H651.1Q655.1,96.0 655.1,100.0V214.0Z"/><rect class="hit" x="631.8" y="18" width="27.0" height="196" data-tip="Jun 26
+240,917  Monthly export
+0  Second copy of Nov 2025"/><path class="s1" d="M662.7,214.0V92.2Q662.7,88.2 666.7,88.2H678.1Q682.1,88.2 682.1,92.2V214.0Z"/><rect class="hit" x="658.9" y="18" width="27.0" height="196" data-tip="Jul 26
+256,796  Monthly export
+0  Second copy of Nov 2025"/><text class="tick" x="672.4" y="230" text-anchor="middle">Jul 26</text><path class="s1" d="M689.7,214.0V90.0Q689.7,86.0 693.7,86.0H705.2Q709.2,86.0 709.2,90.0V214.0Z"/><rect class="hit" x="685.9" y="18" width="27.0" height="196" data-tip="Aug 26
+261,216  Monthly export
+0  Second copy of Nov 2025"/><path class="s1" d="M716.7,214.0V92.2Q716.7,88.2 720.7,88.2H732.2Q736.2,88.2 736.2,92.2V214.0Z"/><rect class="hit" x="713.0" y="18" width="27.0" height="196" data-tip="Sep 26
+256,672  Monthly export
+0  Second copy of Nov 2025"/><text class="tick" x="726.5" y="230" text-anchor="middle">Sep 26</text></svg><div class="legend"><span><i class="key  s1"></i>Monthly export</span><span><i class="key  s2"></i>Second copy of Nov 2025</span></div><details class="tv"><summary>Show the numbers</summary><table><thead><tr><th></th><th>Monthly export</th><th>Second copy of Nov 2025</th></tr></thead><tbody><tr><td>Oct 24</td><td>152,021</td><td>0</td></tr><tr><td>Nov 24</td><td>162,997</td><td>0</td></tr><tr><td>Dec 24</td><td>237,261</td><td>0</td></tr><tr><td>Jan 25</td><td>156,542</td><td>0</td></tr><tr><td>Feb 25</td><td>156,374</td><td>0</td></tr><tr><td>Mar 25</td><td>178,108</td><td>0</td></tr><tr><td>Apr 25</td><td>177,483</td><td>0</td></tr><tr><td>May 25</td><td>188,637</td><td>0</td></tr><tr><td>Jun 25</td><td>185,349</td><td>0</td></tr><tr><td>Jul 25</td><td>184,916</td><td>0</td></tr><tr><td>Aug 25</td><td>203,609</td><td>0</td></tr><tr><td>Sep 25</td><td>198,930</td><td>0</td></tr><tr><td>Oct 25</td><td>211,854</td><td>0</td></tr><tr><td>Nov 25</td><td>220,811</td><td>0</td></tr><tr><td>Dec 25</td><td>321,352</td><td>0</td></tr><tr><td>Nov 25*</td><td>0</td><td>220,811</td></tr><tr><td>Jan 26</td><td>212,315</td><td>0</td></tr><tr><td>Feb 26</td><td>209,168</td><td>0</td></tr><tr><td>Mar 26</td><td>233,853</td><td>0</td></tr><tr><td>Apr 26</td><td>234,760</td><td>0</td></tr><tr><td>May 26</td><td>247,538</td><td>0</td></tr><tr><td>Jun 26</td><td>240,917</td><td>0</td></tr><tr><td>Jul 26</td><td>256,796</td><td>0</td></tr><tr><td>Aug 26</td><td>261,216</td><td>0</td></tr><tr><td>Sep 26</td><td>256,672</td><td>0</td></tr></tbody></table></details><p class="how"><b>How to read it:</b> Each column is one file. The orange column is the same 220,811 lines as the Nov 25 column.</p></div><div class="card chart"><h3>F-01 · What the copy does to Black Friday</h3><p class="sub">Order lines carrying the Black Friday code.</p><svg viewBox="0 0 760 128" role="img" aria-label="Black Friday order lines"><line class="axis" x1="230" x2="230" y1="14" y2="124"/><text class="rowlabel" x="220" y="35" text-anchor="end">Black Friday 2024</text><path class="s1" d="M230.0,23.0H381.1Q385.1,23.0 385.1,27.0V41.0Q385.1,45.0 381.1,45.0H230.0Z"/><text class="val" x="393.1" y="39">10,792</text><rect class="hit" x="0" y="18" width="760" height="34" data-tip="10,792
+Black Friday 2024"/><text class="rowlabel" x="220" y="69" text-anchor="end">Black Friday 2025, as exported</text><path class="s2" d="M230.0,57.0H658.2Q662.2,57.0 662.2,61.0V75.0Q662.2,79.0 658.2,79.0H230.0Z"/><text class="val" x="670.2" y="73">30,064</text><rect class="hit" x="0" y="52" width="760" height="34" data-tip="30,064
+Black Friday 2025, as exported"/><text class="rowlabel" x="220" y="103" text-anchor="end">Black Friday 2025, copy removed</text><path class="s1" d="M230.0,91.0H442.1Q446.1,91.0 446.1,95.0V109.0Q446.1,113.0 442.1,113.0H230.0Z"/><text class="val" x="454.1" y="107">15,032</text><rect class="hit" x="0" y="86" width="760" height="34" data-tip="15,032
+Black Friday 2025, copy removed"/></svg><div class="legend"><span><i class="key  s1"></i>Counted once</span><span><i class="key  s2"></i>Counted twice</span></div><details class="tv"><summary>Show the numbers</summary><table><thead><tr><th></th><th>Value</th></tr></thead><tbody><tr><td>Black Friday 2024</td><td>10,792</td></tr><tr><td>Black Friday 2025, as exported</td><td>30,064</td></tr><tr><td>Black Friday 2025, copy removed</td><td>15,032</td></tr></tbody></table></details><p class="how"><b>How to read it:</b> As exported, Black Friday 2025 looks 2.8× Black Friday 2024. Without the copy it is 1.4×.</p></div><div class="card chart"><h3>F-02 · App order times: on time, then an hour late, then on time again</h3><p class="sub">App orders per month, by the gap between the purchase click and the recorded order time.</p><svg viewBox="0 0 760 260" role="img" aria-label="App orders per month by recording delay" preserveAspectRatio="xMidYMid meet"><line class="grid" x1="64" x2="740" y1="214.0" y2="214.0"/><text class="tick" x="56" y="218.0" text-anchor="end">0</text><line class="grid" x1="64" x2="740" y1="165.0" y2="165.0"/><text class="tick" x="56" y="169.0" text-anchor="end">20K</text><line class="grid" x1="64" x2="740" y1="116.0" y2="116.0"/><text class="tick" x="56" y="120.0" text-anchor="end">40K</text><line class="grid" x1="64" x2="740" y1="67.0" y2="67.0"/><text class="tick" x="56" y="71.0" text-anchor="end">60K</text><line class="grid" x1="64" x2="740" y1="18.0" y2="18.0"/><text class="tick" x="56" y="22.0" text-anchor="end">80K</text><line class="axis" x1="64" x2="740" y1="214" y2="214"/><path class="s1" d="M67.9,214.0V127.2Q67.9,123.2 71.9,123.2H84.2Q88.2,123.2 88.2,127.2V214.0Z"/><rect class="hit" x="64.0" y="18" width="28.2" height="196" data-tip="Oct 24
+37,046  Recorded on time
+0  Recorded one hour late"/><text class="tick" x="78.1" y="230" text-anchor="middle">Oct 24</text><path class="s1" d="M96.1,214.0V120.5Q96.1,116.5 100.1,116.5H112.4Q116.4,116.5 116.4,120.5V214.0Z"/><rect class="hit" x="92.2" y="18" width="28.2" height="196" data-tip="Nov 24
+39,796  Recorded on time
+0  Recorded one hour late"/><path class="s1" d="M124.3,214.0V76.5Q124.3,72.5 128.3,72.5H140.6Q144.6,72.5 144.6,76.5V214.0Z"/><rect class="hit" x="120.3" y="18" width="28.2" height="196" data-tip="Dec 24
+57,751  Recorded on time
+0  Recorded one hour late"/><text class="tick" x="134.4" y="230" text-anchor="middle">Dec 24</text><path class="s1" d="M152.4,214.0V123.7Q152.4,119.7 156.4,119.7H168.7Q172.7,119.7 172.7,123.7V214.0Z"/><rect class="hit" x="148.5" y="18" width="28.2" height="196" data-tip="Jan 25
+38,506  Recorded on time
+0  Recorded one hour late"/><path class="s1" d="M180.6,214.0V124.2Q180.6,120.2 184.6,120.2H196.9Q200.9,120.2 200.9,124.2V214.0Z"/><rect class="hit" x="176.7" y="18" width="28.2" height="196" data-tip="Feb 25
+38,290  Recorded on time
+0  Recorded one hour late"/><text class="tick" x="190.8" y="230" text-anchor="middle">Feb 25</text><path class="s2" d="M208.8,214.0V110.9Q208.8,106.9 212.8,106.9H225.1Q229.1,106.9 229.1,110.9V214.0Z"/><rect class="hit" x="204.8" y="18" width="28.2" height="196" data-tip="Mar 25
+0  Recorded on time
+43,701  Recorded one hour late"/><path class="s2" d="M236.9,214.0V110.7Q236.9,106.7 240.9,106.7H253.2Q257.2,106.7 257.2,110.7V214.0Z"/><rect class="hit" x="233.0" y="18" width="28.2" height="196" data-tip="Apr 25
+0  Recorded on time
+43,781  Recorded one hour late"/><text class="tick" x="247.1" y="230" text-anchor="middle">Apr 25</text><path class="s2" d="M265.1,214.0V105.2Q265.1,101.2 269.1,101.2H281.4Q285.4,101.2 285.4,105.2V214.0Z"/><rect class="hit" x="261.2" y="18" width="28.2" height="196" data-tip="May 25
+0  Recorded on time
+46,031  Recorded one hour late"/><path class="s2" d="M293.3,214.0V106.8Q293.3,102.8 297.3,102.8H309.6Q313.6,102.8 313.6,106.8V214.0Z"/><rect class="hit" x="289.3" y="18" width="28.2" height="196" data-tip="Jun 25
+0  Recorded on time
+45,391  Recorded one hour late"/><text class="tick" x="303.4" y="230" text-anchor="middle">Jun 25</text><path class="s2" d="M321.4,214.0V107.0Q321.4,103.0 325.4,103.0H337.7Q341.7,103.0 341.7,107.0V214.0Z"/><rect class="hit" x="317.5" y="18" width="28.2" height="196" data-tip="Jul 25
+0  Recorded on time
+45,312  Recorded one hour late"/><path class="s2" d="M349.6,214.0V96.6Q349.6,92.6 353.6,92.6H365.9Q369.9,92.6 369.9,96.6V214.0Z"/><rect class="hit" x="345.7" y="18" width="28.2" height="196" data-tip="Aug 25
+0  Recorded on time
+49,559  Recorded one hour late"/><text class="tick" x="359.8" y="230" text-anchor="middle">Aug 25</text><path class="s2" d="M377.8,214.0V98.4Q377.8,94.4 381.8,94.4H394.1Q398.1,94.4 398.1,98.4V214.0Z"/><rect class="hit" x="373.8" y="18" width="28.2" height="196" data-tip="Sep 25
+0  Recorded on time
+48,797  Recorded one hour late"/><path class="s2" d="M405.9,214.0V91.2Q405.9,87.2 409.9,87.2H422.2Q426.2,87.2 426.2,91.2V214.0Z"/><rect class="hit" x="402.0" y="18" width="28.2" height="196" data-tip="Oct 25
+0  Recorded on time
+51,742  Recorded one hour late"/><text class="tick" x="416.1" y="230" text-anchor="middle">Oct 25</text><path class="s2" d="M434.1,214.0V86.2Q434.1,82.2 438.1,82.2H450.4Q454.4,82.2 454.4,86.2V214.0Z"/><rect class="hit" x="430.2" y="18" width="28.2" height="196" data-tip="Nov 25
+0  Recorded on time
+53,801  Recorded one hour late"/><path class="s2" d="M462.3,214.0V25.6Q462.3,21.6 466.3,21.6H478.6Q482.6,21.6 482.6,25.6V214.0Z"/><rect class="hit" x="458.3" y="18" width="28.2" height="196" data-tip="Dec 25
+0  Recorded on time
+78,523  Recorded one hour late"/><text class="tick" x="472.4" y="230" text-anchor="middle">Dec 25</text><path class="s2" d="M490.4,214.0V91.1Q490.4,87.1 494.4,87.1H506.7Q510.7,87.1 510.7,91.1V214.0Z"/><rect class="hit" x="486.5" y="18" width="28.2" height="196" data-tip="Jan 26
+0  Recorded on time
+51,810  Recorded one hour late"/><path class="s2" d="M518.6,214.0V92.8Q518.6,88.8 522.6,88.8H534.9Q538.9,88.8 538.9,92.8V214.0Z"/><rect class="hit" x="514.7" y="18" width="28.2" height="196" data-tip="Feb 26
+0  Recorded on time
+51,100  Recorded one hour late"/><text class="tick" x="528.8" y="230" text-anchor="middle">Feb 26</text><path class="s2" d="M546.8,214.0V77.4Q546.8,73.4 550.8,73.4H563.1Q567.1,73.4 567.1,77.4V214.0Z"/><rect class="hit" x="542.8" y="18" width="28.2" height="196" data-tip="Mar 26
+0  Recorded on time
+57,383  Recorded one hour late"/><path class="s1" d="M574.9,214.5V214.0Q574.9,214.0 574.9,214.0H595.2Q595.2,214.0 595.2,214.0V214.5Z"/><path class="s2" d="M574.9,212.0V76.7Q574.9,72.7 578.9,72.7H591.2Q595.2,72.7 595.2,76.7V212.0Z"/><rect class="hit" x="571.0" y="18" width="28.2" height="196" data-tip="Apr 26
+1  Recorded on time
+57,690  Recorded one hour late"/><text class="tick" x="585.1" y="230" text-anchor="middle">Apr 26</text><path class="s1" d="M603.1,214.0V70.2Q603.1,66.2 607.1,66.2H619.4Q623.4,66.2 623.4,70.2V214.0Z"/><rect class="hit" x="599.2" y="18" width="28.2" height="196" data-tip="May 26
+60,339  Recorded on time
+0  Recorded one hour late"/><path class="s1" d="M631.3,214.0V73.5Q631.3,69.5 635.3,69.5H647.6Q651.6,69.5 651.6,73.5V214.0Z"/><rect class="hit" x="627.3" y="18" width="28.2" height="196" data-tip="Jun 26
+58,979  Recorded on time
+0  Recorded one hour late"/><text class="tick" x="641.4" y="230" text-anchor="middle">Jun 26</text><path class="s1" d="M659.4,214.0V63.8Q659.4,59.8 663.4,59.8H675.7Q679.7,59.8 679.7,63.8V214.0Z"/><rect class="hit" x="655.5" y="18" width="28.2" height="196" data-tip="Jul 26
+62,923  Recorded on time
+0  Recorded one hour late"/><path class="s1" d="M687.6,214.0V61.2Q687.6,57.2 691.6,57.2H703.9Q707.9,57.2 707.9,61.2V214.0Z"/><rect class="hit" x="683.7" y="18" width="28.2" height="196" data-tip="Aug 26
+64,020  Recorded on time
+0  Recorded one hour late"/><text class="tick" x="697.8" y="230" text-anchor="middle">Aug 26</text><path class="s1" d="M715.8,214.0V64.6Q715.8,60.6 719.8,60.6H732.1Q736.1,60.6 736.1,64.6V214.0Z"/><rect class="hit" x="711.8" y="18" width="28.2" height="196" data-tip="Sep 26
+62,601  Recorded on time
+0  Recorded one hour late"/></svg><div class="legend"><span><i class="key  s1"></i>Recorded on time</span><span><i class="key  s2"></i>Recorded one hour late</span></div><details class="tv"><summary>Show the numbers</summary><table><thead><tr><th></th><th>Recorded on time</th><th>Recorded one hour late</th></tr></thead><tbody><tr><td>Oct 24</td><td>37,046</td><td>0</td></tr><tr><td>Nov 24</td><td>39,796</td><td>0</td></tr><tr><td>Dec 24</td><td>57,751</td><td>0</td></tr><tr><td>Jan 25</td><td>38,506</td><td>0</td></tr><tr><td>Feb 25</td><td>38,290</td><td>0</td></tr><tr><td>Mar 25</td><td>0</td><td>43,701</td></tr><tr><td>Apr 25</td><td>0</td><td>43,781</td></tr><tr><td>May 25</td><td>0</td><td>46,031</td></tr><tr><td>Jun 25</td><td>0</td><td>45,391</td></tr><tr><td>Jul 25</td><td>0</td><td>45,312</td></tr><tr><td>Aug 25</td><td>0</td><td>49,559</td></tr><tr><td>Sep 25</td><td>0</td><td>48,797</td></tr><tr><td>Oct 25</td><td>0</td><td>51,742</td></tr><tr><td>Nov 25</td><td>0</td><td>53,801</td></tr><tr><td>Dec 25</td><td>0</td><td>78,523</td></tr><tr><td>Jan 26</td><td>0</td><td>51,810</td></tr><tr><td>Feb 26</td><td>0</td><td>51,100</td></tr><tr><td>Mar 26</td><td>0</td><td>57,383</td></tr><tr><td>Apr 26</td><td>1</td><td>57,690</td></tr><tr><td>May 26</td><td>60,339</td><td>0</td></tr><tr><td>Jun 26</td><td>58,979</td><td>0</td></tr><tr><td>Jul 26</td><td>62,923</td><td>0</td></tr><tr><td>Aug 26</td><td>64,020</td><td>0</td></tr><tr><td>Sep 26</td><td>62,601</td><td>0</td></tr></tbody></table></details><p class="how"><b>How to read it:</b> Orange months (Mar 25 to Apr 26) are every app order recorded 60 minutes late. Blue months are on time. The switch happens at midnight on 1 Mar 2025 and 1 May 2026.</p></div><div class="card chart"><h3>F-02 · What the late times do to flash sales</h3><p class="sub">Orders inside the 72 two-hour flash-sale windows, counted two ways.</p><svg viewBox="0 0 760 230" role="img" aria-label="Flash-sale orders"><line class="axis" x1="230" x2="230" y1="14" y2="226"/><text class="rowlabel" x="220" y="35" text-anchor="end">web: real purchase time</text><path class="s1" d="M230.0,23.0H656.2Q660.2,23.0 660.2,27.0V41.0Q660.2,45.0 656.2,45.0H230.0Z"/><text class="val" x="668.2" y="39">92,834</text><rect class="hit" x="0" y="18" width="760" height="34" data-tip="92,834
+web: real purchase time"/><text class="rowlabel" x="220" y="69" text-anchor="end">web: recorded order time</text><path class="s2" d="M230.0,57.0H658.2Q662.2,57.0 662.2,61.0V75.0Q662.2,79.0 658.2,79.0H230.0Z"/><text class="val" x="670.2" y="73">93,275</text><rect class="hit" x="0" y="52" width="760" height="34" data-tip="93,275
+web: recorded order time"/><text class="rowlabel" x="220" y="103" text-anchor="end">app: real purchase time</text><path class="s1" d="M230.0,91.0H620.3Q624.3,91.0 624.3,95.0V109.0Q624.3,113.0 620.3,113.0H230.0Z"/><text class="val" x="632.3" y="107">85,089</text><rect class="hit" x="0" y="86" width="760" height="34" data-tip="85,089
+app: real purchase time"/><text class="rowlabel" x="220" y="137" text-anchor="end">app: recorded order time</text><path class="s2" d="M230.0,125.0H527.8Q531.8,125.0 531.8,129.0V143.0Q531.8,147.0 527.8,147.0H230.0Z"/><text class="val" x="539.8" y="141">65,128</text><rect class="hit" x="0" y="120" width="760" height="34" data-tip="65,128
+app: recorded order time"/><text class="rowlabel" x="220" y="171" text-anchor="end">whatsapp: real purchase time</text><path class="s1" d="M230.0,159.0H317.2Q321.2,159.0 321.2,163.0V177.0Q321.2,181.0 317.2,181.0H230.0Z"/><text class="val" x="329.2" y="175">19,686</text><rect class="hit" x="0" y="154" width="760" height="34" data-tip="19,686
+whatsapp: real purchase time"/><text class="rowlabel" x="220" y="205" text-anchor="end">whatsapp: recorded order time</text><path class="s2" d="M230.0,193.0H317.6Q321.6,193.0 321.6,197.0V211.0Q321.6,215.0 317.6,215.0H230.0Z"/><text class="val" x="329.6" y="209">19,769</text><rect class="hit" x="0" y="188" width="760" height="34" data-tip="19,769
+whatsapp: recorded order time"/></svg><div class="legend"><span><i class="key  s1"></i>Real purchase time</span><span><i class="key  s2"></i>Recorded order time</span></div><details class="tv"><summary>Show the numbers</summary><table><thead><tr><th></th><th>Value</th></tr></thead><tbody><tr><td>web: real purchase time</td><td>92,834</td></tr><tr><td>web: recorded order time</td><td>93,275</td></tr><tr><td>app: real purchase time</td><td>85,089</td></tr><tr><td>app: recorded order time</td><td>65,128</td></tr><tr><td>whatsapp: real purchase time</td><td>19,686</td></tr><tr><td>whatsapp: recorded order time</td><td>19,769</td></tr></tbody></table></details><p class="how"><b>How to read it:</b> Counting by recorded time, app sales lose 19,961 orders (−23.5%). Web and WhatsApp barely change.</p></div><div class="card chart"><h3>F-02 · The same problem, seen from the order lines</h3><p class="sub">Flash-sale order lines by minutes after the sale started (15-minute steps).</p><svg viewBox="0 0 760 260" role="img" aria-label="Promo-coded order lines by minutes after the sale started" preserveAspectRatio="xMidYMid meet"><line class="grid" x1="64" x2="740" y1="214.0" y2="214.0"/><text class="tick" x="56" y="218.0" text-anchor="end">0</text><line class="grid" x1="64" x2="740" y1="165.0" y2="165.0"/><text class="tick" x="56" y="169.0" text-anchor="end">10K</text><line class="grid" x1="64" x2="740" y1="116.0" y2="116.0"/><text class="tick" x="56" y="120.0" text-anchor="end">20K</text><line class="grid" x1="64" x2="740" y1="67.0" y2="67.0"/><text class="tick" x="56" y="71.0" text-anchor="end">30K</text><line class="grid" x1="64" x2="740" y1="18.0" y2="18.0"/><text class="tick" x="56" y="22.0" text-anchor="end">40K</text><line class="axis" x1="64" x2="740" y1="214" y2="214"/><path class="s1" d="M80.2,214.0V80.7Q80.2,76.7 84.2,76.7H100.2Q104.2,76.7 104.2,80.7V214.0Z"/><rect class="hit" x="64.0" y="18" width="56.3" height="196" data-tip="0
+28,019  Inside the 2-hour window
+0  After the window ended"/><text class="tick" x="92.2" y="230" text-anchor="middle">0</text><path class="s1" d="M136.5,214.0V81.4Q136.5,77.4 140.5,77.4H156.5Q160.5,77.4 160.5,81.4V214.0Z"/><rect class="hit" x="120.3" y="18" width="56.3" height="196" data-tip="15
+27,877  Inside the 2-hour window
+0  After the window ended"/><text class="tick" x="148.5" y="230" text-anchor="middle">15</text><path class="s1" d="M192.8,214.0V81.2Q192.8,77.2 196.8,77.2H212.8Q216.8,77.2 216.8,81.2V214.0Z"/><rect class="hit" x="176.7" y="18" width="56.3" height="196" data-tip="30
+27,922  Inside the 2-hour window
+0  After the window ended"/><text class="tick" x="204.8" y="230" text-anchor="middle">30</text><path class="s1" d="M249.2,214.0V80.2Q249.2,76.2 253.2,76.2H269.2Q273.2,76.2 273.2,80.2V214.0Z"/><rect class="hit" x="233.0" y="18" width="56.3" height="196" data-tip="45
+28,119  Inside the 2-hour window
+0  After the window ended"/><text class="tick" x="261.2" y="230" text-anchor="middle">45</text><path class="s1" d="M305.5,214.0V33.6Q305.5,29.6 309.5,29.6H325.5Q329.5,29.6 329.5,33.6V214.0Z"/><rect class="hit" x="289.3" y="18" width="56.3" height="196" data-tip="60
+37,636  Inside the 2-hour window
+0  After the window ended"/><text class="tick" x="317.5" y="230" text-anchor="middle">60</text><path class="s1" d="M361.8,214.0V35.3Q361.8,31.3 365.8,31.3H381.8Q385.8,31.3 385.8,35.3V214.0Z"/><rect class="hit" x="345.7" y="18" width="56.3" height="196" data-tip="75
+37,292  Inside the 2-hour window
+0  After the window ended"/><text class="tick" x="373.8" y="230" text-anchor="middle">75</text><path class="s1" d="M418.2,214.0V31.7Q418.2,27.7 422.2,27.7H438.2Q442.2,27.7 442.2,31.7V214.0Z"/><rect class="hit" x="402.0" y="18" width="56.3" height="196" data-tip="90
+38,019  Inside the 2-hour window
+0  After the window ended"/><text class="tick" x="430.2" y="230" text-anchor="middle">90</text><path class="s1" d="M474.5,214.0V35.7Q474.5,31.7 478.5,31.7H494.5Q498.5,31.7 498.5,35.7V214.0Z"/><rect class="hit" x="458.3" y="18" width="56.3" height="196" data-tip="105
+37,210  Inside the 2-hour window
+0  After the window ended"/><text class="tick" x="486.5" y="230" text-anchor="middle">105</text><path class="s2" d="M530.8,214.0V170.7Q530.8,166.7 534.8,166.7H550.8Q554.8,166.7 554.8,170.7V214.0Z"/><rect class="hit" x="514.7" y="18" width="56.3" height="196" data-tip="120
+0  Inside the 2-hour window
+9,643  After the window ended"/><text class="tick" x="542.8" y="230" text-anchor="middle">120</text><path class="s2" d="M587.2,214.0V170.5Q587.2,166.5 591.2,166.5H607.2Q611.2,166.5 611.2,170.5V214.0Z"/><rect class="hit" x="571.0" y="18" width="56.3" height="196" data-tip="135
+0  Inside the 2-hour window
+9,687  After the window ended"/><text class="tick" x="599.2" y="230" text-anchor="middle">135</text><path class="s2" d="M643.5,214.0V171.2Q643.5,167.2 647.5,167.2H663.5Q667.5,167.2 667.5,171.2V214.0Z"/><rect class="hit" x="627.3" y="18" width="56.3" height="196" data-tip="150
+0  Inside the 2-hour window
+9,561  After the window ended"/><text class="tick" x="655.5" y="230" text-anchor="middle">150</text><path class="s2" d="M699.8,214.0V170.0Q699.8,166.0 703.8,166.0H719.8Q723.8,166.0 723.8,170.0V214.0Z"/><rect class="hit" x="683.7" y="18" width="56.3" height="196" data-tip="165
+0  Inside the 2-hour window
+9,798  After the window ended"/><text class="tick" x="711.8" y="230" text-anchor="middle">165</text></svg><div class="legend"><span><i class="key  s1"></i>Inside the 2-hour window</span><span><i class="key  s2"></i>After the window ended</span></div><details class="tv"><summary>Show the numbers</summary><table><thead><tr><th></th><th>Inside the 2-hour window</th><th>After the window ended</th></tr></thead><tbody><tr><td>0</td><td>28,019</td><td>0</td></tr><tr><td>15</td><td>27,877</td><td>0</td></tr><tr><td>30</td><td>27,922</td><td>0</td></tr><tr><td>45</td><td>28,119</td><td>0</td></tr><tr><td>60</td><td>37,636</td><td>0</td></tr><tr><td>75</td><td>37,292</td><td>0</td></tr><tr><td>90</td><td>38,019</td><td>0</td></tr><tr><td>105</td><td>37,210</td><td>0</td></tr><tr><td>120</td><td>0</td><td>9,643</td></tr><tr><td>135</td><td>0</td><td>9,687</td></tr><tr><td>150</td><td>0</td><td>9,561</td></tr><tr><td>165</td><td>0</td><td>9,798</td></tr></tbody></table></details><p class="how"><b>How to read it:</b> A sale lasts 120 minutes, so nothing should appear after 120. The orange columns are app lines pushed out by the one-hour delay; the step up at 60 is app lines from the first hour pushed into the second.</p></div><div class="card chart"><h3>F-06 · Two days with almost nothing</h3><p class="sub">Clicks per day, 25 Jun to 9 Aug 2025.</p><svg viewBox="0 0 760 260" role="img" aria-label="Clicks per day around the platform switch" preserveAspectRatio="xMidYMid meet"><line class="grid" x1="64" x2="740" y1="214.0" y2="214.0"/><text class="tick" x="56" y="218.0" text-anchor="end">0</text><line class="grid" x1="64" x2="740" y1="148.7" y2="148.7"/><text class="tick" x="56" y="152.7" text-anchor="end">100K</text><line class="grid" x1="64" x2="740" y1="83.3" y2="83.3"/><text class="tick" x="56" y="87.3" text-anchor="end">200K</text><line class="grid" x1="64" x2="740" y1="18.0" y2="18.0"/><text class="tick" x="56" y="22.0" text-anchor="end">300K</text><line class="axis" x1="64" x2="740" y1="214" y2="214"/><path class="s1" d="M66.1,214.0V139.7Q66.1,135.7 70.1,135.7H72.6Q76.6,135.7 76.6,139.7V214.0Z"/><rect class="hit" x="64.0" y="18" width="14.7" height="196" data-tip="Jun 25
+119,857  Old platform
+0  New platform"/><text class="tick" x="71.3" y="230" text-anchor="middle">Jun 25</text><path class="s1" d="M80.8,214.0V137.2Q80.8,133.2 84.8,133.2H87.3Q91.3,133.2 91.3,137.2V214.0Z"/><rect class="hit" x="78.7" y="18" width="14.7" height="196" data-tip="Jun 26
+123,656  Old platform
+0  New platform"/><path class="s1" d="M95.4,214.0V128.7Q95.4,124.7 99.4,124.7H102.0Q106.0,124.7 106.0,128.7V214.0Z"/><rect class="hit" x="93.4" y="18" width="14.7" height="196" data-tip="Jun 27
+136,617  Old platform
+0  New platform"/><path class="s1" d="M110.1,214.0V124.8Q110.1,120.8 114.1,120.8H116.7Q120.7,120.8 120.7,124.8V214.0Z"/><rect class="hit" x="108.1" y="18" width="14.7" height="196" data-tip="Jun 28
+142,694  Old platform
+0  New platform"/><path class="s1" d="M124.8,214.0V98.7Q124.8,94.7 128.8,94.7H131.4Q135.4,94.7 135.4,98.7V214.0Z"/><rect class="hit" x="122.8" y="18" width="14.7" height="196" data-tip="Jun 29
+182,528  Old platform
+0  New platform"/><path class="s1" d="M139.5,214.0V140.1Q139.5,136.1 143.5,136.1H146.1Q150.1,136.1 150.1,140.1V214.0Z"/><rect class="hit" x="137.5" y="18" width="14.7" height="196" data-tip="Jun 30
+119,257  Old platform
+0  New platform"/><text class="tick" x="144.8" y="230" text-anchor="middle">Jun 30</text><path class="s1" d="M154.2,214.0V140.4Q154.2,136.4 158.2,136.4H160.8Q164.8,136.4 164.8,140.4V214.0Z"/><rect class="hit" x="152.2" y="18" width="14.7" height="196" data-tip="Jul 1
+118,828  Old platform
+0  New platform"/><path class="s1" d="M168.9,214.0V138.9Q168.9,134.9 172.9,134.9H175.5Q179.5,134.9 179.5,138.9V214.0Z"/><rect class="hit" x="166.9" y="18" width="14.7" height="196" data-tip="Jul 2
+121,037  Old platform
+0  New platform"/><path class="s1" d="M183.6,214.0V135.6Q183.6,131.6 187.6,131.6H190.2Q194.2,131.6 194.2,135.6V214.0Z"/><rect class="hit" x="181.6" y="18" width="14.7" height="196" data-tip="Jul 3
+126,080  Old platform
+0  New platform"/><path class="s1" d="M198.3,214.0V130.9Q198.3,126.9 202.3,126.9H204.9Q208.9,126.9 208.9,130.9V214.0Z"/><rect class="hit" x="196.3" y="18" width="14.7" height="196" data-tip="Jul 4
+133,332  Old platform
+0  New platform"/><path class="s1" d="M213.0,214.0V59.0Q213.0,55.0 217.0,55.0H219.6Q223.6,55.0 223.6,59.0V214.0Z"/><rect class="hit" x="211.0" y="18" width="14.7" height="196" data-tip="Jul 5
+243,422  Old platform
+0  New platform"/><text class="tick" x="218.3" y="230" text-anchor="middle">Jul 5</text><path class="s1" d="M227.7,214.0V146.2Q227.7,142.2 231.7,142.2H234.3Q238.3,142.2 238.3,146.2V214.0Z"/><rect class="hit" x="225.7" y="18" width="14.7" height="196" data-tip="Jul 6
+109,968  Old platform
+0  New platform"/><path class="s1" d="M242.4,214.0V138.3Q242.4,134.3 246.4,134.3H249.0Q253.0,134.3 253.0,138.3V214.0Z"/><rect class="hit" x="240.3" y="18" width="14.7" height="196" data-tip="Jul 7
+121,924  Old platform
+0  New platform"/><path class="s1" d="M257.1,214.0V140.0Q257.1,136.0 261.1,136.0H263.7Q267.7,136.0 267.7,140.0V214.0Z"/><rect class="hit" x="255.0" y="18" width="14.7" height="196" data-tip="Jul 8
+119,379  Old platform
+0  New platform"/><path class="s1" d="M271.8,214.0V83.9Q271.8,79.9 275.8,79.9H278.4Q282.4,79.9 282.4,83.9V214.0Z"/><rect class="hit" x="269.7" y="18" width="14.7" height="196" data-tip="Jul 9
+205,246  Old platform
+0  New platform"/><path class="s1" d="M286.5,214.0V138.1Q286.5,134.1 290.5,134.1H293.1Q297.1,134.1 297.1,138.1V214.0Z"/><rect class="hit" x="284.4" y="18" width="14.7" height="196" data-tip="Jul 10
+122,314  Old platform
+0  New platform"/><text class="tick" x="291.8" y="230" text-anchor="middle">Jul 10</text><path class="s1" d="M301.2,214.0V65.6Q301.2,61.6 305.2,61.6H307.8Q311.8,61.6 311.8,65.6V214.0Z"/><rect class="hit" x="299.1" y="18" width="14.7" height="196" data-tip="Jul 11
+233,231  Old platform
+0  New platform"/><path class="s1" d="M315.9,214.3V214.3Q315.9,213.8 316.4,213.8H326.0Q326.5,213.8 326.5,214.3V214.3Z"/><rect class="hit" x="313.8" y="18" width="14.7" height="196" data-tip="Jul 12
+258  Old platform
+0  New platform"/><path class="s2" d="M330.6,214.4V214.4Q330.6,213.9 331.1,213.9H340.7Q341.2,213.9 341.2,214.4V214.4Z"/><rect class="hit" x="328.5" y="18" width="14.7" height="196" data-tip="Jul 13
+0  Old platform
+87  New platform"/><path class="s2" d="M345.3,214.0V139.4Q345.3,135.4 349.3,135.4H351.9Q355.9,135.4 355.9,139.4V214.0Z"/><rect class="hit" x="343.2" y="18" width="14.7" height="196" data-tip="Jul 14
+0  Old platform
+120,246  New platform"/><path class="s2" d="M360.0,214.0V139.9Q360.0,135.9 364.0,135.9H366.6Q370.6,135.9 370.6,139.9V214.0Z"/><rect class="hit" x="357.9" y="18" width="14.7" height="196" data-tip="Jul 15
+0  Old platform
+119,469  New platform"/><text class="tick" x="365.3" y="230" text-anchor="middle">Jul 15</text><path class="s2" d="M374.7,214.0V138.1Q374.7,134.1 378.7,134.1H381.2Q385.2,134.1 385.2,138.1V214.0Z"/><rect class="hit" x="372.6" y="18" width="14.7" height="196" data-tip="Jul 16
+0  Old platform
+122,287  New platform"/><path class="s2" d="M389.4,214.0V137.3Q389.4,133.3 393.4,133.3H395.9Q399.9,133.3 399.9,137.3V214.0Z"/><rect class="hit" x="387.3" y="18" width="14.7" height="196" data-tip="Jul 17
+0  Old platform
+123,454  New platform"/><path class="s2" d="M404.1,214.0V130.1Q404.1,126.1 408.1,126.1H410.6Q414.6,126.1 414.6,130.1V214.0Z"/><rect class="hit" x="402.0" y="18" width="14.7" height="196" data-tip="Jul 18
+0  Old platform
+134,512  New platform"/><path class="s2" d="M418.8,214.0V124.2Q418.8,120.2 422.8,120.2H425.3Q429.3,120.2 429.3,124.2V214.0Z"/><rect class="hit" x="416.7" y="18" width="14.7" height="196" data-tip="Jul 19
+0  Old platform
+143,509  New platform"/><path class="s2" d="M433.4,214.0V145.3Q433.4,141.3 437.4,141.3H440.0Q444.0,141.3 444.0,145.3V214.0Z"/><rect class="hit" x="431.4" y="18" width="14.7" height="196" data-tip="Jul 20
+0  Old platform
+111,282  New platform"/><text class="tick" x="438.7" y="230" text-anchor="middle">Jul 20</text><path class="s2" d="M448.1,214.0V139.0Q448.1,135.0 452.1,135.0H454.7Q458.7,135.0 458.7,139.0V214.0Z"/><rect class="hit" x="446.1" y="18" width="14.7" height="196" data-tip="Jul 21
+0  Old platform
+120,939  New platform"/><path class="s2" d="M462.8,214.0V140.3Q462.8,136.3 466.8,136.3H469.4Q473.4,136.3 473.4,140.3V214.0Z"/><rect class="hit" x="460.8" y="18" width="14.7" height="196" data-tip="Jul 22
+0  Old platform
+118,917  New platform"/><path class="s2" d="M477.5,214.0V138.8Q477.5,134.8 481.5,134.8H484.1Q488.1,134.8 488.1,138.8V214.0Z"/><rect class="hit" x="475.5" y="18" width="14.7" height="196" data-tip="Jul 23
+0  Old platform
+121,277  New platform"/><path class="s2" d="M492.2,214.0V137.5Q492.2,133.5 496.2,133.5H498.8Q502.8,133.5 502.8,137.5V214.0Z"/><rect class="hit" x="490.2" y="18" width="14.7" height="196" data-tip="Jul 24
+0  Old platform
+123,140  New platform"/><path class="s2" d="M506.9,214.0V126.8Q506.9,122.8 510.9,122.8H513.5Q517.5,122.8 517.5,126.8V214.0Z"/><rect class="hit" x="504.9" y="18" width="14.7" height="196" data-tip="Jul 25
+0  Old platform
+139,645  New platform"/><text class="tick" x="512.2" y="230" text-anchor="middle">Jul 25</text><path class="s2" d="M521.6,214.0V122.0Q521.6,118.0 525.6,118.0H528.2Q532.2,118.0 532.2,122.0V214.0Z"/><rect class="hit" x="519.6" y="18" width="14.7" height="196" data-tip="Jul 26
+0  Old platform
+146,999  New platform"/><path class="s2" d="M536.3,214.0V146.4Q536.3,142.4 540.3,142.4H542.9Q546.9,142.4 546.9,146.4V214.0Z"/><rect class="hit" x="534.3" y="18" width="14.7" height="196" data-tip="Jul 27
+0  Old platform
+109,642  New platform"/><path class="s2" d="M551.0,214.0V137.7Q551.0,133.7 555.0,133.7H557.6Q561.6,133.7 561.6,137.7V214.0Z"/><rect class="hit" x="549.0" y="18" width="14.7" height="196" data-tip="Jul 28
+0  Old platform
+122,920  New platform"/><path class="s2" d="M565.7,214.0V138.0Q565.7,134.0 569.7,134.0H572.3Q576.3,134.0 576.3,138.0V214.0Z"/><rect class="hit" x="563.7" y="18" width="14.7" height="196" data-tip="Jul 29
+0  Old platform
+122,482  New platform"/><path class="s2" d="M580.4,214.0V136.1Q580.4,132.1 584.4,132.1H587.0Q591.0,132.1 591.0,136.1V214.0Z"/><rect class="hit" x="578.3" y="18" width="14.7" height="196" data-tip="Jul 30
+0  Old platform
+125,432  New platform"/><text class="tick" x="585.7" y="230" text-anchor="middle">Jul 30</text><path class="s2" d="M595.1,214.0V134.8Q595.1,130.8 599.1,130.8H601.7Q605.7,130.8 605.7,134.8V214.0Z"/><rect class="hit" x="593.0" y="18" width="14.7" height="196" data-tip="Jul 31
+0  Old platform
+127,272  New platform"/><path class="s2" d="M609.8,214.0V127.4Q609.8,123.4 613.8,123.4H616.4Q620.4,123.4 620.4,127.4V214.0Z"/><rect class="hit" x="607.7" y="18" width="14.7" height="196" data-tip="Aug 1
+0  Old platform
+138,606  New platform"/><path class="s2" d="M624.5,214.0V122.2Q624.5,118.2 628.5,118.2H631.1Q635.1,118.2 635.1,122.2V214.0Z"/><rect class="hit" x="622.4" y="18" width="14.7" height="196" data-tip="Aug 2
+0  Old platform
+146,645  New platform"/><path class="s2" d="M639.2,214.0V145.5Q639.2,141.5 643.2,141.5H645.8Q649.8,141.5 649.8,145.5V214.0Z"/><rect class="hit" x="637.1" y="18" width="14.7" height="196" data-tip="Aug 3
+0  Old platform
+110,996  New platform"/><path class="s2" d="M653.9,214.0V137.9Q653.9,133.9 657.9,133.9H660.5Q664.5,133.9 664.5,137.9V214.0Z"/><rect class="hit" x="651.8" y="18" width="14.7" height="196" data-tip="Aug 4
+0  Old platform
+122,647  New platform"/><text class="tick" x="659.2" y="230" text-anchor="middle">Aug 4</text><path class="s2" d="M668.6,214.0V138.5Q668.6,134.5 672.6,134.5H675.2Q679.2,134.5 679.2,138.5V214.0Z"/><rect class="hit" x="666.5" y="18" width="14.7" height="196" data-tip="Aug 5
+0  Old platform
+121,674  New platform"/><path class="s2" d="M683.3,214.0V135.7Q683.3,131.7 687.3,131.7H689.9Q693.9,131.7 693.9,135.7V214.0Z"/><rect class="hit" x="681.2" y="18" width="14.7" height="196" data-tip="Aug 6
+0  Old platform
+125,994  New platform"/><path class="s2" d="M698.0,214.0V77.7Q698.0,73.7 702.0,73.7H704.6Q708.6,73.7 708.6,77.7V214.0Z"/><rect class="hit" x="695.9" y="18" width="14.7" height="196" data-tip="Aug 7
+0  Old platform
+214,796  New platform"/><path class="s2" d="M712.7,214.0V65.6Q712.7,61.6 716.7,61.6H719.2Q723.2,61.6 723.2,65.6V214.0Z"/><rect class="hit" x="710.6" y="18" width="14.7" height="196" data-tip="Aug 8
+0  Old platform
+233,268  New platform"/><path class="s2" d="M727.4,214.0V120.9Q727.4,116.9 731.4,116.9H733.9Q737.9,116.9 737.9,120.9V214.0Z"/><rect class="hit" x="725.3" y="18" width="14.7" height="196" data-tip="Aug 9
+0  Old platform
+148,553  New platform"/><text class="tick" x="732.7" y="230" text-anchor="middle">Aug 9</text></svg><div class="legend"><span><i class="key  s1"></i>Old platform</span><span><i class="key  s2"></i>New platform</span></div><details class="tv"><summary>Show the numbers</summary><table><thead><tr><th></th><th>Old platform</th><th>New platform</th></tr></thead><tbody><tr><td>Jun 25</td><td>119,857</td><td>0</td></tr><tr><td>Jun 26</td><td>123,656</td><td>0</td></tr><tr><td>Jun 27</td><td>136,617</td><td>0</td></tr><tr><td>Jun 28</td><td>142,694</td><td>0</td></tr><tr><td>Jun 29</td><td>182,528</td><td>0</td></tr><tr><td>Jun 30</td><td>119,257</td><td>0</td></tr><tr><td>Jul 1</td><td>118,828</td><td>0</td></tr><tr><td>Jul 2</td><td>121,037</td><td>0</td></tr><tr><td>Jul 3</td><td>126,080</td><td>0</td></tr><tr><td>Jul 4</td><td>133,332</td><td>0</td></tr><tr><td>Jul 5</td><td>243,422</td><td>0</td></tr><tr><td>Jul 6</td><td>109,968</td><td>0</td></tr><tr><td>Jul 7</td><td>121,924</td><td>0</td></tr><tr><td>Jul 8</td><td>119,379</td><td>0</td></tr><tr><td>Jul 9</td><td>205,246</td><td>0</td></tr><tr><td>Jul 10</td><td>122,314</td><td>0</td></tr><tr><td>Jul 11</td><td>233,231</td><td>0</td></tr><tr><td>Jul 12</td><td>258</td><td>0</td></tr><tr><td>Jul 13</td><td>0</td><td>87</td></tr><tr><td>Jul 14</td><td>0</td><td>120,246</td></tr><tr><td>Jul 15</td><td>0</td><td>119,469</td></tr><tr><td>Jul 16</td><td>0</td><td>122,287</td></tr><tr><td>Jul 17</td><td>0</td><td>123,454</td></tr><tr><td>Jul 18</td><td>0</td><td>134,512</td></tr><tr><td>Jul 19</td><td>0</td><td>143,509</td></tr><tr><td>Jul 20</td><td>0</td><td>111,282</td></tr><tr><td>Jul 21</td><td>0</td><td>120,939</td></tr><tr><td>Jul 22</td><td>0</td><td>118,917</td></tr><tr><td>Jul 23</td><td>0</td><td>121,277</td></tr><tr><td>Jul 24</td><td>0</td><td>123,140</td></tr><tr><td>Jul 25</td><td>0</td><td>139,645</td></tr><tr><td>Jul 26</td><td>0</td><td>146,999</td></tr><tr><td>Jul 27</td><td>0</td><td>109,642</td></tr><tr><td>Jul 28</td><td>0</td><td>122,920</td></tr><tr><td>Jul 29</td><td>0</td><td>122,482</td></tr><tr><td>Jul 30</td><td>0</td><td>125,432</td></tr><tr><td>Jul 31</td><td>0</td><td>127,272</td></tr><tr><td>Aug 1</td><td>0</td><td>138,606</td></tr><tr><td>Aug 2</td><td>0</td><td>146,645</td></tr><tr><td>Aug 3</td><td>0</td><td>110,996</td></tr><tr><td>Aug 4</td><td>0</td><td>122,647</td></tr><tr><td>Aug 5</td><td>0</td><td>121,674</td></tr><tr><td>Aug 6</td><td>0</td><td>125,994</td></tr><tr><td>Aug 7</td><td>0</td><td>214,796</td></tr><tr><td>Aug 8</td><td>0</td><td>233,268</td></tr><tr><td>Aug 9</td><td>0</td><td>148,553</td></tr></tbody></table></details><p class="how"><b>How to read it:</b> The old platform stops on 12 Jul at 00:35; the new one starts late on 13 Jul.</p></div><div class="card chart"><h3>Decoy · No time-zone change at the switch</h3><p class="sub">Share of each platform&#x27;s clicks in each hour of the day.</p><svg viewBox="0 0 760 260" role="img" aria-label="Share of clicks by hour of day" preserveAspectRatio="xMidYMid meet"><line class="grid" x1="64" x2="740" y1="214.0" y2="214.0"/><text class="tick" x="56" y="218.0" text-anchor="end">0%</text><line class="grid" x1="64" x2="740" y1="165.0" y2="165.0"/><text class="tick" x="56" y="169.0" text-anchor="end">2.5%</text><line class="grid" x1="64" x2="740" y1="116.0" y2="116.0"/><text class="tick" x="56" y="120.0" text-anchor="end">5%</text><line class="grid" x1="64" x2="740" y1="67.0" y2="67.0"/><text class="tick" x="56" y="71.0" text-anchor="end">7.5%</text><line class="grid" x1="64" x2="740" y1="18.0" y2="18.0"/><text class="tick" x="56" y="22.0" text-anchor="end">10%</text><line class="axis" x1="64" x2="740" y1="214" y2="214"/><polyline class="line s1" points="64.0,186.1 93.4,197.4 122.8,202.8 152.2,205.5 181.6,205.3 211.0,200.1 240.3,186.7 269.7,166.0 299.1,145.4 328.5,128.2 357.9,106.6 387.3,98.0 416.7,91.0 446.1,94.5 475.5,111.8 504.9,117.7 534.3,115.5 563.7,106.6 593.0,80.5 622.4,57.9 651.8,46.7 681.2,58.9 710.6,108.0 740.0,158.8"/><polyline class="line s2" points="64.0,185.9 93.4,197.3 122.8,202.9 152.2,205.5 181.6,205.4 211.0,199.8 240.3,186.6 269.7,165.8 299.1,144.6 328.5,127.8 357.9,105.7 387.3,96.3 416.7,85.6 446.1,88.3 475.5,110.8 504.9,117.2 534.3,114.5 563.7,105.6 593.0,81.9 622.4,62.7 651.8,53.9 681.2,65.4 710.6,108.2 740.0,158.4"/><rect class="hit" x="49.3" y="18" width="29.4" height="196" data-tip="00
+1.4%  Old platform
+1.4%  New platform"/><text class="tick" x="64.0" y="230" text-anchor="middle">00</text><rect class="hit" x="78.7" y="18" width="29.4" height="196" data-tip="01
+0.8%  Old platform
+0.9%  New platform"/><rect class="hit" x="108.1" y="18" width="29.4" height="196" data-tip="02
+0.6%  Old platform
+0.6%  New platform"/><text class="tick" x="122.8" y="230" text-anchor="middle">02</text><rect class="hit" x="137.5" y="18" width="29.4" height="196" data-tip="03
+0.4%  Old platform
+0.4%  New platform"/><rect class="hit" x="166.9" y="18" width="29.4" height="196" data-tip="04
+0.4%  Old platform
+0.4%  New platform"/><text class="tick" x="181.6" y="230" text-anchor="middle">04</text><rect class="hit" x="196.3" y="18" width="29.4" height="196" data-tip="05
+0.7%  Old platform
+0.7%  New platform"/><rect class="hit" x="225.7" y="18" width="29.4" height="196" data-tip="06
+1.4%  Old platform
+1.4%  New platform"/><text class="tick" x="240.3" y="230" text-anchor="middle">06</text><rect class="hit" x="255.0" y="18" width="29.4" height="196" data-tip="07
+2.5%  Old platform
+2.5%  New platform"/><rect class="hit" x="284.4" y="18" width="29.4" height="196" data-tip="08
+3.5%  Old platform
+3.5%  New platform"/><text class="tick" x="299.1" y="230" text-anchor="middle">08</text><rect class="hit" x="313.8" y="18" width="29.4" height="196" data-tip="09
+4.4%  Old platform
+4.4%  New platform"/><rect class="hit" x="343.2" y="18" width="29.4" height="196" data-tip="10
+5.5%  Old platform
+5.5%  New platform"/><text class="tick" x="357.9" y="230" text-anchor="middle">10</text><rect class="hit" x="372.6" y="18" width="29.4" height="196" data-tip="11
+5.9%  Old platform
+6.0%  New platform"/><rect class="hit" x="402.0" y="18" width="29.4" height="196" data-tip="12
+6.3%  Old platform
+6.6%  New platform"/><text class="tick" x="416.7" y="230" text-anchor="middle">12</text><rect class="hit" x="431.4" y="18" width="29.4" height="196" data-tip="13
+6.1%  Old platform
+6.4%  New platform"/><rect class="hit" x="460.8" y="18" width="29.4" height="196" data-tip="14
+5.2%  Old platform
+5.3%  New platform"/><text class="tick" x="475.5" y="230" text-anchor="middle">14</text><rect class="hit" x="490.2" y="18" width="29.4" height="196" data-tip="15
+4.9%  Old platform
+4.9%  New platform"/><rect class="hit" x="519.6" y="18" width="29.4" height="196" data-tip="16
+5.0%  Old platform
+5.1%  New platform"/><text class="tick" x="534.3" y="230" text-anchor="middle">16</text><rect class="hit" x="549.0" y="18" width="29.4" height="196" data-tip="17
+5.5%  Old platform
+5.5%  New platform"/><rect class="hit" x="578.3" y="18" width="29.4" height="196" data-tip="18
+6.8%  Old platform
+6.7%  New platform"/><text class="tick" x="593.0" y="230" text-anchor="middle">18</text><rect class="hit" x="607.7" y="18" width="29.4" height="196" data-tip="19
+8.0%  Old platform
+7.7%  New platform"/><rect class="hit" x="637.1" y="18" width="29.4" height="196" data-tip="20
+8.5%  Old platform
+8.2%  New platform"/><text class="tick" x="651.8" y="230" text-anchor="middle">20</text><rect class="hit" x="666.5" y="18" width="29.4" height="196" data-tip="21
+7.9%  Old platform
+7.6%  New platform"/><rect class="hit" x="695.9" y="18" width="29.4" height="196" data-tip="22
+5.4%  Old platform
+5.4%  New platform"/><text class="tick" x="710.6" y="230" text-anchor="middle">22</text><rect class="hit" x="725.3" y="18" width="29.4" height="196" data-tip="23
+2.8%  Old platform
+2.8%  New platform"/></svg><div class="legend"><span><i class="key line s1"></i>Old platform</span><span><i class="key line s2"></i>New platform</span></div><details class="tv"><summary>Show the numbers</summary><table><thead><tr><th></th><th>Old platform (%)</th><th>New platform (%)</th></tr></thead><tbody><tr><td>00</td><td>1.42</td><td>1.43</td></tr><tr><td>01</td><td>0.84</td><td>0.85</td></tr><tr><td>02</td><td>0.57</td><td>0.57</td></tr><tr><td>03</td><td>0.43</td><td>0.43</td></tr><tr><td>04</td><td>0.44</td><td>0.44</td></tr><tr><td>05</td><td>0.71</td><td>0.72</td></tr><tr><td>06</td><td>1.39</td><td>1.40</td></tr><tr><td>07</td><td>2.45</td><td>2.46</td></tr><tr><td>08</td><td>3.50</td><td>3.54</td></tr><tr><td>09</td><td>4.38</td><td>4.40</td></tr><tr><td>10</td><td>5.48</td><td>5.53</td></tr><tr><td>11</td><td>5.92</td><td>6.00</td></tr><tr><td>12</td><td>6.28</td><td>6.55</td></tr><tr><td>13</td><td>6.10</td><td>6.41</td></tr><tr><td>14</td><td>5.22</td><td>5.27</td></tr><tr><td>15</td><td>4.91</td><td>4.94</td></tr><tr><td>16</td><td>5.03</td><td>5.08</td></tr><tr><td>17</td><td>5.48</td><td>5.53</td></tr><tr><td>18</td><td>6.81</td><td>6.74</td></tr><tr><td>19</td><td>7.97</td><td>7.72</td></tr><tr><td>20</td><td>8.54</td><td>8.17</td></tr><tr><td>21</td><td>7.91</td><td>7.58</td></tr><tr><td>22</td><td>5.41</td><td>5.40</td></tr><tr><td>23</td><td>2.81</td><td>2.84</td></tr></tbody></table></details><p class="how"><b>How to read it:</b> If the time zone had changed, one line would be shifted sideways. They peak at the same hour (20:00).</p></div><div class="card chart"><h3>Decoy · Sale traffic lines up with the calendar</h3><p class="sub">Average clicks per hour, from 6 hours before to 7 hours after a flash sale&#x27;s start (72 sales).</p><svg viewBox="0 0 760 260" role="img" aria-label="Average clicks per hour around a flash sale" preserveAspectRatio="xMidYMid meet"><line class="grid" x1="64" x2="740" y1="214.0" y2="214.0"/><text class="tick" x="56" y="218.0" text-anchor="end">0</text><line class="grid" x1="64" x2="740" y1="148.7" y2="148.7"/><text class="tick" x="56" y="152.7" text-anchor="end">20K</text><line class="grid" x1="64" x2="740" y1="83.3" y2="83.3"/><text class="tick" x="56" y="87.3" text-anchor="end">40K</text><line class="grid" x1="64" x2="740" y1="18.0" y2="18.0"/><text class="tick" x="56" y="22.0" text-anchor="end">60K</text><line class="axis" x1="64" x2="740" y1="214" y2="214"/><path class="s1" d="M76.1,214.0V205.2Q76.1,201.2 80.1,201.2H96.1Q100.1,201.2 100.1,205.2V214.0Z"/><rect class="hit" x="64.0" y="18" width="48.3" height="196" data-tip="-6h
+3,907  Ordinary hours
+0  Sale window"/><text class="tick" x="88.1" y="230" text-anchor="middle">-6h</text><path class="s1" d="M124.4,214.0V204.5Q124.4,200.5 128.4,200.5H144.4Q148.4,200.5 148.4,204.5V214.0Z"/><rect class="hit" x="112.3" y="18" width="48.3" height="196" data-tip="-5h
+4,125  Ordinary hours
+0  Sale window"/><text class="tick" x="136.4" y="230" text-anchor="middle">-5h</text><path class="s1" d="M172.7,214.0V203.2Q172.7,199.2 176.7,199.2H192.7Q196.7,199.2 196.7,203.2V214.0Z"/><rect class="hit" x="160.6" y="18" width="48.3" height="196" data-tip="-4h
+4,519  Ordinary hours
+0  Sale window"/><text class="tick" x="184.7" y="230" text-anchor="middle">-4h</text><path class="s1" d="M221.0,214.0V201.4Q221.0,197.4 225.0,197.4H241.0Q245.0,197.4 245.0,201.4V214.0Z"/><rect class="hit" x="208.9" y="18" width="48.3" height="196" data-tip="-3h
+5,093  Ordinary hours
+0  Sale window"/><text class="tick" x="233.0" y="230" text-anchor="middle">-3h</text><path class="s1" d="M269.3,214.0V198.7Q269.3,194.7 273.3,194.7H289.3Q293.3,194.7 293.3,198.7V214.0Z"/><rect class="hit" x="257.1" y="18" width="48.3" height="196" data-tip="-2h
+5,909  Ordinary hours
+0  Sale window"/><text class="tick" x="281.3" y="230" text-anchor="middle">-2h</text><path class="s1" d="M317.6,214.0V189.2Q317.6,185.2 321.6,185.2H337.6Q341.6,185.2 341.6,189.2V214.0Z"/><rect class="hit" x="305.4" y="18" width="48.3" height="196" data-tip="-1h
+8,831  Ordinary hours
+0  Sale window"/><text class="tick" x="329.6" y="230" text-anchor="middle">-1h</text><path class="s2" d="M365.9,214.0V87.2Q365.9,83.2 369.9,83.2H385.9Q389.9,83.2 389.9,87.2V214.0Z"/><rect class="hit" x="353.7" y="18" width="48.3" height="196" data-tip="+0h
+0  Ordinary hours
+40,048  Sale window"/><text class="tick" x="377.9" y="230" text-anchor="middle">+0h</text><path class="s2" d="M414.1,214.0V87.5Q414.1,83.5 418.1,83.5H434.1Q438.1,83.5 438.1,87.5V214.0Z"/><rect class="hit" x="402.0" y="18" width="48.3" height="196" data-tip="+1h
+0  Ordinary hours
+39,963  Sale window"/><text class="tick" x="426.1" y="230" text-anchor="middle">+1h</text><path class="s1" d="M462.4,214.0V189.9Q462.4,185.9 466.4,185.9H482.4Q486.4,185.9 486.4,189.9V214.0Z"/><rect class="hit" x="450.3" y="18" width="48.3" height="196" data-tip="+2h
+8,603  Ordinary hours
+0  Sale window"/><text class="tick" x="474.4" y="230" text-anchor="middle">+2h</text><path class="s1" d="M510.7,214.0V202.2Q510.7,198.2 514.7,198.2H530.7Q534.7,198.2 534.7,202.2V214.0Z"/><rect class="hit" x="498.6" y="18" width="48.3" height="196" data-tip="+3h
+4,841  Ordinary hours
+0  Sale window"/><text class="tick" x="522.7" y="230" text-anchor="middle">+3h</text><path class="s1" d="M559.0,214.0V205.3Q559.0,201.3 563.0,201.3H579.0Q583.0,201.3 583.0,205.3V214.0Z"/><rect class="hit" x="546.9" y="18" width="48.3" height="196" data-tip="+4h
+3,883  Ordinary hours
+0  Sale window"/><text class="tick" x="571.0" y="230" text-anchor="middle">+4h</text><path class="s1" d="M607.3,214.0V207.3Q607.3,203.3 611.3,203.3H627.3Q631.3,203.3 631.3,207.3V214.0Z"/><rect class="hit" x="595.1" y="18" width="48.3" height="196" data-tip="+5h
+3,267  Ordinary hours
+0  Sale window"/><text class="tick" x="619.3" y="230" text-anchor="middle">+5h</text><path class="s1" d="M655.6,214.0V207.9Q655.6,203.9 659.6,203.9H675.6Q679.6,203.9 679.6,207.9V214.0Z"/><rect class="hit" x="643.4" y="18" width="48.3" height="196" data-tip="+6h
+3,098  Ordinary hours
+0  Sale window"/><text class="tick" x="667.6" y="230" text-anchor="middle">+6h</text><path class="s1" d="M703.9,214.0V207.6Q703.9,203.6 707.9,203.6H723.9Q727.9,203.6 727.9,207.6V214.0Z"/><rect class="hit" x="691.7" y="18" width="48.3" height="196" data-tip="+7h
+3,191  Ordinary hours
+0  Sale window"/><text class="tick" x="715.9" y="230" text-anchor="middle">+7h</text></svg><div class="legend"><span><i class="key  s1"></i>Ordinary hours</span><span><i class="key  s2"></i>Sale window</span></div><details class="tv"><summary>Show the numbers</summary><table><thead><tr><th></th><th>Ordinary hours</th><th>Sale window</th></tr></thead><tbody><tr><td>-6h</td><td>3,907</td><td>0</td></tr><tr><td>-5h</td><td>4,125</td><td>0</td></tr><tr><td>-4h</td><td>4,519</td><td>0</td></tr><tr><td>-3h</td><td>5,093</td><td>0</td></tr><tr><td>-2h</td><td>5,909</td><td>0</td></tr><tr><td>-1h</td><td>8,831</td><td>0</td></tr><tr><td>+0h</td><td>0</td><td>40,048</td></tr><tr><td>+1h</td><td>0</td><td>39,963</td></tr><tr><td>+2h</td><td>8,603</td><td>0</td></tr><tr><td>+3h</td><td>4,841</td><td>0</td></tr><tr><td>+4h</td><td>3,883</td><td>0</td></tr><tr><td>+5h</td><td>3,267</td><td>0</td></tr><tr><td>+6h</td><td>3,098</td><td>0</td></tr><tr><td>+7h</td><td>3,191</td><td>0</td></tr></tbody></table></details><p class="how"><b>How to read it:</b> The jump starts at +0h, exactly when the calendar says the sale starts: the calendar&#x27;s times are right.</p></div></section>
+<section id="recon"><h2>Every row accounted for</h2><p class="lede">Nothing is silently lost: each row set aside has a reason. These are the planned rules; the build in Phase 3 checks them again.</p><table><thead><tr><th>Stage</th><th>Rows</th><th>Set aside</th><th>Reason</th></tr></thead><tbody><tr><td>Order lines, as delivered</td><td class='num'>5,310,290</td><td class='num neg'></td><td></td></tr><tr><td>Second copy of Nov 2025 set aside</td><td class='num'></td><td class='num neg'>-220,811</td><td>REEXPORT_DUPLICATE · F-01</td></tr><tr><td>Order lines kept</td><td class='num'>5,089,479</td><td class='num neg'></td><td></td></tr><tr><td>Clicks, as delivered</td><td class='num'>107,923,388</td><td class='num neg'></td><td></td></tr><tr><td>Repeated clicks set aside</td><td class='num'></td><td class='num neg'>-429,495</td><td>DUPLICATE_EVENT · F-05</td></tr><tr><td>Clicks outside the two years</td><td class='num'></td><td class='num neg'>-583</td><td>OUT_OF_HISTORY · F-08</td></tr><tr><td>Clicks kept</td><td class='num'>107,493,310</td><td class='num neg'></td><td></td></tr><tr><td>Finance corrections, as delivered</td><td class='num'>1,891</td><td class='num neg'></td><td></td></tr><tr><td>Point at no order</td><td class='num'></td><td class='num neg'>-5</td><td>NO_MATCHING_LINE · F-03</td></tr><tr><td>Same line listed twice</td><td class='num'></td><td class='num neg'>-2</td><td>REPEATED_CORRECTION · F-03</td></tr><tr><td>Lines corrected</td><td class='num'>1,884</td><td class='num neg'></td><td>= the 1,884 app sale lines with no discount</td></tr></tbody></table></section>
+<section id="decoys"><h2>Looks wrong, but is fine</h2><p class="lede">Things a careless cleaning step might &#x27;fix&#x27; and break. Each was checked.</p><table><thead><tr><th>What looks wrong</th><th>Why it is fine</th></tr></thead><tbody><tr><td>Time zone changed at the platform move</td><td>Both platforms peak at 20:00; 72 of 72 flash sales see their click peak in the first 2 hours. Ghana uses UTC all year.</td></tr><tr><td>FREEGIFT lines priced at 0</td><td>11,637 giveaway lines, no discount, no sale window: they add 0 revenue and are not a promotion.</td></tr><tr><td>Orders from Lagos (≈5%)</td><td>4.86–5.17% in every one of 24 months, on both platforms: a steady market, not an error.</td></tr><tr><td>Black Friday lasts 24 h, category ALL</td><td>Store-wide by design; peaks in the evening like any day.</td></tr><tr><td>11M clicks with no customer ID</td><td>Guests browsing; 0 missing on purchases.</td></tr><tr><td>Search clicks with no product or price</td><td>Missing rows equal search rows exactly.</td></tr><tr><td>No app version on 32.8M clicks</td><td>Equals the browser (mobile web + desktop) rows exactly.</td></tr><tr><td>ID lengths change</td><td>Counters passing a digit boundary, once each, in date order.</td></tr><tr><td>Click prices 60–90% of list</td><td>Sale prices shown on the page; only the listed discount rates occur.</td></tr><tr><td>Volume grows; Decembers are big</td><td>152,021 lines (Oct 2024) to 256,672 (Sep 2026): the business growing. Both Decembers peak.</td></tr></tbody></table></section>
+<section id="hyp"><h2>Early guesses, settled</h2><p class="lede">Written before seeing the data (context/data_hypotheses.md); each is now confirmed or ruled out.</p><table><thead><tr><th>#</th><th>Guess</th><th>Verdict</th><th>What the data showed</th></tr></thead><tbody><tr><td>H1</td><td>Platform move changed things</td><td class="verdict Confirmed">Confirmed</td><td>Names, types, IDs changed; time zone did not.</td></tr><tr><td>H2</td><td>Duplicates</td><td class="verdict Confirmed">Confirmed</td><td>Nov 2025 re-export; Feb 2026 repeated clicks.</td></tr><tr><td>H3</td><td>Awkward corrections</td><td class="verdict Confirmed">Confirmed</td><td>5 orphans, 2 repeats; no conflicts.</td></tr><tr><td>H4</td><td>Discount inconsistent</td><td class="verdict Ruled">Ruled out</td><td>Only the lines Finance corrects.</td></tr><tr><td>H5</td><td>Promotion windows wrong</td><td class="verdict Mixed">Mixed</td><td>Calendar fine; app order times shifted.</td></tr><tr><td>H6</td><td>Missing products or orders</td><td class="verdict Ruled">Ruled out</td><td>0 unmatched in every direction.</td></tr><tr><td>H7</td><td>Gaps in the data</td><td class="verdict Confirmed">Confirmed</td><td>One: the 47-hour outage.</td></tr><tr><td>H8</td><td>Records outside the dates</td><td class="verdict Confirmed">Confirmed</td><td>583 clicks; late filing up to 7 days.</td></tr></tbody></table></section>
+<section id="open"><h2>What could not be verified</h2><p class="lede">Open questions, and who can answer them.</p><ul><li>Why app order times were shifted: needs Kloud Kart&#x27;s app team.</li><li>Which orders the 5 complaint refunds mean: needs Finance.</li><li>Whether old and new customer IDs are the same people.</li><li>Whether cancelled (283,803) and returned (164,964) lines count as revenue: a definition to decide, not a data fault.</li><li>What the 49,388 zero-price clicks are (probably free gifts; not checked).</li><li>How much of February&#x27;s repeats fall inside sale windows (measured in Phase 3).</li><li>Shoppers waiting for a sale, which sale caused an order, and profit margin (no cost data).</li></ul></section>
+<section id="method"><h2>How this was made</h2><p class="lede">Commands, inputs and evidence files.</p><p>Produced on 2026-12-15 from the full history (cohort_1) inside the pinned Spark
+container (4 CPUs, 6 GB). The profile took 36 min 50 s. Raw files were only read; their
+checksums are in <code>evidence/raw_manifest_history.sha256</code>.</p><ul>
+<li><code>work/jobs/profiling/run_profile.py --dataset history</code> → <code>work/reports/profile_history.json</code></li>
+<li><code>work/jobs/profiling/check_order_ts_shift.py --dataset history</code> → <code>work/reports/order_ts_shift_history.json</code></li>
+<li>One-off checks → <code>evidence/phase1_order_ts_shift_edges_history.txt</code>,
+<code>evidence/phase1_findings_details_history.txt</code>, <code>evidence/phase1_corrections_distinct_total.txt</code></li>
+<li>This page: <code>python work/jobs/profiling/build_profile_report.py</code>. The graded write-up is
+<code>data_findings.md</code>.</li></ul>
+<p><b>Words used here.</b> A <i>click</i> (event) is one action on the site or app: a view, cart add,
+search, wishlist or purchase. An <i>order line</i> is one product in an order. An <i>export</i> is the
+monthly order file. A <i>sale window</i> is a promotion's start and end time. <i>Lift</i> is a sale's
+result minus the same hours on ordinary comparable days.</p></section>
+<footer>Generated by work/jobs/profiling/build_profile_report.py. Colours: validated
+colour-blind-safe palette; severity is always written out, never shown by colour alone.</footer>
+</main><div id="tip" hidden></div><script>
+const tip=document.getElementById('tip');
+function show(el,x,y){tip.textContent=el.dataset.tip;tip.hidden=false;
+const w=tip.offsetWidth;tip.style.left=Math.min(x+14,innerWidth-w-8)+'px';tip.style.top=(y+14)+'px';}
+document.querySelectorAll('[data-tip]').forEach(el=>{el.setAttribute('tabindex','0');
+el.addEventListener('pointermove',e=>show(el,e.clientX,e.clientY));
+el.addEventListener('pointerleave',()=>tip.hidden=true);
+el.addEventListener('focus',()=>{const r=el.getBoundingClientRect();show(el,r.left,r.top);});
+el.addEventListener('blur',()=>tip.hidden=true);});
+</script></body></html>

@@ -1,0 +1,19 @@
+2026-12-15 07:49:28,315 INFO profile_history START history:products
+2026-12-15 07:49:36,311 INFO profile_history END history:products ok in 8.0s 
+2026-12-15 07:49:36,330 INFO profile_history START history:promotions
+2026-12-15 07:49:41,398 INFO profile_history END history:promotions ok in 5.1s 
+2026-12-15 07:49:41,406 INFO profile_history START history:orders
+2026-12-15 07:53:05,768 INFO profile_history END history:orders ok in 204.4s 
+2026-12-15 07:53:05,811 INFO profile_history START history:corrections
+2026-12-15 07:53:46,968 INFO profile_history END history:corrections ok in 41.2s 
+2026-12-15 07:53:46,990 INFO profile_history START history:click_old
+2026-12-15 07:58:53,963 INFO profile_history END history:click_old ok in 307.0s 
+2026-12-15 07:58:53,995 INFO profile_history START history:click_new
+2026-12-15 08:08:59,140 INFO profile_history END history:click_new ok in 605.2s 
+2026-12-15 08:08:59,150 INFO profile_history START history:overlap
+2026-12-15 08:09:42,765 INFO profile_history END history:overlap ok in 43.6s 
+2026-12-15 08:09:42,775 INFO profile_history START history:promo_traffic
+2026-12-15 08:16:49,284 INFO profile_history END history:promo_traffic ok in 426.6s 
+2026-12-15 08:16:49,315 INFO profile_history START history:followup
+2026-12-15 08:26:17,921 INFO profile_history END history:followup ok in 568.7s 
+2026-12-15 08:26:17,940 INFO profile_history wrote /home/jovyan/work/reports/profile_history.json

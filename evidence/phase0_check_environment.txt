@@ -1,0 +1,11 @@
+config spark.master = 'local[*]' -> ok
+config spark.driver.memory = '4g' -> ok
+config spark.jars = 'file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar' -> ok
+config spark.sql.catalog.lake.warehouse = '/home/jovyan/lake/warehouse' -> ok
+config spark.eventLog.dir = 'file:///home/jovyan/lake/spark-events' -> ok
+defaultParallelism = 4 (expected 4)
+lake catalog loaded, namespaces = 0
+sum check = 49999995000000 (expected 49999995000000)
+versions: spark 4.1.2, app id local-1797262650349
+Spark UI open at http://localhost:4040 for 90 s
+RESULT: PASS

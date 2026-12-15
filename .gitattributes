@@ -1,0 +1,5 @@
+# Keep LF everywhere: scripts and configs are mounted into Linux containers,
+# where CRLF breaks them (CLAUDE.md). Binary files are left untouched.
+* text=auto eol=lf
+*.pdf binary
+*.png binary

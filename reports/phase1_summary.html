@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kloud Kart · Phase 1 (Diagnose) summary</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--mute:#5b6475;--line:#e3e6ec;--accent:#2457c5;
+--crit:#b42318;--crit-bg:#fdecea;--high:#b54708;--high-bg:#fef3e2;--med:#7a5af8;--med-bg:#f1edff;
+--low:#3b6e4f;--low-bg:#e8f4ec;--chip:#eef2fb}
+@media (prefers-color-scheme:dark){:root{--bg:#12151c;--card:#1b2029;--ink:#e6e9ef;--mute:#9aa3b5;
+--line:#2b3240;--accent:#7aa2ff;--crit:#ff8a80;--crit-bg:#3a1f1f;--high:#ffb366;--high-bg:#3a2a17;
+--med:#b8a6ff;--med-bg:#2a2540;--low:#8fd3a8;--low-bg:#1c3326;--chip:#222a38}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:40px 24px 28px;background:linear-gradient(135deg,#1f3c88,#2457c5 60%,#3a7bd5);color:#fff}
+header .wrap,main{max-width:1100px;margin:0 auto}
+header h1{margin:0 0 6px;font-size:28px}
+header p{margin:4px 0;opacity:.92}
+.status{display:inline-block;margin-top:12px;padding:4px 12px;border-radius:999px;background:#fff2;border:1px solid #fff6;font-weight:600}
+main{padding:24px}
+h2{margin:36px 0 6px;font-size:20px}
+.lede{color:var(--mute);margin:0 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile b{display:block;font-size:24px;color:var(--accent)}
+.tile span{color:var(--mute);font-size:13px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{margin:6px 0 4px;font-size:16px}
+.big{font-size:26px;font-weight:700;margin:4px 0}
+.crit{border-top:4px solid var(--crit)} .high{border-top:4px solid var(--high)}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.03em}
+.b-crit{color:var(--crit);background:var(--crit-bg)} .b-high{color:var(--high);background:var(--high-bg)}
+.b-med{color:var(--med);background:var(--med-bg)} .b-low{color:var(--low);background:var(--low-bg)}
+.lean{float:right;font-size:12px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);background:var(--chip)}
+tr:last-child td{border-bottom:none}
+.chip{display:inline-block;margin:2px 4px 2px 0;padding:1px 8px;border-radius:6px;background:var(--chip);font-size:12.5px;white-space:nowrap}
+.crit-c{color:var(--crit);font-weight:600}
+code{font:12.5px ui-monospace,Consolas,monospace;background:var(--chip);padding:1px 5px;border-radius:4px}
+.pipe{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pipe div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;flex:1 1 150px}
+.pipe div b{display:block}
+.pipe .arrow{flex:0 0 auto;border:none;background:none;padding:0;color:var(--mute);font-size:20px}
+.next{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:16px 18px}
+footer{color:var(--mute);font-size:13px;margin:36px 0 12px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Phase 1 · Diagnose: what we found and where it goes</h1>
+<p>Kloud Kart, Lab 05A. Nana's question: do flash sales pay for themselves?</p>
+<p>Full history (2024-10-01 to 2026-09-30), profiled in the pinned Spark container (4 CPUs, 6 GB).</p>
+<span class="status">Status: done · 2026-12-15 · graded under criterion 1 (Analyze)</span>
+</div></header>
+<main>
+
+<h2>The data at a glance</h2>
+<p class="lede">What the generator delivered, as counted in the profile.</p>
+<div class="tiles">
+<div class="tile"><b>107.9M</b><span>raw events, both platforms (107,923,388)</span></div>
+<div class="tile"><b>5.31M</b><span>raw order lines in 25 export files</span></div>
+<div class="tile"><b>2.89M</b><span>orders, every one with a purchase event</span></div>
+<div class="tile"><b>74</b><span>promotions: 72 flash sales + 2 Black Fridays</span></div>
+<div class="tile"><b>9 + 10</b><span>problems found + decoys checked and cleared</span></div>
+<div class="tile"><b>36 m 50 s</b><span>full-history profile (not a pipeline timing)</span></div>
+</div>
+
+<h2>Three problems that change Nana's answer</h2>
+<p class="lede">The two critical ones push in opposite directions, so neither Marketing's nor Finance's case can be trusted until both are fixed.</p>
+<div class="three">
+<div class="card crit"><span class="badge b-crit">Critical</span><span class="lean">favours Marketing</span>
+<h3>F-01 · November 2025 exported twice</h3><div class="big">2.8× → 1.4×</div>
+Black Friday 2025 against 2024, as exported vs. with the copy removed (30,064 lines vs. 15,032).</div>
+<div class="card crit"><span class="badge b-crit">Critical</span><span class="lean">favours Finance</span>
+<h3>F-02 · App orders recorded 1 hour late</h3><div class="big">−9.8%</div>
+Flash-sale orders counted by recorded time (178,172 vs. 197,609); −23.5% on the app, Mar 2025 to Apr 2026.</div>
+<div class="card high"><span class="badge b-high">High</span><span class="lean">favours Marketing</span>
+<h3>F-03 · Discounts missing on app sale lines</h3><div class="big">GHS 347,582.51</div>
+Revenue overstated across 1,884 lines until Finance's corrections are applied.</div>
+</div>
+
+<h2>Every finding, and the deliverable it feeds</h2>
+<p class="lede">Ranked by danger to the promotion decision, as in <code>data_findings.md</code>. The right-hand column says where each one shows up later, and under which grading criterion.</p>
+<table>
+<thead><tr><th>Finding</th><th>Severity</th><th>Measured effect</th><th>Rule for the pipeline</th><th>Feeds deliverable (criterion)</th></tr></thead>
+<tbody>
+<tr><td><b>F-01</b> Nov 2025 exported twice</td><td><span class="badge b-crit">Critical</span></td><td>220,811 lines doubled</td><td>One row per (order_id, line_no), newest export wins</td><td><span class="chip">duplicates ADR (C5)</span><span class="chip">reconciliation (C2)</span><span class="chip">memo (C6)</span></td></tr>
+<tr><td><b>F-02</b> App order time +60 min</td><td><span class="badge b-crit">Critical</span></td><td>724,621 app orders; flash −9.8%</td><td>Order time = purchase event time; raw time kept</td><td><span class="chip">promotion table (C1, C2)</span><span class="chip">memo (C6)</span></td></tr>
+<tr><td><b>F-03</b> Missing app discounts</td><td><span class="badge b-high">High</span></td><td>GHS 347,582.51 on 1,884 lines</td><td>Merge corrections; repeats once; 5 orphans rejected</td><td><span class="chip">corrections + time travel (C3)</span><span class="chip">awkward rows (C3)</span><span class="chip">memo (C6)</span></td></tr>
+<tr><td><b>F-04</b> Platform move renamed events, prices</td><td><span class="badge b-high">High</span></td><td>43 of 74 promotions read 0 views if naive</td><td>One schema per platform; names mapped; pesewas</td><td><span class="chip">schemas.py (C2)</span><span class="chip">schema gate, drill 2 (C7)</span></td></tr>
+<tr><td><b>F-05</b> Repeated events, Feb 2026</td><td><span class="badge b-med">Medium</span></td><td>429,495 events (0.59%)</td><td>One row per event_id</td><td><span class="chip">reconciliation (C2)</span></td></tr>
+<tr><td><b>F-06</b> 47-hour outage at the switch</td><td><span class="badge b-med">Medium</span></td><td>2 of 730 days; 36 and 0 orders</td><td>Never used as baseline days</td><td><span class="chip">lift ADR (C5)</span><span class="chip">memo (C6)</span></td></tr>
+<tr><td><b>F-07</b> Events filed late</td><td><span class="badge b-med">Medium</span></td><td>9,678,736 new events 1–7 days late</td><td>Partition by event time; month reprocess reads 7 extra days</td><td><span class="chip">month reprocess (C2)</span><span class="chip">layout ADR (C4)</span></td></tr>
+<tr><td><b>F-08</b> Events outside the history</td><td><span class="badge b-low">Low</span></td><td>583 events, none near a sale</td><td>Reject as OUT_OF_HISTORY</td><td><span class="chip">rejects table (C2)</span></td></tr>
+<tr><td><b>F-09</b> customer_id changed type</td><td><span class="badge b-low">Low</span></td><td>No effect on promotion table</td><td>Kept as text, not merged</td><td><span class="chip">memo: unverified (C6)</span></td></tr>
+</tbody></table>
+
+<h2>What Phase 1 produced, and which deliverable it is</h2>
+<p class="lede">Graded deliverables first, then the supporting evidence a grader can check them against.</p>
+<table>
+<thead><tr><th>File</th><th>What it is</th><th>Deliverable / criterion</th></tr></thead>
+<tbody>
+<tr><td><code>data_findings.md</code></td><td>9 ranked findings, reconciliation, 10 decoys, "Could not verify"; fact-checked line by line</td><td><span class="chip crit-c">graded deliverable</span><span class="chip">C1 Analyze</span></td></tr>
+<tr><td><code>work/jobs/schemas.py</code></td><td>Explicit schemas, two per clickstream and orders version</td><td><span class="chip">batch jobs (C2)</span><span class="chip">schema gate (C7)</span></td></tr>
+<tr><td><code>work/jobs/profiling/</code></td><td>The scripts that found everything: <code>run_profile.py</code>, <code>checks_*.py</code>, <code>check_order_ts_shift.py</code>, <code>adhoc/probe_*.py</code></td><td><span class="chip">evidence for C1</span></td></tr>
+<tr><td><code>reports/profile_report.html</code></td><td>Ranked findings with 8 charts, light and dark mode</td><td><span class="chip">HTML results page (project rule)</span></td></tr>
+<tr><td><code>CLAIMS.md</code></td><td>17 numbers, each with its command and evidence file</td><td><span class="chip">traceability for every deliverable</span></td></tr>
+<tr><td><code>ASSUMPTIONS.md</code></td><td>A1–A9, each with "if wrong, what changes"</td><td><span class="chip">input to ADRs (C5)</span></td></tr>
+<tr><td><code>RISK_REGISTER.md</code></td><td>10 ranked risks + exclusion bias checks</td><td><span class="chip">C1 ranking</span><span class="chip">ADRs (C5)</span></td></tr>
+<tr><td><code>evidence/phase1_spark_guess.md</code></td><td>Dated guess: "does this job need Spark?"</td><td><span class="chip">compared in Phase 7</span><span class="chip">distributed ADR (C5)</span></td></tr>
+<tr><td><code>evidence/raw_manifest_history.sha256</code></td><td>Checksums proving the raw exports were never changed</td><td><span class="chip">hard rule 4 (C2)</span></td></tr>
+<tr><td><code>evidence/phase1_*</code></td><td>Profile log, shift edges, detail probes, corrections total, review checks</td><td><span class="chip">evidence for C1</span></td></tr>
+</tbody></table>
+
+<h2>How the work flowed</h2>
+<div class="pipe">
+<div><b>Profile dev copy</b>fast checks at 2% scale</div><span class="arrow">→</span>
+<div><b>Confirm on history</b>9 sections, 36 m 50 s</div><span class="arrow">→</span>
+<div><b>Settle H1–H8</b>confirmed or ruled out</div><span class="arrow">→</span>
+<div><b>Write findings</b>ranked, with rules</div><span class="arrow">→</span>
+<div><b>Review + fact-check</b>code hardened, 3 wordings fixed</div>
+</div>
+
+<h2>Carried into later phases</h2>
+<table>
+<thead><tr><th>Open item</th><th>Where it gets settled</th></tr></thead>
+<tbody>
+<tr><td>Do cancelled (283,803) and returned (164,964) raw lines count as revenue?</td><td>Phase 3, ADR; the memo shows both views</td></tr>
+<tr><td>February 2026 repeats' share of the sale windows (F-05)</td><td>Phase 3 reconciliation</td></tr>
+<tr><td>Outage days' effect on baselines (F-06)</td><td>Phase 3, lift table</td></tr>
+<tr><td>Small files: 9,255 Parquet files for 2.16 GB in the raw history</td><td>Phase 4, layout experiments and layout ADR</td></tr>
+<tr><td>Why app times shifted; the 5 refunds; customer_id mapping</td><td>Kloud Kart app team and Finance; memo lists them as unverified</td></tr>
+</tbody></table>
+
+<h2>Next: Phase 2 · Baseline</h2>
+<div class="next">Run Adwoa's Pandas script unchanged in the 2 CPU / 2 GB container: exit code, peak memory, where it dies and the largest scale it survives. Then run one single-machine alternative (DuckDB or Polars) on the same data and output. Results go to <code>evidence/measurements.csv</code>. Graded under C1 Analyze and C5 Reasoning.</div>
+
+<footer>Built 2026-12-15 from <code>data_findings.md</code>, <code>CLAIMS.md</code>, <code>RISK_REGISTER.md</code> and <code>PHASES.md</code>. Criteria: C1 Analyze · C2 Pipeline quality · C3 Table format operations · C4 File layout · C5 Reasoning · C6 What reaches the client · C7 Operate.</footer>
+</main>
+</body>
+</html>

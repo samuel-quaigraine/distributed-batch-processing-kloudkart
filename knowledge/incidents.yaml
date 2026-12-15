@@ -1,0 +1,25 @@
+# Incident log: read before investigating, append after resolving.
+# One entry per incident. Repeated failures should be recognised, not re-investigated.
+#
+# - id: INC-001
+#   date: YYYY-MM-DD
+#   type: interrupted_write | schema_change | data_quality | performance | other
+#   drill: true | false
+#   job: work/jobs/<job>.py
+#   table: lake.kk.<table>
+#   month: YYYY-MM            # if applicable
+#   symptom: "what was seen"
+#   root_cause: "why it happened"
+#   half_written_visible: false   # could a reader have seen a partial result?
+#   snapshots:
+#     before: <snapshot_id>
+#     failed: <snapshot_id or none>
+#     recovered: <snapshot_id>
+#   recovery: "steps taken"
+#   cleanup: "orphans removed? how many files / bytes"
+#   reconciled: true
+#   runbook_gaps: "what the runbook got wrong or missed"
+#   follow_ups: ["..."]
+#   postmortem: postmortems/YYYY-MM-DD-slug.md
+
+incidents: []
