@@ -1,0 +1,2548 @@
+Chapter 21
+
+Information Integration
+
+Information integration is the process of taking several databases or other in­
+formation sources and making the data in these sources work together as if
+they were a single database. The integrated database may be physical (a
+ “warehouse”) or virtual (a “mediator” or “middleware” that may be queried
+even though its does not exist physically). The sources may be conventional
+databases or other types of information, such as collections of Web pages.
+    We begin by exploring the ways in which seemingly similar databases can
+actually embody conflicts that are hard to resolve correctly. The solution lies
+in the design of “wrappers” — translators between the schema and data values
+at a source and the schema and data values at the integrated database.
+    Information-integration systems require special kinds of query-optimization
+techniques for their efficient operation. Mediator systems can be divided into
+two classes: “global-as-view” (the data at the integrated database is defined by
+how it is constructed from the sources) and “local-as-view” (the content of the
+sources is defined in terms of the schema that the integrated database supports).
+We examine capability-based optimization for global-as-view mediators. We
+also consider local-as-view mediation, which requires effort even to figure out
+how to compose the answer to a query from defined views, but which offers
+advantages in flexibility of operation.
+    In the last section, we examine another important issue in information in­
+tegration, called “entity resolution.” Different information sources may talk
+about the same entities (e.g., people) but contain discrepancies such as mis­
+spelled names or out-of-date addresses. We need to make a best estimate of
+which data elements at the different sources actually refer to the same entity.
+
+
+21.1      Introduction to Inform ation Integration
+In this section, we discuss the ways in which information-integration is essential
+for many database applications. We then sample some of the problems that
+make information integration difficult.
+
+                                      1037
+1038                              CH APTER 21. INFORM ATION IN TEG RATIO N
+
+21.1.1        W hy Information Integration?
+If we could start anew with an architecture and schema for all the data in
+the world, and we could put that data in a single database, there would be no
+need for information integration. However, in the real world, m atters are rather
+different.
+
+    • Databases are created independently, even if they later need to work to­
+      gether.
+
+    • The use of databases evolves, so we cannot design a database to support
+      every possible future use.
+
+To see the need for information integration, we shall consider two typical scenar­
+ios: building applications for a university and integrating employee databases.
+In both scenarios, a key problem is th at the overall data-management system
+must make use of legacy data sources — databases th at were created indepen­
+dently of any other data source. Each legacy source is used by applications that
+expect the structure of “their” database not to change, so modification of the
+schema or data of legacy sources is not an option.
+
+U n iv e r sity D a ta b a se s
+
+As databases came into common use, each university started using them for
+several functions th at were once done by hand. Here is a typical scenario. The
+Registrar builds a database of courses, and uses it to record the courses each
+student took and their grades. Applications are built using this database, such
+as a transcript generator.
+     The Bursar builds another database for recording tuition payments by stu­
+dents. The Human Resources Department builds a database for recording em­
+ployees, including those students with teaching-assistant or research-assistant
+jobs. Applications include generation of payroll checks, calculation of taxes and
+social-security payments to the government, and many others. The Grants Of­
+fice builds a database to keep track of expenditures on grants, which includes
+salaries to certain faculty, students, and staff. It may also include information
+about biohazards, use of human subjects, and many other m atters related to
+research projects.
+     P retty soon, the university realizes th at all these databases are not helping
+nearly as much as they could, and are sometimes getting in the way. For
+example, suppose we want to make sure th at the Registrar does not record
+grades for students that the Bursar says did not pay tuition. Someone has to
+get a list of students who paid tuition from the Bursar’s database and compare
+th at with a list of students from the Registrar’s database. As another example,
+when Sally is appointed on grant 123 as a research assistant, someone needs to
+tell the Grants Office th at her salary should be charged to grant 123. Someone
+also needs to tell Human Resources th at they should pay her salary. And the
+salaries in the two databases had better be exactly the same.
+21.1. INTRODUCTION TO INFORM ATION IN TEG RATIO N                             1039
+
+    So     at some point, the university decides that it needs one database for all
+functions. The first thought might be: start over. Build one database that
+contains all the information of all the legacy databases and rewrite all the
+applications to use the new database. This approach has been tried, with great
+pain resulting. In addition to paying for a very expensive software-architecture
+task, the university has to run both the old and new systems in parallel for
+a long time to see that the new system actually works. And when they cut
+over to the new system, the users find that the applications do not work in the
+accustomed way, and turmoil results.
+    A better way is to build a layer of abstraction, called middleware, on top
+of all the legacy databases and allow the legacy databases to continue serving
+their current applications. The layer of abstraction could be relational views —
+either virtual or materialized. Then, SQL can be used to “query” the middle­
+ware layer. Often, this layer is defined by a collection of classes and queried
+in an object-oriented language. Or the middleware layer could use XML docu­
+ments, which are queried using XQuery. We mentioned in Section 9.1 that this
+middleware may be an important component of the application tier in a 3-tier
+architecture, although we did not show it explicitly.
+    Once the middleware layer is built, new applications can be written to access
+this layer for data, while the legacy applications continue to run using the legacy
+databases. For example, we can write a new application that enters grades for
+students only if they have paid their tuition. Another new application could
+appoint a research assistant by getting their name, grant, and salary from the
+user. This application would then enter the name and salary into the Human-
+Resources database and the name, salary, and grant into the Grants-Office
+database.
+
+
+
+In teg ra tin g E m p lo y ee D a ta b a ses
+
+Compaq bought DEC and Tandem, and then Hewlett-Packard bought Com­
+paq. Each company had a database of employees. Because the companies were
+previously independent, the schemas and architecture of their databases nat­
+urally differed. Moreover, each company actually had many databases about
+employees, and these databases probably differed on matters as basic as who is
+an employee. For example, the Payroll Department would not include retirees,
+but might include contractors. The Benefits Department would include retirees
+but not contractors. The Safety Office would include not only regular employees
+and contractors, but the employees of the company that runs the cafeteria.
+    For reasons we discussed in connection with the university database, it may
+not be practical to shut down these legacy databases and with them all the
+applications that run on them. However, it is possible to create a middleware
+layer th at holds — virtually or physically — all information available for each
+employee.
+1040                                       C HAPTER 21. INFORM ATION IN TEG RATIO N
+
+21.1.2           The H eterogeneity Problem
+When we try to connect information sources th at were developed independently,
+we invariably find th at the sources differ in many ways, even if they are intended
+to store the same kinds of data. Such sources are called heterogeneous, and the
+problem of integrating them is referred to as the heterogeneity problem. We
+shall introduce a running example of an automobile database and then discuss
+examples of the different levels at which heterogeneity can make integration
+difficult.
+
+E x a m p le 2 1 . 1 : The Aardvark Automobile Co. has 1000 dealers, each of which
+maintains a database of their cars in stock. Aardvark wants to create an inte­
+grated database containing the information of all 1000 sources .1 The integrated
+database will help dealers locate a particular model at another dealer, if they
+don’t have one in stock. It also can be used by corporate analysts to predict
+the' market and adjust production to provide the models most likely to sell.
+    However, the dealers’ databases may differ in a great number of ways. We
+shall enumerate below the most important ways and give some examples in
+terms of the Aardvark database. □
+
+C o m m u n ic a tio n H e te r o g e n e ity
+Today, it is common to allow access to your information using the H TTP proto­
+col th at drives the Web. However, some dealers may not make their databases
+available on the Web, but instead accept remote accesses via remote procedure
+calls or anonymous FTP, for instance.
+
+Q u ery -L a n g u a g e H e te r o g e n e ity
+
+The manner in which we query or modify a dealer’s database may vary. It
+would be nice if the database accepted SQL queries and modifications, but not
+all do. Of those that do, each accepts a dialect of SQL — the version supported
+by the vendor of the dealer’s DBMS. Another dealer may not have a relational
+database at all. They could use an Excel Spreadsheet, or an object-oriented
+database, or an XML database using XQuery as the language.
+
+S ch em a H e te ro g e n e ity
+Even assuming th at all the dealers use a relational DBMS supporting SQL as
+the query language, we can find many sources of heterogeneity. At the highest
+level, the schemas can differ. For example, one dealer might store cars in a
+single relation th at looks like:
+     1 M o st real a u to m o b ile co m p an ies h av e sim ila r facilitie s in p lace, a n d th e h is to ry o f th e ir
+d ev elo p m en t m a y b e different fro m o u r ex am p le; e.g., th e cen tralized d a ta b a s e m a y h ave com e
+first, w ith d ealers la te r ab le to d o w n lo ad relev an t p o rtio n s to th e ir ow n d a ta b a s e . H ow ever,
+th is sc en ario serves a s a n ex a m p le o f w h a t co m p an ies in m a n y in d u strie s a re a tte m p tin g
+to d ay .
+21.2. MODES OF INFORM ATION IN TEG RATIO N                                   1041
+
+       C a rs(se ria lN o , model, c o lo r, autoT rans, n a v i , . . . )
+
+with one boolean-valued attribute for every possible option. Another dealer
+might use a schema in which options are separated out into a second relation,
+such as:
+       A u to s (s e r ia l, model, co lo r)
+       O p tio n s (s e r ia l, optio n )
+
+Notice that not only is the schema different, but apparently equivalent relation
+or attribute names have changed: Cars becomes Autos, and serialNo becomes
+serial.
+    Moreover, one dealer’s schema might not record information that most of
+the other dealers provide. For instance, one dealer might not record colors at
+all. To deal with missing values, sometimes we can use NULL’s or default values.
+However, because missing schema elements are a common problem, there is a
+trend toward using semistructured data such as XML as the data model for
+integrating middleware.
+
+D a ta ty p e differen ces
+Serial numbers might be represented by character strings of varying length at
+one source and fixed length at another. The fixed lengths could differ, and some
+sources might use integers rather than character strings.
+
+V alue H e te r o g e n e ity
+The same concept might be represented by different constants at different
+sources. The color black might be represented by an integer code at one source,
+the string BLACK at another, and the code BL at a third. The code BL might
+stand for “blue” at yet another source.
+
+S em a n tic H e te r o g e n e ity
+Terms may be given different interpretations at different sources. One dealer
+might include trucks in the Cars relation, while another puts only automobile
+data in the Cars relation. One dealer might distinguish station wagons from
+minivans, while another doesn’t.
+
+
+21.2         M odes of Information Integration
+There are several ways that databases or other distributed information sources
+can be made to work together. In this section, we consider the three most
+common approaches:
+
+   1. Federated databases. The sources are independent, but one source can call
+      on others to supply information.
+1042                        C H APTER 21. INFORM ATION IN TEG RATIO N
+
+   2. Warehousing. Copies of data from several sources are stored in a single
+      database, called a (data) warehouse. Possibly, the data stored at the
+      warehouse is first processed in some way before storage; e.g., data may
+      be filtered, and relations may be joined or aggregated. The warehouse is
+      updated periodically, perhaps overnight. As the data is copied from the
+      sources, it may need to be transformed in certain ways to make all data
+      conform to the schema at the warehouse.
+
+   3. Mediation. A mediator is a software component th at supports a virtual
+      database, which the user may query as if it were materialized (physi­
+      cally constructed, like a warehouse). The mediator stores no data of its
+      own. Rather, it translates the user’s query into one or more queries to
+      its sources. The mediator then synthesizes the answer to the user’s query
+      from the responses of those sources, and returns the answer to the user.
+
+We shall introduce each of these approaches in turn. One of the key issues for
+all approaches is the way th at data is transformed when it is extracted from an
+information source. We discuss the architecture of such transformers — called
+wrappers, adapters, or extractors — in Section 21.3.
+
+21.2.1     Federated Database System s
+Perhaps the simplest architecture for integrating several databases is to imple­
+ment one-to-one connections between all pairs of databases th at need to talk to
+one another. These connections allow one database system D\ to query another
+D 2 in terms that D a can understand. The problem with this architecture is
+th at if n databases each need to talk to the n — 1 other databases, then we
+must write n(n — 1) pieces of code to support queries between systems. The
+situation is suggested in Fig. 21.1. There, we see four databases in a federation.
+Each of the four needs three components, one to access each of the other three
+databases.
+
+
+
+
+Figure 21.1: A federated collection of four databases needs 12 components to
+translate queries from one to another
+21.2. MODES OF INFORM ATION IN TEG RATIO N                                   1043
+
+    Nevertheless, a federated system may be the easiest to build in some circum­
+stances, especially when the communications between databases are limited in
+nature. An example will show how the translation components might work.
+
+E x am p le 21 .2 : Suppose the Aardvark Automobile dealers want to share in­
+ventory, but each dealer only needs to query the database of a few local dealers
+to see if they have a needed car. To be specific, consider Dealer 1, who has a
+relation
+
+      NeededCars(model, c o lo r, autoT rans)
+
+whose tuples represent cars that customers have requested, by model, color, and
+whether or not they want an automatic transmission ( ’y e s ’ or ’n o ’ are the
+possible values). Dealer 2 stores inventory in the two-relation schema discussed
+in Example 21.1:
+
+      A u to s (s e r ia l, model, c o lo r)
+      O p tio n s (s e r ia l, optio n )
+
+Dealer 1 writes an application program that queries Dealer 2 remotely for cars
+th at match each of the cars described in NeededCars. Figure 21.2 is a sketch
+of a program with embedded SQL that would find the desired cars. The intent
+is th at the embedded SQL represents remote queries to the Dealer 2 database,
+with results returned to Dealer 1. We use the convention from standard SQL of
+prefixing a colon to variables that represent constants retrieved from a database.
+    These queries address the schema of Dealer 2. If Dealer 1 also wants to ask
+the same question of Dealer 3, who uses the first schema discussed in Exam­
+ple 21.1, with a single relation
+
+      C a rs(se ria lN o , model, c o lo r, a u t o T r a n s ,...)
+
+the query would look quite different. But each query works properly for the
+database to which it is addressed. □
+
+21.2.2     D ata Warehouses
+In the data warehouse integration architecture, data from several sources is
+extracted and combined into a global schema. The data is then stored at the
+warehouse, which looks to the user like an ordinary database. The arrangement
+is suggested by Fig. 21.3, although there may be many more than the two
+sources shown.
+    Once the data is in the warehouse, queries may be issued by the user exactly
+as they would be issued to any database. There are at least three approaches
+to constructing the data in the warehouse:
+
+  1. The warehouse is periodically closed to queries and reconstructed from
+     the current data in the sources. This approach is the most common, with
+     reconstruction occurring once a night or at even longer intervals.
+1044                            CHAPTER 21. INFORM ATION IN TEG RATIO N
+
+       fo r(e a c h tu p le (:m, :c , :a) in NeededCars) {
+             i f ( : a = TRUE) { /* autom atic tra n sm issio n wanted */
+                     SELECT s e r i a l FROM Autos, Options
+                     WHERE A u to s .s e ria l = O p tio n s .s e ria l AND
+                           O p tio n s.o p tio n = ’au to T ra n s’ AND
+                           Autos.model = :m AND A u to s.c o lo r = :c;
+            >
+            e ls e { /* autom atic tra n sm issio n no t wanted */
+                  SELECT s e r i a l
+                  FROM Autos
+                  WHERE Autos.model = :m AND A u to s.c o lo r = :c AND
+                        NOT EXISTS (
+                              SELECT * FROM Options
+                              WHERE s e r i a l = A u to s .s e ria l AND
+                                     o p tio n = ’au to T ra n s’
+                        );
+            }
+       }
+
+
+                Figure 21.2: Dealer 1 queries Dealer 2 for needed cars
+
+
+  2. The warehouse is updated periodically (e.g., each night), based on the
+     changes that have been made to the sources since the last time the ware­
+     house was modified. This approach can involve smaller amounts of data,
+     which is very important if the warehouse needs to be modified in a short
+     period of time, and the warehouse is large (multiterabyte warehouses are
+     in common use). The disadvantage is that calculating changes to the
+     warehouse, a process called incremental update, is complex, compared
+     with algorithms that simply construct the warehouse from scratch.
+
+Note th at either of these approaches allow the warehouse to get out of date.
+However, it is generally too expensive to reflect immediately, at the warehouse,
+every change to the underlying databases.
+
+E x am p le 21 .3 : Suppose for simplicity that there axe only two dealers in the
+Aardvark system, and they respectively use the schemas
+
+       C a rs(se ria lN o , model, c o lo r, autoT rans, n a v i , . . . )
+
+and
+
+       A u to s (s e r ia l, model, c o lo r)
+       O p tio n s (s e r ia l, o p tio n )
+
+We wish to create a warehouse with the schema
+21.2. MODES OF INFORM ATION IN TEG RATIO N                                    1045
+
+
+
+
+                          Extractor            Extractor
+
+
+
+
+                           Source 1             Source 2
+
+
+
+Figure 21.3: A data warehouse stores integrated information in a separate
+database
+
+
+      AutosWhse(serialNo, model, color, autoTrans, dealer)
+
+That is, the global schema is like that of the first dealer, but we record only the
+option of having an automatic transmission, and we include an attribute that
+tells which dealer has the car.
+    The software that extracts data from the two dealers’ databases and popu­
+lates the global schema can be written as SQL queries. The query for the first
+dealer is simple:
+
+     INSERT INTO AutosWhse(serialNo, model, color,
+              autoTrans, dealer)
+          SELECT serialNo, model, color, autoTrans, ’dealer1’
+          FROM Cars;
+
+The extractor for the second dealer is more complex, since we have to decide
+whether or not a given car has an automatic transmission. We leave this SQL
+code as an exercise.
+    In this simple example, the combiner, shown in Fig. 21.3, for the data ex­
+tracted from the sources is not needed. Since the warehouse is the union of
+the relations extracted from each source, the data may be loaded directly into
+the warehouse. However, many warehouses perform operations on the relations
+that they extract from each source. For instance relations extracted from two
+sources might be joined, and the result put at the warehouse. Or we might
+take the union of relations extracted from several sources and then aggregate
+1046                         CHAPTER 21. INFORM ATION IN TEG RATIO N
+
+the data of this union. More generally, several relations may be extracted from
+each source, and different relations combined in different ways. □
+
+21.2.3     M ediators
+A mediator supports a virtual view, or collection of views, that integrates several
+sources in much the same way that the materialized relation (s) in a warehouse
+integrate sources. However, since the mediator doesn’t store any data, the
+mechanics of mediators and warehouses are rather different. Figure 21.4 shows
+a mediator integrating two sources; as for warehouses, there would typically
+be more than two sources. To begin, the user or application program issues a
+query to the mediator. Since the mediator has no data of its own, it must get
+the relevant data from its sources and use th at data to form the answer to the
+user’s query.
+    Thus, we see in Fig. 21.4 the mediator sending a query to each of its wrap­
+pers, which in turn send queries to their corresponding sources. The mediator
+may send several queries to a wrapper, and may not query all wrappers. The
+results come back and are combined at the mediator; we do not show an explicit
+combiner component as we did in the warehouse diagram, Fig. 21.3, because in
+the case of the mediator, the combining of results from the sources is one of the
+tasks performed by the mediator.
+
+
+
+
+Figure 21.4: A mediator and wrappers translate queries into the terms of the
+sources and combine the answers
+
+
+E x am p le 2 1 .4 : Let us consider a scenario similar to that of Example 21.3,
+but use a mediator. That is, the mediator integrates the same two automobile
+sources into a view that is a single relation with schema:
+
+       AutosMed(serialNo, model, color, autoTrans, dealer)
+
+Suppose the user asks the mediator about red cars, with the query:
+21.2. MODES OF INFORM ATION IN TEG RATIO N                                  1047
+
+      SELECT serialNo, model
+      FROM AutosMed
+      WHERE color = ’red’;
+
+The mediator, in response to this user query, can forward the same query to each
+of the two wrappers. The way that wrappers can be designed and implemented
+to handle queries like this one is the subject of Section 21.3. In more complex
+scenarios, the mediator would first have to break the query into pieces, each of
+which is sent to a subset of the wrappers. However, in this case, the translation
+work can be done by the wrappers alone.
+    The wrapper for Dealer 1 translates the query into the terms of that dealer’s
+schema, which we recall is
+
+      Cars(serialNo, model, color, autoTrans, navi,...)
+
+A suitable translation is:
+
+      SELECT serialNo, model
+      FROM Cars
+      WHERE color = ’red’;
+
+An answer, which is a set of serialNo-model pairs, will be returned to the
+mediator by the first wrapper.
+   At the same time, the wrapper for Dealer 2 translates the same query into
+the schema of that dealer, which is:
+
+      Autos(serial, model, color)
+      Options(serial, option)
+
+A suitable translated query for Dealer 2 is almost the same:
+
+      SELECT serial, model
+      FROM Autos
+      WHERE color = ’red’;
+
+It differs from the query at Dealer 1 only in the name of the relation queried,
+and in one attribute. The second wrapper returns to the mediator a set of
+serial-m o d el pairs, which the mediator interprets as serialN o-m odel pairs.
+The mediator takes the union of these sets and returns the result to the user.
+□
+     There are several options, not illustrated by Example 21.4, that a mediator
+may use to answer queries. For instance, the mediator may issue one query to
+one source, look at the result, and based on what is returned, decide on the
+next query or queries to issue. This method would be appropriate, for instance,
+if the user query asked whether there were any Aardvark “Gobi” model sport-
+utility vehicles available in blue. The first query could ask Dealer 1, and only
+if the result was an empty set of tuples would a query be sent to Dealer 2.
+ 1048                         C HAPTER 21. INFORM ATION IN TEG RATIO N
+
+ 21.2.4      Exercises for Section 21.2
+! E x ercise 21.2.1: Computer company A keeps data about the PC models it
+  sells in the schema:
+
+        Computers(number, proc, speed, memory, hd)
+        Monitors(number, screen, maxResX, maxResY)
+
+ For instance, the tuple (123, Athlon64,3.1,512,120) in Computers means that
+ model 123 has an Athlon 64 processor running at 3.1 gigahertz, with 512M of
+ memory and a 120G hard disk. The tuple (456,19,1600,1050) in M onitors
+ means th at model 456 has a 19-inch screen with a maximum resolution of
+ 1600 x 1050.
+    Computer company B only sells complete systems, consisting of a computer
+ and monitor. Its schema is
+
+        Systems(id, processor, mem, disk, screenSize)
+
+ The attribute p ro c e sso r is the speed in gigahertz; the type of processor (e.g.,
+ Athlon 64) is not recorded. Neither is the maximum resolution of the monitor
+ recorded. Attributes id, mem, and d isk are analogous to number, memory, and
+ hd from company A, but the disk size is measured in megabytes instead of
+ gigabytes.
+
+    a) If company A wants to insert into its relations information about the
+       corresponding items from B, what SQL insert statements should it use?
+
+    b) If Company B wants to insert into Systems as much information about
+       the systems that can be built from computers and monitors made by A,
+       what SQL statements best allow this information to be obtained?
+
+! E x ercise 21 .2 .2 : Suggest a global schema th at would allow us to maintain as
+  much information as we could about the products sold by companies A and B
+  of Exercise 21.2.1.
+
+ E x ercise 21 .2 .3 : Write SQL queries to gather the information from the data
+ at companies A and B and put it in a warehouse with your global schema of
+ Exercise 21.2.2.
+
+ E x ercise 21.2.4: Suppose your global schema from Exercise 21.2.2 is used
+ at a mediator. How would the mediator process the query that asks for the
+ maximum amount of hard-disk available with any computer with a 3 gigahertz
+ processor speed?
+
+! E x ercise 21.2.5: Suggest two other schemas that computer companies might
+  use to hold data like that of Exercise 21.2.1. How would you integrate your
+  schemas into your global schema from Exercise 21.2.2?
+21.3. W RAPPERS IN MEDIATOR-BASED SYSTEM S                                 1049
+
+Exercise 21.2.6: In Example 21.3 we talked about a relation Cars at Dealer 1
+th at conveniently had an attribute autoTrans with only the values ’ yes ’ and
+’no ’. Since these were the same values used for that attribute in the global
+schema, the construction of relation AutosWhse was especially easy. Suppose
+instead that the attribute Cars.autoTrans has values that are integers, with
+0 meaning no automatic transmission, and i > 0 meaning that the car has
+an i-speed automatic transmission. Show how the translation from Cars to
+AutosWhse could be done by a SQL query.
+
+E x ercise 21.2.7: Write the insert-statements for the second dealer in Exam­
+ple 21.3. You may assume the values of autoT rans are ’y e s ’ and ’n o ’.
+
+E x ercise 21.2.8: How would the mediator of Example 21.4 translate the fol­
+lowing queries?
+
+  a) Find the serial numbers of cars with automatic transmission.
+  b) Find the serial numbers of cars without automatic transmission.
+ ! c) Find the serial numbers of the blue cars from Dealer 1.
+
+E x ercise 21.2.9: Go to the Web pages of several on-line booksellers, and see
+what information about this book you can find. How would you combine this
+information into a global schema suitable for a warehouse or mediator?
+
+
+21.3      W rappers in M ediator-Based System s
+In a data warehouse system like Fig. 21.3, the source extractors consist of:
+
+   1. One or more predefined queries that are executed at the source to produce
+      data for the warehouse.
+  2. Suitable communication mechanisms, so the wrapper (extractor) can:
+       (a) Pass ad-hoc queries to the source,
+       (b) Receive responses from the source, and
+       (c) Pass information to the warehouse.
+
+The predefined queries to the source could be SQL queries if the source is a SQL
+database as in our examples of Section 21.2. Queries could also be operations in
+whatever language was appropriate for a source that was not a database system;
+e.g., the wrapper could fill out an on-line form at a Web page, issue a query to
+an on-line bibliography service in that system’s own, specialized language, or
+use myriad other notations to pose the queries.
+    However, mediator systems require more complex wrappers than do most
+warehouse systems. The wrapper must be able to accept a variety of queries
+from the mediator and translate any of them to the terms of the source. Of
+1050                           CHAPTER 21. INFORM ATION IN TEG RATIO N
+
+course, the wrapper must then communicate the result to the mediator, just
+as a wrapper in a warehouse system communicates with the warehouse. In the
+balance of this section, we study the construction of flexible wrappers that are
+suitable for use with a mediator.
+
+21.3.1      Templates for Query Patterns
+A systematic way to design a wrapper th at connects a mediator to a source is to
+classify the possible queries th at the mediator can ask into templates, which are
+queries with parameters th at represent constants. The mediator can provide
+the constants, and the wrapper executes the query with the given constants.
+An example should illustrate the idea; it uses the notation T => S to express
+the idea that the template T is turned by the wrapper into the source query S.
+
+E x a m p le 21 .5 : Suppose we want to build a wrapper for the source of Dealer 1,
+which has the schema
+
+       Cars(serialNo, model, color, autoTrans, navi,...)
+
+for use by a mediator with schema
+
+       AutosMed(serialNo, model, color, autoTrans, dealer)
+
+Consider how the mediator could ask the wrapper for cars of a given color. If
+we denote the code representing that color by the parameter $c, then we can
+use the template shown in Fig. 21.5.
+
+       SELECT *
+       FROM AutosMed
+       WHERE color = ’$c’;
+            =>
+       SELECT serialNo, model, color, autoTrans, ’dealer1’
+       FROM Cars
+       WHERE color = ’$c’;
+
+
+ Figure 21.5: A wrapper template describing queries for cars of a given color
+
+    Similarly, the wrapper could have another template that specified only the
+parameter $m representing a model, yet another template in which it was only
+specified whether an automatic transmission was wanted, and so on. In this
+case, there are eight choices, if queries are allowed to specify any of three at­
+tributes: model, co lo r, and autoTrans. In general, there would be 2n tem­
+plates if we have the option of specifying n attributes.2 Other templates would
+   2If the source is a database that can be queried in SQL, as in our example, you would
+rightly expect that one template could handle any number of attributes equated to constants,
+21.3. W RAPPERS IN MEDIATOR-BASED SYSTEM S                                            1051
+
+be needed to deal with queries that asked for the total number of cars of cer­
+tain types, or whether there exists a car of a certain type. The number of
+templates could grow unreasonably large, but some simplifications are possible
+by adding more sophistication to the wrapper, as we shall discuss starting in
+Section 21.3.3. □
+
+21.3.2      Wrapper Generators
+The templates defining a wrapper must be turned into code for the wrapper
+itself. The software that creates the wrapper is called a wrapper generator; it is
+similar in spirit to the parser generators (e.g., YACC) that produce components
+of a compiler from high-level specifications. The process, suggested in Fig. 21.6,
+begins when a specification, that is, a collection of templates, is given to the
+wrapper generator.
+
+                                             Q ueries from
+                                               m ediator     R esults
+
+
+
+
+Figure 21.6: A wrapper generator produces tables for a driver; the driver and
+tables constitute the wrapper
+
+    The wrapper generator creates a table that holds the various query patterns
+contained in the templates, and the source queries that are associated with
+each. A driver is used in each wrapper; in general the driver can be the same
+for each generated wrapper. The task of the driver is to:
+
+   1. Accept a query from the mediator. The communication mechanism may
+      be mediator-specific and is given to the driver as a “plug-in,” so the same
+simply by making the WHERE clause a parameter. While that approach will work for SQL
+sources and queries that only bind attributes to constants, we could not necessarily use the
+same idea with an arbitrary source, such as a Web site that allowed only certain forms as
+an interface. In the general case, we cannot assume that the way we translate one query
+resembles at all the way similar queries are translated.
+1052                        CHAPTER 21. INFORM ATION IN TEG RATIO N
+
+       driver can be used in systems th at communicate differently.
+
+   2. Search the table for a template that matches the query. If one is found,
+      then the param eter values from the query are used to instantiate a source
+      query. If there is no matching template, the wrapper responds negatively
+      to the mediator.
+
+   3. The source query is sent to the source, again using a “plug-in” communi­
+      cation mechanism. The response is collected by the wrapper.
+
+   4. The response is processed by the wrapper, if necessary, and then returned
+      to the mediator. The next sections discuss how wrappers can support a
+      larger class of queries by processing results.
+
+21.3.3      Filters
+Suppose th at a wrapper on a car dealer’s database has the template shown in
+Fig. 21.5 for finding cars by color. However, the mediator is asked to find cars
+of a particular model and color. Perhaps the wrapper has been designed with
+a more complex template such as that of Fig. 21.7, which handles queries that
+specify both model and color. Yet, as we discussed at the end of Example 21.5,
+it is not always realistic to write a template for every possible form of query.
+
+       SELECT *
+       FROM AutosMed
+       WHERE model = ’$m’ AND color = ’$c’;
+           =>
+       SELECT serialNo, model, color, autoTrans, ’dealer1’
+       FROM Cars
+       WHERE model = ’$m’ AND color = ’$c’;
+
+
+  Figure 21.7: A wrapper template that gets cars of a given model and color
+
+    Another approach to supporting more queries is to have the wrapper filter
+the results of queries that it poses to the source. As long as the wrapper has a
+template that (after proper substitution for the parameters) returns a superset
+of what the query wants, then it is possible to filter the returned tuples at the
+wrapper and pass only the desired tuples to the mediator.
+
+E x a m p le 2 1.6: Suppose the only template we have is the one in Fig. 21.5
+th at finds cars given a color. However, the wrapper is asked by the mediator
+to find blue Gobi model cars. A possible way to answer the query is to use the
+template of Fig. 21.5 with $c = ’b lu e ’ to find ail the blue cars and store them
+in a temporary relation
+
+       TempAutos(serialNo, model, color, autoTrans, dealer)
+21.3. W RAPPERS IN MEDIATOR-BASED SYSTEM S                                   1053
+
+
+                  Position of the Filter Component
+   We have, in our examples, supposed that the filtering operations take place
+   at the wrapper. It is also possible that the wrapper passes raw data to
+   the mediator, and the mediator filters the data. However, if most of the
+   data returned by the template does not match the mediator’s query, then
+   it is best to filter at the wrapper and avoid the cost of shipping unneeded
+   tuples.
+
+
+
+The wrapper may then return to the mediator the desired set of automobiles
+by executing the local query:
+
+      SELECT *
+      FROM TempAutos
+      WHERE model = ’Gobi’;
+
+In practice, the tuples of TempAutos could be produced one-at-a-time and fil­
+tered one-at-a-time, in a pipelined fashion, rather than having the entire relation
+TempAutos materialized at the wrapper and then filtered. □
+
+
+
+21.3.4     Other Operations at the Wrapper
+It is possible to transform data in other ways at the wrapper, as long as we are
+sure th at the source-query part of the template returns to the wrapper all the
+data needed in the transformation. For instance, columns may be projected out
+of the tuples before transmission to the mediator. It is even possible to take
+aggregations or joins at the wrapper and transmit the result to the mediator.
+
+E x am p le 21.7: Suppose the mediator wants to know about blue Gobis at
+the various dealers, but only asks for the serial number, dealer, and whether
+or not there is an automatic transmission, since the value of the model and
+c o lo r attributes are obvious from the query. The wrapper could proceed as
+in Example 21.6, but at the last step, when the result is to be returned to the
+mediator, the wrapper performs a projection in the SELECT clause as well as
+the filtering for the Gobi model in the WHERE clau se. The query
+
+      SELECT serialNo, autoTrans, dealer
+      FROM TempAutos
+      WHERE model = ’Gobi’;
+
+does this additional filtering, although as in Example 21.6 relation TempAutos
+would probably be pipelined into the projection operator, rather than materi­
+alized at the wrapper. □
+1054                         CHAPTER 21. INFORM ATION IN TEG RATIO N
+
+E x am p le 2 1 .8 : For a more complex example, suppose the mediator is asked
+to find dealers and models such that the dealer has two red cars, of the same
+model, one with and one without an automatic transmission. Suppose also that
+the only useful template for Dealer 1 is the one about colors from Fig. 21.5.
+That is, the mediator asks the wrapper for the answer to the query of Fig. 21.8.
+Note th at we do not have to specify a dealer for either Al or A2, because this
+wrapper can only access data belonging to Dealer 1. The wrappers for all the
+other dealers will be asked the same query by the mediator.
+
+       SELECT Al.model Al.dealer
+       FROM AutosMed Al, AutosMed A2
+       WHERE Al.model = A2.model AND
+             Al.color = ’red’ AND
+             A2.color = ’red’ AND
+             Al.autoTrans = ’no’ AND
+             A2.autoTrans = ’yes’;
+
+
+                 Figure 21.8: Query from mediator to wrapper
+
+    A cleverly designed wrapper could discover that it is possible to answer the
+mediator’s query by first obtaining from the Dealer-1 source a relation with all
+the red cars at th at dealer:
+
+       RedAutos(serialNo, model, color, autoTrans, dealer)
+
+To get this relation, the wrapper uses its template from Fig. 21.5, which handles
+queries th at specify a color only. In effect, the wrapper acts as if it were given
+the query:
+
+       SELECT *
+       FROM AutosMed
+       WHERE color = ’red’;
+
+The wrapper can then create the relation RedAutos from Dealer l ’s database
+by using the template of Fig. 21.5 with $c = ’r e d ’. Next, the wrapper joins
+RedAutos with itself, and performs the necessary selection, to get the relation
+asked for by the query of Fig. 21.8. The work performed by the wrapper for
+this step is shown in Fig. 21.9. □
+
+
+21.3.5     Exercises for Section 21.3
+E x ercise 2 1 .3 .1 : In Fig. 21.5 we saw a simple wrapper template th at trans­
+lated queries from the mediator for cars of a given color into queries at the dealer
+with relation Cars. Suppose that the color codes used by the mediator in its
+schema were different from the color codes used at this dealer, and there was
+21.3. W RAPPERS IN MEDIATOR-BASED SYSTEM S                                  1055
+
+      SELECT DISTINCT Al.model, Al.dealer
+      FROM RedAutos Al, RedAutos A2
+      WHERE Al.model = A2.model AND
+            Al.autoTrans = ’no’ AND
+            A2.autoTrans = ’yes’;
+
+
+Figure 21.9: Query performed at the wrapper (or mediator) to complete the
+answer to the query of Fig. 21.8
+
+
+a relation G toL (globalC olor, lo c a lC o lo r) that translated between the two
+sets of codes. Rewrite the template so the correct query would be generated.
+
+E x ercise 21.3.2: In Exercise 21.2.1 we spoke of two computer companies,
+A and B, that used different schemas for information about their products.
+Suppose we have a mediator with schema
+
+      PCMed(manf, speed, mem, disk, screen)
+
+with the intuitive meaning that a tuple gives the manufacturer (A or B), pro­
+cessor speed, main-memory size, hard-disk size, and screen size for one of the
+systems you could buy from that company. Write wrapper templates for the
+following types of queries. Note that you need to write two templates for each
+query, one for each of the manufacturers.
+
+  a) Given a speed, find the tuples with that speed.
+
+  b) Given a screen size, find the tuples with that size.
+
+  c) Given memory and disk sizes, find the matching tuples.
+
+E xercise 21.3.3: Suppose you had the wrapper templates described in Ex­
+ercise 21.3.2 available in the wrappers at each of the two sources (computer
+manufacturers). How could the mediator use these capabilities of the wrappers
+to answer the following queries?
+
+  a) Find the manufacturer, memory size, and screen size of all systems with
+     a 3.1 gigahertz speed and a 120 gigabyte disk.
+
+! b) Find the maximum amount of hard disk available on a system with a 2.8
+     gigahertz processor.
+
+  c) Find all the systems with 512M memory and a screen size (in inches) that
+     exceeds the disk size (in gigabytes).
+1056                        CHAPTER 21. INFORM ATION IN TEG RATIO N
+
+21.4      C apability-Based O ptim ization
+In Section 16.5 we introduced the idea of cost-based query optimization. A
+typical DBMS estimates the cost of each query plan and picks what it believes
+to be the best. When a mediator is given a query to answer, it often has little
+knowledge of how long its sources will take to answer the queries it sends them.
+Furthermore, many sources are not SQL databases, and often they will answer
+only a small subset of the kinds of queries th at the mediator might like to pose.
+As a result, optimization of mediator queries cannot rely on cost measures alone
+to select a query plan.
+    Optimization by a mediator usually follows the simpler strategy known as
+capability-based optimization. The central issue is not what a query plan costs,
+but whether the plan can be executed at all. Only among plans found to be
+executable (“feasible”) do we try to estimate costs.
+
+21.4.1     The Problem o f Limited Source Capabilities
+Today, many useful sources have only Web-based interfaces, even if they are,
+behind the scenes, an ordinary database. Web sources usually permit query­
+ing only through a query form, which does not accept arbitrary SQL queries.
+Rather, we are invited to enter values for certain attributes and can receive a
+response th at gives values for other attributes.
+
+E x a m p le 2 1 .9 : The Amazon.com interface allows us to query about books
+in many different ways. We can specify an author and get all their books, or
+we can specify a book title and receive information about that book. We can
+specify keywords and get books that match the keywords. However, there is
+also information we can receive in answers but cannot specify. For instance,
+Amazon ranks books by sales, but we cannot ask “give me the top 10 sellers.”
+Moreover, we cannot ask questions that are too general. For instance, the query:
+
+       SELECT * FROM Books;
+
+“tell me everything you know about books,” cannot be asked or answered
+through the Amazon Web interface, although it could be answered behind the
+scenes if we were able to access the Amazon database directly. □
+
+   There are a number of other reasons why a source may limit the ways in
+which queries can be asked. Among them are:
+
+  1. Many of the earliest data sources did not use a DBMS, surely not a
+     relational DBMS th at supports SQL queries. These systems were designed
+     to be queried in certain very specific ways only.
+
+  2. For reasons of security, a source may limit the kinds of queries that it
+     will accept. Amazon’s unwillingness to answer the query “tell me about
+21.4. CAPABILITY-BASED OPTIM IZATION                                                   1057
+
+      all your books” is a rudimentary example; it protects against a rival ex­
+      ploiting the Amazon database. As another instance, a medical database
+      may answer queries about averages, but won’t disclose the details of a
+      particular patient’s medical history.
+
+   3. Indexes on large databases may make certain kinds of queries feasible,
+      while others are too expensive to execute. For instance, if a books data­
+      base were relational, and one of the attributes were au th o r, then without
+      an index on that attribute, it would be infeasible to answer queries that
+      specified only an author.3
+
+21.4.2       A N otation for Describing Source Capabilities
+If data is relational, or may be thought of as relational, then we can describe the
+legal forms of queries by adornments. These are sequences of codes that repre­
+sent the requirements for the attributes of the relation, in their standard order.
+The codes we shall use for adornments reflect the most common capabilities of
+sources. They are:
+
+   1. / (free) means that the attribute can be specified or not, as we choose.
+
+   2. b (bound) means that we must specify a value for the attribute, but any
+      value is allowed.
+
+   3. u (unspecified) means that we are not permitted to specify a value for the
+      attribute.
+
+   4. c[S] (choice from set S) means that a value must be specified, and that
+      value must be one of the values in the finite set S. This option corre­
+      sponds, for instance, to values that are specified from a pulldown menu
+      in a Web interface.
+
+   5. o[S] (optional, from set S) means th at we either do not specify a value,
+      or we specify one of the values in the finite set S.
+
+In addition, we place a prime (e.g., / ') on a code to indicate that the attribute
+is not part of the output of the query.
+    A capabilities specification for a source is a set of adornments. The intent is
+th at in order to query the source successfully, the query must match one of the
+adornments in its capabilities specification. Note that, if an adornment has free
+or optional components, then queries with different sets of attributes specified
+may match that adornment.
+   3We should be aware, however, that information like Amazon’s about products is not
+accessed as if it were a relational database. Rather, the information about books is stored
+as text, with an inverted index, as we discussed in Section 14.1.8. Thus, queries about any
+aspect of books — authors, titles, words in titles, and perhaps words in descriptions of the
+book — are supported by this index.
+1058                           C H APTER 21. INFORM ATION IN TEG RATIO N
+
+E x am p le 21 .1 0 : Suppose we have two sources like those of the two dealers in
+Example 21.4. Dealer 1 is a source of data in the form:
+
+       C a rs (se ria lN o , m odel, c o lo r, au to T ra n s, n av i)
+
+Note th at in the original, we suggested relation Cars could have additional
+attributes representing options, but for simplicity in this example, let us limit
+our thinking to automatic transmissions and navigation systems only. Here are
+two possible ways th at Dealer 1 might allow this data to be queried:
+
+    1. The user specifies a serial number. All the information about the car with
+       th at serial number (i.e., the other four attributes) is produced as output.
+       The adornment for this query form is b'uuuu. T hat is, the first attribute,
+       se ria lN o must be specified and is not part of the output. The other
+       attributes must not be specified and are part of the output.
+
+    2. The user specifies a model and color, and perhaps whether or not auto­
+       matic transmission and navigation system are wanted. All five attributes
+       are printed for all matching cars. An appropriate adornment is
+
+                                    ubbo[yes, no]o[yes, no]
+
+       This adornment says we must not specify the serial number; we must
+       specify a model and color, but are allowed to give any possible value in
+       these fields. Also, we may, if we wish, specify whether we want automatic
+       transmission and/or a navigation system, but must do so by using only
+       the values “yes” and “no” in those fields.
+
+□
+
+21.4.3      Capability-Based Query-Plan Selection
+Given a query at the mediator, a capability-based query optimizer first con­
+siders what queries it can ask at the sources to help answer the query. If
+we imagine those queries asked and answered, then we have bindings for some
+more attributes, and these bindings may make some more queries at the sources
+possible. We repeat this process until either:
+
+    1. We have asked enough queries at the sources to resolve all the conditions
+       of the mediator query, and therefore we may answer that query. Such a
+       plan is called feasible.
+
+    2. We can construct no more valid forms of source queries, yet we still cannot
+       answer the mediator query, in which case the mediator must give up; it
+       has been given an impossible query.
+21.4. CAPABILITY-BASED OPTIMIZATION                                            1059
+
+
+                 W hat Do Adornments Guarantee?
+   It would be wonderful if a source that supported queries matching a given
+   adornment would return all possible answers to the query. However,
+   sources normally have only a subset of the possible answers to a query.
+   For instance, Amazon does not stock every book that has ever been writ­
+   ten, and the two dealers of our running automobiles example each have
+   distinct sets of cars in their database. Thus, a more proper interpretation
+   of an adornment is: “I will answer a query in the form described by this
+   adornment, and every answer I give will be a true answer, but I do not
+   guarantee to provide all true answers.” An important consequence of this
+   state of affairs is that if we want all available tuples for a relation R, then
+   we must query every source that might contribute such tuples.
+
+
+
+    The simplest form of mediator query for which we need to apply the above
+strategy is a join of relations, each of which is available, with certain adorn­
+ments, at one or more sources. If so, then the search strategy is to try to get
+tuples for each relation in the join, by providing enough argument bindings that
+some source allows a query about that relation to be asked and answered. A
+simple example will illustrate the point.
+
+E x am p le 21.11: Let us suppose we have sources like the relations of Dealer 2
+in Example 21.4:
+
+      Autos(serial, model, color)
+      Options(serial, option)
+
+Suppose th at ubf is the sole adornment for Autos, while O ptions has two adorn­
+ments, bu and uc[autoTrans, navi], representing two different kinds of queries
+that we can ask at that source. Let the query be “find the serial numbers and
+colors of Gobi models with a navigation system.”
+    Here are three different query plans that the mediator must consider:
+
+  1. Specifying th at the model is Gobi, query Autos and get the serial numbers
+     and colors of all Gobis. Then, using the bu adornment for Options, for
+     each such serial number, find the options for that car and filter to make
+     sure it has a navigation system.
+  2. Specifying the navigation-system option, query O ptions using the
+
+                                  uc[autoTrans, navi]
+
+     adornment and get all the serial numbers for cars with a navigation sys­
+     tem. Then query Autos as in (1), to get all the serial numbers and colors
+     of Gobis, and intersect the two sets of serial numbers.
+1060                        CH APTER 21. INFORM ATION IN TEG RATIO N
+
+   3. Query O ptions as in (2) to get the serial numbers for cars with a naviga­
+      tion system. Then use these serial numbers to query Autos and see which
+      of these cars are Gobis.
+
+    Either of the first two plans are acceptable. However, the third plan is one
+of several plans th at will not work; the system does not have the capability to
+execute this plan because the second part — the query to Autos — does not
+have a matching adornment. □
+
+
+21.4.4     Adding Cost-Based O ptim ization
+The mediator’s query optimizer is not done when the capabilities of the sources
+are examined. Having found the feasible plans, it must choose among them.
+Making an intelligent, cost-based optimization requires th at the mediator know
+a great deal about the costs of the queries involved. Since the sources are usually
+independent of the mediator, it is difficult to estimate the cost. For instance,
+a source may take less time during periods when it is lightly loaded, but when
+are those periods? Long-term observation by the mediator is necessary for the
+mediator even to guess what the response time might be.
+    In Example 21.11, we might simply count the number of queries to sources
+th at must be issued. Plan (2) uses only two source queries, while plan (1) uses
+one plus the number of Gobis found in the Autos relation. Thus, it appears
+th at plan (2) has lower cost. On the other hand, if the queries of Options, one
+with each serial number, could be combined into one query, then plan (1) might
+turn out to be the superior choice.
+
+
+21.4.5     Exercises for Section 21.4
+E x ercise 21 .4 .1 : Suppose each relation from Exercise 21.2.1:
+
+       Computers(number, proc, speed, memory, hd)
+       Monitors(number, screen, maxResX, maxResY)
+
+is an information source. Using the notation from Section 21.4.2, write one or
+more adornments th at express the following capabilities:
+
+  a) We can query for computers having a given processor, which must be one
+     of “P-IV,” “G5,” or “Athlon,” a given speed, and (optionally) a given
+     amount of memory.
+
+  b) We can query for computers having any specified hard-disk size and/or
+     any given memory size.
+
+  c) We can query for monitors if we specify either the number of the monitor,
+     the screen size, or the maximum resolution in both dimensions.
+21.5. OPTIMIZING MEDIATOR QUERIES                                              1061
+
+  d) We can query for monitors if we specify the screen size, which must be
+     either 19, 22, 24, or 30 inches. All attributes except the screen size are
+     returned.
+ ! e) We can query for computers if we specify any two of the processor type,
+      processor speed, memory size, or disk size.
+
+E x ercise 21.4.2: Suppose we have the two sources of Exercise 21.4.1, but
+understand the attribute number of both relations to refer to the number of a
+complete system, some of whose attributes are found in one source and some in
+the other. Suppose also that the adornments describing access to the Computers
+relation are buuuu, ubbff, and uuubb, while the adornments for M onitors are
+bfff and ubbb. Tell what plans are feasible for the following queries (exclude any
+plans th at are obviously more expensive than other plans on your list):
+
+  a) Find the systems with 512 megabytes of memory, an 80-gigabyte hard
+     disk, and a 22-inch monitor.
+
+  b) Find the systems with a Pentium-IV processor running at 3.0 gigahertz
+     with a 22-inch monitor and a maximum resolution of 1600-by-1050.
+
+ ! c) Find all systems with a G5 processor running at 1.8 gigahertz, with 2
+      gigabytes of memory, a 300 gigabyte disk, and a 19-inch monitor.
+
+
+21.5       Optim izing M ediator Queries
+In this section, we shall give a greedy algorithm for answering queries at a
+mediator. This algorithm, called chain, always finds a way to answer the query
+by sending a sequence of requests to its sources, provided at least one solution
+exists. The class of queries that can be handled is those that involve joins
+of relations th at come from the sources, followed by an optional selection and
+optional projection onto output attributes. This class of queries is exactly what
+can be expressed as Datalog rules (Section 5.3).
+
+21.5.1     Simplified Adornment N otation
+The Chain Algorithm concerns itself with Datalog rules and with whether prior
+source requests have provided bindings for any of the variables in the body of
+the rule. Since we care only about whether we have found all possible constants
+for a variable, we can limit ourselves, in the query at the mediator (although
+not at the sources), to the b (bound) and / (free) adornments. That is, a c[5]
+adornment for an attribute of a source relation can be used as soon as we know
+all possible values of interest for that attribute (i.e., the corresponding position
+in the mediator query has a b adornment). Note that the source will not provide
+matches for the values outside S, so there is no point in asking questions about
+these values. The optional adornment o[5] can be treated as free, since there is
+1062                         CHAPTER 21. INFORM ATION IN TEG RATIO N
+
+no need to have a binding for the corresponding attribute in the query at the
+mediator (although we could). Likewise, adornment u can be treated as free,
+since although we cannot then specify a value for the attribute at the source, we
+can have, or not have, a binding for the corresponding variable at the mediator.
+
+E x am p le 21 .1 2 : Let us use the same query and source relations as in Exam­
+ple 21.11, but with different capabilities at the sources. In what follows we shall
+use superscripts on the predicate or relation names to show the adornment or
+permitted set of adornments. In this example, the permitted adornments for
+the two source relations are:
+                   Autos6""(serial, model, color)
+                   Options“ctautoTra“B■navi)(serial, option)
+
+T hat is, we can only access O ptions by providing a binding “autoTrans” or
+“navi” for the o p tio n attribute, and we can only access Autos by providing a
+binding for the s e r i a l attribute.
+    The query “find the serial numbers and colors of Gobi models with a navi­
+gation system” is expressed in Datalog by:
+
+    Answer(s,c) «— Autos-^(s,"Gobi",c) AND Options^6(s,"navi")
+
+Here, notice the adornments on the subgoals of the body. These, at the moment,
+are commentaries on what arguments of each subgoal are bound to a set of
+constants. Initially, only the middle argument of the Autos subgoal is bound
+(to the set containing only the constant “Gobi”) and the second argument of
+the O ptions subgoal is bound to the set containing only “navi.” We shall see
+shortly th at as we use the sources to find tuples th at match one or another
+subgoal, we get bindings for some of the variables in the Datalog rule, and thus
+change some of the / ’s to Vs in the adornments. □
+
+21.5.2      Obtaining Answers for Subgoals
+We now need to formalize the comments made at the beginning of Section 21.5.1
+about when a subgoal with some of its arguments bound can be answered by a
+source query. Suppose we have a subgoal R XlX2'"Xn(ai,a 2 , ■■■, an), where each
+Xi is either b or / . R is a relation th at can be queried at some source, and
+which has some set of adornments.
+    Suppose j/i ?/2 ■• 'Un is one of the adornments for R at its source. Each yi
+can be any of b, f , u, c[S] or o[S] for any set S. Then it is possible to obtain a
+relation for the subgoal provided, for each i = 1 ,2 ,... , n, provided:
+
+   • If j/j is b or of the form cfS1], then x* = b.
+   • If Xi = / , then yi is not output restricted (i.e., not primed).
+
+Note th at if y%is any of / , u, or o[S], then Xi can be either b or / . We say that
+the adornment on the subgoal matches the adornment at the source.
+21.5. OPTIMIZING MEDIATOR QUERIES                                               1063
+
+E x am p le 21.13: Suppose the subgoal in question is R hbB (p ,q ,r ,s ), and the
+adornments for R at its source are ati — fc[S-i]uo[S2 ] and a 2 = c[5s]6/c[54].
+Then bbff matches adornment a i , so we may use a j to get the relation for
+subgoal R(p,q,r,s). That is, a x has no b’s and only one c, in the second
+position. Since the adornment of the subgoal has b in the second position, we
+know th at there is a set of constants to which the variable q (the variable in the
+second argument of the subgoal) has been bound. For each of those constants
+th at are a member of the set Si we can issue a query to the source for R,
+using that constant as the binding for the second argument. We do not provide
+bindings for any other argument, even though c*i allows us to provide a binding
+for the first and/or fourth argument as well.
+    However, bbff does not match a 2. The reason is that a 2 has cfS-j] in the
+fourth position, while bbff has / in that position. If we were to try to obtain R
+using a 2, we would have to provide a binding for the fourth argument, which
+means th at variable s in R(p, q, r, s) would have to be bound to a set of con­
+stants. But we know that is not the case, or else the adornment on the subgoal
+would have had b in the fourth position. □
+
+21.5.3     The Chain Algorithm
+The Chain Algorithm is a greedy approach to selecting an order in which we
+obtain relations for each of the subgoals of a Datalog rule. It is not guaranteed
+to provide the most efficient solution, but it will provide a solution whenever
+one exists, and in practice, it is very likely to obtain the most efficient solution.
+The algorithm maintains two kinds of information:
+   • An adornment is maintained for each subgoal. Initially, the adornment
+     for a subgoal has b if and only if the mediator query provides a constant
+     binding for the corresponding argument of that subgoal, as for instance,
+     the query in Example 21.12 provided bindings for the second arguments of
+     both the Autos and O ptions subgoals. In all other places, the adornment
+     has / ’s.
+   • A relation X that is (a projection of) the join of the relations for all
+     the subgoals that have been resolved. We resolve a subgoal when the
+     adornment for the subgoal matches one of the adornments at the source
+     for this subgoal, and we have extracted from the source all possible tuples
+     for that subgoal. Initially, since no subgoals have been resolved, X is
+     a relation over no attributes, containing just the empty tuple (i.e., the
+     tuple with zero components). Note that for empty X and any relation
+     R, X ix R = R; i.e., X is initially the identity relation for the natural-
+     join operation. As the algorithm progresses, X will have attributes that
+     are variables of the rule — those variables that correspond to b’s in the
+     adornments of the subgoals in which they appear.
+   The core of the Chain Algorithm is as follows. After initializing relation X
+and the adornments of the subgoals as above, we repeatedly select a subgoal
+1064                         CHAPTER 21. INFORM ATION IN TEG RATIO N
+
+th at can be resolved. Let R a (ai,a, 2 , ... , an) be the subgoal to be resolved. We
+do so by:
+
+   1. Wherever a has a b, we shall find th at either the corresponding argument
+      of R is a constant rather than a variable, or it is one of the variables
+      in the schema of the relation X . Project X onto those of its variables
+      th at appear in subgoal R. Each tuple in the projection, together with
+      constants in the subgoal R, if any, provide sufficient bindings to use one
+      of the adornments for the source relation R — whichever adornment a
+      matches.
+
+  2. Issue a query to the source for each tuple t in the projection of X . We
+     construct the query as follows, depending on the source adornment [3 that
+     a matches.
+
+        (a) If a component of is b, then the corresponding component of a is
+            too, and we can use the corresponding component of t (or a constant
+            in the subgoal) to provide the necessary binding for the source query.
+        (b) If a component of /3 is c[S], then again the corresponding component
+            of a will be b, and we can obtain a constant from the subgoal or
+            the tuple t. However, if th at constant is not in S, then there is no
+            chance the source can produce any tuples that match t, so we do not
+            generate any source query for t.
+        (c) If a component of /3 is / , then produce a constant value for this
+            component in the source query if we can; otherwise do not provide
+            a value for this component in the source query. Note th at we can
+            provide a constant exactly when the corresponding component of a
+            is b.
+        (d) If a component of /3 is u, provide no binding for this component,
+            even if the corresponding component of a is b.
+        (e) If a component of (3 is o[S], treat this component as if it were / in
+            the case th at the corresponding component of a is / , and as c[S] if
+            the corresponding component of a is b.
+
+       For each tuple returned, extend the tuple so it has one component for
+       each argument of the subgoal (i.e., n components). Note th at the source
+       will return every component of R th at is not output restricted, so the
+       only components th at are not present have b in the adornment a. Thus,
+       the returned tuples can be padded by using either the constant from the
+       subgoal, or the constant from the tuple in the projection of X . The union
+       of all the responses is the relation R for the subgoal R(ai, a2, . . . , an).
+
+  3. Every variable among a \,a 2, . . . ,a n is now bound. For each subgoal that
+     has not yet been resolved, change its adornment so any position holding
+     one of these variables is now bound (b).
+21.5. OPTIMIZING MEDIATOR QUERIES                                            1065
+
+   4. Replace X by X tx tts(R), where S is all the variables among
+
+
+
+
+   5. Project out of X all components that correspond to variables that do not
+      appear in the head or in any unresolved subgoal. These components can
+      never be useful in what follows.
+
+    The complete Chain Algorithm, then, consists of the initialization described
+above, followed by as many subgoal-resolution steps as we can manage. If
+we succeed in resolving every subgoal, then relation X will be the answer to
+the query. If at some point, there are unresolved subgoals, yet none can be
+resolved, then the algorithm fails. In that case, there can be no other sequence
+of resolution steps th at answers the query.
+
+E x am p le 21.14: Consider the mediator query
+
+         Q:   Answer(c) «- R6/(l,a) AND S^(a,b) AND T^(b,c)
+
+There are three sources th at provide answers to queries about R, S, and T,
+respectively. The contents of these relations at the sources and the only adorn­
+ments supported by these sources are shown in Fig. 21.10.
+
+                 Relation            R
+
+                                 w        X     X     y      y        z
+                                 1        2     2    4       4        6
+                 Data
+                                 1        3     3    5       5        7
+                                 1        4                  5        8
+
+
+                 Adornment           bf       c'[2,3 ,5 ]/       bu
+
+
+                     Figure 21.10: Data for Example 21.14
+
+    Initially, the adornments on the subgoals are as shown in the query Q, and
+the relation X that we construct initially contains only the empty tuple. Since
+subgoals S and T have f f adornments, but the adornments at the corresponding
+sources each have a component with b or c, neither of these subgoals can be
+resolved. Fortunately, the first subgoal, i? (l,a ), can be resolved, since the bf
+adornment at the corresponding source is matched by the adornment of the
+subgoal. Thus, we send the source for R (w ,x) a query with w = 1, and the
+response is the set of three tuples shown in the first column of Fig. 21.10.
+    We next project the subgoal’s relation onto its second component, since only
+the second component of R (l,a ) is a variable. That gives us the relation
+1066                        C H APTER 21. INFORM ATION IN TEG RATIO N
+
+                                           a
+                                       ~   2~
+                                           3
+                                           4
+
+This relation is joined with X , which currently has no attributes and only the
+empty tuple. The result is th at X becomes the relation above. Since a is now
+bound, we change the adornment on the S subgoal from f f t o bf.
+    At this point, the second subgoal, S bf(a,b), can be resolved. We obtain
+bindings for the first component by projecting X onto a; the result is X itself.
+T hat is, we can go to the source for S (x ,y ) with bindings 2, 3, and 4 for x. We
+do not need bindings for y, since the second component of the adornment for
+the source is / . The c'[2,3,5] code for x says th at we can give the source the
+value 2, 3, or 5 for the first argument. Since there is a prime on the c, we know
+th at only the corresponding y value(s) will be returned, not the value of x that
+we supplied in the request. We care about values 2, 3, and 4, but 4 is not a
+possible value at the source for 5 , so we never ask about it.
+    When we ask about x = 2, we get one response: y — 4. We pad this response
+with the value 2 we supplied to conclude th at (2,4) is a tuple in the relation for
+the 5 subgoal. Similarly, when we ask about x = 3, we get y — 5 as the only
+response and we add (3,5) to the set of tuples constructed for the S subgoal.
+There are no more requests to ask at the source for S, so we conclude that the
+relation for the S subgoal is
+
+                                      a         b
+                                      2         4
+                                      3         5
+
+    When we join this relation with the previous value of X , the result is just
+the relation above. However, variable a now appears neither in the head nor in
+any unresolved subgoal. Thus, we project it out, so X becomes
+
+                                           b
+                                       ~   4~
+                                           5
+
+   Since b is now bound, we change the adornment on the T subgoal, so it
+becomes T bf(b,c). Now this last subgoal can be resolved, which we do by
+sending requests to the source for T(y, z) with y — 4 and y = 5. The responses
+we get back give us the following relation for the T subgoal:
+
+                                      b         c
+                                      4         6
+                                      5         7
+                                      5         8
+21.5. OPTIMIZING M EDIATOR QUERIES                                           1067
+
+We join it with the relation for X above, and then project onto the c attribute to
+get the relation for the head. That is, the answer to the query at the mediator
+is {(6), (7), (8)}. □
+
+
+21.5.4      Incorporating Union Views at the Mediator
+In our description of the Chain Algorithm, we assumed that each predicate
+in the Datalog query at the mediator was a “view” of data at one particular
+source. However, it is common for there to be several sources that can contribute
+tuples to the relation for the predicate. How we construct the relation for such
+a predicate depends on how we expect the sources for the predicate to interact.
+    The easy case is where we expect the sources for a predicate to contain
+replicated information. In th at case, we can turn to any one of the sources to
+get the relation for a predicate. This case thus looks exactly like the case where
+there is a single source for a predicate, but there may be several adornments
+th at allows us to query that source.
+    The more complex case is when the sources each contribute some tuples to
+the predicate th at the other sources may not contribute. In that case, we should
+consult all the sources for the predicate. However, there is still a policy choice
+to be made. Either we can refuse to answer the query unless we can consult all
+the sources, or we can make best efforts to return all the answers to the query
+th at we can obtain by combinations of sources.
+
+C o n su lt A ll S ources
+If we must consult all sources to consider a subgoal resolved, then we can only
+resolve a subgoal when each source for its relation has an adornment matched
+by the current adornment of the subgoal. This rule is a small modification of
+the Chain Algorithm. However, not only does it make queries harder to answer,
+it makes queries impossible to answer when any source is “down,” even if the
+Chain Algorithm provides a feasible ordering in which to resolve the subgoals.
+Thus, as the number of sources grows, this policy becomes progressively less
+practical.
+
+B e st E fforts
+Under this assumption, we only need one source with a matching adornment to
+resolve a subgoal. However, we need to modify the chain algorithm to revisit
+each subgoal when that subgoal has new bound arguments. We may find that
+some source that could not be matched is now matched by the subgoal with its
+new adornment.
+
+E x am p le 21.15: Consider the mediator query
+
+                   answer (a,c) <r- R^(a,b) AND S^Cb.c)
+  1068                                 CH APTER 21. INFORM ATION IN TEG RATIO N
+
+  Suppose also th at R has two sources, one described by adornment f f and the
+  other by fb. Likewise, S has two sources, described by i f and bf. We could start
+  by using either source with adornment ff, suppose we start with R ’s source. We
+  query this source and get some tuples for R.
+      Now, we have some bindings, but perhaps not all, for the variable b. We can
+  now use both sources for S to obtain tuples and the relation for 5 can be set
+  to their union. At this point, we can project the relation for S onto variable b
+  and get some 6-values. These can be used to query the second source for R, the
+  one with adornment fb. In this manner, we can get some additional il-tuples.
+  It is only at this point that we can join the relations for R and S, and project
+  onto a and c to get the best-effort answer to the query. □
+
+  21.5.5        Exercises for Section 21.5
+  E x ercise 2 1 .5 .1 : Apply the Chain Algorithm to the mediator query
+                 Answer(a,e) «- E(a,b,c) AND S(c,d) AND T(b,d,e)
+
+  with the following adornments at the sources for R, S, and T. If there is more
+  than one adornment for a predicate, either may be used.
+     a) R f f f , S b*, T bf f , T W .
+     b) R f f b, S f b, T f bf, T bf f .
+     c) R W , S f b, S bf, Tf f f .
+  In each case:
+
+  v i. Indicate all possible orders in which the subgoals can be resolved.
+    ii. Does the Chain Algorithm produce an answer to the query?
+    Hi. Give the sequence of relational-algebra operations needed to compute the
+        intermediate relation X at each step and the result of the query.
+
+! E x ercise 2 1 .5 .2 : Suppose that for the mediator query of Exercise 21.5.1, each
+  predicate is a view defined by the union of two sources. For each predicate, one
+  of the sources has an all-/ adornment. The other sources have the following
+  adornments: R f bb, S bf , and T b^ . Find a best-effort sequence of source requests
+  th at will produce all the answers to the mediator query that can be obtained
+  from these sources.
+
+  E x ercise 2 1 .5 .3 : Describe all the source adornments th at are matched by a
+  subgoal with adornment R bf .
+!! E x ercise 21 .5 .4 : Prove th at if there is any sequence of subgoal resolutions
+   th at will resolve all subgoals, then the Chain Algorithm will find one. Hint'.
+   Notice th at if a subgoal can be resolved at a certain step, then if it is not
+   selected for resolution, it can still be resolved at the next step.
+21.6. LO C AL-AS-VIEW MEDIATORS                                               1069
+
+21.6       Local-as-View M ediators
+The mediators discussed so far are called global-as-view (GAV) mediators. The
+global data (i.e., the data available for querying at the mediator) is like a view;
+it doesn’t exist physically, but pieces of it are constructed by the mediator, as
+needed, by asking queries of the sources.
+    In this section, we introduce another approach to connecting sources with
+a mediator. In a local-as-view (LAV) mediator, we define global predicates at
+the mediator, but we do not define these predicates as views of the source data.
+Rather, we define, for each source, one or more expressions involving the global
+predicates that describe the tuples that the source is able to produce. Queries
+are answered at the mediator by discovering all possible ways to construct the
+query using the views provided by the sources.
+
+
+21.6.1     M otivation for LAV Mediators
+In many applications, GAV mediators are easy to construct. You decide on
+the global predicates or relations that the mediator will support, and for each
+source, you consider which predicates it can support, and how it can be queried.
+T hat is, you determine the set of adornments for each predicate at each source.
+For instance, in our Aardvark Automobiles example, if we decide we want Autos
+and Options predicates at the mediator, we find a way to query each dealer’s
+source for those concepts and let the Autos and Options predicates at the
+mediator represent the union of what the sources provide. Whenever we need
+one or both of those predicates to answer a mediator query, we make requests
+of each of the sources to obtain their data.
+    However, there are situations where the relationship between what we want
+to provide to users of the mediator and what the sources provide is more subtle.
+We shall look at an example where the mediator is intended to provide a single
+predicate Par(c,p), meaning that p is a parent of c. As with all mediators, this
+predicate represents an abstract concept — in this case, the set of all child-
+parent facts that could ever exist — and the sources will provide information
+about whatever child-parent facts they know. Even put together, the sources
+probably do not know about everyone in the world, let along everyone who ever
+lived.
+    Life would be simple if each source held some child-parent information and
+nothing else that was relevant to the mediator. Then, all we would have to
+do is determine how to query each one for whatever facts they could provide.
+However, suppose we have a database maintained by the Association of Grand­
+parents th at doesn’t provide any child-parent facts at all, but provides child-
+grandparent facts. We can never use this source to help answer a query about
+someone’s parents or children, but we can use it to help answer a mediator
+query th at uses the Pax predicate several times to ask for the grandparents
+of an individual, or their great-grandparents, or another complex relationship
+among people.
+1070                        C HAPTER 21. INFORM ATION IN TEG RATIO N
+
+    GAV mediators do not allow us to use a grandparents source at all, if our
+goal is to produce a P ar relation. Producing both a parent and a grandparent
+predicate at the mediator is possible, but it might be confusing to the user and
+would require us to figure out how to extract grandparents from all sources,
+including those th at only allow queries for child-parent facts. However, LAV
+mediators allow us to say th at a certain source provides grandparent facts.
+Moreover, the technology associated with LAV mediators lets us discover how
+and when to use th at source in a given query.
+
+21.6.2     Terminology for LAV M ediation
+LAV mediators are always defined using a form of logic that serves as the
+language for defining views. In our presentation, we shall use Datalog. Both
+the queries at the mediator and the queries (view definitions) th at describe the
+sources will be single Datalog rules. A query that is a single Datalog rule is
+often called a conjunctive query, and we shall use the term here.
+    A LAV mediator has a set of global predicates, which are used as the subgoals
+of mediator queries. There are other conjunctive queries that define views; i.e.,
+their heads each have a unique view predicate th at is the name of a view. Each
+view definition has a body consisting of global predicates and is associated with
+a particular source, from which th at view can be constructed. We assume that
+each view can be constructed with an all-free adornment. If capabilities are
+limited, we can use the chain algorithm to decide whether solutions using the
+views are feasible.
+    Suppose we are given a conjunctive query Q whose subgoals are predicates
+defined at the mediator. We need to find all solutions — conjunctive queries
+whose bodies are composed of view predicates, but th at can be “expanded”
+to produce a conjunctive query involving the global predicates. Moreover, this
+conjunctive query must produce only tuples th at are also produced by Q. We
+say such expansions are contained in Q. An example may help with these tricky
+concepts, after which we shall define “expansion” formally.
+
+E x a m p le 21.1 6 : Suppose there is one global predicate Par(c,p) meaning that
+p is a parent of c. There is one source that produces some of the possible parent
+facts; its view is defined by the conjunctive query
+
+                             Vi (c,p) «- Par(c,p)
+
+There is another source that produces some grandparent facts; its view is defined
+by the conjunctive query
+
+                      V2Cc,g) <- Par(c,p) AND Par(p,g)
+
+   Our query at the mediator will ask for great-grandparent facts th at can be
+obtained from the sources. T hat is, the mediator query is
+
+             Q(w,z)      Par(w,x) AND Par(x,y) AND Par(y,z)
+21.6. LO C AL-AS-VIEW MEDIATORS                                                 1071
+
+How might we answer this query? The source view Vi contributes to the parent
+predicate directly, so we can use it three times in the obvious solution
+                 Q(w,z) « - V i ( w , x ) AND V i ( x , y ) AND V i ( y , z )
+
+There are, however, other solutions that may produce additional answers, and
+thus must be part of the logical query plan for answering the query. In partic­
+ular, we can use the view V2 to get grandparent facts, some of which may not
+be inferrable by using two parent facts from Vi. We can use Vi to make a step
+of one generation, and then use V2 to make a step of two generations, as in the
+solution
+                          Q(w,z) «— Vi(w,x) AND V2 ( x , z )
+Or, we can use V2 first, followed by Vi, as
+                          Q(w,z)       V2 (w,y) AND Vx( y , z )
+
+     It turns out these are the only solutions we need; their union is all the great-
+grandparent facts th at we can produce from the sources Vi and V2. There is
+still a great deal to explain. Why are these solutions guaranteed to produce
+only answers to the query? How do we tell whether a solution is part of the
+answer to a query? How do we find all the useful solutions to a query? We
+shall answer each of these questions in the next sections. □
+
+21.6.3      Expanding Solutions
+Given a query Q, a solution S has a body whose subgoals are views, and each
+view V is defined by a conjunctive query with that view as the head. We
+can substitute the body of V ’s conjunctive query for a subgoal in S that uses
+predicate V, as long as we are careful not to confuse variable names from one
+body with those of another. Once we substitute rule bodies for the views that
+are in S, we have a body that consists of global predicates only. The expanded
+solution can be compared with Q, to see if the results produced by the solution
+S are guaranteed to be answers to the query Q, in a manner we shall discuss
+later.
+    However, first we must be clear about the expansion algorithm. Suppose
+th at there is a solution S that has a subgoal V (a i,a 2 , . .. ,a„). Here the at s
+can be any variables or constants, and it is possible th at two or more of the a*’s
+are actually the same variable. Let the definition of view V be of the form
+                                 V(bi, &2> • • • ! bn) •<—B
+where B represents the entire body. We may assume that the V s are dis­
+tinct variables, since there is no need to have two identical components in a
+view, nor is there a need for components th at are constant. We can replace
+V (a i,a 2, . .. , a„) in solution S by a version of body B that has all the subgoals
+of B, but with variables possibly altered. The rules for altering the variables of
+B are:
+1072                             CH APTER 21. INFORM ATION IN TEG RATIO N
+
+   1. First, identify the local variables o i B — those variables th at appear in the
+      body, but not in the head. Note that, within a conjunctive query, a local
+      variable can be replaced by any other variable, as long as the replacing
+      variable does not appear elsewhere in the conjunctive query. The idea is
+      the same as substituting different names for local variables in a program.
+
+   2. If there are any local variables of B th at appear in B or in S, replace each
+      one by a distinct new variable th at appears nowhere in the rule for V or
+      in S.
+
+  3. In the body B, replace each bi by a*, for i = 1 , 2 , . . . , n.
+
+E x am p le 2 1 .1 7 : Suppose we have the view definition
+
+                 V ( a , b , c , d ) < - E ( a , b , x , y ) AND F ( x , y , c , d )
+
+Suppose further th at some solution S has in its body a subgoal V (x ,y , 1, x).
+   The local variables in the definition of V are x and y, since these do not
+appear in the head. We need to change them both, because they appear in the
+subgoal for which we are substituting. Suppose e and / are variable names that
+appear nowhere in S. We can rewrite the body of the rule for V as
+
+                 V ( a , b , c , d ) <— E ( a , b , e , f ) AND F ( e , f , c , d )
+
+    Next, we must substitute the arguments of the V subgoal for a, b, c, and
+d. The correspondence is th at a and d become x, b becomes y, and c be­
+comes the constant 1. We therefore substitute for V (x ,y , 1, x) the two subgoals
+E { x , y , e , f ) and F ( e ,f , l ,x). □
+
+    The expansion process is essentially the substitution described above for
+each subgoal of the solution S. There is one extra caution of which we must be
+aware, however. Since we may be substituting for the local variables of several
+view definitions, and may in fact need to create several versions of one view
+definition (if S has several subgoals with the same view predicate), we must
+make sure th at in the substitution for each subgoal of S, we use unique local
+variables — ones th at do not appear in any other substitution or in S itself.
+Only then can we be sure th at when we do the expansion we do not use the
+same name for two variables th at should be distinct.
+
+E x am p le 2 1 .1 8 : Let us resume the discussion we began in Example 21.16,
+where we had view definitions
+                      V i ( c , p ) < - P a r ( c, p )
+                      V2 ( c , g ) «- P a r ( c , p ) AND Pa r( p, g)
+
+One of the proposed solutions S is
+
+                         Q(w,z)           Vi(w,x) AND V2 ( x , z )
+21.6. LO C AL-AS-VIEW MEDIATORS                                                 1073
+
+    Let us expand this solution. The first subgoal, with predicate V\ is easy to
+expand, because the rule for V\ has no local variables. We substitute w and x
+for c and p respectively, so the body of the rule for V\ becomes Par(w, x). This
+subgoal will be substituted in S for Vi(w,x).
+    We must also substitute for the V2 subgoal. Its rule has local variable p.
+However, since p does not appear in S, nor has it been used as a local variable
+in another substitution, we are free to leave p as it is. We therefore have only
+to substitute x and z for the variables c and g, respectively. The two subgoals
+in the rule for V2 become P ar(x,p) and Par(p,z). When we substitute these
+two subgoals for V2 (x, z) in S, we have constructed the complete expansion of
+S:
+
+             Q(w,z) «— Par(w,x) AND Par( x, p) AND Pa r( p, z)
+
+    Notice that this expansion is practically identical to the query in Exam­
+ple 21.16. The only difference is that the query uses local variable y where the
+expansion uses p. Since the names of local variables do not affect the result, it
+appears th at the solution S is the answer to the query. However, that is not
+quite right. The query is looking for all great-grandparent facts, and all the
+expansion says is th at the solution S provides only facts that answer the query.
+S might not produce all possible answers. For example, the source of V2 might
+even be empty, in which case nothing is produced by solution S, even though
+another solution might produce some answers. □
+
+
+21.6.4     Containment of Conjunctive Queries
+In order for a conjunctive query S to be a solution to the given mediator query
+Q, the expansion of S, say E, must produce only answers that Q produces,
+regardless of what relations are represented by the predicates in the bodies of
+E and Q. If so, we say that E C Q.
+    There is an algorithm to tell whether E C Q; we shall see this test after
+introducing the following important concept. A containment mapping from Q
+to E is a function r from the variables of Q to the variables and constants of
+E, such that:
+
+  1. If x is the «th argument of the head of Q, then t (x ) is the ith argument
+     of the head of E.
+
+  2. Add to r the rule that r(c) = c for any constant c. If P (x i,ar2, • • ■, x n)
+     is a subgoal of Q, then P ( t (x 1), r(x 2) , . .. , t (x „)) is a subgoal of E.
+
+E x am p le 21.19: Consider the following two conjunctive queries:
+
+             Qi-    H(x,y) <r- A( x, z) AND B( z ,y )
+             Q 2:   H(a,b) <- A( a, c ) AND B(d,b) AND A(a,d)
+1074                          CHAPTER 21. INFORM ATION IN TEG RATIO N
+
+We claim th at Q2 Q Q i- In proof, we offer the following containment mapping:
+t (x ) = a, r(y) = b, and r(z) = d. Notice th at when we apply this substitution,
+the head of Q\ becomes H(a, b), which is the head of Q2. The first subgoal of Q 1
+becomes A(a, d), which is the third subgoal of Q 2 . Likewise, the second subgoal
+of Q 1 becomes the second subgoal of          That proves there is a containment
+mapping from Q 1 to Q 2 , and therefore Q 2 Q Qi- Notice th at no subgoal of Q\
+maps to the first subgoal of Q 2 , but the containment-mapping definition does
+not require th at there be one.
+     Surprisingly, there is also a containment mapping from Q 2 to Q i, so the two
+conjunctive queries are in fact equivalent. That is, not only is one contained in
+the other, but on any relations A and B, they produce exactly the same set of
+tuples for the relation H. The containment mapping from Qi to Q 1 is p(a) — x,
+p(b) — y, and p(c) = p(d) — z. Under this mapping, the head of Q 2 becomes
+the head of Q 1 , the first and third subgoals of Q2 become the first subgoal of
+Q i , and the second subgoal of Q 2 becomes the second subgoal of Q \ .
+     While it may appear strange th at two such different looking conjunctive
+queries are equivalent, the following is the intuition. Think of A and B as two
+different colored edges on a graph. Then Q 1 asks for the pairs of nodes x and
+y such th at there is an A-edge from x to some 2 and a B-edge from z to y.
+Q 2 asks for the same thing, using its second and third subgoals respectively,
+although it calls x, y, and 2 by the names a, b, and d respectively. In addition,
+Q 2 seems to have the added condition expressed by the first subgoal th at there
+is an edge from node a to somewhere (node c). But we already know that there
+is an edge from a to somewhere, namely d. T hat is, we are always free to use
+the same node for c as we did for d, because there are no other constraints on
+c. □
+
+E x a m p le 21.20: Here are two queries similar, but not identical, to those of
+Example 21.19:
+
+              P i:   H(x,y)   <-   A (x , z) AND A( z, y)
+              P2:    H(a,b)        A (a ,c ) AND A(c,d) AND A(d,b)
+
+Intuitively, if we think of A as representing edges in a graph, then Pi asks for
+paths of length 2 and P2 asks for paths of length 3. We do not expect either to
+be contained in the other, and indeed the containment-mapping test confirms
+th at fact.
+     Consider a possible containment mapping r from Pi to P2. Because of the
+conditions on heads, we know r(x) = a and r(y) = b. To what does 2 map?
+Since we already know t (x ) = a, the first subgoal A (x ,z ) can only map to
+A{a, c) of P-2 - T hat means r(z) must be c. However, since r(y) = b, the subgoal
+A(z, y) of Pi can only become A(d,b) in P2. That means t (z ) must be d. But
+2 can only map to one value; it cannot map to both c and d. We conclude that
+no containment mapping from Pi to P 2 exists.
+     A similar argument shows th at there is no containment mapping from P2 to
+P i . We leave it as an exercise. □
+21.6. LO C AL-AS-VIEW MEDIATORS                                                  1075
+
+
+         Com plexity of the Containment-M apping Test
+   It is NP-complete to decide whether there is a containment mapping from
+   one conjunctive query to another. However, in practice, it is usually quite
+   easy to decide whether a containment mapping exists. Conjunctive queries
+   in practice have few subgoals and few variables. Moreover, for the class of
+   conjunctive queries that have no more than two subgoals with the same
+   predicate — a very common condition — there is a linear-time test for the
+   existence of a containment mapping.
+
+
+
+   The importance of containment mappings is expressed by the following the­
+orem:
+
+   • If Qi and Qa are conjunctive queries, then Qa C Q\ if and only if there
+     is a containment mapping from Q\ to Q2.
+
+Notice that the containment mapping goes in the opposite direction from the
+containment; that is, the containment mapping is from the conjunctive query
+that produces the larger set of answers to the one that produces the smaller,
+contained set.
+
+21.6.5      W hy the Containment-M apping Test Works
+We need to argue two points. First, if there is a containment mapping, why must
+there be a containment of conjunctive queries? Second, if there is containment,
+why must there be a containment mapping? We shall not give formal proofs,
+but will sketch the arguments.
+    First, suppose there is a containment mapping r from Qi to Qa. Recall from
+Section 5.3.4 that when we apply Q2 to a database, we look for substitutions a
+for all the variables of Q2 that make all its relational subgoals be tuples of the
+corresponding relation of the database. The substitution for the head becomes
+a tuple t that is returned by Q-i. If we compose r and then <r, we have a
+mapping from the variables of Qi to tuples of the database that produces the
+same tuple t for the head of Q \ . Thus, on any given database, everything that
+Q 2 produces is also produced by Q i .
+     Conversely, suppose that Q 2 C Q\. That is, on any database D, everything
+that Q 2 produces is also produced by Qi- Construct a particular database
+D th at has only the subgoals of <52- That is, pretend the variables of Q 2
+are distinct constants, and for each subgoal P(a\,a, 2 , .. ■,an), put the tuple
+(01 , ci2, ... , an) in the relation for P. There are no other tuples in the relations
+of D.
+    When Q 2 is applied to database D, surely the tuple whose components are
+the arguments of the head of Q 2 is produced. Since Q 2 C Q 1, it must be that
+1076                                 CH APTER 21. INFORM ATION IN TEG RATIO N
+
+Q i applied to D also produces the head of Q2. Again, we use the definition
+in Section 5.3.4 of how a conjunctive query is applied to a database. That
+definition tells us that there is a substitution of constants of D for the variables
+of Qi th at turns each subgoal of Qi into a tuple in D and turns the head of
+Qi into the tuple th at is the head of <52- But remember th at the constants of
+D are the variables of Q2. Thus, this substitution is actually a containment
+mapping.
+
+
+21.6.6        Finding Solutions to a M ediator Query
+We have one more issue to resolve. We are given a mediator query Q, and
+we need to find all solutions S such th at the expansion E of S is contained in
+Q. But there could be an infinite number of S built from the views using any
+number of subgoals and variables. The following theorem limits our search.
+
+   • If a query Q has n subgoals, then any answer produced by any solution
+     is also produced by a solution th at has at most n subgoals.
+
+This theorem, often called the LMSS Theorem,4 gives us a finite, although
+exponential task to find a sufficient set of solutions. There has been considerable
+work on making the test much more efficient in typical situations.
+
+E x am p le 21 .2 1 : Recall the query
+
+             Q\:       Q(w,z) 4 - Par(w,x) AND P a r ( x, y ) AND P a r ( y , z )
+
+from Example 21.16. This query has three subgoals, so we don’t have to look
+at solutions with more than three subgoals. One of the solutions we proposed
+was
+
+                          S i:     Q(w,z) « - V i ( w , x ) AND V2 ( x , z )
+
+This solution has only two subgoals, and its expansion is contained in the query.
+Thus, it needs to be included among the set of solutions that we evaluate to
+answer the query.
+   However, consider the following solution:
+
+       S2:    Q(w,z) < - V i ( w , x ) AND V2 ( x , z ) AND V i ( t , u ) AND V2 ( u, v)
+
+It has four subgoals, so we know by the LMSS Theorem th at it does not need
+to be considered. However, it is truly a solution, since its expansion
+
+  E2:     Q ( w ,z )       Par(w,x) AND P a r ( x, p) AND P a r( p , z ) AND P a r ( t , u )
+                              AND Par( u,q) AND Par( q, v)
+
+  4F o r th e a u th o rs , A . Y . Levy, A . O . M endelzon, Y . S agiv, a n d D. S rivastava.
+21.6. LO C AL-AS-VIEW MEDIATORS                                            1077
+
+is contained in the query Q i. To see why, use the containment mapping that
+maps w, x, and 2 to themselves and y to p.
+    However, E 2 is also contained in the expansion Ei of the smaller solution
+Si. Recall from Example 21.18 that the expansion of Si is
+
+          E i'.   Q(w,z) «— Par(w,x) AND Par( x, p) AND Pa r (p, z)
+
+We can see immediately th at E2 C E \ , using the containment mapping that
+sends each variable of E\ to the same variable in E2. Thus, every answer to Qi
+produced by S 2 is also produced by Si. Notice, incidentally, that S2 is really
+Si with the two subgoals of Si repeated with different variables. □
+
+    In principle, to apply the LMSS Theorem, we must consider a number of
+possible solutions that is exponential in the query size. We must consider not
+only the choices of predicates for the subgoals, but which arguments of which
+subgoals hold the same variable. Note that within a conjunctive query, the
+names of the variables do not matter, but it matters which sets of arguments
+have the same variable. Most query processing is worst-case exponential in
+the query size anyway, as we learned in Chapter 16. Moreover, there are some
+powerful techniques known for limiting the search for solutions by looking at
+the structure of the conjunctive queries that define the views. We shall not go
+into depth here, but one easy but powerful idea is the following.
+
+   • If the conjunctive query th at defines a view V has in its body a predicate
+     P th at does not appear in the body of the mediator query, then we need
+     not consider any solution that uses V.
+
+
+21.6.7     W hy the LMSS Theorem Holds
+Suppose we have a query Q with n subgoals, and there is a solution S with
+more than n subgoals. The expansion E of S must be contained in query Q,
+which means that there is a containment mapping from Q to the expansion
+E, as suggested in Fig. 21.11. If there are n subgoals (n = 2 in Fig. 21.11)
+in Q, then the containment mapping turns Q ’s subgoals into at most n of the
+subgoals of the expansion E. Moreover, these subgoals of E come from at most
+n of the subgoals of the solution S.
+    Suppose we removed from S all subgoals whose expansion was not the target
+of one of Q 's subgoals under the containment mapping. We would have a new
+conjunctive query S' with at most n subgoals. Now S' must also be a solution
+to Q, because the same containment mapping th at showed E C Q in Fig. 21.11
+also shows that E' C Q , where E' is the expansion of S'.
+    We must show one more thing: th at any answer provided by S is also
+provided by S'. That is, S C. S'. But there is an obvious containment mapping
+from S' to S: the identity mapping. Thus, there is no need for solution S
+among the solutions to query Q.
+  1078                             CH APTER 21. INFORM ATION IN TEG RATIO N
+
+Solution S
+
+
+
+
+Expansion E                                                                              N{...)
+
+
+
+Query Q
+                              \
+  Figure 21.11: Why a query with n subgoals cannot need a solution with more
+  than n subgoals
+
+
+  21.6.8        Exercises for Section 21.6
+  E x ercise 2 1 .6 .1 : Find all the containments among the following four conjunc­
+  tive queries:
+
+      Qi:       P ( x , y ) •(- Q(x,a) AND Q(a,b) AND Q(b,y)
+      Q 2 :     P ( x , y ) <- Q(x,a) AND Q(a,b) AND Q(b,c) AND Q(c,y)
+      Q 3 :     P ( x , y ) <- Q(x,a) AND Q(b,c) AND Q(d,y) AND Q(x,b) AND
+                                             Q(a, c) AND Q(c,y)
+      Q i   :   P(x,y)          Q(x,a) AND q ( a , l ) AND Q ( l , b) AND Q(b,y)
+
+! E x ercise 2 1 .6 .2 : For the mediator and views of Example 21.16, find all the
+  needed solutions to the great-great-grandparent query:
+
+         Q(x,y) <— P a r ( x , a ) AND P ar (a ,b) AND P a r ( b , c ) AND P a r ( c , y )
+
+! E x ercise 21 .6 .3 : Show th at there is no containment mapping from P2 to Pi
+  in Example 21.20.
+
+! E x ercise 2 1 .6 .4 : Show th at if conjunctive query Q2 is constructed from con­
+  junctive query Q i by removing one or more subgoals of Q i, then Q\ C Q2.
+
+
+  21.7          E ntity R esolution
+ We shall now take up a problem th at must be solved in many information-
+ integration scenarios. We have tacitly assumed th at sources agree on the rep­
+ resentation of entities or values, or at least that it is possible to perform a
+ translation of data as we go through a wrapper. Thus, we are not afraid of
+ two sources th at report temperatures, one in Fahrenheit and one in Centigrade.
+ Neither are we afraid of sources th at support a concept like “employee” but
+ have somewhat different sets of employees.
+     W hat happens, however, if two sources not only have different sets of em­
+ ployees, but it is unclear whether records at the two sources represent the same
+21.7. E N T IT Y RESOLUTION                                                  1079
+
+individual or not? Discrepancies can occur for many reasons, such as mis­
+spellings. In this section, we shall begin by discussing some of the reasons why
+entity resolution — determining whether two records or tuples do or do not
+represent the same person, organization, place, or other entity — is a hard
+problem. We then look at the process of comparing records and merging those
+th at we believe represent the same entity. Under some fairly reasonable condi­
+tions, there is an algorithm for finding a unique way to group all sets of records
+th at represent a common entity and to perform this grouping efficiently.
+
+21.7.1     Deciding W hether Records Represent a Common
+           Entity
+Imagine we have a collection of records that represent members of an entity set.
+These records may be tuples derived from several different sources, or even from
+one source. We only need to know that the records each have the same fields
+(although some records may have null in some fields). We hope to compare the
+values in corresponding fields to decide whether or not two records represent
+the same entity.
+    To be concrete, suppose that the entities are people, and the records have
+three fields: name, address, and phone. Intuitively, we want to say that two
+records represent the same individual if the two records have similar values
+for each of the three fields. It is not sufficient to insist that the values of
+corresponding fields be identical for a number of reasons. Among them:
+
+   1. Misspellings. Often, data is entered by a clerk who hears something over
+      the phone, or who copies a written form carelessly. Thus, “Smythe” may
+      appear as “Smith,” or “Jones” may appear as “Jomes” (“m” and “n” are
+      adjacent on the keyboard). Two phone numbers or street addresses may
+      differ in a digit, yet really represent the same phone or house.
+
+   2. Variant Names. A person may supply their middle initial or not. They
+      may use their complete first name or just their initial, or a nickname.
+      Thus, “Susan Williams” may appear as “Susan B. Williams,” “S. Will­
+      iams,” or “Sue Williams” in different records.
+
+   3. Misunderstanding of Names. There are many different systems of names
+      used throughout the world. In the US, it is sometimes not understood
+      th at Asian names generally begin with the family name. Thus, “Chen
+      Li” and “Li Chen” may or may not turn out to be the same person. The
+      first author of this book has been referred to as “Hector Garcia-Molina,”
+      “Hector Garcia,” and even “Hector G. Molina.”
+
+  4. Evolution of Values. Sometimes, two different records that represent the
+     same entity were created at different times. A person may have moved
+     in the interrim, so the address fields in the two records are completely
+     different. Or they may have started using a cell phone, so the phone
+1080                         CHAPTER 21. INFORM ATION IN TEG RATIO N
+
+       fields are completely different. Area codes are sometimes changed. For
+       example, every (650) number used to be a (415) number, so an old record
+       may have (415) 555-1212 and a newer record (650) 555-1212, and yet these
+       numbers refer to the same phone.
+
+   5. Abbreviations. Sometimes words in an address are spelled out; other times
+      an abbreviation may be used. Thus, “Sesame St.” and “Sesame Street”
+      may be the same street.
+
+    Thus, when deciding whether two records represent the same entity, we need
+to look carefully at the kinds of discrepancies th at occur and devise a scoring
+system or other test that measures the similarity of records. Ultimately, we
+must turn the score into a yes /no decision: do the records represent the same
+entity or not? We shall mention below two useful approaches to measuring the
+similarity of records.
+
+E d it D ista n c e
+
+Values th at are strings can be compared by counting the number of insertions
+and/or deletions of characters it takes to turn one string into another. Thus,
+Smythe and Smith are at distance 3 (delete the “y” and “e,” then insert the
+“i”).
+    An alternative edit distance counts 1 for a mutation, that is, a replacement
+of one letter by another. In this measure, Smythe and Smith are at distance 2
+(mutate “y” to “i” and delete “e”). This edit distance makes mistyped charac­
+ters “cost” less, and therefore may be appropriate if typing errors are common
+in the data.
+    Finally, we may devise a specialized distance th at takes into account the
+way the data was constructed. For instance, if we decide th at changes of area
+codes are a major source of errors, we might charge only 1 for changing the
+entire area code from one to another. We might decide that the problem of
+misinterpreted family names was severe and allow two components of a name
+to be swapped at low cost, so Chen Li and Li Chen are at distance 1.
+    Once we have decided on the appropriate edit distance for each field, we
+can define a similarity measure for records. For example, we could sum the edit
+distances of each of the pairs of corresponding fields in the two records, or we
+could compute the sum of the squares of those distances. Whatever formula we
+use, we have then to say th at records represent the same entity if their similarity
+measure is below a given threshold.
+
+N o rm a liza tio n
+
+Before applying an edit distance, we might wish to “normalize” records by
+replacing certain substrings by others. The goal is th at substrings representing
+the same “thing” will become identical. For instance, it may make sense to use
+a table of abbreviations and replace abbreviations by what they normally stand
+21.7. E N T IT Y RESOLUTION                                                  1081
+
+for. Thus, St. would be replaced by Street in street addresses and by Saint
+in town names. Also, we could use a table of nicknames and variant spellings,
+so Sue would become Susan and Jeffery would become Geoffrey.
+    One could even use the Soundex encoding of names, so names that sound
+the same are represented by the same string. This system, used by telephone in­
+formation services, for example, would represent Smith and Smythe identically.
+Once we have normalized values in the records, we could base our similarity test
+on identical values only (e.g., a majority of fields have identical values in the
+two records), or we could further use an edit distance to measure the difference
+between normalized values in the fields.
+
+
+21.7.2     Merging Similar Records
+In many applications, when we find two records that are similar enough to
+merge, we would like to replace them by a single record that, in some sense,
+contains the information of both. For instance, if we want to compile a “dossier”
+on the entity represented, we might take the union of all the values in each
+field. Or we might somehow combine the values in corresponding fields to make
+a single value. If we try to combine values, there are many rules that we might
+follow, with no obvious best approach. For example, we might assume that a
+full name should replace a nickname or initials, and a middle initial should be
+used in place of no middle initial. Thus, “Susan Williams” and “S. B. Williams”
+would be combined into “Susan B. Williams.”
+    It is less clear how to deal with misspellings. For instance, how would we
+combine the addresses “123 Oak St.” and “123 Yak St.”? Perhaps we could
+look at the town or zip-code and determine that there was an Oak St. there
+and no Yak St. But if both existed and had 123 in their range of addresses,
+there is no right answer.
+    Another problem that arises if we use certain combinations of a similarity
+test and a merging rule is that our decision to merge one pair of records may
+preclude our merging another pair. An example may help illustrate the risk.
+
+                 name                address            phone
+          (1)    Susan Williams      123 Oak St.        818-555-1234
+          (2)    Susan Williams      456 Maple St.      818-555-1234
+          (3)    Susan Williams      456 Maple St.      213-555-5678
+
+
+                   Figure 21.12: Three records to be merged
+
+
+E x am p le 21.22: Suppose that we have the three name-address-phone records
+in Fig. 21.12. and our similarity rule is: “must agree exactly in at least two out
+of the three fields.” Suppose also that our merge rule is: “set the field in which
+the records disagree to the empty string.”
+1082                         CHAPTER 21. INFORM ATION IN TEG RATIO N
+
+      Then records (1) and (2) are similar; so are records (2) and (3). Note that
+records (1) and (3) are not similar to each other, which serves to remind us that
+“similarity” is not normally a transitive relationship. If we decide to replace
+( 1 ) and (2 ) by their merger, we are left with the two tuples:
+                     name               address       phone
+           (1-2)     Susan Williams                   818-555-1234
+           (3)       Susan Williams     456 Maple St. 213-555-5678
+These records disagree in two fields, so they cannot be merged. Had we merged
+(1) and (3) first, we would again have a situation where the remaining record
+cannot be merged with the result.
+    Another choice for similarity and merge rules is:
+     1. Merge by taking the union of the values in each field, and
+     2. Declare two records similar if at least two of the three fields have a
+        nonempty intersection.
+Consider the three records in Fig. 21.12. Again, (1) is similar to (2) and (2 ) is
+similar to (3), but (1) is not similar to (3). If we choose to merge (1) and (2 )
+first, we get:
+                   name               address                phone
+        (1-2)      Susan Williams     {123 Oak St.           818-555-1234
+                                         456 Maple St.}
+        (3)        Susan Williams     456 Maple St.          213-555-5678
+Now, the remaining two tuples are similar, because 456 Maple S t . is a member
+of both address sets and Susan W illiam s is a member of both name sets. The
+result is a single tuple:
+                name                address                phone
+     (1-2-3)    Susan Williams      {123 Oak St.,          {818-555-1234,
+                                       456 Maple St.}         213-555-5678}
+ □
+
+
+21.7.3        Useful Properties of Similarity and Merge
+              Functions
+Any choice of similarity and merge functions allows us to test pairs of records for
+similarity and merge them if so. As we saw in the first part of Example 21.22,
+the result we get when no more records can be merged may depend on which
+pairs of mergeable records we consider first. W hether or not different ending
+configurations can result depends on properties of similarity and merger.
+    There are several properties th at we would expect any merge function to
+satisfy. If A is the operation th at produces the merge of two records, it is
+reasonable to expect:
+21.7. E N T IT Y RESOLUTION                                                    1083
+
+   1. r A r = r ( Idempotence). That is, the merge of a record with itself should
+      surely be that record.
+   2. rA s = sA r ( Commutativity ). If we merge two records, the order in which
+      we list them should not matter.
+
+   3. (rA s)A t = rA (sA t) ( Associativity). The order in which we group records
+      for a merger should not matter.
+
+These three properties say that the merge operation is a semilattice. Note that
+both merger functions in Example 21.22 have these properties. The only tricky
+point is th at we must remember that r A s need not defined for all records r
+and s. We do, however, assume that:
+
+   • If r and s are similar, then r A s is defined.
+
+   There are also some properties that we expect the similarity relationship to
+have, and ways that we expect similarity and merging to interact. We shall use
+r « s to say that records r and s are similar.
+
+  a) r ~ r (Idempotence for similarity). A record is always similar to itself.
+  b) r « s if and only if s « r (Commutativity of similarity). T hat is, in
+     deciding whether two records are similar, it does not m atter in which
+     order we list them.
+
+  c) If r « s, then r « (s A t) (Representability). This rule requires that if r is
+     similar to some other record s (and thus could be merged with s), but s
+     is instead merged with some other record t, then r remains similar to the
+     merger of s and t and can be merged with that record.
+
+    Note that representability is the property most likely to fail. In particular,
+it fails for the first merger rule in Example 21.22, where we merge by setting
+disagreeing fields to the empty string. In particular, representability fails when
+r is record (3) of Fig. 21.12, s is (2), and t is (1). On the other hand, the second
+merger rule of Example 21.22 satisfies the representability rule. If r and s have
+nonempty intersections in at least two fields, those shared values will still be
+present if we replace s by s At.
+    The collection of properties above are called the ICAR properties. The let­
+ters stand for Idempotence, Commutativity, Associativity, and Representability,
+respectively.
+
+21.7.4     The R-Swoosh Algorithm for ICAR Records
+When the similarity and merge functions satisfy the ICAR properties, there
+is a simple algorithm that merges all possible records. The representability
+property guarantees that if two records are similar, then as they are merged
+with other records, the resulting records are also similar and will eventually
+1084                                 CHAPTER 21. INFORM ATION IN TEG RATIO N
+
+be merged. Thus, if we repeatedly replace any pair of similar records by their
+merger, until no more pairs of similar records remain, then we reach a unique
+set of records th at is independent of the order in which we merge.
+    A useful way to think of the merger process is to imagine a graph whose
+nodes are the records. There is an edge between nodes r and s if r « s. Since
+similarity need not be transitive, it is possible th at there are edges between r
+and s and between s and t, yet there is no edge between r and t. For instance,
+the records of Fig. 21.12 have the graph of Fig. 21.13.
+
+
+
+
+                      Figure 21.13: Similarity graph from Fig. 21.12
+
+    However, representability tells us th at if we merge s and t, then because r
+is similar to s, it will be similar to s A t. Thus, we can merge all three of r, s,
+and t. Likewise, if we merge r and s first, representability says th at because
+s « i, we also have (r A s) « t, so we can merge t with r As. Associativity tells
+us th at the resulting record will be the same, regardless of the order in which
+we do the merge.
+    The idea described above extends to any set of ICAR nodes (records) th at
+are connected in any way. T hat is, regardless of the order in which we do the
+merges, the result is th at every connected component of the graph becomes a
+single record. This record is the merger of all the records in th at component.
+Commutativity and associativity are enough to tell us th at the order in which
+we perform the mergers does not matter.
+    Although computing connected components of a graph is simple in principle,
+when we have millions of records or more, it is not feasible to construct the
+graph. To do so would require us to test similarity of every pair of records.
+The “R-Swoosh” algorithm is an implementation of this idea th at organizes
+the comparisons so we avoid, in many cases, comparing all pairs of records.
+Unfortunately, if no records at all are similar, then there is no algorithm that
+can avoid comparing all pairs of records to determine this fact.
+
+A lg o rith m 21.23: R-Swoosh.
+IN P U T : A set of records I, a similarity function « , and a merge function A.
+We assume that « and A satisfy the ICAR properties. If they do not, then the
+algorithm will still merge some records, but the result may not be the maximum
+or best possible merging.
+O U T P U T : A s e t o f m e rg e d re c o rd s O .
+
+M E T H O D : Execute the steps of Fig. 21.14. The value of O at the end is the
+output.      □
+21.7. E N T IT Y RESOLUTION                                                  1085
+
+   0 := emptyset;
+   WHILE I is not empty DO BEGIN
+      let r be any record in I;
+      find, if possible, some record s in 0 that is similar to r;
+      IF no record s exists THEN
+         move r from I to 0
+      ELSE BEGIN
+         delete r from I;
+         delete s from 0;
+         add the merger of r and s to I;
+      END;
+   END;
+
+
+                      Figure 21.14: The R-Swoosh Algorithm
+
+E x am p le 21.24: Suppose th at I is the three records of Fig. 21.12, and that
+we use the ICAR similarity and merge functions from Example 21.22, where we
+take the union of possible values for a field to produce the corresponding field
+in the merged record. Initially, O is empty. We pick one of the records from I,
+say record (1) to be the record r in Fig. 21.14. Since O is empty, there is no
+possible record s, so we move record ( 1) from I to O.
+    We next pick a new record r. Suppose we pick record (3). Since record (3)
+is not similar to record (1), which is the only record in O, we again have no
+value of s, so we move record (3) from I to O. The third choice of r must be
+record (2). That record is similar to both of the records in O, so we must pick
+one to be s; say we pick record (1). Then we merge records (1) and (2) to get
+the record
+                  name              address                 phone
+       ( 1- 2 )   Susan Williams    {123 Oak St.,           818-555-1234
+                                       456 Maple St.}
+We remove record (2) from I, remove record (1) from O, and insert the above
+record into I. At this point, I consists of only the record (1-2) and O consists
+of only the record (3).
+    The execution of the R-Swoosh Algorithm ends after we pick record (1-2)
+as r — the only choice — and pick record (3) as s — again the only choice.
+These records are merged, to produce
+                  name             address                 phone
+   (1 -2 -3 )     Susan Williams   {123 Oak St.,           {818-555-1234,
+                                      456 Maple St.}          213-555-5678}
+and deleted from I and O, respectively. The record (1-2-3) is put in I, at which
+point it is the only record in I, and O is empty. At the last step, this record is
+moved from I to O, and we are done. □
+1086                           C HAPTER 21. INFORM ATION IN TEG RATIO N
+
+21.7.5       W hy R-Swoosh Works
+Recall th at for ICAR similarity and merge functions, the goal is to merge records
+th at form connected components. There is a loop invariant th at holds for the
+while-loop of Fig. 21.14:
+
+    • If a connected component C is not completely merged into one record,
+      then there is at least one record in I th at is either in C or was formed by
+      the merger of some records from C.
+
+    To see why this invariant must hold, suppose th at the selected record r in
+some iteration of the loop is the last record in I from its connected component
+C. If r is the only record that is the merger of one or more records from C,
+then it may be moved to O without violating the loop invariant.
+    However, if there are other records th at are the merger of one or more records
+from C, they are in O. Let r be the merger of the set of records R C C. Note
+th at R could be only one record, or could be many records. However, since R is
+not all of C , there must be an original record ri in R th at is similar to another
+original record r 2 th at is in C —R. Suppose r 2 is currently merged into a record
+r' in O. By representability, perhaps applied several times, we can start with
+the known rj « r 2 and deduce that r « r' . Thus, r' can be s in Fig. 21.14.
+As a result, r will surely be merged with some record from O. The resulting
+merged record will be placed in I and is the merger of some or all records from
+C. Thus, the loop invariant continues to hold.
+
+
+21.7.6       Other Approaches to Entity Resolution
+There are many other algorithms known to discover and (optionally) merge
+similar records. We shall outline some of them briefly here.
+
+N o n -I C A R D a ta s e ts
+
+First, suppose the ICAR properties do not hold, but we want to find all possible
+mergers of records, including cases where one record ri is merged with a record
+r 2, but later, n (not the merger n Ar2) is also merged with r3. If so, we need to
+systematically compare all records, including those we constructed by merger,
+with all other records, again including those constructed by merger.
+     To help control the proliferation of records, we can define a dominance
+relation r < s th at means record s contains all the information contained in
+record r. If so, we can eliminate record r from further consideration. If the
+merge function is a semilattice, then the only reasonable choice for < is a < b
+if and only if a A b = b. This dominance function is always a partial order,
+regardless of what semilattice is used. If the merge operation is not even a
+semilattice, then the dominance function must be constructed in an ad-hoc
+manner.
+21.7. E N T IT Y RESOLUTION                                                   1087
+
+C lu ste rin g
+In some entity-resolution applications, we do not want to merge at all, but will
+instead group records into clusters such that members of a cluster are in some
+sense similar to each other and members of different clusters are not similar.
+For example, if we are looking for similar products sold on eBay, we might want
+the result to be not a single record for each kind of product, but rather a list of
+the records that represent a common product for sale. Clustering of large-scale
+data involves a complex set of options. We shall discuss the m atter further in
+Section 22.5.
+
+P a rtitio n in g
+Since any algorithm for doing a complete merger of similar records may be forced
+to examine each pair of records, it may be infeasible to get an exact answer to a
+large entity-resolution problem. One solution is to group the records, perhaps
+several times, into groups that are likely to contain similar records, and look
+only within each group for pairs of similar records.
+
+E x am p le 21.25: Suppose we have millions of name-address-phone records,
+and our measure of similarity is that the total edit distance of the values in the
+three fields must be at most 5. We could partition the records into groups such
+th at each group has the same name field. We could also partition the records
+according to the value in their address field, and a third time according to their
+phone numbers. Thus, each record appears in three groups and is compared
+only with the members of those groups. This method will not notice a pair of
+similar records that have edit distance 2 in their phone fields, 2 in their name
+fields, and 1 in their address fields. However, in practice, it will catch almost
+all similar pairs. □
+
+   The idea in Example 21.25 is actually a special case of an important idea:
+“locality-sensitive hashing.” We discuss this topic in Section 22.4.
+
+
+21.7.7       Exercises for Section 21.7
+E x ercise 21.7.1: A string s is a subsequence of a string t if s is formed from
+t by deleting 0 or more positions of t. For example, if t = "abcab", then
+substrings of t include "aba" (delete positions 3 and 5), "be" (delete positions
+1, 4, and 5), and the empty string (delete all positions).
+
+   a) W hat are all the other subsequences of "abcab"?
+
+  b) W hat are the subsequences of "aabb"?
+
+ ! c) If a string consists of n distinct characters, how many subsequences does
+      it have?
+  1088                         C HAPTER 21. INFORM ATION IN TEG RATIO N
+
+  E x ercise 2 1 .7 .2 : A longest common subsequence of two strings s and t is any
+  string r th at is a subsequence of both s and t and is as long as any other string
+  th at is a substring of both. For example, the longest common subsequences of
+  "aba" and "bab" are "ab" and "ba". Give a the longest common subsequence
+  for each pair of the following strings: "she", "h ers", "they", and " th e ir s " ?
+
+  E x ercise 2 1 .7 .3 : A shortest common supersequence of two strings s and t is
+  any string r of which both s and t are subsequences, such th at no string shorter
+  than r has both s and t as subsequences. For example, the some of the shortest
+  common supersequences of "abc" and "cb" are "abcb" and "acbc".
+
+     a) W hat are the shortest common supersequences of each pair of strings in
+        Exercise 21.7.2?
+
+   ! b) W hat are all the other shortest common supersequences of "abc" and
+        "cb"?
+
+  !! c) If two strings have no characters in common, and are of lengths m and
+        n, respectively, how many shortest common supersequences do the two
+        strings have?
+
+!! E x ercise 21 .7 .4 : Suppose we merge records (whose fields are strings) by tak­
+   ing, for each field, the lexicographically first longest common subsequence of
+   the strings in the corresponding fields.
+
+     a) Does this definition of merge satisfy the idempotent, commutative, and
+        associative laws?
+
+    b) Repeat (a) if instead corresponding fields are merged by taking the lexi­
+       cographically first shortest common supersequence.
+
+! E x ercise 2 1 .7 .5 : Suppose we define the similarity and merge functions by:
+
+     i. Records are similar if in all fields, or in all but one field, either both
+        records have the same value or one has NULL.
+
+    ii. Merge records by letting each field have the common value if both records
+        agree in th at field or have value NULL if the records disagree in th at field.
+        Note th at NULL disagrees with any nonnull value.
+
+  Show th at these similarity and merge functions have the ICAR properties.
+
+! E x ercise 21 .7 .6 : In Section 21.7.6 we suggested th at if A is a semilattice, then
+  the dominance relationship defined by a < b if and only if a A b = b is a partial
+  order. That is, a < b and b < c imply a < c (transitivity) and a < b and b < a
+  if and only if a — b (antisymmetry). Prove th at < is a partial order, using the
+  reflexivity, commutativity, and associativity properties of a semilattice.
+21.8. SU M M ARY OF CHAPTER 21                                             1089
+
+21.8     Summ ary of Chapter 21
+  ♦ Integration of Information: When many databases or other information
+    sources contain related information, we have the opportunity to combine
+    these sources into one. However, heterogeneities in the schemas often ex­
+    ist; these incompatibilities include differing types, codes or conventions
+    for values, interpretations of concepts, and different sets of concepts rep­
+    resented in different schemas.
+  ♦ Approaches to Information Integration: Early approaches involved “fed­
+    eration,” where each database would query the others in the terms un­
+    derstood by the second. A more recent approach is warehousing, where
+    data is translated to a global schema and copied to the warehouse. An
+    alternative is mediation, where a virtual warehouse is created to allow
+    queries to a global schema; the queries are then translated to the terms
+    of the data sources.
+  ♦ Extractors and Wrappers: Warehousing and mediation require compo­
+    nents at each source, called extractors and wrappers, respectively. A
+    major function of either is to translate queries and results between the
+    global schema and the local schema at the source.
+  ♦ Wrapper Generators: One approach to designing wrappers is to use tem­
+    plates, which describe how a query of a specific form is translated from the
+    global schema to the local schema. These templates are tabulated and in­
+    terpreted by a driver th at tries to match queries to templates. The driver
+    may also have the ability to combine templates in various ways, and/or
+    perform additional work such as filtering, to answer more complex queries.
+  ♦ Capability-Based Optimization: The sources for a mediator often are able
+    or willing to answer only limited forms of queries. Thus, the mediator
+    must select a query plan based on the capabilities of its sources, before it
+    can even think about optimizing the cost of query plans as conventional
+    DBMS’s do.
+  ♦ Adornments: These provide a convenient notation in which to describe
+    the capabilities of sources. Each adornment tells, for each attribute of
+    a relation, whether, in queries matching that adornment, this attribute
+    requires or permits a contant value, and whether constants must be chosen
+    from a menu.
+  ♦ Conjunctive Queries: A single Datalog rule, used as a query, is a con­
+    venient representation for queries involving joins, possibly followed by
+    selection and/or projection.
+  ♦ The Chain Algorithm: This algorithm is a greedy approach to answering
+    mediator queries that are in the form of a conjunctive query. Repeatedly
+    look for a subgoal that matches one of the adornments at a source, and
+1090                        CH APTER 21. INFORM ATION IN TEG RATIO N
+
+       obtain the relation for that subgoal from the source. Doing so may provide
+       a set of constant bindings for some variables of the query, so repeat the
+       process, looking for additional subgoals that can be resolved.
+
+  ♦ Local-as-View Mediators: These mediators have a set of global, virtual
+    predicates or relations at the mediator, and each source is described by
+    views, which axe conjunctive queries whose subgoals use the global predi­
+    cates. A query at the mediator is also a conjunctive query using the global
+    predicates.
+
+  ♦ Answering Queries Using Views: A local-as-view mediator searches for
+    solutions to a query, which are conjunctive queries whose subgoals use the
+    views as predicates. Each such subgoal of a proposed solution is expanded
+    using the conjunctive query th at defines the view, and it is checked that
+    the expansion is contained in the query. If so, the proposed solution does
+    indeed provide (some of the) answers to the query.
+
+  ♦ Containment of Conjunctive Queries: We test for containment of conjunc­
+    tive queries by looking for a containment mapping from the containing
+    query to the contained query. A containment mapping is a substitution
+    for variables that turns the head of the first into the head of the second
+    and turns each subgoal of the first into some subgoal of the second.
+
+  ♦ Limiting the Search for Solutions: The LMSS Theorem says th at when
+    seaching for solutions to a query at a local-as-view mediator, it is sufficient
+    to consider solutions th at have no more subgoals than the query does.
+
+  ♦ Entity Resolution: The problem is to take records with a common schema,
+    find pairs or groups of records th at are likely to represent the same entity
+    (e.g., a person) and merge these records into a single record th at represents
+    the information of the entire group.
+
+  ♦ IC AR Similarity and Merge Functions: Certain choices of similarity and
+    merge functions satisfy the properties of idempotence, commutativity, as­
+    sociativity, and representability. The latter is the key to efficient algo­
+    rithms for merging, since it guarantees that if two records are similar,
+    their successors will also be similar even as they are merged into records
+    th at represent progressively larger sets of original records.
+
+  ♦ The R-Swoosh Algorithm: If similarity and merge functions have the
+    ICAR properties, then the complete merger of similar records will group
+    all records th at are in a connected component of the graph formed from
+    the similarity relation on the original records. The R-Swoosh algorithm
+    is an efficient way to make all necessary mergers without determining
+    similarity for every pair of records.
+21.9. REFERENCES FOR CHAPTER 21                                            1091
+
+21.9      References for Chapter 21
+Federated systems are surveyed in [11]. The concept of the mediator comes from
+[12]. Implementation of mediators and wrappers, especially the wrapper-gen-
+erator approach, is covered in [4], Capability-based optimization for mediators
+was explored in [10, 13]; the latter describes the Chain Algorithm.
+    Local-as-view mediators come from [7]. The LMSS Theorem is from [6 ], and
+the idea of containment mappings to decide containment of conjunctive queries
+is from [2], [8] extends the idea to sources with limited capabilities. [5] is a
+survey of logical information-integration techniques.
+    Entity resolution was first studied informally by [9] and formally by [3].
+The theory presented here, the R-Swoosh Algorithm, and related algorithms
+are from [1].
+
+  1. O. Benjelloun, H. Garcia-Molina, J. Jonas, Q. Su, S. E. Whang, and J.
+     Widom, “Swoosh: a generic approach to entity resolution.” Available as
+     h t t p : //d b p u b s . S ta n fo rd . edu:8090/pub/2005-5.
+
+  2. A. K. Chandra and P. M. Merlin, “Optimal implementation of conjunc­
+     tive queries in relational databases,” Proc. Ninth Annual Symposium on
+     Theory of Computing, pp. 77-90, 1977.
+
+  3. I. P. Fellegi and A. B. Sunter, “A theory for record linkage,” J. American
+     Statistical Assn. 64, pp. 1183-1210, 1969.
+
+  4. H. Garcia-Molina, Y. Papakonstantinou, D. Quass, A. Rajaraman, Y. Sa-
+     giv, V. Vassalos, J. D. Ullman, and J. Widom, “The TSIMMIS approach
+     to mediation: data models and languages,” J. Intelligent Information
+     Systems 8:2 (1997), pp. 117-132.
+
+  5. A. Y. Levy, “Logic-based techniques in data integration,” Logic-Based,
+     Artificial Intelligence (J. Minker, ed.), pp. 575-595, Kluwer, Norwell, MA,
+     2000.
+
+  6 . A. Y. Levy, A. O. Mendelzon, Y. Sagiv, and D. Srivastava, “Answer­
+     ing queries using views,” Proc. 25th Annual Symposium on Principles of
+     Database Systems, pp. 95-104, 1995.
+
+  7. A. Y. Levy, A. Rajaraman, and J. J. Ordille, “Querying heterogeneous
+     information sources using source descriptions,” Intl. Conf. on Very Large
+     Databases, pp. 251-262, 1996.
+
+  8 . A. Y. Levy, A. Rajaraman, and J. D. Ullman, “Answering queries using
+     limited external query processors,” Proc. Fifteenth Annual Symposium on
+     Principles of Database Systems, pp. 227-237, 1996.
+
+  9. H. B. Newcombe, J. M. Kennedy, S. J. Axford, and A. P. James, “Auto­
+     matic linkage of vital records,” Science 130, pp. 954-959, 1959.
+1092                      CHAPTER 21. INFORM ATION IN TEG RATIO N
+
+ 10. Y. Papakonstantinou, A. Gupta, and L. Haas, “Capabilities-base query
+     rewriting in mediator systems,” Conference on Parallel and Distributed
+     Information Systems (1996). Available as
+     http://dbpubs.Stanford.edu/pub/1995-2.
+
+ 11. A. P. Sheth and J. A. Larson, “Federated databases for managing dis­
+     tributed, heterogeneous, and autonomous databases,” Computing Surveys
+     22:3 (1990), pp. 183-236.
+
+ 12. G. Wiederhold, “Mediators in the architecture of future information sys­
+     tems,” IEEE Computer C -25:l (1992), pp. 38-49.
+
+ 13. R. Yemeni, C. Li, H. Garcia-Molina, and J. D. Ullman, “Optimizing
+     large joins in mediation systems,” Proc. Seventh Intl. Conf. on Database
+      Theory, pp. 348-364, 1999.

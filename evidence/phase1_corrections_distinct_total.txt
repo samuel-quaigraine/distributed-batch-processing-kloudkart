@@ -1,0 +1,8 @@
+# Finance corrections: discount total per distinct (order_id, line_no), 2026-12-15
+# Command (read only): docker compose exec -T spark cat /home/jovyan/data/history/corrections/finance_corrections.csv
+#   | python: csv.DictReader; keep first row per (order_id, line_no) among reason 'promo discount not recorded on app orders'
+rows: 1891
+repeated keys (same value both times): KK-2978437/1 = 115.00, KK-2978815/1 = 115.00
+sum over all 1,886 promo correction rows: 347812.51
+sum over 1,884 distinct lines:           347582.51   (= 347812.51 - 2 x 115.00)
+current discount on every matched line: 0.00 (profile_history.json corrections.current_discount_on_matched), so added discount = corrected value

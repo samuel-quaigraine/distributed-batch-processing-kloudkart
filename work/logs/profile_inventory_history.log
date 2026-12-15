@@ -1,0 +1,3 @@
+2026-12-14 16:09:12,866 INFO profile_inventory_history START inventory history
+2026-12-14 16:09:15,430 INFO profile_inventory_history END inventory history ok in 2.6s files=9257 stray=2
+2026-12-14 16:09:15,500 INFO profile_inventory_history wrote /home/jovyan/work/reports/inventory_history.json

@@ -1,0 +1,70 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/15 07:48:08 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/15 07:48:11 INFO SparkContext: Running Spark version 4.1.2
+26/12/15 07:48:11 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/15 07:48:11 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/15 07:48:11 INFO ResourceUtils: ==============================================================
+26/12/15 07:48:11 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/15 07:48:11 INFO ResourceUtils: ==============================================================
+26/12/15 07:48:11 INFO SparkContext: Submitted application: phase1_profile_history
+26/12/15 07:48:11 INFO SecurityManager: Changing view acls to: jovyan
+26/12/15 07:48:11 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/15 07:48:11 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/15 07:48:11 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/15 07:48:11 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/15 07:48:12 INFO Utils: Successfully started service 'sparkDriver' on port 34841.
+26/12/15 07:48:12 INFO SparkEnv: Registering MapOutputTracker
+26/12/15 07:48:12 INFO SparkEnv: Registering BlockManagerMaster
+26/12/15 07:48:12 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/15 07:48:12 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/15 07:48:12 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/15 07:48:12 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-10c37bd5-7fe3-4e8e-b1a0-33a70e6e9493
+26/12/15 07:48:12 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/15 07:48:12 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/15 07:48:12 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/15 07:48:13 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:34841/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797320891423
+26/12/15 07:48:13 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/15 07:48:13 INFO ResourceProfile: Limiting resource is cpu
+26/12/15 07:48:13 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/15 07:48:13 INFO SecurityManager: Changing view acls to: jovyan
+26/12/15 07:48:13 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/15 07:48:13 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/15 07:48:13 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/15 07:48:13 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/15 07:48:13 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/15 07:48:13 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/15 07:48:13 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/15 07:48:13 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/15 07:48:13 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@2ef85f76 for default.
+26/12/15 07:48:13 INFO Executor: Fetching spark://65bd0999553a:34841/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797320891423
+26/12/15 07:48:13 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:34841 after 53 ms (0 ms spent in bootstraps)
+26/12/15 07:48:13 INFO Utils: Fetching spark://65bd0999553a:34841/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-3950f34d-641e-43cb-9722-32b5ecb5d86b/userFiles-0a8c0b5b-0e9d-43e5-a8ff-cfa41772433e/fetchFileTemp7775478737618011300.tmp
+26/12/15 07:48:14 INFO Executor: Adding file:/tmp/spark-3950f34d-641e-43cb-9722-32b5ecb5d86b/userFiles-0a8c0b5b-0e9d-43e5-a8ff-cfa41772433e/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/15 07:48:14 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 39119.
+26/12/15 07:48:14 INFO NettyBlockTransferService: Server created on 65bd0999553a:39119
+26/12/15 07:48:14 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/15 07:48:14 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 39119, None)
+26/12/15 07:48:14 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:39119 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 39119, None)
+26/12/15 07:48:14 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 39119, None)
+26/12/15 07:48:14 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 39119, None)
+26/12/15 07:48:14 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797320893254/events_1_local-1797320893254.zstd
+2026-12-15 07:49:28,315 INFO profile_history START history:products
+2026-12-15 07:49:36,311 INFO profile_history END history:products ok in 8.0s 
+2026-12-15 07:49:36,330 INFO profile_history START history:promotions
+2026-12-15 07:49:41,398 INFO profile_history END history:promotions ok in 5.1s 
+2026-12-15 07:49:41,406 INFO profile_history START history:orders
+2026-12-15 07:53:05,768 INFO profile_history END history:orders ok in 204.4s 
+2026-12-15 07:53:05,811 INFO profile_history START history:corrections
+2026-12-15 07:53:46,968 INFO profile_history END history:corrections ok in 41.2s 
+2026-12-15 07:53:46,990 INFO profile_history START history:click_old
+2026-12-15 07:58:53,963 INFO profile_history END history:click_old ok in 307.0s 
+2026-12-15 07:58:53,995 INFO profile_history START history:click_new
+2026-12-15 08:08:59,140 INFO profile_history END history:click_new ok in 605.2s 
+2026-12-15 08:08:59,150 INFO profile_history START history:overlap
+2026-12-15 08:09:42,765 INFO profile_history END history:overlap ok in 43.6s 
+2026-12-15 08:09:42,775 INFO profile_history START history:promo_traffic
+2026-12-15 08:16:49,284 INFO profile_history END history:promo_traffic ok in 426.6s 
+2026-12-15 08:16:49,315 INFO profile_history START history:followup
+2026-12-15 08:26:17,921 INFO profile_history END history:followup ok in 568.7s 
+2026-12-15 08:26:17,940 INFO profile_history wrote /home/jovyan/work/reports/profile_history.json

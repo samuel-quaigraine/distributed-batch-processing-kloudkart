@@ -1,0 +1,5 @@
+2026-12-15 07:35:34,856 INFO order_ts_shift_history START history:order_ts_shift
+2026-12-15 07:38:43,931 INFO order_ts_shift_history END history:order_ts_shift ok in 189.1s 
+2026-12-15 07:38:43,942 INFO order_ts_shift_history wrote /home/jovyan/work/reports/order_ts_shift_history.json
+2026-12-15 09:39:58,584 INFO order_ts_shift_history START history:order_ts_shift
+2026-12-15 09:42:50,503 INFO order_ts_shift_history END history:order_ts_shift ok in 171.9s rows=2894210 unmatched=0 wrote=/home/jovyan/work/reports/order_ts_shift_history.json

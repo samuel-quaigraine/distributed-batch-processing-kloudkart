@@ -1,0 +1,23 @@
+2026-12-14 16:31:43,744 INFO profile_dev START dev:products
+2026-12-14 16:31:54,168 INFO profile_dev END dev:products ok in 10.4s 
+2026-12-14 16:31:54,184 INFO profile_dev START dev:promotions
+2026-12-14 16:32:01,949 INFO profile_dev END dev:promotions ok in 7.8s 
+2026-12-14 16:32:01,966 INFO profile_dev START dev:orders
+2026-12-14 16:32:45,269 INFO profile_dev END dev:orders ok in 43.3s 
+2026-12-14 16:32:45,282 INFO profile_dev START dev:corrections
+2026-12-14 16:32:56,241 INFO profile_dev END dev:corrections ok in 11.0s 
+2026-12-14 16:32:56,257 INFO profile_dev START dev:click_old
+2026-12-14 16:33:19,116 INFO profile_dev END dev:click_old ok in 22.9s 
+2026-12-14 16:33:19,133 INFO profile_dev START dev:click_new
+2026-12-14 16:37:33,598 INFO profile_dev END dev:click_new ok in 254.5s 
+2026-12-14 16:37:33,644 INFO profile_dev START dev:overlap
+2026-12-14 16:38:04,886 INFO profile_dev END dev:overlap ok in 31.2s 
+2026-12-14 16:38:04,900 INFO profile_dev START dev:promo_traffic
+2026-12-14 16:38:29,289 INFO profile_dev END dev:promo_traffic ok in 24.4s 
+2026-12-14 16:38:29,310 INFO profile_dev wrote /home/jovyan/work/reports/profile_dev.json
+2026-12-14 16:42:26,557 INFO profile_dev START dev:followup
+2026-12-14 16:45:09,637 INFO profile_dev END dev:followup ok in 163.1s 
+2026-12-14 16:45:09,656 INFO profile_dev wrote /home/jovyan/work/reports/profile_dev.json
+2026-12-15 07:23:52,983 INFO profile_dev START dev:followup
+2026-12-15 07:27:28,216 INFO profile_dev END dev:followup ok in 215.3s 
+2026-12-15 07:27:28,234 INFO profile_dev wrote /home/jovyan/work/reports/profile_dev.json

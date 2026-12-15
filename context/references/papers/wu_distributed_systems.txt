@@ -1,0 +1,2917 @@
+Distributed
+System
+Design
+Distributed
+System
+Design
+
+
+
+JieWu
+Department of Computer Science
+and Engineering
+Florida Atlantic University
+
+
+
+
+             0 ~!~F~~~~~"PBoca Raton London New York
+
+             CRC Press is an imprint of the
+             Taylor & Francis Group, an informa business
+CRC Press
+6000 Broken Sound Parkway, NW
+Suite 300, Boca Raton, FL 33487
+270 Madison Avenue
+New York, NY 10016
+2 Park Square, Milton Park
+Abingdon, Oxon OX14 4RN, UK
+To my grandmother
+Preface
+
+
+
+
+It is becoming apparent that future requirements for computing speed,
+system reliability, and cost effectiveness will entail the development of al-
+ternative computers to replace the traditional Von Neumann organization.
+As computing networks come into being, a new dream is now possible- dis-
+tributed computing. Distributed computing brings transparent access to as
+much computer power and data as the user needs to accomplish any given
+task, and at the same time, achieves the high performance and reliability
+objectives. Interest in distributed computing systems has grown rapidly in
+the last decade. The subject of distributed computing is diverse, and many
+researchers are investigating various issues concerning the structure of dis-
+tributed hardware and the design of distributed software so that potential
+parallelism and fault tolerance can be exploited.
+   Distributed computing systems (or distributed systems) take many forms
+and cover a variety of system architectures. To some users a distributed
+system is a collection of multiple processors working closely together to
+solve a single problem. To other users a distributed system may mean a
+computer network that is a collection of geographically dispersed, indepen-
+dent processors linked together to allow the sharing of various resources.
+However, the term distributed systems has been applied to such a wide
+range of computer systems that its usage has become somewhat devalued.
+Much of this confusion stems from the lack of distinction between the phys-
+ical and the logical distribution. By distinguishing the two it is possible to
+characterize more precisely the properties of a distributed system.
+   We use the following definition for distributed systems: A distributed
+system is one that looks to its users like an ordinary system, but runs on a
+set of autonomous processing elements (PEs} where each PE has a separate
+physical memory space and the message transmission delay is not negligible.
+There is close cooperation among these PEs. The system should support
+an arbitrary number of processes and dynamic extensions of PEs.
+Motivation
+  The main motivations for building a distributed system are
+   • Inherently distributed applications. Distributed systems have come
+     into existence in some very natural ways, e.g., in our society people
+     are distributed and information should also be distributed. In a dis-
+     tributed database system, information is generated at different branch
+     offices (sub-databases) so local access can be done quickly. On the
+     other hand, the system also provides a global view to support various
+     global operations.
+   • Performance/cost. The parallelism of distributed systems reduces
+     processing bottlenecks and provides improved all-around performance,
+     i.e., distributed systems offer a better price-performance ratio.
+   • Resource sharing. Distributed systems can efficiently support infor-
+     mation and resource (hardware and software) sharing for users at
+     different locations.
+   • Flexibility and extensibility. Distributed systems are capable of incre-
+     mental growth and have the added advantage of facilitating modifi-
+     cation or extension of a system to adapt to a changing environment
+     without disrupting its operations ..
+   • Availability and fault tolerance. With the multiplicity of storage units
+     and processing elements, distributed systems have the potential abil-
+     ity to continue operation in the presence of failures in the system.
+   • Scalability. Distributed systems can be easily scaled to include addi-
+     tional resources (both hardware and software).
+
+
+
+
+Overview and Audience
+   In this book an attempt is made to present some important issues in
+the area of distributed systems which address the basic concepts, issues,
+and some possible solutions. This book is intended as a graduate course
+in distributed system design. It can also be used for an upper-level under-
+graduate or graduate course in advanced operating systems. It introduces
+students to several design aspects that are unique to distributed systems.
+This book concentnites on the software aspects of design since most of
+the corresponding hardware aspects are well covered in many textbooks on
+computer networks and parallel computers.
+  All the high-level designs and algorithms in this book are expressed us-
+ing a proposed CSP-like distributed control description language (DCDL).
+(CSP stands for communicating sequential processes.) Although it is impos-
+sible to cover here all the issues related to distributed computing systems,
+we aim to give basic groundwork on each of the issues covered. Students
+are encouraged to do more research on these issues through term projects,
+MS theses, and Ph.D. dissertations. It is assumed that students are famil-
+iar with at least one high-level programming language, basic concepts of
+operating systems and computer architecture and fundamental aspects of
+discrete mathematics.
+   Most of the material in the book has been derived from original sources,
+research papers from contemporary literature, and the author's own re-
+search results in this field. The broad scope of distributed processing is re-
+flected in the organization of this book. There are twelve chapters that can
+be roughly divided into three parts: introduction and foundations (Chap-
+ters 1 to 3), various issues in distributed systems (Chapters 4 to 11), and
+applications (Chapter 12). Some related topics were not included, such as
+distributed real-time systems and distributed system software. We tried to
+include just enough material for a one-semester course.
+
+
+
+
+Contents
+   Chapter 1 introduces some basic concepts, discusses the motivation of
+distributed computing systems, and presents the scope of distributed com-
+puting systems. A brief overview of the book is also provided.
+   Chapter 2 surveys general distributed programming languages and intro-
+duces a CSP-like distributed control description language (DCDL). This
+language is used to describe several control issues such as expressing paral-
+lelism, interprocess communication and synchronization, and fault-tolerant
+design. A list of commonly used symbols in DCDL appears in the Ap-
+pendix.
+   Chapter 3 treats distributed systems in a formal way. Several concepts
+such as clock, event, and state are introduced as well as two approaches
+ that describe a distributed system: the time-space view and the interleaving
+ view.
+    Chapter 4 addresses the problem of mutual exclusion which is the key is-
+sue for distributed systems design. Mutual exclusion ensures that mutually
+conflicting concurrent processes can share resources. We also discuss three
+issues that are related to the mutual exclusion problem: election, bidding,
+and self-stabilization.
+    Chapter 5 studies prevention and detection of deadlock in a distributed
+system. Distributed systems, in general, exhibit a high degree of resource
+and data sharing; a situation in which deadlocks may happen. This chap-
+ter discusses several solutions to deadlock problems that are unique in dis-
+tributed systems.
+   Chapter 6 studies efficient interprocessor communication mechanisms
+that are essential to the performance of distributed systems. Three types of
+communications: one-to-one (unicast), one-to-many (multicast), and one-
+to-all (broadcast), as well as their performance, are studied in this chapter.
+   Chapter 7 covers interprocessor communication mechanisms without spe-
+cific constraints such as adaptiveness, deadlock-freedom, and fault toler-
+ance. Concepts of virtual channels and virtual networks are introduced to
+achieve various objectives.
+   Chapter 8 deals with the reliability issue in distributed systems. An im-
+portant objective of using distributed systems to achieve high dependability
+includes reliability, safety, and security. A fundamental issue is to detect
+and handle faults that might appear in the system. In this chapter we
+study various methods of handling node, communication, Byzantine, and
+software faults in a distributed system.
+   Chapters 9 and 10 include load distribution problems in a distributed
+system. Load distribution is a resource management component of a dis-
+tributed system that focuses on judiciously and transparently redistributing
+the load of the system among the processors such that overall performance
+of the system is maximized. Chapter 9 studies static load distribution where
+decisions of load distribution are made by using a priori knowledge of the
+system and loads cannot be redistributed during the run time. Chapter 10
+deals with dynamic load distribution algorithms that use system state in-
+formation (the loads at nodes), at least in part, to make load distribution
+decisions.
+   Chapter 11 describes distributed data management issues. Two specific
+issues are covered: (1) synchronization of access to shared data while sup-
+porting a high degree of concurrency and (2) reliability.
+   Chapter 12 contains applications of distributed design in operating sys-
+terns, file systems, shared memory systems, database systems and hetero-
+geneous processing. Possible future research directions are also listed.
+   The Appendix includes a list of common symbols in DCDL.
+
+
+
+
+Acknowledgments
+   We consider this book as a continually evolving resource. Readers are
+encouraged to send suggestions and corrections to the author at his e-mail
+address: jie@cse.fau.edu.
+   I am greatly indebted to my mentor Professor Eduardo B. Fernandez for
+reviewing the early version of this manuscript.
+   I wish to thank the staff of CRC Press, especially Gerald T. Papke,
+Suzanne Lassandro, Mimi Williams, and Elena Meyers, for providing pro-
+fessional help at various stages of the book. To Joan Buttery, thanks for
+proofreading the whole manuscript.
+   The author is appreciative of the graduate students at the Department of
+Computer Science and Engineering, Florida Atlantic University who used
+the manuscript in class in lieu of a finished text.
+  Finally, I would like to express my appreciation to my wife Ruiguang
+Zhang, my two daughters, Shela and Stephanie, and my parents, Zengchang
+Wu and Yeyi Shao for their support and patience during the seemingly
+endless cycle of writing, typing, drawing, and proofreading this manuscript.
+Biography
+
+
+
+
+Jie Wu received a BS degree in computer engineering in 1982, an MS
+degree in computer science in 1985, both from Shanghai University of Sci-
+ence and Technology, Shanghai, People's Republic of China, and a Ph.D.
+degree in computer engineering from Florida Atlantic University (FAU),
+Boca Raton, Florida, in 1989. During 1985-1987 he taught at Shanghai
+University of Science and Technology. Since August 1989, he has been with
+the Department of Computer Science and Engineering at FAU where he is
+a Professor and the director of CSE graduate programs.
+   Dr. Wu has authored/co-authored over 100 technical papers in various
+archival journals and conference proceedings including IEEE Transactions
+on Software Engineering, IEEE Transactions on Computers, IEEE Trans-
+actions on Parallel and Distributed Systems, Journal of Parallel and Dis-
+tributed Computing, The Computer Journal, and Concurrency: Practice
+and Experience. His research interests are in the area of fault-tolerant com-
+puting, parallel/distributed processing, interconnection networks, Petri net
+applications, and software engineering. He is a recipient of the 1996-97
+Researcher of the Year Award at FAU.
+   Dr. Wu is a member of Upsilon Pi Epsilon and ACM and a senior member
+of IEEE. He has given lectures and seminars at universities and institutes
+in Asia, Europe, and North America. Currently, he serves on the editorial
+board of the International Journal of Computers and Applications. He is
+also a co-guest-editor of a special issue in IEEE Transactions on Parallel
+and Distributed Systems on "Challenges in Designing Fault-Tolerant Rout-
+ing in Networks". Dr. Wu is the conference co-chair of the 12th ISCA
+International Conference on Parallel and Distributed Computing Systems
+in 1999. He also served on the program committees of the 1996 and 1998
+IEEE International Conference on Distributed Computing Systems.
+Contents
+
+
+
+
+Chapter 1 INTRODUCTION                                            1
+  1.1 Motivation . . . . . . . . .                                1
+  1.2 Basic Computer Organizations . .                            3
+  1.3 Definition of a Distributed System                          6
+  1.4 Our Model . . . . . . . . .                                12
+  1.5 Interconnection Networks .                                 15
+  1.6 Applications and Standards                                 20
+  1.7 Scope . . . . . . . .                                      22
+  1.8 Source of References . . . .                               24
+
+Chapter 2 DISTRIBUTED PROGRAMMING
+  LANGUAGES                                                      31
+  2.1 Requirement for Distributed Programming Support .          31
+  2.2 An Overview of Parallel/Distributed Programming Language   32
+  2.3 Expressing Parallelism . . . . . . . . . . . . .           34
+  2.4 Process Communication and Synchronization                  43
+  2.5 Remote Procedure Calls                                     52
+  2.6 Robustness . . . . . . . . . . . . . .                     55
+
+Chapter 3 FORMAL APPROACHES TO DISTRIBUTED
+  SYSTEMS DESIGN                           61
+  3.1 Introduction to Models . . . . .     67
+      3.1.1 A state machine model.         68
+      3.1.2 Petri nets . . . . . . . .     70
+  3.2 Causally Related Events . . . . .    76
+      3.2.1 The happened-before relation   76
+      3.2.2 The time-space view .          77
+      3.2.3 The interleaving view . . . .  78
+   3.3 Global States . . . . . . . . . . . . . . . . .                    79
+        3.3.1 Global states in the time-space view                        80
+        3.3.2 Global state: a formal definition . .                       80
+        3.3.3 The "snapshot" of global states . . .                       83
+        3.3.4 A necessary and sufficient condition for a consistent
+               global state . . . . .                                     85
+   3.4 Logical Clocks . . . . . . .                                       87
+        3.4.1 Scalar logical dock .                                       87
+        3.4.2 Extensions . . . . .                                        89
+        3.4.3 Efficient implementations                                   91
+        3.4.4 Physical clocks . . . . . .                                 92
+   3.5 Applications . . . . . . . . . . . .                               92
+        3.5.1 A total ordering application: distributed mutual ex-
+               clusion. . . . . . . . . . . . . . . . . . . . . . . . . . 93
+        3.5.2 A logical vector clock application: ordering of messages 93
+   3.6 Classification of Distributed Control Algorithms                   95
+   3. 7 The Complexity of Distributed Algorithms . . . . . . . . . . 98
+
+Chapter 4 MUTUAL EXCLUSION AND ELECTION AL-
+  GORITHMS                                                   103
+  4.1 Mutual Exclusion . . . . . . . . . . . . . . . . . . . 103
+  4.2 Non-token-based Solutions . . . . . . . . . . . . . .  105
+      4.2.1 A simple extension to Lamport's algorithm        105
+      4.2.2 Ricart and Agrawala's first algorithm            107
+      4.2.3 Maekawa's algorithm . . . . . . . . . . .        108
+  4.3 Token-based Solutions . . . . . . . . . . . . . .      110
+      4.3.1 Ricart and Agrawala's second algorithm           110
+      4.3.2 A simple token-ring-based algorithm . .          113
+      4.3.3 A fault-tolerant token-ring-based algorithm      113
+      4.3.4 Token-based mutual exclusion using other logical
+              structures . . . . . . . . . . . .             115
+  4.4 Election . . . . . . . . . . . . . . . . . . .         117
+      4.4.1 Chang and Roberts' algorithm ..                  118
+      4.4.2 Non-comparison-based algorithms                  122
+  4.5 Bidding . . . . .                                      123
+  4.6 Self-Stabilization . . . . . . . . . . . . . .         129
+
+Chapter 5 PREVENTION, AVOIDANCE, AND DETECTION
+  OF DEADLOCK                                                        139
+  5.1 The Deadlock Problem . . . . . . . . . . . . . . . . . . . . . 139
+         5.1.1 Conditions for deadlocks . . . . .                           140
+         5.1.2 Graph-theoretic models . . . . .                             141
+         5.1.3 Strategies for handling deadlocks                            142
+         5.1.4 Models of request . . . . . . . .                            144
+         5.1.5 Models of process and resource                               145
+         5.1.6 Deadlock conditions . . . . . .                              145
+  5.2    Deadlock Prevention . . . . . . . . . .                            146
+  5.3    A Deadlock Prevention Example: Distributed
+         Database Systems . . . . . . . . . . . . . . . .                   148
+  5.4    Deadlock Avoidance . . . . . . . . . . . . . . .                   151
+         5.4.1 An avoidance approach using Petri nets                       152
+  5.5    A Deadlock Prevention Example: Multi-Robot
+         Flexible Assembly Cells . . . . . .                                155
+  5.6    Deadlock Detection and Recovery .                                  158
+         5.6.1 Centralized approaches                                       159
+         5.6.2 Distributed approach . . . .                                 160
+         5.6.3 Hierarchical approaches . .                                  161
+  5. 7   Deadlock Detection and Recovery Examples . .                       163
+         5.7.1 Chandy, Misra, and Hass's algorithm for the AND
+                model . . . . . . . . . . . . . . . . . . . . . . . . . .   163
+         5.7.2 Mitchell and Merritt's algorithm for the AND model           164
+         5.7.3 Chandy, Misra, and Hass' algorithm for the OR
+                model . . . . . . . . . . . . . . . . . . . . . . . . .     165
+
+Chapter 6 DISTRIBUTED ROUTING ALGORITHMS                                    173
+  6.1 Introduction . . .                                                    173
+      6.1.1 Topology . . . . . . . .                                        174
+      6.1.2 Switching . . . . . . . .                                       175
+      6.1.3 Type of communication                                           176
+      6.1.4 Routing . . . . . . . . .                                       177
+      6.1.5 Routing functions . . .                                         178
+  6.2 General-Purpose Shortest Path Routing                                 179
+      6.2.1 Dijkstra's centralized algorithm .                              180
+      6.2.2 Ford's distributed algorithm . . .                              180
+      6.2.3 ARPAnet's Routing Strategy (APRS)                               182
+  6.3 Unicasting in Special-Purpose Networks                                184
+      6.3.1 Bidirectional rings                                             184
+      6.3.2 Meshes and Tori . . . . . . . . .                               186
+      6.3.3 Hypercubes . . . . . . . . . . . .                              188
+  6.4 Broadcasting in Special-Purpose Networks .                            190
+         6.4.1 Rings . . . . . .
+                         ~         ~
+                                                                190
+         6.4.2 2-d meshes and tori                              192
+         6.4.3 Hypercubes . . . . .                             194
+   6.5   Multicasting in Special-Purpose Networks               198
+         6.5.1 General approaches . . .                         199
+         6.5.2 Path-based approaches.                           199
+         6.5.3 Tree-based approaches .                          201
+
+Chapter 7 ADAPTIVE, DEADLOCK-FREE, AND FAULT-
+  TOLERANT ROUTING                                               209
+  7.1 Virtual Channels and Virtual Networks . .                  209
+  7.2 Fully Adaptive and Deadlock-Free Routing                   213
+      7.2.1 Virtual channel classes . . . . . . . .              213
+      7.2.2 Escape channels . . . . . . . . . . .                214
+  7.3 Partially Adaptive and Deadlock-Free Routing               216
+      7.3.1 Turn model . . . . . . . . . . . . . . . .           216
+  7.4 Fault-Tolerant Unicasting: General Approaches              221
+  7.5 Fault-Tolerant Unicasting in 2-d Meshes and Tori .         223
+      7.5.1 Local-information-based routing . . . . .            223
+      7.5.2 Limited-global-information-based routing             225
+      7.5.3 Routing based on other fault models                  228
+  7.6 Fault-Tolerant Unicasting in Hypercubes . . . . .          230
+      7.6.1 Local-information-based model . . . . . .            230
+      7.6.2 Limited-global-information-based model: safety level 233
+      7.6.3 Routing based on the extended safety level model:
+              safety vector . . . . .                            236
+  7.7 Fault-Tolerant Broadcasting . . . . . . . . . .            237
+      7.7.1 General approaches. . . . . . . . . . .              237
+      7.7.2 Broadcasting using global information                238
+      7.7.3 Broadcasting using safety levels .                   240
+  7.8 Fault-Tolerant Multicasting                                242
+      7.8.1 General approach . . . . . . . . .                   242
+      7.8.2 Path-based routing . . . . . . . .                   243
+      7.8.3 Multicasting in hypercubes used safety levels        245
+
+Chapter 8 RELIABILITY IN DISTRIBUTED SYSTEMS                    259
+  8.1 Basic Models . . . . . . . . . . . . . . . . . . . .      259
+  8.2 Building Blocks of Fault-Tolerant System Design           262
+      8.2.1 Stable storage . . . .                              262
+      8.2.2 Fail-stop processors . . . . . . . . . . . .        263
+      8.2.3 Atomic actions                                               264
+  8.3 Handling of Node Faults .                                          264
+      8.3.1 Backward recovery                                            265
+      8.3.2 Roll-forward recovery                                        267
+  8.4 Issues in Backward Recovery                                        270
+        8.4.1   Storage of checkpoints                                   270
+       8.4.2 Checkpointing methods                                       271
+  8.5  Handling of Byzantine Faults .                                    275
+       8.5.1 Agreement protocols in synchronous systems                  276
+       8.5.2 Agreement with one sender . . . .                           277
+       8.5.3 Agreement with many senders . . . . .                       280
+       8.5.4 Agreement under different models . . .                      281
+       8.5.5 Agreement with authenticated messages                       284
+  8.6 Handling of Communication Faults                                   286
+  8. 7 Handling of Software Faults . . . . . . . . .                     290
+
+Chapter 9 STATIC LOAD DISTRIBUTION                                       301
+  9.1 Classification of Load Distribution                                301
+  9.2 Static Load Distribution . . . . . .                               304
+       9.2.1 Processor interconnections .                                304
+       9.2.2 Task partition . . . . . . .                                305
+       9.2.3 Task allocation . . . . . . .                               308
+  9.3 An Overview of Different Scheduling Models .                       308
+  9.4 Task Scheduling Based on Task Precedence Graphs .                  310
+  9.5 Case Study: Two Optimal Scheduling Algorithms . .                  314
+  9.6 Task Scheduling Based on Task Interaction Graphs                   316
+  9. 7 Case Study: Domain Partition . . . . . . . . . . . .              320
+  9.8 Scheduling Using Other Models and Objectives . . .                 323
+       9.8.1 Network flow techniques: task interaction graphs with
+              different processor capacities . . . . . . . . . . . . .   324
+       9.8.2 Rate monotonic priority and deadline driven sched-
+              ules: periodic tasks with real-time constraints . . . .    329
+       9.8.3 Fault secure schedule through task duplication: tree-
+              structured task precedence graphs                          332
+  9.9 Future Directions . . . . . . . . . . . . . . . . . .              342
+
+Chapter 10 DYNAMIC LOAD DISTRIDUTION                                     351
+  10.1 Dynamic Load Distribution . . . . . . . . . . . .                 351
+       10.1.1 Components of dynamic load distribution                    353
+       10.1.2 Dynamic load distribution algorithms ..                    354
+  10.2 Load Balancing Design Decisions                                  355
+       10.2.1 Static versus dynamic algorithms .                        356
+       10.2.2 Various information policies . . . .                      356
+       10.2.3 Centralized vs. decentralized algorithms                  358
+       10.2.4 Migration initiation policy .                             358
+       10.2.5 Resource replication . . . . . . . . . . .                359
+       10.2.6 Classes of processes . . . . . . . . . . .                359
+       10.2.7 Operating system vs. separate task initiated policy .     359
+       10.2.8 Open loop vs. closed loop control . . . . . . . . . . .   360
+       10.2.9 Use of hardware vs. software . . . . . . . . . . . . .    360
+  10.3 Migration Policies: Sender-initiated and Receiver-initiated .    360
+  10.4 Parameters Used for Load Balancing .                             363
+       10.4.1 System size . . . . . . .                                 364
+       10.4.2 System load . . . . . . .                                 364
+       10.4.3 System traffic intensity                                  364
+       10.4.4 Migration threshold                                       364
+       10.4.5 Task size . . .                                           365
+       10.4.6 Overhead costs . . .                                      365
+       10.4.7 Response time . . .                                       366
+       10.4.8 Load balancing horizon                                    366
+       10.4.9 Resource demands .                                        366
+  10.5 Other Relevant Issues . . .                                      366
+       10.5.1 Code and data files .                                     366
+       10.5.2 System stability . .                                      367
+       10.5.3 System architecture                                       367
+  10.6 Sample Load Balancing Algorithms .                               368
+       10.6.1 Direct algorithms . . . . . . .                           368
+       10.6.2 Nearest neighbor algorithms: diffusion                    368
+       10.6.3 Nearest neighbor algorithms: gradient                     369
+       10.6.4 Nearest neighbor algorithms: dimension exchange.          369
+  10.7 Case Study: Load Balancing on Hypercube
+       Multicomputers . . . . . . . . . . . . . . . . . . . . . . . .   373
+       10.7.1 Dimension-exchange-based load balancing on faulty
+              hypercubes                                                373
+  10.8 FUture Directions . . . . . . . . . . . . . . . . . . . . .      379
+
+Chapter 11 DISTRIBUTED DATA MANAGEMENT                                  387
+  11.1 Basic Concepts . . . .                                           387
+  11.2 Serializability Theory                                           388
+  11.3 Concurrency Control .                                            392
+       11.3.1 Lock-based concurrency control . . . .                        393
+       11.3.2 Timestamp-based concurrency control                           395
+       11.3.3 Optimistic concurrency control                                396
+  11.4 Replica and Consistency Management                                   397
+       11.4.1 Primary site approach                                         397
+       11.4.2 Active replicas . . . . . . . . .                             398
+       11.4.3 Voting Protocol . . . . . . . . .                             399
+       11.4.4 Optimistic approaches for network partition: version
+              vectors . . . . . . . . . . . . . . . . . . . . . . . . . .   401
+       11.4.5 Pessimistic approach for network partition: dynamic
+              voting . . . . . . . . . . .                                  404
+  11.5 Distributed Reliability Protocols . . . . . . . . . . . . .          407
+
+Chapter 12 DISTRIBUTED SYSTEM APPLICATIONS                                  421
+  12.1 Distributed Operating Systems                                        421
+       12.1.1 Server structure . . . . . .                                  424
+       12.1.2 Eight types of services . . .                                 424
+       12.1.3 Microkernel-based systems .                                   425
+  12.2 Distributed File Systems . . .                                       426
+       12.2.1 File accessing models .                                       427
+       12.2.2 File sharing semantics                                        427
+       12.2.3 Merge of file systems .                                       428
+       12.2.4 Protection . . . . . . .                                      429
+       12.2.5 Naming and name service                                       429
+       12.2.6 Encryption . . . . .                                          430
+       12.2.7 Caching . . . . . . . . . .                                   430
+  12.3 Distributed Shared Memory . . .                                      432
+       12.3.1 Memory coherence problem                                      434
+       12.3.2 Stumm and Zhou's Classification                               434
+       12.3.3 Li and Hudak's Classification                                 437
+  12.4 Distributed Database Systems . . . . . .                             439
+  12.5 Heterogeneous Processing . . . . . . . .                             444
+  12.6 Future Directions of Distributed Systems                             446
+
+INDEX                                                                       457
+Chapter 1
+INTRODUCTION
+
+
+
+
+It is becoming apparent that future requirements for computing speed,
+system reliability, and cost effectiveness will entail the development of al-
+ternative computers to replace the traditional Von Neumann organization.
+As computing networks come into being, a new dream is now possible -
+distributed computing. Distributed computing brings transparent access to
+as much computer power and data as the user needs to accomplish any
+given task, and at the same time, achieves high performance and reliability
+objectives. Interest in distributed computing systems has grown rapidly
+in the last decade. The subject of distributed computing is diverse and
+many researchers are investigating various issues concerning the structure
+of distributed hardware and the design of distributed software so that po-
+tential parallelism and fault tolerance can be exploited. We consider in this
+chapter some basic concepts and issues related to distributed computing
+and provide a list of the topics covered in this book.
+
+
+
+
+1.1    Motivation
+   The development of computer technology can be characterized by differ-
+ent approaches to the way computers were used. In the 1950s, computers
+were serial processors, running one job at a time to completion. These
+processors were run from a console by an operator and were not accessible
+to ordinary users. In the 1960s, jobs with similar needs were hatched to-
+gether and run through the computer as a group to reduce the computer
+idle time. Other techniques were also introduced such as off-line processing
+by using buffering, spooling and multiprogramming. The 1970s saw the
+introduction of time-sharing, both as a means of improving utilization, and
+
+
+                                                                           1
+2                                                   Distributed System Design
+
+
+as a method to bring the user closer to the computer. Time-sharing was
+the first step toward distributed systems: users could share resources and
+access them at different locations. The 1980s were the decade of personal
+computing: people had their own dedicated machine. The 1990s are the
+decade of distributed systems due to the excellent price/performance ratio
+offered by microprocessor-based systems and the steady improvements in
+networking technologies.
+   Distributed systems can take different physical formations: a group of
+personal computers (PCs) connected through a communication network, a
+set of workstations with not only shared file and database systems but also
+shared CPU cycles (still in most cases a local process has a higher priority
+than a remote process, where a process is a program in running), a processor
+pool where terminals are not attached to any processor and all resources
+are truly shared without distinguishing local and remote processes.
+  Distributed systems are seamless; that is, the interfaces among functional
+units on the network are for the most part invisible to the user, and the
+idea of distributed computing has been applied to database systems [16],
+[38], [49], file systems [4], [24], [33], [43], [54], operating systems [2], [39],
+[46], and general environments [19], [32], [35].
+  Another way of expressing the same idea is to say that the user views the
+system as a virtual uniprocessor not as a collection of distinct processors.
+The main motivations in moving to a distributed system are the following:
+    • Inherently distributed applications. Distributed systems have come
+      into existence in some very natural ways, e.g., in our society people are
+      distributed and information should also be distributed. Distributed
+      database system information is generated at different branch offices
+      (sub-databases), so that a local access can be done quickly. The sys-
+      tem also provides a global view to support various global operations.
+
+    • Performance/cost. The parallelism of distributed systems reduces
+      processing bottlenecks and provides improved all-around performance,
+      i.e., distributed systems offer a better price/performance ratio.
+
+    • Resource sharing. Distributed systems can efficiently support infor-
+      mation and resource (hardware and software) sharing for users at
+      different locations.
+
+    • Flexibility and extensibility. Distributed systems are capable of incre-
+      mental growth and have the added advantage of facilitating modifi-
+      cation or extension of a system to adapt to a changing environment
+      without disrupting its operations.
+Introduction                                                               3
+
+
+   • Availability and fault tolerance. With the multiplicity of storage units
+     and processing elements, distributed systems have the potential abil-
+     ity to continue operation in the presence of failures in the system.
+
+   • Scalability. Distributed systems can be easily scaled to include addi-
+     tional resources (both hardware and software).
+
+   LeLann [23] discussed aims and objectives of distributed systems and
+noted some of its distinctive characteristics by distinguishing between the
+physical and the logical distribution. Extensibility, increased availability
+and better resource sharing are considered the most important objectives.
+   There are two main stimuli for the current interest in distributed systems
+[5], (22]: technological change and user needs. Technological changes are
+in two areas: advancements in micro-electronic technology generated fast
+and inexpensive processors and advancements in communication technology
+resulted in the availability of highly efficient computer networks.
+   Long haul, relatively slow communication paths between computers have
+existed for a long time, but only recently has the technology for fast, inex-
+pensive and reliable local area networks (LANs) emerged. These LANs typi-
+cally run at 10-100 mbps (megabits per second). In response, the metropoli-
+tan area networks (MANs) and wide area networks (WANs) are becoming
+faster and more reliable. Normally, LANs span areas with diameters not
+more than a few kilometers, MANs cover areas with diameters up to a few
+dozen kilometers, and WANs extend with worldwide extent. Recently the
+asynchronous transfer mode (ATM) has been considered as the emerging
+technology for the future and it can provide data transmission rates up to
+1.2 gbps (gigabits per second) for both LANs and WANs.
+   Among user needs, many enterprises are cooperative in nature, e.g., of-
+fices, multinational companies, university computing centers, etc., that re-
+quire sharing of resources and information.
+
+
+
+
+1.2    Basic Computer Organizations
+  The Von Neumann organization of a computer consists of CPU, mem-
+ory unit, and 1/0. The CPU is the brain of the computer. It executes
+pro0rams stored in memory by fetching instructions, examining them, and
+then executing them one after another. The memory unit stores instruc-
+4                                                      Distributed System Design
+
+
+
+
+                             Interconnection network
+
+
+
+
+                                  Global memory
+
+
+                                        (a)
+
+
+
+
+         Local memory           Local memory                    Local memory
+    PE                  PE                               PE
+             CPU                    CPU                ---         CPU
+
+
+
+
+         [                   Interconnection network
+                                                                          J
+                                      (b)
+
+
+FIGURE 1.1
+Two basic computer structures: (a) physically shared memory
+structure and (b) physically distributed memory structure.
+Introduction                                                                  5
+
+
+                            Logically shared         Logically distributed
+
+
+     Physically shared      Shared memory         Simulated message passing
+
+                              Distributed
+ Physically distributed     shared memory             Message passing
+
+
+
+FIGURE 1.2
+Physically versus logically shared/distributed memory.
+
+
+tions (a sequence of instructions is called a program) and data. I/0 gets
+instructions and data into and out of processors.
+   If CPU and memory unit can be replicated, two basic computer organi-
+zations are:
+
+  (a) Physically shared memory structure (Figure 1.1 (a)) has a single mem-
+      ory address space shared by all the CPUs. Such a system is also called
+      a tightly coupled system. In a physically shared memory system, com-
+      munication between CPUs takes place through the shared memory
+      using read and write operations.
+
+ (b) Physically distributed memory structure (Figure 1.1 (b)) does not
+     have shared memory and each CPU has its attached local memory.
+     The CPU and local memory pair is called processing element (PE)
+     or simply processor. Such a system is sometimes referred to as a
+     loosely coupled system. In a physically distributed memory system,
+     communications between the processors are done by passing messages
+     across the interconnection network through a send command at the
+     sending processor and a receive command at the receiving processor.
+
+   In Figure 1.1, the interconnection network is used to connect different
+units of the system and to support movements of data and instructions.
+The I/ 0 unit is not shown, but it is by no means less important.
+   However, the choice of a communication model does not have to be tied to
+the physical system. A distinction can be made between the physical shar-
+ing presented by the hardware (Figure 1.1) and the logical sharing presented
+by the programming model. Figure 1.2 shows four possible combinations
+of sharing.
+  The box in Figure 1.2 labeled shared memory represents uniprocessor
+concurrent programming and shared memory multiprocessor programming
+6                                                Distributed System Design
+
+
+based on the shared-memory model. Synchronization between processes
+is needed to ensure that shared data are accessed consistently. Program-
+ming constructs that provide synchronization between concurrently execut-
+ing processes include semaphores [12], monitors [17], critical sections [11],
+and barriers [20]. The box labeled message passing represents distributed
+memory systems in which communication is by message passing. Com-
+mands that explicitly send and receive messages are often used. Simulated
+message passing can be used to provide a logically distributed programming
+model on a physically shared memory architecture. Messages are passed
+via shared memory buffers. The box in Figure 1.2 labeled distributed shared
+memory (DSM) is also called shared virtual memory or distributed mem-
+ory system. This model tries to capture the ease of programming shared
+memory systems in a distributed memory environment by making the dis-
+tributed memory system appear to the programmers as if it were the shared
+memory system.
+
+
+
+
+1.3    Definition of a Distributed System
+   When discussing distributed systems we encounter a number of differ-
+ent types identified by such adjectives as: distributed, network, parallel,
+concurrent, and decentralized. Distributed processing is a relatively new
+field and there is, as yet, no agreed definition. In contrast with sequential
+computations, parallel, concurrent, and distributed computations involve
+the coordinated, collective actions of multiple processing elements. These
+terms overlap in scope and are sometimes used interchangeably. In [44],
+Seitz gave a definition for each to distinguish differences in meaning:
+    • Parallel means lockstep actions on a data set from a single thread of
+      control. At the parallel computer level a single-instruction, multiple-
+      data (SIMD) computer is an example which uses multiple data-hand-
+      ling elements to perform the same or similar operations on many data
+      items at once.
+    • Concurrent means that certain actions can be performed in any order.
+      For example, partial independence of operations at higher levels and
+      multiple-instruction, multiple-data (MIMD) parallel computers.
+    • Distributed means that the cost or performance of a computation is
+      governed by the communication of data and control.
+Introduction                                                                 7
+
+
+   A system is centralized if its components are restricted to one site, decen-
+tralized if its components are at different sites with no or limited or dose
+coordination. When a decentralized system has no or limited coordina-
+tion, it is called networked; otherwise, it is termed distributed indicating
+a close coordination among components at different sites. Among models
+that give specific definitions of a distributed system, Enslow [13] proposed
+that distributed systems can be examined using these three dimensions of
+hardware, control, and data.
+
+   Distributed system = distributed hardware + distributed control +
+                        distributed data
+
+  Enslow's definition also requires that resource distribution be transparent
+to the users. A form adapted from the Enslow's model [13] is given in
+Figure 1.3, where a system can be classified as a distributed system if all
+three categories (hardware, control, and data) reach a certain degree of
+decentralization. Several points in the dimension of hardware organization
+are as follows:
+ Hl. A single CPU with one control unit.
+ H2. A single CPU with multiple ALUs (arithmetic and logic units). There
+     is only one control unit.
+ H3. Separate specialized functional units, such as one CPU with one
+     floating-point coprocessor.
+ H4. Multiprocessors with multiple CPUs but only one single I/0 system
+     and one global memory.
+ H5. Multicomputers with multiple CPUs, multiple I/0 systems and local
+     memories.
+   Similarly, points in the control dimension in order of increasing decen-
+tralization are the following:
+ Cl. Single fixed control point. Note that physically the system may or
+     may not have multiple CPUs.
+ C2. Single dynamic control point. In multiple CPU cases the controller
+     changes from time to time among CPUs.
+ C3. A fixed master/slave structure. For example, in a system with one
+     CPU and one coprocessor, the CPU is a fixed master and the copro-
+     cessor is a fixed slave.
+8                                                 Distributed System Design
+
+
+    04. A dynamic master/slave structure. The role of master/slave is mod-
+        ifiable by software.
+
+ 05. Multiple homogeneous control points where copies of the same con-
+     troller are used.
+
+ 06. Multiple heterogeneous control points where different controllers are
+     used.
+
+   The database has two components that can be distributed: files and a
+directory that keeps track of these files. Distribution can be done in one of
+two ways, or a combination of both: replication and partition. A database
+is replicated if there are several copies of the database assigned to different
+locations. A database is partitioned if it is split into sub-databases and
+then each sub-database is assigned to different sites. The points in this
+dimension include:
+
+ Dl. Centralized databases with a single copy of both files and directory.
+
+ D2. Distributed files with a single centralized directory and no local di-
+     rectory.
+
+ D3. Replicated database with a copy of files and a directory at each site.
+
+ D4. Partitioned database with a master that keeps a complete duplicate
+     copy of all files.
+
+ D5. Partitioned database with a master that keeps only a complete direc-
+     tory.
+
+ D6. Partitioned database with no master file or directory.
+
+   Schroeder (34], instead, gave a list of symptoms of a distributed system.
+If a system has all these symptoms listed below, it is probably a distributed
+system.
+
+     1. Multiple processing elements (PEs).
+
+     2. Interconnection hardware.
+
+     3. PEs fail independently.
+
+     4. Shared states.
+Introduction                                                                             9
+
+
+                                          Allowable region for
+                                          distributed systems
+
+
+
+
+        Hardware decentralization
+
+
+
+
+                H5
+
+                H4
+
+                H3
+
+                H2
+
+                Hl
+
+                       Cl   C2      C3   C4
+
+
+
+
+                                                             Database decentralization
+              Control decentralization
+
+
+FIGURE 1.3
+Enslow's model of distributed systems.
+
+
+   Some researchers also considered computer networks and parallel com-
+puters as part of distributed systems [9], [21], [48], [55]. A classification of
+computer networks and a classification of parallel computers are shown in
+Figures 1.4 and 1.5, respectively. Among non Von Neumann models, the
+data flow model is based on greedy evaluation where a function (program) is
+performed as soon as its input data become available. The reduction model
+is based on lazy evaluation where an evaluation is performed only when the
+result of the function is needed. Most parallel computers are built on the
+Von Neumann model. Flynn's classification is the most widely used model
+to classify systems within the Von Neumann model. Flynn's taxonomy is
+based on the multiplicity of instruction streams and data streams:
+
+   • Single Instruction Single Data (SISD). This is the classical uniproces-
+     sor architecture. It may include parallel mechanisms, e.g., pipelining,
+     overlapped CPU and 1/0 operations.
+
+   • Single Instruction Multiple Data (SIMD). Each processor executes
+     the same instruction simultaneously on its own different set of data.
+10                                                            Distributed System Design
+
+
+                                   Computer networks
+
+
+
+
+      Local area networks     Metropolitan area networks Wide area networks
+
+
+
+
+Ring networks               Bus networks     Terrestrial networks       Non-terrestrial networks
+
+
+FIGURE 1.4
+A classification of computer networks.
+
+
+        Typically, multiple PEs are supervised by a common control unit.
+
+     • Multiple Instruction Single Data (MISD). This organization involves
+       several processors, each of which is controlled by a separate control
+       unit.
+
+     • Multiple Instruction Multiple Data (MIMD). Several processors si-
+       multaneously execute different instructions on diverse data. Most
+       physical structures of distributed systems belong in this category.
+   The classifications shown in Figures 1.4 and 1.5 encompass almost all the
+important types of architectures that have been discussed in the technical
+literature. The connectivity differentiation category includes different types
+of interconnection topologies and it will be discussed in detail in the section
+on interconnection networks. However, several fundamental design choices
+are not covered in these classifications.
+
+     1. Fine-grain vs. coarse-grain parallelism.
+
+     2. Shared memory vs. message-passing communications.
+
+     3. General-purpose vs. special-purpose systems.
+
+     4. Global vs. local memories.
+     5. Centralized vs. distributed global system control.
+   6. Uniform vs. nonuniform access.
+
+   7. Direct vs. indirect connections.
+Introduction                                                              11
+
+
+   A fine-grain parallelism is a form of parallel execution in which the
+amount of computational work per process is small compared to the amount
+of work per process required for communication and overhead. In coarse-
+grain parallelism the amount of computation per process is several times
+larger than the overhead and communication expended per process.
+  A general-purpose system is the one that is used for general applications;
+otherwise, it is called a special-purpose system. MIMD is a general-purpose
+system. SIMD is particularly suitable for numerical computation where the
+same type of operations perform on a large data set.
+   Global memories are directly accessible from any processor and local
+memories are only visible from associated processors. Typically, global
+and local memories are combined together with cache memories to form a
+high-speed memory with low latency.
+  In a shared memory system exchanging information by reading and/or
+writing shared memory is a natural way to communicate. In a message-
+passing system memory is distributed and sending and receiving message is
+natural.
+   In uniform memory access systems all memory locations are equally far
+from all processors; that is, the access time of any memory location from
+any processor is nearly constant. However, this structure does not scale
+well. Typically, a shared bus is used to connect processors to shared mem-
+ory. As the number of processors grows the shared bus becomes a bottle-
+neck. To reduce memory latency and bus contention, the processors can
+be equipped with a cache. However, the use of caches introduces a new
+problem: the consistency problem. Nonuniform memory access systems
+solve the scalability problem by providing each processor with local mem-
+ory and a connection to a scalable interconnection network through which
+the memory of other processors can be accessed. Memory access times are
+nonuniform depending on the location of data.
+  An interconnection network is a set of communication links, buses, or
+switches that connect together the processors in a parallel/distributed sys-
+tem. In direct connections, processors are directly connected through a
+set of point-to-point links. In indirect connections, processors are con-
+nected through switches. Normally, indirect connection can be dynamically
+changed by proper switch signals.
+
+  For detailed treatment of computer networks and parallel computers the
+readers may refer to many existing textbooks in these two areas.
+12                                                      Distributed System Design
+
+
+
+
+                                   Parallel computers
+
+
+
+
+               Von Neumann model                          Non Von Neumann model
+
+
+
+
+MISD         MIMD         SISD          SIMD            Data flow   Reduction
+
+
+FIGURE 1.5
+A classification of parallel computers.
+
+
+
+
+1.4      Our Model
+  We use the following definition for distributed systems:
+
+   A distributed system is one that looks like an ordinary system to its users,
+but runs on a set of autonomous processing elements (PEs) where each PE
+has a separate physical memory space and the message transmission delay
+is not negligible. There is close cooperation among these PEs. The system
+should support an arbitrary number of processes and dynamic extensions
+of PEs.
+
+   Figure 1.6 shows such a system from the physical and logical point of
+view. The following are the attributes required of a distributed system:
+
+     1. Arbitrary number of processes. Each process is also called a logical
+        resource.
+
+     2. Arbitrary number of PEs. Each PE is also called a physical resource.
+Introduction                                                               13
+
+
+
+
+               (a)                                      (b)
+
+
+FIGURE 1.6
+System structure from the physical (a) or logical point of view
+(b).
+
+
+   3. Communication by message passing. This provides for the transfer of
+      messages in a cooperative rather than the master/slave manner.
+
+   4. Cooperative processes. The interactions among processes are in a co-
+      operative manner, or processes are used to solve a common application
+      rather than several independent applications.
+
+   5. Communication delay. The communication delay between two PEs is
+      not negligible.
+
+  A distributed system should also have the following properties:
+
+   1. Resource failure independence. The failure of no single resource either
+      logical or physical should bring the whole system down.
+
+   2. Graceful degradation. The system should provide means to recon-
+      figure the system topology or resource allocation in the presence of
+      resource failures.
+
+   Based on the above definition, computer networks (LANs, MANs and
+WANs) are not considered distributed systems. This is because processes at
+different locations (or sites) do not work cooperatively. A physically shared
+memory multiprocessor is not a distributed system since there is no fail-
+ure independence. Distributed shared memory (DSM) is a logically shared
+memory system; however, it has the property of resource failure indepen-
+dence and can support graceful degradation. DSM systems are normally
+treated as special distributed systems. Tanenbaum [5l] showed several
+14                                               Distributed System Design
+
+
+major characteristics of three different systems: computer networks, dis·
+tributed systems, and multiprocessors. These characteristics include sup-
+port for a virtual uniprocessor, the type and number of copies of operating
+systems, the number of run queues, and file sharing semantics among oth-
+ers. Normally a network system does not support a virtual uniprocessor
+while both distributed and multiprocessor systems do. Network systems
+support multiple operating systems while both distributed and multipr~
+cessor operating systems use one operating system. The difference is that
+one copy of the operating system is used in a multiprocessor system while
+multiple copies of the same operating system is used in a distributed sys-
+tem. Both distributed and network systems have multiple run queues while
+there is a single queue in a multiprocessor system. Usually, file sharing is
+well-defined in both multiprocessor and distributed systems.
+   In order to have a better comprehension of the difference between a net-
+work and a distributed system, let us consider a system of several PEs (each
+PE is a CPU with local memory) connected through a communication net-
+work. Assume there are terminals that are connected to the PEs. Each
+terminal may or may not directly connect to a distinct PE. In one configu-
+ration each terminal is attached to aPE to form a personal computer (PC).
+Each PC works independently and the network is used only to exchange
+certain information such as email. Therefore, this model corresponds to
+a network system. One variation of this formation is that the PEs have
+a shared file/database system. However, as long as each PE is doing its
+independent work and the CPU cycles are not shared, it is still treated
+as a distributed system. In such a system there is normally a dedicated
+server to provide various serves, and hence, it is sometimes referred to as
+the client/server model.
+   In a pure distributed system there is a set of coordinating processes (used
+to solve one simple problem) executed at different PEs. The users may or
+may not know the locations of these processes. In the workstation model
+normally the users are aware of the locations of processes by classifying
+them as local and remote processes. Process migration is supported to
+share CPU cycles among different PEs. In the processor-pool model the
+users are not aware of the locations of processes. The PEs in the pool
+have no terminals attached directly to them. The DSM model is a special
+processor-pool model. We concentrate here on the aspects of distributed
+control that can be either hardware or software control. Emphasis will be
+on methods using software control. Note that topics covered here overlap
+with ones in distributed operating systems.
+Introduction                                                               15
+
+
+
+
+1.5    Interconnection Networks
+   Distributed control algorithms can also be divided into network-indepen-
+dent and network-dependent. Network-independent algorithms are general
+purpose but may not be efficient for specific networks. Network-dependent
+algorithms are designed for specific networks. These algorithms normally
+are efficient to take advantage of topological properties of the specific net-
+work.
+   Figure 1. 7 [14] provides a classification of interconnection networks. The
+topology of an interconnection network can be either static or dynamic.
+Static networks are formed by point-to-point direct connections that are
+fixed. Dynamic networks are implemented with switches which can be
+dynamically configured to match the communication demand in user pro-
+grams.
+   There are three topological classes in the dynamic category: single-stage,
+multistage, and crossbar (see Figure 1.8). Normally, processors are placed
+at two sides of a network. A single-stage network is composed of a stage
+of switching elements. Each switching element is a 2 x 2 switch with two
+inputs and two outputs, and the input and output connections can be ei-
+ther straight or crossover controlled by a Boolean variable. Figure 1.8 (a)
+shows an example with a perfect-shuffie connection. A multistage network
+consists of more than one stage of switching elements and normally sup-
+ports connections from an arbitrary input processor to an arbitrary output
+processor. In some networks simultaneous· connections of input and out-
+put processors may result in conflicts in the use of network communication
+links. Such networks are called blocking networks (see the baseline network
+shown in Figure 1.8 (c)); otherwise, they are called rearrangeable nonblock-
+ing networks (see the Benes network shown in Figure 1.8 (d)). In a crossbar
+switch every input can be connected to a free output without blocking (see
+Figure 1.8 (b)).
+   Topologies in the static category can be further classified according to
+dimensions required for the network layout, e.g., one-dimensional, two-
+dimensional, and n-dimensional (see Figure 1.9). For a detailed study of
+interconnection networks see [42] and [56].
+   Throughout this book we focus on distributed control algorithms de-
+signed for systems that use static interconnection networks. In general, a
+static interconnection network is represented by a graph G (V, E) where
+V and E are sets of vertices and edges, respectively. Each vertex repre-
+16                                                             Distributed System Design
+
+
+                                                          Topology
+
+
+
+
+                                     Regular                                Irregular
+
+
+
+
+                                                            Dynamic
+                 Static
+
+
+
+
+  One-          Two-          n-           Single stage               Multistage        Crossbar
+ dimensional   dimensional   dimensional
+
+
+FIGURE 1.7
+A classification of interconnection networks.
+
+
+sents a processor (or node) and each edge a communication link. Recently
+some researchers used a vertex to represent a link and a edge to represent
+a processor to model an optical network [31], and a hypergraph model [57]
+is used as a generalization of the traditional graph model. The following
+are representative static networks:
+     • Completely connected network. Each processor is directly connected
+       to all the other processors in the system (see Figure 1.9 (g)).
+
+     • Linear array and ring. In a linear array, processors (see Figure 1.9
+       (a)) are arranged in a line and adjacent nodes are connected. Interior
+       processors thus have two connections and boundary nodes have one.
+       If two boundary nodes are connected, then the network forms a ring
+       (see Figure 1.9 {b)).
+
+     • Mesh and Torus. A k-ary n-dimensional {n-d) mesh with N              kn
+       nodes has an interior node degree of 2n and the network diameter is
+       k(n -1). Each node has an address (un, ttn-b ... ,ttl}, where 1 ~ 'Ui ~
+       k. Two nodes (ttn,ttn-l, ... ,ut) and (vn,Vn-l.···•vl) are connected if
+       their addresses differ in one and only one element (dimension), say
+       dimension i; moreover, ltti - vii = 1. Basically, nodes along each
+       dimension are connected as a linear array. If the nodes along each
+       dimension are connected as a ring, then the network forms an n-
+       dimensional torus. 2-d and 3-d meshes are the most popular ones and
+Introduction                                                        17
+
+
+
+
+                 (a)                         (b)
+
+
+
+
+                                  {c)
+
+
+
+
+                                  (d)
+
+
+FIGURE 1.8
+Examples of dynamic interconnection networks: (a) 8 x 8 shuffle-
+exchange, (b) 4 x 4 crossbar, (c) 8 x 8 baseline, and (d) 8 x 8 Benes.
+18                                                      Distributed System Design
+
+
+
+
+               ••••
+                          (a)                                (b)
+
+
+
+
+                         (c)                                (d)
+
+
+
+                           n•
+                ,.....                ,....
+
+           l               lit.               )     •        •
+                           II"    •
+           (
+               •                  •
+                                              )
+                                                    ••                   ..
+                           "'
+                                                                         !I'
+
+           (
+               •           • •                )    lit.
+                                                   I"'
+
+                '-         '-'        '-'
+
+
+                         (e)                                (f)
+
+
+
+
+                                                  000              001
+                         (g)                                 (h)
+
+
+FIGURE 1.9
+Examples of static interconnection networks: (a) linear array, (b)
+ring, (c) binary tree, (d) star, (e) 2-d torus, (f) 2-d mesh, (g)
+completely connected, and (h) 3-cube.
+Introduction                                                              19
+
+
+      many parallel computers are built based on them. Tori are meshes
+      with wrap-around connections. Figures 1.9 (e) and (f) show a 2-d
+      torus and a 2-d mesh, respectively.
+
+   • Tree and star. A graph in which there is a unique path between every
+     pair of vertices is a tree. Nodes in a tree can be arranged in levels.
+     In a binary tree (see Figure 1.9 (c)), interior nodes have degree 3
+     with two children and one parent, root have degree 2 and leaves have
+     degree 1. A star (see Figure 1.9 (d)) is a two-level tree with a high
+     node degree.
+
+   • Hypercube. Ann-dimensional hypercube (n-cube) consists of N = 2n
+     nodes with a node degree of n and a diameter of n. Each node has
+     an-bit binary address. Two nodes are connected if and only if their
+     addresses differ in exactly one bit position. Binary hypercube were
+     very popular both in research and development in the 1980s. The
+     node degree and the network diameter of an n-cube are both n. In
+     fact, the node degree increases linearly with respect to the dimension,
+     making it difficult to consider the hypercube a scalable architecture.
+     With poor scalability and difficulty in packaging higher-dimensional
+     hypercubes, the hypercube architecture is gradually being replaced by
+     other architectures. However, algorithms designed on hypercubes fall
+     in between network-independent and network-dependent algorithms.
+     Research on hypercube algorithms is still important to bridge the
+     gap between the network-independent design using PRAM (parallel
+     random access machine) and the network-dependent design using the
+     network model. Figure 1.9 (h) shows a 3-cube.
+
+  To select an interconnection network, the following measurements are
+normally used.
+
+   • Node degree. The number of edges incident on a node.
+
+   • Diameter. The maximum shortest path between any two nodes.
+
+   • Bisection width. The minimum number of edges along a cut which
+     divides a given network into equal halves.
+
+   There are many other measures such as the number of links and narrow-
+ness which measures congestion in a network. So far there is no standard set
+of criteria. The selection is mainly based on the given application and ob-
+jective. In (27] a set of network parameters are listed that define and shape
+20                                                 Distributed System Design
+
+
+interconnection networks: network use, routing control, switching method-
+ology, hardware implementation, and number of pins per chip. However,
+the authors argue that scientifically determining the best topology is as
+difficult as saying that one animal is better than another.
+
+
+
+
+1.6      Applications and Standards
+  Distributed systems are used for many different types of applications.
+We list below some applications where the use of a distributed system may
+be favored over other architectures such as uniprocessors or shared memory
+multiprocessors.
+
+     1. Parallel and high-performance applications. In principle, parallel ap-
+       plications can be run just as well on shared memory multiproces-
+       sors; however, shared memory systems do not scale well to include
+       large numbers of processors. HPCC (high performance computing
+       and communication) applications [15] normally need a scalable de-
+       sign that depends on distributed processing.
+
+     2. Fault-tolerant applications. Distributed systems are potentially more
+        reliable because the PEs are autonomous; a failure in one unit or
+        resource (software or hardware) does not affect the correct functioning
+        of other resources.
+
+     3. Inherently distributed applications. Many applications are inherently
+        distributed. These applications are burst mode rather than bulk mode.
+        Examples include transaction processing and Internet applet. The
+        performance of these applications scales on throughput (transaction
+        response time or number of transactions per second) instead of elapsed
+        execution time as normally used in multiprocessors [25].
+
+   One particular use of distributed systems by a group of users is called
+computer-supported cooperative working (CSCW) or groupware, which sup-
+ports the users to work cooperatively. Another application is distributed
+conferencing where electronic meetings take place through a physically dis-
+tributed network. Also, multimedia tele-learning is a similar application.
+   With a wide variety of applications that are available in different plat-
+forms: PCs, workstations, LANs, and WANs, users expect to be able to
+Introduction                                                               21
+
+
+reach beyond the limits of their own PC to access a wider range of fea-
+tures, functionality and performance. Interoperability among different net-
+works and environments (including distributed system environments) be-
+comes more and more important. To achieve interoperability users need
+a standard distributed computing environment in which all systems and
+resources are widely and readily available.
+   DCE (distributed computing environment) [37] is an OSF (open system
+foundation) developed industry-standard set of distributed computing tech-
+nologies. It provides security services to protect and control access to data,
+name services that make it easy to find distributed resources, and a highly
+scalable model for organizing widely scattered users, services, and data.
+DCE runs on all major computing platforms and is designed to support
+distributed applications in heterogeneous hardware and software environ-
+ments. DCE consists of a set of technologies, integrated by OSF. These
+technologies include the following:
+
+   1. Threads package.
+
+   2. Remote procedure call (RPC).
+
+   3. Distributed time service.
+
+   4. Name service.
+
+   5. Security service.
+
+   6. Distributed service.
+
+   DCE has been implemented by several vendors, including TRANSVARL,
+which was a member of the original multi-vendor team whose proposal
+serves as the basis for the DCE architecture. A guide to developing dis-
+tributed applications using DCE can be found in [28]. Systems with stan-
+dard interfaces and protocols are also called open systems. In [6], a detailed
+treatment on distributed open systems is given.
+   Some other standards are based on a particular model, such as CORBA
+(common object request broker architecture) [36] which is a standard de-
+veloped by the OMG (object management group), a consortium of multiple
+computer vendors. CORBA uses the object-oriented model to implement
+transparent service requests in a distributed system. Industries have their
+own standards such as Microsoft's Distributed Component Object Model
+(DCOM) and Sun Microsystems' JavaBeans.
+22                                                   Distributed System Design
+
+
+
+
+1.7      Scope
+   Just as there is no agreed definition for distributed systems, no consensus
+has been reached among researchers with respect to a set of fundamental
+problems of distributed systems. Distributed system research issues range
+from theoretical to practical. Stankovic [48] proposed the following set of
+important issues:
+     1. Theoretical foundations. Unlike sequential processing systems, dis-
+        tributed systems lack adequate models to address questions of limits
+        of computability and the complexity of computation. This is mainly
+        due to the nondeterministic nature of distributed processing.
+
+     2. Reliability. Although reliability is one of the main design goals of
+        building a distributed system, it is by no means a easy task. One
+        challenge is that when a message, a remote operation, a file, or a
+        database transaction is committed, we should ensure the message (or
+        file) will arrive at its destination without error and in a timely manner.
+
+     3. Privacy and security. In a distributed system there is a need to pro-
+        tect data in transit. One simple way to keep privacy and ensure
+        security is to keep data in an exclusive place; however, it violates the
+        objective of information sharing in the distributed system. It is still
+        an open problem to keep a good balance between privacy and access
+        to information. A solution to this may well require both technical
+        and legal means.
+
+     4. Design tools and methodology. The specification, design, and imple-
+        mentation of a distributed system is a difficult process. There are
+        still insufficient tools. This is mainly because of the complex nature
+        of a distributed system that makes the specification and debugging
+        process extremely difficult. The nondeterministic computation of a
+        distributed process also makes it difficult to predict performance prior
+        to implementation.
+
+     5. Distribution and sharing. To exploit fully efficient distribution and
+        sharing of resources, we need to study mechanisms for decomposing
+        problems, replicating resources, and distributing workload across the
+        whole system. The challenge is to automate this process. The system
+        built based on replicated resources should generate a good perfor-
+        mance result and an enhanced system reliability.
+Introduction                                                               23
+
+
+   6. Accessing resources and services. The simple access of resources in
+      the distributed system is a critical component of the success of the
+      system. With the wide use of the Internet more and more people
+      can access different sites from their home and offices. Currently, the
+      pull model is widely used in which information is obtained through a
+      query request by typing certain keywords from a terminal. The push
+      model is a promising approach that resembles a broadcasting radio
+      station. Normally, an intelligent agent can sort through information
+      on behalf of each user.
+   7. User environment. One design goal is to present the user the ab-
+      straction of a virtual uniprocessor to hide a complexity of distributed
+      resources. A user friendly, graphics-based, multi-window environment
+      will allow the user to participate in a multi-person interaction. It is
+      still an open problem to provide the right degree of transparency.
+  8. Distributed databases. Distributed databases are special distributed
+     systems that deserve special attention. Many future applications,
+     such as electronic commerce and digital libraries, are based on dis-
+     tributed databases. Some unique research issues include data models,
+     heterogeneous databases, distributed query processing, and multime-
+     dia databases.
+  9. Network research. So far, networks have provided transport. Tomor-
+     row's infrastructure will have to provide not only connectivity but
+     also information services as well.
+  Among other researches, Kleinrock [21] gave several underlying principles
+of distributed systems behavior. In this book, instead of presenting an
+overview of the entire field of distributed systems, we treat several areas in
+depth:
+  1. Distributed Programming Languages:
+     Basic structures
+  2. Theoretical Foundations:
+     Global state and event ordering
+     Logical and physical clocks
+  3. Distributed Operating Systems:
+     Mutual exclusion and election
+     Detection and resolution of deadlock
+     Self-stabilization
+      Task scheduling and load balancing
+24                                                Distributed System Design
+
+
+     4. Distributed Communication:
+        One-to-one communication
+        Collective communication
+
+     5. Reliability:
+        Agreement
+        Error recovery
+        Reliable communication
+
+     6. Distributed Data Management:
+        Consistency of duplicated data
+        Distributed concurrency control
+
+     7. Applications:
+        Distributed operating systems
+        Distributed file systems
+        Distributed database systems
+        Distributed shared memory
+        Heterogeneous processing
+
+  The above is not by any means an exhaustive list of the relevant issues
+of distributed control design; it is just a representative subset of the areas
+of research today.
+
+
+
+
+1.8      Source of References
+  There are many journals and conferences related to distributed system
+design. At least two journals are dedicated to distributed system design:
+Distributed Computing and Distributed Systems Engineering. Many articles
+related to distributed computing can be found in IEEE Transactions on
+Parallel and Distributed Systems and Journal of Parallel and Distributed
+Computing.
+  Some articles occasionally appear in ACM SIGOPS Operating Systems
+Review, ACM Computing Surveys, ACM SIGPLAN Notices, ACM Trans-
+actions on Computer Systems, ACM Transactions on Programming Lan-
+guages and Systems, The Computer Journal, Computer Systems Science
+and Engineering, IEEE Transactions on Computers, IEEE Transactions on
+Software Engineering, Information Processing Letters, Parallel Processing
+Letters, Journal of Computer and System Sciences, International Journal
+Introduction                                                               25
+
+
+of Parallel Programming, Journal of the ACM, Journal of System Architec-
+ture, Parallel Computing, Concurrency: Practice and Experience, Science
+of Computer Programming, SIAM Journal on Computing, Real-Time Sys-
+tems, Software: Practice and Experience, and Theoretical Computer Sci-
+ence.
+
+   Many general and less theoretical articles appear in IEEE Concurrency
+(formerly IEEE Parallel & Distributed Technology) although most articles
+in this magazine are about parallel technology. Some magazines also pub-
+lish related articles; they are: Communications of the A CM and IEEE
+Computers.
+
+  There are four main conferences on distributed computing: IEEE In-
+ternational Conference on Distributed Computing Systems, Annual ACM
+Symposium on Principles of Distributed Computing, Annual A CM Sympo-
+sium on Parallel Algorithms and Architectures, and International Work-
+shops on Distributed Algorithms. There are many other related conferences
+that carry papers on distributed computing, such as the Annual Symposium
+on Theory of Computing and the Annual Symposium on Computer Science.
+
+  Most textbooks in this area are related to either distributed operating
+systems or distributed algorithms. Among books on distributed algorithms,
+the ones by Barbosa [3], Lynch [29], Raynal [40], Raynal and Helary [41], Tel
+[52], and Tel [53] cover distributed algorithms for a wide range of problems.
+There are several excellent textbooks on distributed operating systems,
+including the ones by Chow and Johnson [8], Singhal and Shivaratri [45],
+Sinha [47], and Tanenbaum [51]. In [34], edited by Mullender, there is a
+good collection of articles on various issues of distributed system design. In
+the book entitled Readings in Distributed Computing Systems (7], Casavant
+and Singhal collected 24 survey type of articles on distributed systems.
+Some textbooks deal with issues in both distributed systems and network
+systems, such as the one by Coulouris and Dollimore [10]. There are several
+tutorial books on distributed systems [1], [26], [30], but most of them are
+out of date; however, some classical papers in this area are included. There
+are numerous textbooks and tutorial books on special topics of distributed
+systems.
+
+   A list of pointers to on-line bibliographies on different subjects of dis-
+tributed system design can be found in [47].
+26                                            Distributed System Design
+
+
+
+
+References
+
+ [I] Ananda, A. L. and B. Srinivasan, Distributed Computing Systems:
+     Concepts and Structures, IEEE Computer Society Press, 1991.
+ [2] Andrews, G. R., R. D. Schlichting, R. Hayes, and T. D. M. Pur-
+     din, "The design of the Saguaro distributed operating system", IEEE
+     Transactions on Software Engineering, 13, 1, Jan. 1987, 104-118.
+ [3] Barbosa, V. C., An Introduction to Distributed Algorithms, The MIT
+     Press, 1996.
+ [4] Birrell, A. D. and R. M. Needham, "A universal file server", IEEE
+     Transactions on Software Engineering, 6, 9, Sept. 1980, 450-453.
+ [5] Bowen, J. P. and T. J. Gleeson, "Distributed operating systems", in
+     Distributed Computer Systems, H. S. M. Zedan, ed., Butterworths,
+     1990.
+ [6] Brazier, F. M. T. and D. Johansen, Distributed Open Systems, IEEE
+     Computer Society Press, 1994.
+ [7] Casavant T. L. and M. Singhal, Readings in Distributed Computing
+     Systems, IEEE Computer Society Press, 1994.
+ [8] Chow, R. and T. Johnson, Distributed Operating Systems and Algo-
+     rithms, Addison-Wesley Publishing Company, 1997.
+ [9] Conte, G. and D. D. Corso, Multi-microprocessor Systems for Real-
+     Time Applications, D. Reidel Publishing Company, 1985.
+[10] Coulouris, G. F. and J. Dollimore, Distributed Systems: Concepts and
+     Design, Addison-Wesley Publishing Company, 1988.
+[11] Dijkstra, E. W., "Solution of a problem in concurrent programming
+     control", Communications of the ACM, 8, 9, Sept. 1965, 569.
+[12] Dijkstra, E. W., "Cooperating sequential processes", Programming
+     languages, F. Genuys, edited, Academic Press, 1968, 43-112.
+[13] Enslow, P. H., "What is a 'distributed' data processing system?",
+     IEEE Computers, 22, 1, Jan. 1978, 13-21.
+[14] Feng, T. Y., "A survey of interconnection networks", IEEE Comput-
+     ers, Dec. 1981, 12-27.
+Introduction                                                              27
+
+
+[15] Feng, T. Y., "From HPCC to new millennium computing", Keynote
+     Address, The 16th Int'l Conf. on Distributed Computing Systems,
+     1996.
+[16] Haas, L. M. et al., "R*, a research project on distributed relational
+     DBMS", Database Engineering, 5, 4, 1982.
+[17] Hoare, C. A. R., "Monitors: An operating system structuring con-
+     cept", Communications of the ACM, 17, 10, Oct. 1974, 549-557.
+[18] Hwang, K., Advanced Computer Architecture: Parallelism, Scalabil-
+     ity, Programmability, McGraw-Hill Publishing Company, 1993.
+[19] Johnson, B. C., "A distributed computing environment framework:
+     an OSF perspective", in Distributed Open System, F. M. T. Brazier
+     and D. Johansen, eds., IEEE Computer Society Press, 1994.
+[20] Jordan, H. F., "A special purpose architecture for finite element anal-
+     ysis", Proc. of the 1978 Int'l Conf. on Parallel Processing, 1978, 263-
+     266.
+[21] Kleinrock, L., "Distributed systems", IEEE Computers, Oct. 1985,
+     103-110.
+[22] LeLann, G., "Synchronization", in Distributed Systems
+                                                         Architecture
+     and Implementation, L. Lampson, et al., eds., LNCS 105, Springer
+     Verlag, 1981.
+[23] LeLann, G., "Motivations, objectives, and characterization of dis-
+     tributed systems," in Distributed Systems - Architecture and Imple-
+     mentation, Lampson, L., et al., eds., LNCS 105, Springer Verlag,
+     1981.
+[24] Levy, E. and Silberschatz, A., "Distributed file systems: Concepts
+     and examples", ACM Computing Surveys, 22, 1990, 321-374.
+[25] Lewis, T. G., "The next 10,0002 years: Part 1", IEEE Computers,
+     29, 4, April 1996, 64-70.
+[26] Libowitz, B. H. and J. H. Carson, Tutorial: Distributed Processing,
+     IEEE Computer Society Press, 1989.
+[27] Liszka, K. J., J. K. Antonio, and H. J. Siegel, "Is an Alligator better
+     than an Armadillo?" IEEE Concurrency, Oct.-Dec. 1997, 18-28.
+(28] Lockhart, H. M., OSF DOE: Guide to Developing Distributed Appli-
+     cations, IEEE Computer Society Press, 1994.
+28                                             Distributed System Design
+
+
+[29] Lynch, N. A., Distributed Algorithms, Morgan Kaufmann Publishing,
+     Inc., 1996.
+[30] Mariani, M. P. and D. F. Palmer, Tutorial: Distributed System De-
+     sign, IEEE Computer Society Press, 1979.
+[31] Melhem, R., D. Chiarulli, and S. Levitan, "Space multiplexing of
+     waveguides in optically interconnected multiprocessor systems", The
+     Computer Journal, 32, 4, 1989, 362-369.
+[32] Morris, J. H. et al., "Andrew, a distributed personal computing envi-
+     ronment", Communications of the ACM, 29, 3, 1986.
+[33] Mullender, S. J. and A. S. Tanenbaum, "A distributed file service
+     based on optimistic concurrency control", Proc. of the 1Oth Symp. on
+     Operating Systems Principles, 1985, 51-62.
+[34] Mullender, S., Distributed Systems, ACM Press, Addison-Wesley Pub-
+     lishing Company, 1989.
+[35] Needham, R. M. and A. J. Herbert, The Cambridge Distributed Com-
+     puting System, Addison-Wesley Publishing Company, 1982.
+[36] OMG, The Common Object Request Broker- Architecture and Spec-
+     ification, OMG, 1991.
+[37] Introduction to OSF DCE, Prentice-Hall, Inc., 1992.
+[38] Ozsu, M. T. and P. Valduriez, Principles of Distributed Database Sys-
+     tems, Prentice-Hall Inc., 1991.
+[39] Popek, G. J. and B. J. Walker, The Locus Distributed System Archi-
+     tecture, The MIT Press, 1985.
+[40] Raynal, M., Distributed Algorithms and Protocols, John Wiley & Son,
+     1988.
+[41] Raynal, M. and J. -M. Helary, Synchronization and Control of Dis-
+     tributed Systems and Programs, John Wiley & Son, 1990.
+[42] Reed, D. A. and R. M. Fujimoto, Multicomputer Networks: Message-
+     Based Parallel Processing, The MIT Press, 1987.
+[43] Satyanarayanan, M., "A survey of distributed file systems", Annual
+     Review of Computer Science, 4, 1990, 73-104.
+[44] Seitz, C. L., Resources in Parallel and Concurrent Systems, ACM
+     Press, 1990.
+Introduction                                                            2!)
+
+
+
+
+[45] Singhal, M. and N. G. Shivaratri, Advanced Concepts in Operating
+     Systems: Distributed, Database, and Multiprocessor Operating Sys-
+     tems, McGraw-Hill Publishing Company, 1994.
+
+[46] Sinha, P. K. et al., "The Galaxy distributed operating system", IEEE
+     Computers, August 1991, 34-41.
+
+(47] Sinha, P. K., Distributed Operating Systems: Concepts and Design,
+     IEEE Computer Society Press, 1997.
+
+(48] Stankovic, J. A., "A perspective on distributed computer systems",
+     IEEE Transactions on Computers, 33, 12, Dec. 1984, 1102-1114.
+
+[49] Stonebraker, M., "Concurrency control and consistency of multiple
+     choices of data in distributed INGRES", IEEE Transactions on Soft-
+     ware Engineering, 5, 3, 1979.
+
+(50] Tanenbaum, A. S., Computer Networks, Second edition, Prentice-
+     Hall, Inc., 1988.
+
+[51] Tanenbaum, A. S., Distributed Operating Systems, Prentice-Hall, Inc.,
+     1995.
+
+(52] Tel, G., Topics in Distributed Algorithms, Cambridge University
+     Press, 1991.
+
+[53] Tel, G., Introduction to Distributed Algorithms, Cambridge University
+     Press, 1994.
+
+[54] Tichy, W. F. and Ruan, Z., "Towards a distributed file system", Proc.
+     of the Summer USENIX Conf., 1984, 87-97.
+
+[55] Umar, A., Distributed Computing, Prentice-Hall, Inc., 1993.
+
+[56] Wu, C. L. and T. Y. Feng, Tutorial: Interconnection in Networks for
+     Parallel and Distributed Processing, IEEE Computer Society Press,
+     1984.
+
+[57] Zheng, S. Q. and J. Wu, "Dual of a complete graph as an inter-
+     connection network", Proc. of the 8th IEEE Symp. on Parallel and
+     Distributed Processing, 1996, 433-442.
+30                                                Distributed System Design
+
+
+
+
+Problems
+     1. Use your own words to explain the differences between distributed
+        systems, multiprocessors, and network systems.
+
+     2. Give several practical examples on the use of distributed systems.
+
+     3. Why is a standard like DCE important?
+
+     4. What is the advantage of using two different views (physical and
+        logical) of a distributed system?
+
+     5. Consider a computer structure with both shared memory and local
+        memory and discuss different ways to construct a logically distributed
+        memory system.
+
+     6. Discuss different ways to construct a logically shared memory system
+        on the same physical system structure discussed in Problem 5.
+
+     7. Calculate (a) node degree, (b) diameter, (c) bisection width, and (d)
+        the number of links for an n x n 2-d mesh, an n x n 2-d torus, and
+        ann-dimensional hypercube.
+
+     8. Discuss the relative advantages and disadvantages in using replication
+        and partition in a database system.
+Introduction
+Ananda, A. L. and B. Srinivasan , Distributed Computing Systems: Concepts and Structures,
+IEEE Computer Society Press, 1991.
+Andrews, G. R. , R. D. Schlichting , R. Hayes , and T. D. M. Purdin , “The design of the
+Saguaro distributed operating system”, IEEE Transactions on Software Engineering, 13, 1, Jan.
+1987, 104-118.
+Barbosa, V. C. , An Introduction to Distributed Algorithms, The MIT Press, 1996.
+Birrell, A. D. and R. M. Needham , “A universal file server”, IEEE Transactions on Software
+Engineering, 6, 9, Sept. 1980, 450-453.
+Bowen, J. P. and T. J. Gleeson , “Distributed operating systems”, in Distributed Computer
+Systems, H. S. M. Zedan , ed., Butterworths, 1990.
+Brazier, F. M. T. and D. Johansen , Distributed Open Systems, IEEE Computer Society Press,
+1994.
+Casavant T. L. and M. Singhal , Readings in Distributed Computing Systems, IEEE Computer
+Society Press, 1994.
+Chow, R. and T. Johnson , Distributed Operating Systems and Algorithms, Addison-Wesley
+Publishing Company, 1997.
+Conte, G. and D. D. Corso , Multi-microprocessor Systems for Real-Time Applications, D.
+Reidel Publishing Company, 1985.
+Coulouris, G. F. and J. Dollimore , Distributed Systems: Concepts and Design, Addison-Wesley
+Publishing Company, 1988.
+Dijkstra, E. W. , “Solution of a problem in concurrent programming control”, Communications of
+the ACM, 8, 9, Sept. 1965, 569.
+Dijkstra, E. W. , “Cooperating sequential processes”, Programming languages, F. Genuys ,
+edited, Academic Press, 1968, 43-112.
+Enslow, P. H. , “What is a ‘distributed’ data processing system?”, IEEE Computers, 22, 1, Jan.
+1978, 13-21.
+Feng, T. Y. , “A survey of interconnection networks”, IEEE Computers, Dec. 1981, 12-27.
+Feng, T. Y. , “From HPCC to new millennium computing”, Keynote Address, The 16th Int’l Conf.
+on Distributed Computing Systems, 1996.
+Haas, L. M. et al., “R*, a research project on distributed relational DBMS”, Database
+Engineering, 5, 4, 1982.
+Hoare, C. A. R. , “Monitors: An operating system structuring concept”, Communications of the
+ACM, 17, 10, Oct. 1974, 549-557.
+Hwang, K. , Advanced Computer Architecture: Parallelism, Scalability, Programmability,
+McGraw-Hill Publishing Company, 1993.
+Johnson, B. C. , “A distributed computing environment framework: an OSF perspective”, in
+Distributed Open System, F. M. T. Brazier and D. Johansen , eds., IEEE Computer Society
+Press, 1994.
+Jordan, H. F. , “A special purpose architecture for finite element analysis”, Proc. of the 1978 Int’l
+Conf. on Parallel Processing, 1978, 263-266.
+Kleinrock, L. , “Distributed systems”, IEEE Computers, Oct. 1985, 103-110.
+LeLann, G. , “Synchronization”, in Distributed Systems - Architecture and Implementation, L.
+Lampson , et al., eds., LNCS 105, Springer Verlag, 1981.
+LeLann, G. , “Motivations, objectives, and characterization of distributed systems,” in
+Distributed Systems - Architecture and Implementation, Lampson, L. , et al., eds., LNCS 105,
+Springer Verlag, 1981.
+Levy, E. and Silberschatz, A. , “Distributed file systems: Concepts and examples”, ACM
+Computing Surveys, 22, 1990, 321-374.
+Lewis, T. G. , “The next 10,0002 years: Part 1”, IEEE Computers, 29, 4, April 1996, 64-70.
+Libowitz, B. H. and J. H. Carson , Tutorial: Distributed Processing, IEEE Computer Society
+Press, 1989.
+Liszka, K. J. , J. K. Antonio , and H. J. Siegel , “Is an Alligator better than an Armadillo?” IEEE
+Concurrency, Oct.-Dec. 1997, 18-28.
+Lockhart, H. M. , OSF DCE: Guide to Developing Distributed Applications, IEEE Computer
+Society Press, 1994.
+Lynch, N. A. , Distributed Algorithms, Morgan Kaufmann Publishing, Inc., 1996.
+Mariani, M. P. and D. F. Palmer , Tutorial: Distributed System Design, IEEE Computer Society
+Press, 1979.
+Melhem, R. , D. Chiarulli , and S. Levitan , “Space multiplexing of waveguides in optically
+interconnected multiprocessor systems”, The Computer Journal, 32, 4, 1989, 362-369.
+Morris, J. H. et ah, “Andrew, a distributed personal computing environment”, Communications
+of the ACM, 29, 3, 1986.
+Muhender, S. J. and A. S. Tanenbaum , “A distributed file service based on optimistic
+concurrency control”, Proc. of the 10th Symp. on Operating Systems Principles, 1985, 51-62.
+Muhender, S. , Distributed Systems, ACM Press, Addison-Wesley Publishing Company, 1989.
+Needham, R. M. and A. J. Herbert , The Cambridge Distributed Computing System, Addison-
+Wesley Publishing Company, 1982.
+OMG , The Common Object Request Broker - Architecture and Specification, OMG, 1991.
+Introduction to OSF DCE, Prentice-Hall, Inc., 1992.
+Özsu, M. T. and P. Valduriez , Principles of Distributed Database Systems, Prentice-Hall Inc.,
+1991.
+Popek, G. J. and B. J. Walker , The Locus Distributed System Architecture, The MIT Press,
+1985.
+Raynal, M. , Distributed Algorithms and Protocols, John Wiley & Son, 1988.
+Raynal, M. and J. -M. Helary , Synchronization and Control of Distributed Systems and
+Programs, John Wiley & Son, 1990.
+Reed, D. A. and R. M. Fujimoto , Multicomputer Networks: Message-Based Parallel Processing,
+The MIT Press, 1987.
+Satyanarayanan, M. , “A survey of distributed file systems”, Annual Review of Computer
+Science, 4, 1990, 73-104.
+Seitz, C. L. , Resources in Parallel and Concurrent Systems, ACM Press, 1990.
+Singhal, M. and N. G. Shivaratri , Advanced Concepts in Operating Systems: Distributed,
+Database, and Multiprocessor Operating Systems, McGraw-Hill Publishing Company, 1994.
+Sinha, P. K. et al., “The Galaxy distributed operating system”, IEEE Computers, August 1991,
+34-41.
+Sinha, P. K. , Distributed Operating Systems: Concepts and Design, IEEE Computer Society
+Press, 1997.
+Stankovic, J. A. , “A perspective on distributed computer systems”, IEEE Transactions on
+Computers, 33, 12, Dec. 1984, 1102-1114.
+Stonebraker, M. , “Concurrency control and consistency of multiple choices of data in
+distributed INGRES”, IEEE Transactions on Software Engineering, 5, 3, 1979.
+Tanenbaum, A. S. , Computer Networks, Second edition, Prentice-Hall, Inc., 1988.
+Tanenbaum, A. S. , Distributed Operating Systems, Prentice-Hall, Inc., 1995.
+Tel, G. , Topics in Distributed Algorithms, Cambridge University Press, 1991.
+Tel, G. , Introduction to Distributed Algorithms, Cambridge University Press, 1994.
+Tichy, W. F. and Ruan, Z. , “Towards a distributed file system”, Proc. of the Summer USENIX
+Conf., 1984, 87-97.
+Umar, A. , Distributed Computing, Prentice-Hall, Inc., 1993.
+Wu, C. L. and T. Y. Feng , Tutorial: Interconnection in Networks for Parallel and Distributed
+Processing, IEEE Computer Society Press, 1984.
+Zheng, S. Q. and J. Wu , “Dual of a complete graph as an interconnection network”, Proc. of the
+8th IEEE Symp. on Parallel and Distributed Processing, 1996, 433-442.
+
+
+
+
+Distributed Programming Languages
+Adams, J. C. , W. S. Brainerd , J. T. Martin , B. T. Smith , and J. L. Wagener , Fortran 90
+Handbook, Intertext Publications, McGraw-Hill Publishing Company, 1992.
+Ancona, M. , G. Dodero , V. Gianuzzi , A. Clematis , and E. B. Fernandez , “A system
+architecture for fault tolerance in concurrent software”, IEEE Computers, 23, 10, Oct. 1990, 23-
+32.
+Anderson, T. and R. Kerr , “Recovery blocks in action: A system supporting high reliability”,
+Proc. of the Int’l Conf. on Software Engineering, 1976, 562-570.
+Anderson, T. and P. A. Lee , Fault Tolerance - Principles and Practice, Prentice-Hall, Inc.,
+1981.
+Arbenz, P. et al., “SCIDDLE: A tool for large scale distributed computing”, Concurrency:
+Practice and Experience, 7, 2, Apr. 1995, 121-146.
+Avizienis, A. , “The n-version approach to fault-tolerant software”, IEEE Transactions on
+Software Engineering, 13, 12, Dec. 1985, 1491-1510.
+Bal, H. E. , J. G. Steiner , and A. S. Tanenbaum , “Programming languages for distributed
+computing systems”, ACM Computing Surveys, 21, 3, Sept. 1989, 261-322.
+Beckman, P. , D. Gannon , and E. Johnson , “Portable parallel programming in HPC++”, Proc.
+of the 1996 Int’l Conf. on Parallel Processing Workshop, 1996, 132-139.
+Bernstein, A. J. , “Program analysis for parallel processing”, IEEE Transactions on Electronic
+Computers, 15, 5, Oct. 1966, 757-762.
+Bershad, B. N. , T. E. Anderson , E. D. Lazowska , and H. M. Levy , “Lightweight remote
+procedure call”, ACM Transactions on Computer Systems, 8, 1, 1990, 37-55.
+Best, E. and F. Cristian , “Systematic detection of exception occurrence”, Sci. Comput.
+Program, 1, 1, 1981, 115-144.
+Birrell, A. and B. Nelson , “Implementing remote procedure calls”, ACM Transactions on
+Computer Systems, 2, 1, Feb. 1984, 39-59.
+Broy, M. , “A theory for nondeterminism, parallelism, communication, and concurrency”,
+Theoretical Computer Science, 45, 1986, 1-61.
+Burns, A. , Programming in Occam 2, Addison-Wesley Publishing Company, 1988.
+Carriero, N. and D. Gelernter , How to Write Parallel Programs: A First Course, MIT Press,
+1990.
+Chandy, K. M. and J. Misra , Parallel Program Design: A Foundation, Addison-Wesley
+Publishing Company, 1989.
+Ciancarini, P. , “Coordination models and languages as software integrators”, ACM Computing
+Surveys, 28, 2, 1996, 300-302.
+Dijkstra, E. W. , “Co-operating sequential processes”, in New Programming Languages, F.
+Genuys , ed., Academic Press, 1968, 43-112.
+Dijkstra, E. W. , A Discipline of Programming, Prentice-Hall, Inc., 1976.
+Dromey, G. , Program Derivation: The Development of Programs From Specifications, Addison-
+Wesley Publishing Company, 1989.
+Dymond, P. W. , “On nondeterminism in parallel computation,” Theoretical Computer Science,
+47, 1986, 111-120.
+Francez, N. , Fairness, Springer-Verlag, Inc., 1986.
+Gehani, N. H. , “Broadcasting sequential processes (BSP)”, IEEE Transactions on Software
+Engineering, 10, 4, July 1984, 343-351.
+Geist, A. , A. Berguelin , J. Dongarra , W. Jiang , R. Manchek , and V. Sunderam , PVM:
+Parallel Virtual Machine, The MIT Press, 1994.
+Hansen, P. B. , Operating System Principles, Prentice-Hall, Inc., 1973.
+Hansen, P. B. , “Distributed processes: A concurrent programming concept”, Communications
+of the ACM, Nov. 1978, 934-941.
+Hoare, C. A. R. , “Communicating sequential processes”, Communications of the ACM, 21, 8,
+Aug. 1978, 666-677.
+Horning, J. J. , H. C. Lauer , P. M. Melliar-Smith , and B. Randall , “A program structure for error
+detection and recovery”, Proc. of the Conf. on Operating Systems: Theoretical and Practical
+Aspects, 1974, 177-193.
+Ishikawa, Y. , “The MPC++ programming language V1.0 specification with commentary -
+document version 0.1”, Technical Report TR-94014, Real World Computing Partnership, June
+1994.
+Jalote, P. and R. H. Campbell , “Atomic actions for fault-tolerance using CSP”, IEEE
+Transactions on Software Engineering, 12, 1, Jan. 1986, 59-68.
+Jordan, H. F. , “A special purpose architecture for finite element analysis”, Proc. of the 1978 Int’l
+Conf. on Parallel Processing, 1978, 263-266.
+Kim, K. H. , “Approaches to mechanization of the conversation scheme based on monitors”,
+IEEE Transactions on Software Engineering, 8, 3, May 1982, 189-197.
+Lamport, L. , R. Shostak , and M. Pease , “The Byzantine generals problems”, ACM
+Transactions on Programming Languages and Systems, 4, 2, 1982, 382-401.
+Lan, Y. , A. Esfahanian , and L. M. Ni , “Multicast in hypercube multiprocessors”, Journal of
+Parallel and Distributed Computing, 8, 1, Jan. 1990, 30-41.
+Liskov, B. and R. Scheifler , “Guardians and actions: Linguistic support for robust, distributed
+program”, Proc. of the 9th Annual Symp. on Principles of Programming Languages, 1982, 7-19.
+Liskov, B. and L. Shrira , “Promises: Linguistic support for efficient asynchronous procedure
+calls in distributed systems”, Proc. of the ACM SIGPLAN’88 Conf. on Programming Language
+Design and Implementation, 1988, 260-267.
+Lomet, D. B. , “Process structuring, synchronization, and recovery using atomic actions”, Proc.
+of the ACM Conf. on Language Design for Reliable Software, SIGPLAN Notice, 1977, 128-137.
+Loveman, D. B. , “High performance Fortran”, IEEE Parallel & Distributed Technology, 1, 1,
+Feb. 1993, 25-42.
+MPI Forum , “MPI: A message-passing interface standard”, International Journal of
+Supercomputer Application, 8, 1994, 165-416.
+Peterson, J. L. and A. Silberschatz , Operating System Concepts, second edition, Addison-
+Wesley Publishing Company, 1985.
+Schlichting, R. D. and F. B. Schneider , “Fault-stop processor: An approach to designing fault-
+tolerant computing systems”, ACM Transactions on Computing Systems, 1, 3, Aug. 1983, 222-
+238.
+Sinha, P. K. , Distributed Operating Systems: Concepts and Design, IEEE Computer Society
+Press, 1997.
+Skillicorn, D. B. and D. Talia , Programming Languages for Parallel Processing, IEEE Computer
+Society Press, 1995.
+Stamos, J. and D. Gifford , “Implementing remote evaluation”, IEEE Transactions on Software
+Engineering, 16, 7, July 1990, 710-722.
+Stankovic, J. A. , K. Ramamritham , and W. H. Kohler , “A review of current research and
+critical issues in distributed system software”, in Concurrency Control and Reliability in
+Distributed Systems, B. K. Bhargava , ed., Von Nostrand Reinhold Company, 1984, 556-601.
+Stankovic, J. A. , Reliable Distributed System Software, IEEE Computer Society Press, 1985.
+Wu, J. and E. B. Fernandez , “A fault-tolerant distributed broadcast algorithm for cube-
+connected-cycles”, Computer Systems and Engineering, 8, 4, Oct. 1993, 224-233.
+Wu, J. , V. Rancov , and A. Stoichev , “Parallel computations on LAN-connected workstations”,
+Proc. of the 1996 Int’l Conf on Parallel and Distributed Computing and Systems, 1996, 193-197.
+
+
+
+
+Formal Approaches To Distributed Systems Design
+Agerwala, T. , “Putting Petri nets to work,” IEEE Computers, 12, 12, Dec. 1979, 85-94.
+Ahuja, M. , “Flush primitives for asynchronous distributed systems”, Information Processing
+Letters, 34, 1990, 5-12.
+Awerbuch, B. , “Complexity of network synchronization”, Journal of the ACM, 32, 1985, 804-
+823.
+Birman, K. P. et al., “Lightweight causal and atomic group multicast”, ACM Transactions on
+Computer Systems, 9, 3, 1991, 272-314.
+Boehmann, G. V. , Concepts for Distributed System Design, Springer-Verlag, 1983.
+Chandy, K. M. and L. Lamport , “Distributed snapshots: determining global states of distributed
+systems”, ACM Transactions on Computer Systems, 3, 1, Feb. 1985, 63-75.
+Deitel, H. M. , An Introduction to Operating Systems, Second Edition, Addison-Wesley
+Publishing Company, 1990.
+Fidge, C. , “Logical time in distributed computing systems,” IEEE Computers, 24, 8, August
+1991, 28-31.
+Fidge, C. , “Logical time in distributed computing systems”, in Readings in Distributed
+Computing Systems, T. L. Casavant and M. Singhal , eds., IEEE Computer Society Press,
+1994, 73-82.
+France, R. ,., J. Wu , M. M. Larrondo-Petrie , and J. M. Bruel , “A tale of two case studies: Using
+integrated methods to support rigorous requirements specification”, Proc. of the Int’l Workshop
+on Formal Methods Integration, 1996.
+Lai, T. and T. Yang , “On distributed snapshots”, Information Processing Letters, 25, 1987, 153-
+158.
+Lamport, L. , “Time, clock, and the order of events in a distributed system”, Communications of
+the ACM, 21, 7, July 1978, 558-568.
+LeLann, G. , “Distributed systems – towards a formal approach”, Proc. of the IFIP Congress,
+1977, 155-160.
+Mattern, F. , “Virtual time and global states of distributed systems”, Proc. of Parallel and
+Distributed Algorithms Conf, 1988, 215-226.
+Netzer, R. H. and J. Xu , “Necessary and sufficient conditions for consistent global snapshots”,
+IEEE Transactions on Parallel and Distributed Systems, 6, 2, Feb. 1995, 165-1109.
+Peterson, J. L. , Petri Net Theory and the Modeling of Systems, Prentice Hall, Inc., 1981.
+Prakash, R. , M. Raynal , and M. Singhal , “An efficient causal ordering algorithm for mobile
+computing environments”, Proc. of the 16th Int’l Conf. on Distributed Computing Systems, 1996,
+744-751.
+Raynal, M. , Distributed Algorithms and Protocols, John Wiley & Sons, 1988.
+Raynal, M. and J. M. Helary , Synchronization and Control of Distributed Systems and
+Programs, John Wiley & Sons, 1990.
+Raynal, M. and M. Singhal , “Capturing causality in distributed systems”, IEEE Computers, 29,
+2, Feb. 1996, 49-56.
+Sarin, S. K. and L. Lynch , “Discarding obsolete information in a replicated database system”,
+IEEE Transactions on Software Engineering, 13, 1, Jan. 1987, 39-46.
+Schiper, A. J. et ah, “A new algorithm to implement causal ordering”, Proc. of the Int’l Workshop
+on Distributed Algorithms, 1989, 219-232.
+Singhal, M. and A. Kshemkalyani , “ An efficient implementation of vector clocks”, Information
+Processing Letters, 43, Aug. 1992, 47-52.
+Tel, G. , Topics in Distributed Algorithms, Cambridge University Press, 1991.
+Wu, J. and E. B. Fernandez , “Petri nets modeling techniques and application”, in Modeling and
+Simulation, W. G. Vogt and M. H. Mickle , eds., 21, 3, 1989, 1311-1317.
+Wu, J. and E. B. Fernandez , “A simplification of a conversation design scheme using Petri
+nets”, IEEE Transactions on Software Engineering, 15, 5, May 1989, 658-660.
+Wu, J. and E. B. Fernandez , “Using Petri nets for determining conversation boundaries in fault-
+tolerant software”, IEEE Transactions on Parallel and Distributed Systems, 5, 10, Oct. 1994,
+1106-1112.
+Wuu, G. T. J. and A. J. Bernstein , “Efficient solutions to the replicated log and dictionary
+problems”, Proc. of the 3rd ACM Symp. in PODC, 1984, 233-242.
+Yau, S. S. and M. U. Caglayan , “ Distributed software system design representation using
+modified Petri nets”, IEEE Transactions on Software Engineering, 9, 6, Nov. 1983, 733-744.
+
+
+
+
+Mutual Exclusion And Election Algorithms
+Agrawal, D. , Ö. Eğecioğlu , and A. El Abbadi , “Analysis of quorum-based protocols for
+distributed (k+1)-exclusion”, IEEE Transactions on Parallel and Distributed Systems, 8, 5, May
+1997, 533-737.
+Bastani, F. and M. Kam , “A self-stabilizing ring protocol for load balancing in distributed real-
+time process control systems”, Tech. Report No. UH-CS-87-8, Dept, of Computer Science,
+Univ. of Houston, Texas, Nov. 1987.
+Brinch Hanson, P. , Operating System Principles, Prentice-Hall, Inc., 1973.
+Burns, J. E. , “Self-stabilizing rings without demons”, Tech. Rep. GIT-ICS-87/36, Georgia Inst,
+of Technology, 1987.
+Burns, J. E. and J. Pachl , “Uniform self-stabilizing rings”, ACM Transactions on Programming
+Languages and Systems, 11, 2, 1989, 330-344.
+Chan, M. Y. and F. Y. L. Chin , “Distributed election in complete networks”, Distributed
+Computing, 3, 1988, 19-22.
+Chandy, K. M. and J. Misra , Parallel Program Design: A Foundation, Addison-Wesley
+Publishing Company, 1989.
+Chang, C. K. , “Bidding against competitors”, IEEE Transactions on Software Engineering, 16,
+1, 1990, 100-104.
+Chang, E. G. and R. Roberts , “An improved algorithm for decentralized extrema-finding in
+circular configurations of processors”, Communications of the ACM, 22, 5, May 1979, 281-283.
+Chang, Y. I. , “A hybrid distributed mutual exclusion algorithm”, Microprocessing and
+microprogramming, 41, 1996, 715-731.
+Carvalho, O. and G. Roucairol , “On mutual exclusion in computer networks”, Communications
+of the ACM, 26, 2, Feb. 1983, 146-147.
+Chow, R. , K. Luo , and R. Newman-Wolfe , “ An optimal distributed algorithm for failure-driven
+leader election in bounded-degree networks”, Proc. of IEEE Workshop on Future Trends of
+Distributed Computing Systems, 1992, 136-153.
+Dijkstra, E. W. , “Cooperating sequential processes”, in Programming Languages, F. Genuys ,
+ed., Academic Press, 1968, 43-112.
+Dijkstra, E. W. , “Self-stabilizing systems in spite of distributed control”, Communications of the
+ACM, 17, 1974, 643-644.
+Dolev, D. , M. Klawe , and M. Roth , “An O(nlogn) unidirectional distributed algorithm for
+extrema finding in a circle”, Journal of Algorithms, 3, 1982, 245-260.
+Franklin, W. R. , “On an improved algorithm for decentralized extrema-finding in circular
+configurations of processors”, Communications of the ACM, 25, 5, May 1982, 336-337.
+Garcia-Molina, H. “Elections in a distributed computing system”, IEEE Transactions on
+Computers, 51, 1, Jan 1982, 48-59.
+Ghosh, H. , “Self-stabilizing distributed systems with binary machines”, Proc. of 28th Allcrton
+Conf. on Communication, Control, and Computing, 1990.
+Goscinski, A. , “Two algorithms for mutual exclusion in real-time distributed computer systems”,
+Journal of Parallel and Distributed Computing, 1990, 77-85.
+Gouda, M. and T. Herman , “Stabilizing unison”, Information Processing Letters, 35, 1990, 171-
+175.
+Gouda, M. and N. Multari , “Self-stabilizing communication protocols”, IEEE Transactions on
+Computers, 40, 4, Apr. 1991, 448-458.
+Helary, J. -M. , A. Mostefaoui , and M. Raynal , “ A general scheme for token- and tree-based
+distributed mutual exclusion algorithms”, IEEE Transactions on Parallel and Distributed
+Systems, 5, 11, Nov. 1994, 1185-1196.
+Hofri, M. , “Proof of a mutual exclusion algorithm – a classic example”, Operating Systems
+Review, 24, 1, Jan 1990, 18-22.
+Hwang, K. and F. A. Briggs , Computer Architecture and Parallel Processing, McGraw-Hill
+Publishing Company, 1984.
+King, G. T. , T. B. Gendreau , and L. M. Ni , “Reliable election in broadcast networks”, Journal
+of Parallel and Distributed Computing, 1, 1989, 521-546.
+Korach, E. , S. Moran , and S. Zabs , “The lower and upper bounds for some distributed
+algorithms for a complete network of processors”, Proc. of TAP ACM Conf, 1984, 199-205.
+Kruijer, H. , “Self-stabilization (in spite of distributed control) in tree structure systems”,
+Information Processing Letters, 8, 2, 1979, 91-95.
+LeLann, G. , “Distributed systems: towards a formal approach”, Proc. of IFIP Congress, 1977,
+155-160.
+Lynch, N. A. , Distributed Algorithms, Morgan Kaufmann Publishing, Inc., 1996.
+Maekawa, M. , “A square-root(N) algorithm for mutual exclusion in decentralized systems”,
+ACM Transactions on Computer Systems, 2, 4, May 1985, 145-159.
+Milenkovic, M. , Operating Systems: Concepts and Design, McGraw-Hill Publishing Company,
+1987.
+Misra, J. , “Detecting termination of distributed computations using markers”, Proc. of 2nd ACM
+Conf. on Principles of Distributed Computing, 1983, 290-294.
+Mans, B. and N. Santoro , “Optimal elections in faulty loop networks and applications”, IEEE
+Transactions on Computers, 47, 3, Mar. 1998, 286-297.
+Nishio, S. , K. F. Li , and E. G. Manning , “A resilient mutual exclusion algorithm for computer
+networks”, IEEE Transactions on Parallel and Distributed Systems, 1, 3, July 1990, 344-355.
+Peterson, G. L. , “An O(nlogn) unidirectional algorithm for the circular extrema problem”, ACM
+TOPLAS, 4, 4, Oct. 1982, 758-762.
+Raymond, K. , “A tree-based algorithm for distributed mutual exclusion”, ACM Transactions on
+Computer Systems, 7, 1, Feb. 1989, 61-77.
+Raymond, K. , “A distributed algorithm for multiple entries to a critical section”, Information
+Processing Letters, 30, 4, Feb. 1989, 189-193.
+Raynal, M. , Algorithms for Mutual Exclusion, The MIT Press, 1986.
+Raynal, M. , Distributed Algorithms and Protocols, John Wiley & Sons, 1988.
+Ricart, G. and A. K. Agrawala , “An optimal algorithm for mutual exclusion in computer
+networks”, Communications of the ACM, 24, 1, Jan. 1981, 9-17.
+Ricart, G. and A. K. Agrawala , “Author’s response to ‘on mutual exclusion in computer
+networks’ by Carvalho and Roucairol”, Communications of the ACM, 26, 2, Feb. 1983, 147-148.
+Saad, Y. and M. H. Schultz , “ Topological properties of hypercubes”, IEEE Transactions on
+Computers, 37, 7, July 1988, 867-872.
+Sanders, B. , “The information structure of distributed mutual exclusion algorithms”, ACM
+Transactions on Computer Systems, 5, Aug. 1987, 284-299.
+Schneider, M. , “Self-stabilization”, ACM Computing Surveys, 25, 1, Mar. 1993, 45-67.
+Singh, S. and J. Kurose , “Electing ‘good’ leaders”, Journal of Parallel and Distributed
+Computing, 21, 2, 1994, 184-201.
+Singhal, M. , “A taxonomy of distributed Mutual exclusion”, Journal of Parallel and Distributed
+Computing, 18, 1, 1993, 94-101.
+Wu, J. and E. B. Fernandez , “An extended bidding scheme for the distributed consensus
+problem”, Technical Report, TR-CSE-92-38, Florida Atlantic University, 1992.
+
+
+
+
+Prevention, Avoidance, and Detection of Deadlock
+Agerwala, T. , “Putting Petri nets to work”, IEEE Computers, 12, 12, Dec. 1979, 85-94.
+Barbosa, V. C. , “Strategies for the prevention of communication deadlocks in distributed
+parallel programs”, IEEE Transactions on Software Engineering, 16, 11, Nov. 1990, 1311-1316.
+Chandy, K. M. , J. Misra , and L. M. Hass , “Distributed deadlock detection”, ACM Computer
+Systems, May 1983, 144-156.
+Dijkstra, E. W. , “Solution of a problem in concurrent programming control”, Communications of
+the ACM, 8, 9, Sept. 1965, 569.
+Elmagarmid, A. K. , “A survey of distributed deadlock detection algorithms”, ACM SIGMOD, 15,
+3, Sept. 1986, 37-45.
+Ho, G. S. and C. V. Ramamoorthy , “Protocols for deadlock detection in distributed database
+systems”, IEEE Transactions on Software Engineering, 8, 6, Nov. 1982, 554-557.
+Huang, S. T. , “A distributed deadlock detection algorithm for CSP-like communication”, ACM
+Trans, on Programming Languages and Systems, 12, 1, Jan. 1990, 102-122.
+Isloor, S. S. and T. A. Marsland , “An effective on-line deadlock detection technique for
+distributed database management systems”, Proc. of COMPASC’78, 1978, 283-288.
+Isloor, S. S. and T. A. Marsland , “The deadlock problem: an overview”, IEEE Computers, 13, 9,
+Sept. 1980, 58-77.
+Knapp, E. , “Deadlock detection in distributed database”, ACM Computing Surveys, 19, 4, Dec.
+1987, 303-328.
+Menasce, D. and R. Muntz , “Locking and deadlock detection in distributed database”, IEEE
+Transactions on Software Engineering, 5, 3, May 1979.
+Mitchell, D. P. and T. A. Merritt , “A distributed algorithm for deadlock detection and resolution”,
+Proc. of the A CM Conf. on Principles Distributed Computing, 1984, 282-288.
+Peterson, J. L. , Petri Net Theory and the Modeling of Systems, Prentice-Hall, Inc., 1981.
+Peterson, J. L. and A. Silberschatz , Operating System Concepts, Second Edition, Addison-
+Wesley Publishing Company, 1985.
+Rosenkrantz, D. J. , R. E. Stearns , and P. M. Lewis , “System level concurrency control in
+distributed databases”, ACM Transactions on Database Systems, 3, 2, June 1978, 178-198.
+Singhal, M. , “Deadlock detection in distributed systems”, in Readings in Distributed Computing
+Systems, T. L. Casavant and M. Singhal , ed., IEEE Computer Society Press, 1994, 52-71.
+Stuart, D. , G. Buckley , and A. Silberschatz , “A centralized deadlock detection algorithm,”
+Technical Report, University of Texas at Austin, 1984.
+Wu, J. and E. B. Fernandez , “Petri net modeling techniques,” Proc. of the 21st Annual
+Pittsburgh Conf, on Modeling and Simulation, 1990, 1311-1317.
+Wu, J. and H. Zhuang , “A Petri-net-based collision and deadlock avoidance scheme for FMS”,
+Proc. of 1995 INRIA/IEEE Con}, on Emerging Technologies and Factory Automation, 1995, II
+511-II 520.
+
+
+
+
+Distributed Routing Algorithms
+Badr, S. and P. Podar , “An optimal shortest-path routing policy for network computers with
+regular mesh-connected topologies”, IEEE Transactions on Computers, 38, 10, Oct. 1989,
+1362-1371.
+Bar-Noy, A. and S. Kionis , “Designing broadcasting algorithms in the postal model for
+message-passing systems”, Proc. of the 1992 Symp. on Parallel Algorithms and Architecture,
+1992, 13-22.
+Bircher, B. D. , A. -H. Esfahanian , and E. Torng , “Sufficient conditions for optimal multicast
+communication”, Proc. of the 1997 Int’l Conf. on Parallel Processing, 1997, 390-393.
+Bolden, K. et al., “Myrinet - a gigabit per second local area network”, IEEE Micro, Feb. 1995,
+29-36.
+Cang, S. and J. Wu , “Minimizing Total Communication Distance of a Broadcast in Mesh
+Networks,” Proc. of the 12th Int’l Parallel Processing Symp. and the 9th Symp. on Parallel and
+Distributed Processing, 1998, 10-17.
+Dijkstra, E. W. , “A note on two problems in connection with graphs”, Numerische Matliematik,
+1, 1959, 269-271.
+Fleury, E. and P. Fraigniaud , “Deadlock avoidance in wormhole-routed networks”, Proc. of the
+ISCA 10th Int’l Conf. on Parallel and Distributed Computing Systems, 1997, 378-384.
+Ford, L. R., Jr. and D. R. Fulkerson , Flows in Networks, Princeton University Press, 1962.
+Gaughan, P. T. and S. Yalamanchili , “Adaptive routing protocols for hypercube interconnection
+networks”, IEEE Computers, 26, 5, May 1993, 12-24.
+Ho, C. -T. and M. Kao , “Optimal broadcast in all-port wormhole routed hypercubes”, IEEE
+Transactions on Parallel and Distributed Systems, 6, 2, Feb. 1995, 200-204.
+Johnsson, S. L. and C. - T. Ho , “Optimal broadcasting and personalized communication in
+hypercubes”, IEEE Transactions on Computers, 38, 9, Sept. 1989, 1249-1268.
+Kesaan, R. , K. Bondalapati , and D. Panda , “Multicast on irregular switch-based networks with
+wormhole routing”, Proc. of the 3rd Int ’l Symp. on High Performance Computer Architecture,
+1997, 48-57.
+Kim, J. H. , Z. Liu , and A. A. Chien , “Compressionless routing: A framework for adaptive and
+fault-tolerant routing”, IEEE Transactions on Parallel and Distributed Systems, 8, 3, March
+1997, 229-244.
+Lan, Y. , A. H. Esfahanian , and L. M. Ni , “Multicast in hypercube multiprocessors”, Journal of
+Parallel and Distributed Computing, 8, 1990, 30-41.
+Li, K. and R. Schaefer , “A hypercube shared virtual memory”, Proc. of 1989 Int’l Conf. on
+Parallel Processing, 1989, I 125-1 132.
+Libeskind-Hadas, R. , D. Mazzoni , and R. Rajagopalan , “Optimal contention-free unicast-
+based multicasting in switch-based networks of workstations”, Proc. of the 12th Int’l Parallel
+Processing Symp. and the 9th Symp. on Parallel and Distributed Processing, 1998, 358-364.
+Lin, X. , P. K. McKinley , and A. H. Esfahanian , “Adaptive multicast wormhole routing in 2D
+mesh multicomputers”, Journal of Parallel and Distributed Computing, 28, 1995, 19-31.
+McKinley, P. K. et al., “Unicast-based multicast communication in wormhole-routed networks”,
+IEEE Transactions on Parallel and Distributed Systems, 5, 12, Dec. 1994, 1252-1265.
+McKinley, P. K. and D. F. Robinson , “Collective communication in wormhole-routed massively
+parallel computers”, IEEE Computers, Dec. 1995, 39-50.
+Nelson, P. A. and L. Snyder , “Programming paradigms for nonshared memory parallel
+computers”, in The Characteristics of Parallel Algorithms, L. H. Jamieson et al., eds., 1987.
+Ni, L. M. and P. K. McKinley , “A survey of routing techniques in wormhole networks”, IEEE
+Computers, 26, 2, Feb. 1993, 62-76.
+Nupairoj, N. , L. M. Ni , J. -Y. L. Park , and H. -A. Choi , “Architecture-dependent tuning of the
+parameterized communication model for optimal multicasting”, Proc. of the 11th Int’l Parallel
+Processing Symp., 1997, 578-582.
+Panda, D. K. , “Issues in designing efficient and practical algorithms for collective
+communication on wormhole-routed systems,” Proc. of the 1995 ICPP Workshop on
+Challenges for Parallel Processing, 1995, 8-15.
+Pifarre, G. D. , S. A. Felperin , L. Gravano , and J. L. C. Sanz , “Routing technique for massively
+parallel systems”, Proceedings of the IEEE, 74, 4, Apr. 1991, 488-503.
+Ramanathan, P. and K. G. Shin , “Reliable Broadcast in Hypercube Multicomputers”, IEEE
+Transactions on Computers, 37, 12, Dec. 1988, 1654-1657.
+Shin, K. G. and C -C. Chou , “A simple distributed loop-free routing strategy for computer
+communication networks”, IEEE Transactions on Parallel and Distributed Systems, 4, 12, Dec.
+1993, 1308-1319.
+Sullivan, H. , T. Bashkow , and D. Klappholz , “A large scale, homogeneous, fully distributed
+parallel machine”, Proc. of fth Annual Symp. on Computer Architecture, 1977, 105-124.
+Tsai, Y. J. and P. K. McKinley , “An extended dominating node approach to collective
+communication in wormhole-routed 2D meshes”, Proc. of Scalable High-Performance
+Computing Conf., 1994, 199-206.
+Tasy, J. -J. and W. -T. Wang , “Nearly optimal algorithms for broadcast on d-dimensional all-
+port and wormhole-routed torus”, Proc. of the 12th Int’l Parallel Processing Symp. and the 9th
+Symp. on Parallel and Distributed Processing, 1998, 2-9.
+Valiant, L. , “General purpose parallel architectures”, in Handbook of Theoretical Computer
+Science, J. van Leeuwen , ed., Amsterdam, The Netherlands: North-Holland, 1988.
+Warnakulasuriya, S. and T. M. Pinkston , “Characterization of deadlocks in interconnection
+networks,” Proc. of the 11th Int’l Parallel Processing Symp., 1997, 80-86.
+Wu, J. , “An optimal routing policy for mesh-connected topologies”, Proc. of the 25th Int’l Conf.
+on Parallel Processing, 1996, 267-270.
+
+
+
+
+Adaptive, Deadlock-Free, and Fault-Tolerant Routing
+Al-Dhelaan, A. and B. Bose , “Efficient fault-tolerant broadcasting algorithms for the hypercube”,
+Proc. of the 4th Conf. on Hypercube Concurrent Computers and Applications, 1989, 123-128.
+Almohammad, B. and B. Bose , “Fault-tolerant broadcasting in toroidal networks”, in Parallel
+and Distributed Processing, J. Rolim , ed., LNCS 1388, 1998, 681-692.
+Boppana, R. V. and S. Chalasani , “Fault-Tolerant wormhole routing algorithms for mesh
+networks”, IEEE Transactions on Computers, 44, 7, July 1995, 848-863.
+Boura, Y. M. and C. R. Das , “Efficient fully adaptive wormhole routing in n-dimensional
+meshes”, Proc. of the 14th Int’l Conf. on Distributed Computing Systems, 1994, 589-596.
+Chalasani, S. and R. V. Boppana , “Fault-tolerant wormhole routing in tori”, Proc. of the 8th Int’l
+Conf. on Supercomputing, 1994, 146-155.
+Chalasani, S. and R. V. Boppana , “Communication in multicomputers with nonconvex faults”,
+Proc. of Euro-Par’95, 1995, 673-684.
+Chen, M. S. and K. G. Shin , “Depth-first search approach for fault-tolerant routing in hypercube
+multicomputers”, IEEE Transactions on Parallel and Distributed Systems, 1, 2, Apr. 1990, 152-
+159.
+Chen, M. S. and K. G. Shin , “Adaptive fault-tolerant routing in hypercube multicomputers”,
+IEEE Transactions on Computers, 39, 12, Dec. 1990, 1406-1416.
+Chen, X. and J. Wu , “Minimal routing in 3-D meshes using extended safety levels”, Technical
+Report, TR-CSE-97-64, Florida Atlantic University, Nov. 1997.
+Chien, A. and J. Kim , “Planar-adaptive routing: low-cost adaptive networks for multicomputers”,
+Proc. of the 19th Int’l Symp. on Computer Architecture, 1992, 268-277.
+Chiu, G. -M. , “A fault-tolerant broadcasting algorithm for hypercubes”, to appear in Information
+Processing Letters.
+Cunningham, C. M. and D. R. Aversky , “ Fault-tolerant adaptive routing for two-dimensional
+meshes”, Proc. of 2nd Int’l Symp. on High Performance Computer Architecture, 1995, 122-131.
+Dally, W. J. and C. L. Seitz , “The Torus routing chip”, Journal of Distributed Computing, 1, 3,
+1986, 71-83.
+Dally, W. J. and H. Aoki , “Deadlock-free adaptive routing in multicomputer networks using
+virtual channels”, IEEE Transactions on Parallel and Distributed Systems, 4, 4, Apr. 1993, 466-
+475.
+Duato, J. , “Deadlock-free adaptive routing algorithms for multicomputers: evaluation of a new
+algorithm”, Proc. of the 3rd IEEE Syrup, on Parallel and Distributed Processing, 1991, 840-847.
+Duato, J. , “ A new theory of deadlock-free adaptive routing in worm-hole networks”, IEEE
+Transactions on Parallel and Distributed Systems, 4, 12, Dec. 1993, 1,320-1,331.
+Duato, J. , “A necessary and sufficient condition for deadlock-free adaptive routing in wormhole
+networks”, IEEE Tmnsactions on Parallel and Distributed Systems, 6, 10, Oct. 1995, 1,055-
+1,067.
+Duato, J. , “A theory of fault-tolerant routing in wormhole networks”, IEEE Transactions on
+Parallel and Distributed Systems, 8, 8, Aug. 1997, 790-802.
+Duato, J. , S. S. Yalamanchili , L. Ni , Interconnection Networks: An Engineering Approach, The
+IEEE Computer Society Press, 1997.
+Liberskind-Hadas, R. and E. Brandt , “Origin-based fault-tolerant routing in the mesh”, Proc. of
+the 2nd Int’l Symp. on High Performance Computer Architecture, 1995, 102-111.
+Glass, C. J. and L. M. Ni , “ Maximally fully adaptive routing in 2D meshes”, Proc. of the 1992
+Int’l Conf. on Parallel Processing, 1992, 1101-1104.
+Glass, C. J. and L. M. Ni , “The Turn model for adaptive routing”, Proc. of the 19tli Int’l Symp. on
+Computer Architecture, 1992, 278-287.
+Gaughan, P. T. and S. Yalamanchili , “A family of fault-tolerant routing protocols for direct
+multiprocessor networks”, IEEE Transactions on Parallel and Distributed Systems, 6, 5, May
+1995, 482-495.
+Kesavan, R. and D. K. Panda , “Minimizing node contention in multiple multicast on wormhole k
+-ary n-cube networks”, Proc. of the 1996 Int’l Conf. on Parallel Processing, 1996, 1188-1195.
+Li, Q. , “Minimum deadlock-free message routing restrictions in binary hypercubes”, Journal of
+Parallel and Distributed Computing, 15, 1992, 153-159.
+Lail, Y. , “A fault-tolerant routing algorithm in hypercubes”, Proc. of the 1994 Int’l Conf. on
+Parallel Processing, 1994, III 163-III 166.
+Lan, Y. , “Fault-tolerant multi-destination routing in hypercube multicomputers”, Proc. of the
+12th Int’l Conf. on Distributed Computing Systems, 1992, 632-639.
+Lan, Y. , A. H. Esfahanian , and L. M. Ni , “Multicast in hypercube multiprocessors”, Journal of
+Parallel and Distributed Computing, 8, 1990, 30-41.
+Li, Z. and J. Wu . “A multidestination routing scheme for hypercube multiprocessors”, Proc. of
+the 1991 Int’l Conf. on Parallel Processing, 1991, II 290-II 291.
+Liang, A. C. , S. Bhattacharya , and W. T. Tsai . “Fault-tolerant multicasting in hypercubes”,
+Journal of Parallel and Distributed Computing, 23, 3, Dec. 1994, 418-428.
+Lin, X. and L. M. Ni , “Multicast in multicomputer networks”, Proc. of the 1990 Int’l Conf. on
+Parallel Processing, 3, 1990, 114-118.
+Lin, X. and L. M. Ni , “Deadlock-free message routing in multiprocessor interconnection
+networks”, Proc. of the 18th Int’l Symp. on Computer Architecture, 1991, 116-125.
+Linder, D. H. and J. C. Harden , “An adaptive and fault tolerant wormhole routing strategy for k-
+ary n-cubes”, IEEE Transactions on Computers, 40, 1, Jan. 1991, 2-12.
+Mahmood, A. D. , J. Lynch , and R. B. Shaffer , “Optimally adaptive, minimum distance circuit-
+switched routing in hypercubes”, A CM Transactions on Computer Systems, 15, 2, May 1997,
+166-193.
+Perrcy, M. and P. Banerjee , “Distributed algorithms for shortest-path, deadlock-free routing and
+broadcasting in arbitrarily faulty hypercubes”, Proc. of the 20th Int’l Symp. on Fault-Tolerant
+Computing, 1990, 218-225.
+Qiao, W. and L. M. Ni , “Adaptive routing in irregular networks using cut-through switches”,
+Proc. of the 1996 Int’l Conf. on Parallel Processing, 1996, 152-160.
+Raghavendra, C. S. , P. J. Yang , and S. B. Tien , “Free dimensions - an effective approach to
+achieving fault tolerance in hypercubes”, Proc. of the 22nd Int’l Symp. on Fault-Tolerant
+Computing, 1992, 170-177.
+Ramanathan, P. and K. G. Shin , “Reliable broadcast in hypercube multicomputers”, IEEE
+Transactions on Computers, 37, 12, Dec. 1988, 1654-1657.
+Robinson, D. F. , D. K. McKinley , and B. H. C. Cheng , “Path-based multicast communication
+in wormhole-routed unidirectional torus networks”, Journal of Parallel and Distributed
+Computing, 15, 2, 1997, 104-121.
+Saad, Y. and M. H. Schultz , “Topological properties of hypercubes”, IEEE Transactions on
+Computers, 37, 7, July 1988, 867-872.
+Schwiebert, L. and D. N. Jayasimha , “Optimally fully adaptive minimal wormhole routing for
+meshes”, Journal of Parallel and Distributed Computing, 27, May 1995, 56-70.
+Sheu, J. P. and M. Y. Su , “A multicast algorithm for hypercube multiprocessors”, Proc. of the
+1992 Int’l Conf. on Parallel Processing, 1992, III 18-III 22.
+Su, C. and K. G. Shin , “Adaptive deadlock-free routing in multicomputers using only one extra
+channel”, Proc. of the 22nd Int’l Conf. on Parallel Processing, 1993, III 175-III 182.
+Suh, Y. -J. et al., “ Software based fault-tolerant oblivious routing in pipeline networks”, Proc. of
+the 1995 Int’l Conf. on Parallel Processing, 1995, 1101-1105.
+Tseng, Y. -C. and D. K. Panda , “Trip-based multicasting in wormhole routed networks”, Proc.
+of the 7th Int’l Parallel Processing Symp., 1993, 276-283.
+Tasi, M. -J. and S. -D. Wang , “A fault-tolerant adaptive routing algorithm for dynamically injured
+hypercubes, meshes, and tori”, IEEE Transactions on Parallel and Distributed Systems, 9, 2,
+Feb. 1998, 163-174.
+Wu, J. and E. B. Fernandez , “Broadcasting in faulty cube-connected-cycles with minimum
+recovery time”, Proc. of CONPAR92, Springer Verlag, LNCS 634, Sept. 1992, 833-834.
+Wu, J. , “A trail-based deadlock-free routing scheme in wormhole-routed networks”, Proc. of
+Southcon’95, 1995, 285-288.
+Wu, J. , “ Safety levels - an efficient mechanism for achieving reliable broadcasting in
+hypercubes”, IEEE Transactions on Computers, 44, 5, May 1995, 702-706.
+Wu, J. and K. Yao , “Fault-tolerant multicasting in hypercubes using limited global information”,
+IEEE Transactions on Computers, 44, 9, 1995, 1162-1166.
+Wu, J. , “Adaptive fault-tolerant routing in cube-based multicomputers using safety vector”,
+IEEE Transactions on Parallel and Distributed Systems, 9, 4, Apr. 1998, 321-333.
+Wu, J. , “Reliable unicasting in faulty hypercubes using safety levels”, IEEE Transactions on
+Computers, 46, 2, Feb. 1997, 241-247.
+Wu, J. , “Fault-tolerant adaptive and minimal routing in meshed-connected multicomputers
+using extended safety levels”, Proc. of the 18th Int’l Conf. on Distributed Computing Systems,
+1998, 428-435.
+Wu, J. , “On constructing orthogonal convex polygons in 2-d meshes”, Technical Report, TR-
+CSE-98-1, Florida Atlantic University, Jan. 1998.
+Zakrevski, L. and M. Karpovsky , “Fault-tolerant message routing for multiprocessors”, in
+Parallel and Distributed Processing, J. Rolim , ed., LNCS 1388, Springer-Verlag, 1998, 714-
+730.
+
+
+
+
+Reliability in Distributed Systems
+Allchin, J. E. , “An architecture for reliable decentralized systems”, Ph.D. dissertation, School of
+Info, and Computer Science, Georgia Inst, of Tech., Sept. 1983.
+Alvarez, G. A. , W. A. Burkhard , and F. Cristian , “Tolerating multiple failures in RAID
+architectures with optimal storage and uniform declustering”, Proc. of the 24th Annual Int’l
+Symp. on Computer Architecture, 1997, 62-72.
+Anderson, T. and J. C. Knight , “A framework for software fault tolerance in real-time systems”,
+IEEE Transactions on Software Engineering, 9, 3, May 1983, 355-364.
+Avizienis, A. , “The N-version approach to fault-tolerant software”, IEEE Transactions on
+Software Engineering, 13, 12, Dec. 1985, 1491-1510.
+Bernstein, P. A. , “Sequoia: A fault-tolerant tightly coupled multiprocessor for transaction
+processing”, Computer, 21, 2, Feb. 1988, 37-45.
+Birman, K. P. and T. A. Joseph , “Reliable communication in the presence of failure”, ACM
+Transactions on Computer Systems, 5, 1, Feb. 1987, 47-76.
+Bowen, N. S. and D. K. Pradhan , “Processor- and memory-based checkpoint and rollback
+recovery”, IEEE Computers, 26, 2, Feb. 1993, 22-30.
+Bracha, G. and S. Toueg , “Asynchronous consensus and broadcast protocols”, Journal of the
+ACM, 32, 4, Oct. 1985, 824-840.
+Chow, R. and T. Johnson , Distributed Operating Systems and Algorithms, Addison-Wesley
+Publishing Company, 1997.
+Cristian, F. , “Understanding fault-tolerant distributed systems”, Communications of the ACM,
+34, 2, Feb. 1991, 57-78.
+Dolev, D. N. , “The Byzantine generals strike again”, Journal of Algorithms, 3, 1, Jan. 1982, 14-
+30.
+Dolev, D. N. and H. Strong , “Authenticated algorithms for Byzantine agreement”, SIAM Journal
+of Computing, 12, 4, Nov. 1983, 656-666.
+Dolev, D. N. , A. Lynch , S. S. Printer , E. W. Stork , and W. E. Weihl , “Reaching approximate
+agreement in the presence of faults”, Journal of the ACM, 33, 3, July 1986, 499-516.
+Elnozahy, E. N. , D. B. Johnson , and W. Zwaenepoel , “The performance of consistent
+checkpointing”, IEEE Symp. on Reliable and Distributed Systems, 1992, 39-47.
+Fernandez, E. B. and M. H. Fernandez , “Fault-tolerant, parallel algorithms”, Proc. of IEEE
+Southeastcon ’91, 1991, 466-469.
+Fisher, M. J. , N. A. Lynch , and M. S. Paterson , “Impossibility of distributed consensus with
+one faulty process”, Journal of the ACM, 32, 2, Apr. 1985, 374-382.
+Fisher, M. J. , N. A. Lynch , and M. Merritt , “Easy impossibility proofs for distributed consensus
+problems”, Distributed Computing, 1, Jan. 1986, 26-39.
+Garay, J. A. and Y. Moses , “Fully polynomial Byzantine agreement for n > 3t processors in t +
+1 rounds”, SIAM Journal on Computing, 27, 1, Feb. 1998, 247-290.
+Gregory, S. T. and J. C. Knight , “A new linguistic approach to backward error recovery”, Proc.
+of 13th Int’l Symp. on Fault-Tolerant Computing, 1985, 404-409.
+Gregory, S. T. and J. C. Knight , “Concurrent system recovery”, in Dependability of Resilient
+Computers, T. Anderson , ed., BSP Professional books, 1989, 167-190.
+Heimann, D. I. , N. Mittal , and K. S. Trivedi , “Availability and reliability modeling for computer
+systems”, in Advances in Computers, 31, M.C. Yovits , ed., Academic Press, Inc., 1990, 176-
+235.
+Horning, J. J. , H. C. Lauer , P. M. Melliar-Smith , and B. Randall , “A program structure for error
+detection and recovery”, Proc. of Conf. on Operating Systems: Theoretical and Practical
+Aspects, IRIA, 1974, 177-193.
+Huang, K. , J. Wu , and E. B. Fernandez , “A generalized forward recovery checkpointing
+scheme”, in Parallel and Distributed Processing, J. Rohm , ed., LNCS 1388, Springer-Verlag,
+1998, 623-643.
+Jalote, P. , “Fault tolerant processes”, Distributed Computing, 3, 1989, 187-195.
+Jalote, P. , Fault Tolerance in Distributed Systems, Prentice Hall, Inc., 1994.
+Jalote, P. and R. H. Campbell , “Atomic actions for fault-tolerance using CSP”, IEEE
+Transactions on Software Engineering, 12, 1, Jan. 1986, 59-68.
+Kelly, J. P. J. and A. Avizienis , “A specification-oriented multi-version software experiment”,
+Proc. of the 13th Int’l Symp. on Fault-Tolerant Computing, 1983, 120-126.
+Kelly, J. P. J. , “Software design diversity”, in Dependability of Resilient Computers, T.
+Anderson , ed., BSP Professional Books, 1989.
+Kim, K. H. , “Approaches to mechanization of the conversation scheme based on monitors”,
+IEEE Transactions on Software Engineering, 8, 5, May 1993, 189-197.
+Kim, K. H. , J. H. You , and A. Abouelnaga , “A scheme for coordinated execution of
+independently designed recoverable distributed process”, Proc. of the 16th Int’l Sxjmp. on Fault-
+Tolerant Computing, 1986, 130-135.
+Kim, K. H. and H. O. Welch , “Distributed execution of recovery blocks: an approach for uniform
+treatment of hardware and software faults in real-time applications”, IEEE Transactions on
+Computers, 38, 5, May 1989, 626-636.
+Knight, J. C. and N. G. Levenson , “An experimental evaluation of the assumption of
+independence in multiversion programming”, IEEE Transactions on Software Engineering, 12,
+1, Jan. 1986, 96-109.
+Koo, R. and S. Toueg , “Checkpointing and rollback recovery for distributed systems”, IEEE
+Transactions on Software Engineering, 13, 1, Jan. 1987, 23-31.
+Lamport, L. , R. Shostak , and M. Pease , “The Byzantine generals problem”, ACM
+Transactions Program Language System, 4, 2, 1982, 382-401.
+Lampson, B. W. and H. E. Sturgis , “Crash recovery in a distributed storage system”,
+unpublished report, Computer Science Laboratory, Xerox Palo Alto Research Center, Palo Alto,
+Ca, 1976.
+Lampson, B. W. , “Atomic transactions”, in Distributed Systems - Architecture and
+Implementations, B. W. Lampson , M. Paul , and H. J. Sieger , ed., Springer-Verlag, 1981, 246-
+265.
+Laprie, J. C. , “Dependable computing and fault tolerance: concepts and terminology”, Proc. of
+the 15th Int’l Symp. on Fault-Tolerant Computing, 1985, 2-11.
+Laprie, J. C. , “Dependability: a unifying concept for reliable computing and fault tolerance”, in
+Dependability of Resilient Computers, T. Anderson , ed., BSP Professional Books, 1989, 1-28.
+Laprie, J. C. , J. Arlat , C. Beounes , and K. Kanoun , “Definition and analysis of hardware and
+software fault-tolerant architectures”, IEEE Computers, 23, 7, July 1990, 39-51.
+Lomet, D. B. , “Process structuring, synchronization, and recovery using atomic actions”, Proc.
+of ACM Conf. on Language Design for Reliable Software, SIGPLAN Notices, 12, 3, 1977, 128-
+137.
+Long, J. , W. K. Fuchs , and J. A. Abraham , “Forward recovery using checkpointing in parallel
+systems”, Proc. of Int’l Conf. on Parallel Processing, 1992, 1272-1275.
+Lynch, N. A. , Distributed Algorithms, Morgan Kaufmann Publishing, Inc., 1996.
+Mancini, L. V. and S. K. Shrivastava , “Replication within atomic actions and conversations: a
+case study in fault-tolerance duality”, Proc. of the 19th Int’l Symp. on Fault-Tolerant Computing,
+1989, 454-461.
+Manivannnan, D. and M. Singhal , “A low-overhead recovery technique using quasi-
+synchronous checkpointing”, Proc. of the 1996 IEEE 16th Int’l Conf. on Distributed Computing
+Systems, 1996, 100-107.
+Melliar-Smith, P. M. , L. E. Moser , and V. Agrawala , “Broadcast protocols for distributed
+systems”, IEEE Transactions on Parallel and Distributed Systems, 1, 1, Jan. 1990, 17-25.
+Patterson, D. A. , G. Gibson , and R. H. Katz , “A case for redundant arrays of inexpensive
+disks (RAID)”, Proc. of ACM SIGMOD, 1988, 109-116.
+Pease, M. , R. Shostak , and L. Lamport , “ Reaching agreement in the presence of faults”,
+Journal of the ACM, 14, 1, Jan. 1988, 30-37.
+Perry, K. J. , “Randomized Byzantine agreement”, IEEE Transactions on Software Engineering,
+11, 6, June 1985, 539-546.
+Plank, J. S. , M. Beck , G. Kingsley , and K. Li , “Libckpt: Transparent checkpointing under
+Unix”, Proc. of USENIX Winter 1995 Technical Conf., 1995, 213-223.
+Pradhan, D. K. and N. H. Vaidya , “Roll-forward checkpointing scheme: concurrent retry with
+nondedicated spares”, Proc. of Workshop Fault-Tolerant Parallel and Distributed Systems,
+1992, 166-174.
+Preparata, F. P. , G. Metze , and R. T. Chien , ”On the connection assignment problem of
+diagnosable systems”, IEEE Transactions on Computers, 16, 6, Dec. 1967, 848-854.
+Purtilo, J. M. and P. Jalote , “A system for supporting multi-language versions for software fault-
+tolerance”, Proc. of the 19th Int’l Symp. on Fault-Tolerant Computing, 1989, 268-274.
+Rabin, M. , “Randomized Byzantine generals”, Proc. of the 24th Symp. on Foundations of
+Computer Science, 1983, 403-409.
+Ramkumar, B. and V. Strumpen , “Portable checkpointing for heterogeneous architectures”,
+Proc. of the 27th Int ’l Symp. on Fault- Tolerant Computing, 1997, 58-67.
+Randell, B. , “System structure for software fault tolerance”, IEEE Transactions on Software
+Engineering, 1, 2, June 1975, 221-232.
+Schneider, F. B. , “Byzantine generals in action: implementing fail-stop processors”, ACM
+Transactions on Computer Systems, 2, 2, May 1984, 145-154.
+Schneider, F. B. , D. Gries , and R. D. Schlichting , “Fault-tolerant broadcasts”, Science of
+Computer Programming, 4, 1984, 1-15.
+Schlichting, R. D. and F. B. Schneider , “Fail stop processors: An approach to designing fault-
+tolerant computing systems”, ACM Transactions on Computer Systems, 1, 3, Aug. 1983, 222-
+238.
+Scott, R. K. et al., “The consensus recovery block”, Proc. of the Total Sys. Reliability Symp.,
+1983, 74-85.
+Shrivastava, S. K. , “Structuring distributed systems for recoverability and crash resistance”,
+IEEE Transactions on Software Engineering, 7, 7, July 1981, 436-447.
+Svobodova, L. , “Resilient distributed computing”, IEEE Transactions on Software Engineering,
+10, 5, May 1984, 257-268.
+Turek, J. and D. Shasha , “The many faces of consensus in distributed systems”, IEEE
+Compxiters, June 1992, 8-17.
+Tyrrell, A. H. and D. J. Holding , “Design of reliable software in distributed systems using the
+conversation scheme”, IEEE Transactions on Software Engineering, 12, 9, Sept. 1986, 921-
+928.
+Wang, Y. -M. , Y. Huang , K. -P. Vo , P. Y. Chuang , and C. Kintala , “Checkpointing and its
+applications”, Prof, of the 25th Int’l Symp. on Fault-Tolerant Computing, 1995, 22-30.
+Wu, J. and E. B. Fernandez , “A simplification of a conversation design scheme using Petri
+nets”, IEEE Transactions on Software Engineering, 15, 5, May 1989, 658-660.
+Wu, J. and E. B. Fernandez , “The design of decentralized control algorithms in distributed
+systems”, Proc. of ISMM Int’l Conf on Intelligent Distributed Processes, 1989, 84-97.
+Wu, J. and E. B. Fernandez , “Using Petri nets for fault-tolerance in concurrent software”, IEEE
+Transactions on Parallel and Distributed Systems, 5, 10, Oct. 1994, 1106-1112.
+Wu, J. , Y. Wang , and E. B. Fernandez , “A uniform approach to software and hardware fault
+tolerance”, Journal of System and Software, 26, 2, Aug. 1994, 117-128.
+Zhang, C. and C. Q. Yang , “Analytical analysis of reliability for executing remote programs on
+idling workstations”, Proc. of IEEE 9th Annual Int’l Phoenix Conf. on Comp, and Comm., 1990,
+10-16.
+
+
+
+
+Static Load Distribution
+Banerjee, P. and J. A. Abraham , “Fault-secure algorithms for multiple processor systems”,
+Proc. of the 11th Int’l Symp. on Computer Architecture, 1984, 279-287.
+Bokhari, S. H. , “Dual processor scheduling with dynamic reassignment”, IEEE Transactions on
+Software Engineering, 5, 5, 1979, 341-349.
+Bokhari, S. H. , Assignment Problems in Parallel and Distributed Computing, Kluwer Academic
+Publishers, 1987.
+Casavant, T. L. and J. G. Kuhl , “A taxonomy of scheduling in general-purpose distributed
+computing systems”, in Readings in Distributed Computing Systems, T. L. Casavant and M.
+Singhal , ed., IEEE Computer Society Press, 1994.
+Chaudhary, V. and J. K. Agaxwal , “A generalized scheme for mapping parallel algorithms”,
+IEEE Transactions on Parallel and Distributed Systems, 4, 3, March 1993, 328-346.
+Darbha, S. and D. P. Agrawal , “Optimal scheduling algorithm for distributed memory
+machines”, IEEE Transactions on Parallel and Distributed Systems, 9, 1, Jan. 1998, 87-95.
+Dinic, E. A. , “Algorithm for the solution of a problem of maximum flow in a network with power
+estimation”, Soviet Mathematics: Doklady, 11, 5, 1970, 1277-1280.
+Edmonds, J. and R. M. Karp , “Theoretical improvements in algorithmic efficiency for network
+flow algorithms”, Journal of the ACM, 19, 2, Apr. 1972, 248-264.
+Efe, K. , “Heuristic models of task assignment scheduling in distributed systems”, IEEE
+Computer, 15, 6, June 1982, 50-56.
+Fernandez, E. B. and B. Bussell , “Bounds on the number of processors and time for
+multiprocessor optimal schedules”, IEEE Transactions on Computers, 22, 8, Aug. 1973, 745-
+751.
+Ford, L. R. and D. R. Fulkerson , Flows in Networks, Princeton University Press, Princeton,
+New Jersey, 1962.
+Gerasoulis, A. and T. Yang , “On the granularity and clustering of directed acyclic task graphs”,
+IEEE Transactions on Parallel and Distributed Systems, 4, 6, 1993, 686-701.
+Gong, C. , R. Melhem , and R. Gupta , “Loop transformations for fault detection in regular loops
+on massively parallel systems”, IEEE Transactions on Parallel and Distributed Systems, 7, 12,
+Dec. 1996, 1238-1249.
+Greenblatt, B. and G. J. Linn , “Branch and bound style algorithms for scheduling
+communicating tasks in a distributed system”, Proc. of the IEEE Spring CompCon. Conf, 1987,
+12-17.
+Gu, D. , D. J. Itosenkrantz , and S. S. Ravi , “Construction and analysis of fault-secure
+multiprocessor schedules”, Proc. of the Int’l Symp. on Fault-Tolerant Computing Systems,
+1991, 120-127.
+Hashimoto, K. , T. Tsuchiya , and T. Kikuno , “A new approach to realizing fault-tolerant
+multiprocessor scheduling by exploiting implicit redundancy”, Proc. of the 27th Int’l Symp. on
+Fault-Tolerant Computing, 1997, 174-183.
+Holland, J. J. , Adaptation in Natural and Artificial Systems, Univ. of Michigan Press, 1975.
+Hou, C. -J. and K. G. Shin , “Allocation of periodic task modules with precedence and deadline
+constraints in distributed real-time systems”, IEEE Transactions on Computers, 46, 12, Dec.
+1997, 1338-1356.
+Hu, T. C. , “Parallel sequencing and assembly line problems”, Operations Research, 9, Nov.
+1961, 841-848.
+B. W. Johnson , Design and Analysis of Fault-Tolerant Digital Systems, Addison-Wesley
+Publishing Company, 1989.
+Karzanov, A. V. , “Determining the maximal flow in a network by the method of preflows”, Soviet
+Mathematics: Doklady, 15, 2, 1974, 434-437.
+Kruatrachue, B. and T. Lewis , “Grain size determination for parallel processing”, IEEE
+Software, 5, 1, Jan. 1988, 23-32.
+Kumar, V. , A. Grama , A. Gupta , and G. Karypis , Introduction to Parallel Computing: Design
+and Analysis of Algorithms, The Ben-jamin/Cummings Publishing Company, Inc., 1994.
+Kunz, T. , “The influence of different workload descriptions on a heuristic load balancing
+scheme”, IEEE Transactions on Software Engineering, 17, 7, July 1991, 725-730.
+Kwok, Y. -K. and I. Ahmad , “Efficient scheduling of arbitrary task graphs to multiprocessors
+using a parallel genetic algorithm”, Journal of Parallel and Distributed Computing, 47, 1, 1997,
+58-77.
+Kwok, Y. -K. and I. Ahmad , “Benchmarking the task graph scheduling algorithms”, Proc. of the
+12th Int’l Parallel Processing Symp. and the 9th Symp. on Parallel and Distributed Processing,
+1998, 531-537.
+Lee, B. , A. R. Hurson , and T. -Y. Feng , “A vertically layered allocation scheme for data flow
+system”, Journal of Parallel and Distributed System, 11, 3, 1991, 175-187.
+Lee, K. -G. , “Efficient parallelization of simulated annealing using multiple Markov chains: an
+application to graph partition”, Proc. of the 1992 Int’l Conf. on Parallel Processing, 1992, III 177-
+III 180.
+Lewis, T. G. and H. El-Rewini , Introduction to Parallel Computing, Prentice Hall, Inc., 1992.
+Lewis, T. G. and H. El-Rewini , “Parallax: A tool for parallel program scheduling”, IEEE Parallel
+and Distributed Technology, 9, 5, May 1993, 62-72.
+Lo, V. M. , “Heuristic algorithms for task assignment in distributed systems”, IEEE Transactions
+on Computers, 31, 11, Nov. 1988, 1384-1397.
+Lo, V. M. et al., “OREGAMI: Tools for mapping parallel computations to parallel architectures”,
+International Journal of Parallel Programming, 20, 3, 1991, 237-270.
+Liu, C. L. and J. W. Layland , “Scheduling algorithms for multiprogramming in a hard real-time
+environment”, Journal of the ACM, 20, 1, 1972, 46-62.
+Polychronopoulos, C. D. et al., “Parafrase-2: An environment for parallelizing, partitioning,
+synchronizing, and scheduling programs on multiprocessors”, Proc. of the 1989 Int’l Conf. on
+Parallel Processing, 1989, II 142-11 146.
+Prakash, S. and A. Parker , “SOS: synthesis of application-specific heterogeneous
+multiprocessor systems”, Journal of Parallel and Distributed Computing, 16, 4, Dec. 1992, 338-
+351.
+Salichs, M. A. , “Task assignment across space and time in a distributed computer system”,
+IFAC Distributed Computer Control Systems, 1983, 131-141.
+Shirazi, B. A. et al., “PARSA: A PARallel program Scheduling and Assessment tool”, Proc. of
+the 1994 Symp. on Assessment of Quality Software Development Tools, 1994, 96-111.
+Shirazi, B. A. , A. R. Hurson , and K. M. Kavi , Scheduling and Load Balancing in Parallel and
+Distributed Systems, IEEE Computer Society Press, 1995.
+Stone, H. S. , “Multiprocessor scheduling with the aid of network flow algorithms”, IEEE
+Transactions on Software Engineering, 3, 1, Jan. 1977, 85-93.
+Vinnakota, B. and N. K. Jha , “Diagnosability and diagnosis of algorithm-based fault-tolerant
+systems”, IEEE Transactions on Computers, 42, 8, Aug. 1993, 925-937.
+Wu, J. and E. B. Fernandez , “A scheduling scheme for communicating tasks”, Proc. of the
+22nd Southeastern Symp. on System Theory, 1990, 91-97.
+Wu, J. , “Fault-tolerant task scheduling”, International Journal of Mini and Microcomputers, 13,
+3, 1991, 135-139.
+Wu, J. , E. B. Fernandez , and D. Dai , “Optimal fault-secure scheduling”, to appear in The
+Computer Journal.
+Wu, J. , J. Pan , K. Gopu , F. Sklar , and Y. Wu , “Domain partition scheme for the Everglades
+Landscape Model (ELM)”, Proc. of the 4th Software Engineering Research Forum, 1995, 53-59.
+Wu, J. , H. Huang , C. Fitz , Y. Wu , and F. Sklar , “A new domain partition scheme for the
+Everglades Landscape Model (ELM)”, to appear in International Journal of Computers and
+Applications.
+Yang, Y. and A. Gerasoulis , “PYRROS: static task scheduling and code generation for
+message passing multiprocessors”, Proc. of the 6th ACM Int’l Conf. on Supercomputing, 1992,
+428-437.
+
+
+
+
+Dynamic Load Distribution
+Baumgartner, K. M. and B. W. Wah , “Gammon: a load balancing strategy in local computer
+systems with multi-access networks”, IEEE Transactions on Computers, 38, 8, Aug. 1989,
+1098-1109.
+Bonomi, F. and A. Kumar , “Adaptive optimal load balancing in a non-homogeneous multi-
+server system with a central task scheduler”, IEEE Transactions on Computers, 39, 10, Oct.
+1990, 1232-1250.
+Bryant, R. M. and R. A. Finkel , “A stable distributed scheduling algorithm”, Proc. of the 2nd Int’l
+Conf. on Distributed Computing Systems, 1981, 314-323.
+Cybenko, G. , “Dynamic load balancing for distributed memory multiprocessors”, Journal of
+Parallel and Distributed Computing, 7, 2, Oct. 1989, 279-301.
+Doughs, F. and J. Ousterhout , “Transparent process migration: Design alternatives and the
+Sprite implementation”, Software - Practice and Experience, 21, 8, Aug. 1991, 757-785.
+Eager, D. L. , E. D. Lazowska , and J. Zahorjan , “A comparison of receiver-initiated and
+sender-initiated adaptive load sharing”, Performance Evaluation, 1, 3, 1986, 53-68.
+Ferguson, D. , Y. Yemini , and C. Nikolaou , “Microeconomic algorithms for load balancing in
+distributed computer systems”, Proc. of the 8th Int’l Conf. on Distributed Computing Systems,
+1988, 491-499.
+Gulati, S. , S. S. Iyengar , and J. Barhen , “Pebble-crunching model for fault-tolerant load
+balancing in hypercube ensembles”, Computer Journal, 33, 3, June 1990, 204-214.
+Hac, A. , “A distributed algorithm for performance improvement through file replication, file
+migration and process migration”, IEEE Transactions on Software Engineering, 15, 11, Nov.
+1989, 1459-1470.
+Hac, A. , “Load balancing in distributed systems: A summary”, Performance Evaluation Review,
+16, 2-4, Feb. 1989, 17-19.
+Hac, A. and X. Jin , “Decentralized algorithm for dynamic load balancing with file transfer”,
+Journal of Systems and Software, 16, 1, Sept. 1991, 37-52.
+Hanxleden, R. and L. R. Scott , “Load balancing on message passing architectures”, Journal of
+Parallel and Distributed Computing, 13, 3, Nov. 1991, 312-324.
+Hosseini, S. H. , B. Litow , M. Malkawi , J. McPherson , and K. Vaira-van , “Analysis of a graph
+coloring based distributed load balancing algorithm”, Journal of Parallel and Distributed
+Computing, 10, 2, Oct. 1990, 160-166.
+Ishfaq, A. and G. Arif , “Semi-distributed load balancing for massively parallel multicomputer
+systems”, IEEE Transactions on Software Engineering, 17, 10, Oct. 1991, 987-1004.
+Joshi, B. S. , S. Hosseini , and K. Vairavan , “A load balancing algorithm for bus-oriented
+systems”, Proc. of the 8th IEEE Symp. on Parallel and Distributed Processing, 1996, 370-374.
+Kale, L. V. , “Comparing performance of two dynamic load distribution methods”, Proc. of 1988
+Int’l Conf. on Parallel Processing, 1988, I 8-I 12.
+Kim, C. and H. Kameda , “Optimal static load balancing of multiclass tasks in a distributed
+computer system”, Proc. of the 10th Int’l Conf. on Distributed Computing Systems, 1990, 562-
+569.
+Kunz, T. , “The influence of different workload descriptions on a heuristic load balancing
+scheme”, IEEE Transactions on Software Engineering, 17, 7, July 1991, 725-730.
+Lee, C. and L. Bic , “Load balancing using semi-private memory”, Proc. of the 10th Annual Int’l
+Phoenix Conf. on Computers and Communications, 1991, 167-173.
+Leff, A. and P. S. Yu , “An adaptive strategy for load sharing in distributed database
+environments with information lags”, Journal of Parallel and Distributed Computing, 13, 1, Sept.
+1991, 91-103.
+Li, J. and H. Kameda , “Load balancing problems for multiclass jobs in distributed/parallel
+computer systems”, IEEE Transactions on Computers, 47, 3, Mar. 1998, 322-332.
+Lin, F. C. H. and R. M. Keller , “The gradient model load balancing method”, IEEE Transactions
+on Software Engineering, 13, 1, Jan. 1987, 32-38.
+Lin, H. C. and C. S. Raghavendra , “A dynamic load balancing policy with a central task
+dispatcher (LBC)”, Proc. of the 11th Int’l Conf. on Distributed Computing Systems, 1991, 264-
+271.
+Loui, M. C. and M. A. Sohoni , “Algorithm for load balancing in multiprocessor systems”,
+Information Processing Letters, 35, 5, Aug. 1990, 223-228.
+Lüling, R. and B. Monien , “Load balancing for distributed branch and bound algorithms”, Proc.
+of the 6th Int’l Conf. on Parallel Processing Symposium, 1992, 543-548.
+Mirchandaney, R. , D. Towsley , and J. A. Stankovic , “Adaptive load sharing in heterogeneous
+distributed systems”, Journal of Parallel and Distributed Computing, 9, 4, Aug. 1990, 331-346.
+Ni, L. N. and K. Hwang , “Optimal load balancing in a multiple processor system with many job
+classes”, IEEE Transactions on Software Engineering, 11, 5, May 1985, 491-496.
+Ni, L. N. , C. W. Xu , and T. B. Gendreau , “A distributed drafting algorithm for load balancing”,
+IEEE Transactions on Software Engineering, 11, 10, Oct. 1985, 1153-1161.
+Nicol, D. M. , “Communication load balancing in distributed systems”, Proc. of Scalable High
+Performance Computing Conf., 1992, 292-299.
+Santana, M. J. and E. J. Zaluska , “Load balancing in a session-based distributed file-store
+architecture”, Software - Practice and Experience, 18, 11, Nov. 1988, 1091-1107.
+Shamir, E. and E. Upfal , “Probabilistic approach to the load sharing problem in distributed
+systems”, Journal of Parallel and Distributed Computing, 4, 5, Oct. 1987, 521-531.
+Shenker, S. and A. Weinrib , “Optimal control of heterogeneous queuing systems: A paradigm
+for load-sharing and routing”, IEEE Trmis-actions on Computers, 38, 12, Dec. 1989, 1724-1735.
+Singhal, M. and N. G. Shivaratri , Advanced Concepts in Operating Systems: Distributed,
+Database, and Multiprocessors Operating Systems, McGraw-Hill, Inc., 1994.
+Stamos, J. W. and D. K. Gifford , “Implementing remote evaluation”, IEEE Transactions on
+Software Engineering, 16, 7, July 1990, 710-722.
+Stankovic, J. , “An application of Bayesian decision theory to decentralized control of
+scheduling”, IEEE Transactions on Computers, 3, 2, Feb. 1985, 117-130.
+Suen, T. T. Y. and J. S. K. Wong , “Efficient task migration algorithm for distributed systems”,
+IEEE Transactions on Parallel and Distributed Systems, 3, 4, July 1992, 488-499.
+Svensson, A. , “History: An intelligent load sharing filter”, Proc. of the 10th Int’l Conf. on
+Distributed Computing Systems, 1990, 546-553.
+Svensson, A. , “Dynamic alternation between receiver-initiated and sender-initiated load
+sharing”, Proc. of Int’l Conf. on Databases, Parallel Architectures, and Their Applications, 1990,
+546-553.
+Wang, Y. T. and R. J. T. Morris , “Load sharing in distributed systems”, IEEE Transactions on
+Computers, 34, 3, Mar. 1985, 204-217.
+Willebeek-LeMair, M. H. and A. P. Reeves , “Strategies for dynamic load balancing on highly
+parallel computers”, IEEE Transactions on Parallel and Distributed Systems, 4, 9, Nov. 1993,
+979-993.
+Wu, J. , “Dimension-exchange-based global load balancing in faulty hypercubes”, Parallel
+Processing: Practice and Experience, 9, 1, Jan. 1997, 41-61.
+Wu, M. Y. and W. Shu , “A load-balancing algorithm for n-cubes”, Proc. of the 1996 Int’l Conf.
+on Parallel Processing, 1996, III 148-III 155.
+Xu, C. -Z. and F. C. M. Lau , “The generalized dimension exchange method for load balancing
+in k-ary n-cubes and variants”, Journal of Parallel and Distributed Computing, 24, 1995, 72-85.
+Xu, C. -Z. and F. C. M. Lau , Load Balancing in Parallel Computers: Theory and Practice,
+Kluwer Academic Publisher, 1997.
+Xu, J. and K. Hwang , “Heuristic methods for dynamic load balancing in a message-passing
+multicomputer”, Journal of Parallel and Distributed Computing, 1, 1, May 1993, 1-13.
+Yamai, N. , S. Shimojo , and H. Miyahara , “Load balancing algorithm on multiprocessor time-
+sharing systems”, Systems and Computers in Japan, 21, 8, Oct. 1990, 1-10.
+Zhou, S. , “A trace driven simulation study of dynamic load balancing”, IEEE Transactions on
+Software Engineering, 14, 9, Sept. 1988, 1327-1341,
+
+
+
+
+Distributed Data Management
+Attar, R. , P. A. Bernstein , and N. Goodman , “Site initialization, recovery and backup in
+distributed database systems”, IEEE Transactions on Software Engineering, 10, 6, Nov. 1984,
+645-649.
+Barbara, D. and H. Garcia-Molina , “Optimizing the reliability provided by voting mechanisms”,
+Proc. of the 4th Int’l Conf. on Distributed Computing Systems, 1984, 340-346.
+Barbara, D. and H. Garcia-Molina , “The reliability of voting mechanisms”, IEEE Transactions
+on Computers, 36, 10, Oct. 1987, 1197-1207.
+Barghouti, N. S. and G. E. Kaiser , “Concurrency control in advanced database applications”,
+ACM Computing Surveys, 23, 3, Sept. 1991, 271-317.
+Bernstein, P. A. and N. Goodman , “Timestamp based algorithms for concurrency control in
+distributed database systems”, Proc. of the 6th Int’l Conf. on Very Large Databases, 1980, 126-
+136.
+Bernstein, P. A. , V. Hadzilacos , and N. Goodman , Concurrency Control and Recovery in
+Distributed Database Systems, Addison-Wesley Publication Company, 1987.
+Eswaran, K. P. , J. N. Gray , A. Lorie , and I. L. Traiger , “The notion of consistency and
+predicate locks in a database system”, Communications of the ACM, 19, 11, Nov. 1976, 624-
+633.
+Garcia-Molina, H. , “Performance comparison of two update algorithms for distributed
+databases,” Proc. of the 3rd Berkeley Workshop on Distributed Data Management and
+Computer Networks, 1978, 108-118.
+Garcia-Molina, H. , “Using semantic knowledge for transaction processing in a distributed
+database”, ACM Transactions on Database Systems, 8, 6, June 1983, 186-213.
+Garcia-Molina, H. and D. Barbara , “How to assign votes in a distributed system”, Journal of the
+ACM, 32, 4, Oct. 1985, 841-860.
+Garcia-Molina, H. and R. K. Abbott , “Reliable distributed database management”, ACM
+Computing Surveys, 75, 5, May 1987, 601-620.
+Gifford, D. K. , “Weighed voting for replicated data”, Proc. of the 7th ACM Symp. on Operating
+System Principles, 1979, 150-162.
+Gray, J. N. , “Notes on database operating systems”, in Operating Systems: An Advanced
+Course, Springer-Verlag, 1979, 393-481.
+Guerraoui, R. , M. Larrea , and A. Schiper , “Reducing the cost for non-blocking in atomic
+commitment”, Proc. of the 16th Int’l Conf. on Distributed Computing Systems, 1996, 692-1607.
+Herman, D. and Verjus, J. P. , “An algorithm for maintaining for the consistency of multiple
+copies”, Proc. of the 1st Int’l Conf. on Distributed Computing, 1979, 625-631.
+Jajodia, S. and D. Mutchler , “Integrating static and dynamic voting protocols to enhance file
+availability”, Proc. of the 4th Int ’l Conf. on Data Engineering, 1988, 144-153.
+Kohler, W. H. , “A survey of techniques for synchronization and recovery in decentralized
+computer systems”, ACM Computing Surveys, 13, 2, June 1981, 149-183.
+Kung, H. T. and J. T. Robinson , “On optimistic methods for concurrency control”, ACM
+Transactions on Database Systems, 6, 2, June 1981, 213-226.
+Özsu, M. T. and P. Valduriez , Principles of Distributed Database Systems, Prentice-Hall, Inc.,
+1991.
+Parker, D. S. Jr . et al., “Detection of mutual inconsistency in distributed systems”, IEEE
+Transactions on Software Engineering, 9, 3, May 1983, 240-247.
+Schneider, F. B. , “Implementing fault-tolerant services using the state machine approach: A
+tutorial”, ACM Computing Surveys, 22, 4, Dec. 1990, 299-319.
+Singhal, M. and N. G. Shivaratri , Advanced Concepts in Operating Systems: Distributed,
+Database, and Multiprocessor Operating Systems, McGraw-Hill, Inc., 1994.
+Skeen, D. , “Nonblocking commit protocols”, Proc. of the ACM SIG-MOD Int’l Conf. on
+Management of Data, 1981, 133-142.
+Stonebraker, M. , “Concurrency control and consistency of multiple copies of data in distributed
+INGRES”, IEEE Transactions on Software Engineering, 3, 3, May 1979, 188-194.
+Wu, J. and E. B. Fernandez , “A weighted tree model for algorithms with boolean vector
+operations”, Proc. of the 20th Southeastern Symp. on System Theory, 1988, 150-154.
+
+
+
+
+Distributed System Applications
+Andrews, G. R. et al., “The design of the Saguaro distributed operating system”, IEEE
+Transactions on Software Engineering, 13, 1, Jan. 1987, 104-118.
+Arnould, E. A. et al., “The design of Nectar: A network backplane for heterogeneous
+multicomputers”, Proc. of ASPLOS III, 1989, 205-216.
+Austin, P. , K. Murray , and A. Wellings , “The design of an operating system for a scalable
+parallel computing engine”, Software: Practice and Experience, 21, 10, Oct. 1991, 989-1013.
+Bershad, B. N. , M. J. Zerkanskas , and W. A. Sawdon , “The Midway distributed shared
+memory system”, Proc. of IEEE COMPCON Conf., 1993, 528-537.
+Bever, M. et ah, “Distributed systems, OSF DCE, and beyond”, in DCE - the OSF Distributed
+Computing Environment, A. Schill , ed., Springer-Verlag, 1993, 1-20.
+Breitart, Y. and L. Tieman , “ADDS: heterogeneous distributed database system”, in Distributed
+Data Sharing Systems, E. A. Schreiber and W. Litwin , ed., Amsterdam: North-Holland, 1985, 7-
+24.
+Bright, M. W. , A. R. Hurson , and S. H. Pakzad , “A taxonomy and current issues in
+multidatabase systems”, IEEE Computers, Mar. 1992, 50-60.
+Brill, D. , M. Templeton , and C. Yu , “Distributed query processing strategies in Mermaid: A
+frontend to data management systems”, Proceedings of the IEEE, 1984, 211-218.
+Brown, L. and J. Wu , “Snooping fault-tolerant distributed shared memories”, Proc. of the 14th
+Int’l Conf. on Distributed Computing Systems, 1994, 218-226.
+Brownbridge, D. R. , L. F., Marshall, and B. Randell , “The Newcastle connection or Unixes of
+the world unite!”, Software: Practice and Experience, 12, 12, Dec. 1982, 1147-1162.
+Carriero, N. and D. Gelernter , “Linda in context”, Communications of the ACM, 32, April 1989,
+444-458.
+Carriero, N. and D. Gelernter , How to Write Parallel Programs: A First Course, MIT Press,
+1990.
+Carter, J. B. , J. K. Bennett , and W. Zwaenepoel , “Implementation and performance of Munin”,
+Proc. of the 13th Symp. on Operating Systems Principles, 1991, 152-164.
+Cheriton, D. R. , “The V distributed system”, Communications of the ACM, 31, 3, 1988, 314-
+333.
+Dasgupta, P. et al., “The design and implementation of the Clouds distributed operating
+system”, USENIX Computing Systems Journal, 3, 1, 1990.
+Ekmecic, I. , T. Tartalja , and V. Milutinovic , “EM 3: A contribution to taxonomy of
+heterogeneous computing systems”, IEEE Computers, 28, Dec. 1995, 68-70.
+Fleisch, B. D. and G. J. Popek , “Mirage: A coherent distributed shared memory design”, Proc.
+of the 12th ACM Symp. on Operating Systems Principles, 1989, 211-223.
+Freund, R. F. and H. J. Siegel , “Heterogeneous processing”, IEEE Computers, June 1993, 13-
+17.
+Gien, M. , “Microkernel architecture: Key to modern operating system design”, Unix Review, 8,
+11, Nov. 1990, 10.
+Hedberg, S. R. , “Parallelism speeds data mining”, IEEE Parallel and Distributed Technology,
+Winter 1995, 3-6.
+Hoffman, D. L. , W. D. Kalsbeek , and T. P. Novak , “Internet and Web Use in the U.S.”,
+Communications of the ACM, 39, 12, 1997, 36-46.
+Howard, J. H. , M. L. Kazar , S. G. Menees , D. A. Nichols , M. Satya-narayanan , and R. N.
+Sidebotham , “Scale and performance in a distributed file system”, ACM Transactions on
+Computer Systems, 6, 1, Feb. 1985, 55-81.
+Johansen, D. , and R. van Renesse , “Distributed systems in prospective”, in Distributed Open
+Systems, F. M. T. Brazier and D. Johansen , ed., IEEE Computer Society Press, 1994, 175-
+179.
+Khokhar, A. A. and A. Ghafoor , “A heterogeneous processing (HP) framework for multimedia
+query processing”, Proc. of the Workshop on Heterogeneous Computing, 1994, 51-57.
+Kim, W. et al., “Architecture of the Orion next-generation database system”, IEEE Transactions
+on Knowledge mid Data Engineering, 2, 1, Jan. 1990, 109-124.
+Kranz, D. , “Integrating message passing and shared memory: Early experiences”, Proc. of the
+15th Symp. on Principles and Practice of Parallel Programming, 1993, 54-63.
+Li, K. , Shared Virtual Memory on Loosely Coupled Multiprocessors, Ph.D. dissertation, Yale
+University, Department of Computer Science, Sept. 1986.
+Li, K. and P. Hudak , “Memory coherence in shared virtual memory systems”, ACM
+Transactions on Computer Systems, 7, 4, Nov. 1989, 321-359.
+Lampson, B. W. , “Hints for computer system design”, Proc. of the 9th ACM Symp. on
+Operating Systems Principles, 1983, 51-81.
+Lenoski, D. et al., “The directory-based cache coherence protocol for the dash multiprocessor”,
+Proc. of the 17th Int’l Symp. Computer Architecture, 1990, 148-159.
+Levy, E. and A. Silberschatz , “Distributed file systems: Concepts and examples”, ACM
+Computing Surveys, 22, 4, Dec. 1990, 322-374.
+Lindsay, B. G. , “A retrospective of R*: A distributed database management system”,
+Proceedings of the IEEE, 75, 5, May 1987, 668-673.
+Satyanarayanan, M. , “Distributed file systems”, in Distributed Systems, S. Mullender , ed.,
+Addison-Wesley Publishing Company, 1989, 149-188.
+Mullender, S. J. et al., “Amoeba: A distributed operating system for the 1990s”, IEEE
+Computers, May 1990, 44-53.
+Nelson, M. , B. Welch , and J. K. Ousterhout , “Caching in the Sprite network file system”, ACM
+Transactions on Computer Systems, 6, 1, Feb. 1988, 134-154.
+Newman, B. C. , “Scale in distributed systems”, in Readings in Distributed Computing Systems,
+T. L. Casavant and M. Singhal , eds., IEEE Computer Society Press, 1994, 463-489.
+Nitzberg, B. and V. Lo , “Distributed shared memory: A survey of issues and algorithms”, IEEE
+Computers, August 1991, 52-60.
+Özsu, M. T. and P. Valduriez , “Distributed Data Management: Un-sloved Problems and New
+Issues”, in Readings in Distributed Computing Systems, T. L. Casavant and M. Singhal , eds.,
+IEEE Computer Society Press, 1994, 512-544.
+Popek, G. and B. Walker , The LOCUS Distributed System Architecture., MIT Press, 1985.
+Rashid, R. F. , “From RIG to accent to Mach: The evolution of a network operating system”,
+Proc. of Fall Joint Computer Conf., AFIPS, 1986, 1128-1133.
+Rinaldo, F. J. and M. R. Fausey , “Event reconstruction in high energy physics”, IEEE
+Computers, 26, 6, June 1993, 68-77.
+Rozier, M. et al., “Chorus distributed operating systems”, ACM Computing Surveys, 1, Oct.
+1988, 305-379.
+Sandberg, R. , D. Goldberg , S. Kleinman , D. Walsh , and B. Lyone , “Design and
+implementation of the Sun network file system”, Proc. of USENIX 1985 Summer Conf, June
+1985, 119-130.
+Satyanarayanan, M. et ah, “Coda: A highly available file system for a distributed workstation
+environment”, IEEE Transactions on Computers, 39, 4, Apr. 1990, 447-459.
+Sejnowski, M. C. et ah, “An overview of the Texas reconfigurable array computer”, Proc. of
+1980 AFIPS National Computing Conf., 1980, 631-641.
+Siegel, H. J. et al., “An overview of the PASM parallel processing system”, Computer
+Architecture, Tutorial, D. D. Gajski et al, eds., IEEE Computer Press, May 1986, 387-407.
+Sinha, P. et ah, “The Galaxy distributed operating system”, IEEE Computer, Aug. 1991, 34-41.
+Sinha, P. K. , Distributed Operating Systems: Concepts and Design, IEEE Computer Society
+Press, 1997.
+Smar, L. , “Toward the 21st Century”, Communications of the ACM, 40, 11, Nov. 1997, 29-32.
+Stankovic, J. A. and K. Ramamritham , “What is predictability for real-time systems - An
+editorial”, Real-Time System Journal, 2, Dec. 1990, 247-254.
+Stonebraker, M. et al., “Performance enhancements to a relational database system”, ACM
+Transactions Database Systems, 8, 2, June 1983, 167-185.
+Stumm, M. and S. Zhou , “Algorithm implementing distributed shared memory”, IEEE
+Computer, May 1990, 54-64.
+Sunderam, V. S. , “PVM: A framework for parallel distributed computing”, Concurrency: Practice
+and Experience, 2, 4, Dec. 1990, 315-339.
+Takizawa, M. , “Heterogeneous distributed database system: JD-DBS”, Data Engineering, 6, 1,
+1983, 58-62.
+Tanenbaum, A. S. and R. van Renesse , “Distributed operating systems”, ACM Computing
+Surveys, 17, 4, Dec. 1985, 419-470.
+Tanenbaum, A. S. , Distributed Operating Systems, Prentice Hall, Inc., 1995.
+Walker, B. , G. J. Popek , R. English , C. Kline , and G. Theil , “ The LOCUS distributed
+operating system”, Proc. of the 9th Symp. on Operating Systems Principles, 1983, 49-70.
+Weems, C. C. , “Image understanding: A driving application for research in heterogeneous
+parallel processing”, Proc. of the Workshop on Heterogeneous Computing, 1993, 119-126.
+Wu, K. -L. and W. K. Fuchs , “Recoverable distributed shared virtual reality memory”, IEEE
+Transactions on Computers, 39, 4, Apr. 1990, 460-469.
+Zhou, S. , M. Stumm; K. Li, and D. Wortman , “Heterogeneous distributed shared memory”,
+IEEE Transactions on Parallel Distributed Systems, 3, 5, Sept. 1992, 540-554.
+

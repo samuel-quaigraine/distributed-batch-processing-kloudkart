@@ -1,0 +1,9280 @@
+{
+ "products": {
+  "rows": 1200,
+  "distinct_ids": 1200,
+  "nulls": {
+   "product_id__null": 0,
+   "product_name__null": 0,
+   "product_name__token": 0,
+   "category__null": 0,
+   "category__token": 0,
+   "subcategory__null": 0,
+   "subcategory__token": 0,
+   "brand__null": 0,
+   "brand__token": 0,
+   "list_price_ghs__null": 0,
+   "launched_on__null": 0
+  },
+  "category": [
+   {
+    "category": "Phones and Accessories",
+    "count": 408
+   },
+   {
+    "category": "Fashion",
+    "count": 288
+   },
+   {
+    "category": "Groceries",
+    "count": 288
+   },
+   {
+    "category": "Appliances",
+    "count": 216
+   }
+  ],
+  "price": {
+   "min": 3.1,
+   "max": 9349.99
+  }
+ },
+ "promotions": {
+  "rows": 74,
+  "distinct_codes": 74,
+  "unparseable": {
+   "start": 0,
+   "end": 0,
+   "discount_pct": 0,
+   "hero_product": 0
+  },
+  "duration_minutes": [
+   {
+    "minutes": 120.0,
+    "count": 72
+   },
+   {
+    "minutes": 1440.0,
+    "count": 2
+   }
+  ],
+  "start_hour_weekday": [
+   {
+    "start": "Fri 12:00",
+    "count": 5
+   },
+   {
+    "start": "Wed 10:00",
+    "count": 5
+   },
+   {
+    "start": "Sun 18:00",
+    "count": 4
+   },
+   {
+    "start": "Wed 20:00",
+    "count": 4
+   },
+   {
+    "start": "Thu 10:00",
+    "count": 4
+   },
+   {
+    "start": "Sat 21:00",
+    "count": 3
+   },
+   {
+    "start": "Fri 10:00",
+    "count": 3
+   },
+   {
+    "start": "Wed 12:00",
+    "count": 3
+   },
+   {
+    "start": "Sun 21:00",
+    "count": 3
+   },
+   {
+    "start": "Mon 20:00",
+    "count": 3
+   },
+   {
+    "start": "Sat 19:00",
+    "count": 3
+   },
+   {
+    "start": "Sat 20:00",
+    "count": 2
+   },
+   {
+    "start": "Wed 21:00",
+    "count": 2
+   },
+   {
+    "start": "Sat 12:00",
+    "count": 2
+   },
+   {
+    "start": "Thu 21:00",
+    "count": 2
+   },
+   {
+    "start": "Fri 18:00",
+    "count": 2
+   },
+   {
+    "start": "Fri 00:00",
+    "count": 2
+   },
+   {
+    "start": "Wed 19:00",
+    "count": 2
+   },
+   {
+    "start": "Thu 20:00",
+    "count": 2
+   },
+   {
+    "start": "Tue 18:00",
+    "count": 2
+   }
+  ],
+  "discount_pct": [
+   {
+    "discount_pct_int": 20,
+    "count": 15
+   },
+   {
+    "discount_pct_int": 40,
+    "count": 13
+   },
+   {
+    "discount_pct_int": 15,
+    "count": 13
+   },
+   {
+    "discount_pct_int": 25,
+    "count": 13
+   },
+   {
+    "discount_pct_int": 10,
+    "count": 11
+   },
+   {
+    "discount_pct_int": 30,
+    "count": 9
+   }
+  ],
+  "category": [
+   {
+    "category": "Groceries",
+    "count": 23
+   },
+   {
+    "category": "Fashion",
+    "count": 18
+   },
+   {
+    "category": "Appliances",
+    "count": 18
+   },
+   {
+    "category": "Phones and Accessories",
+    "count": 13
+   },
+   {
+    "category": "ALL",
+    "count": 2
+   }
+  ],
+  "outside_history": 0,
+  "overlapping_pairs": [],
+  "hero_not_in_catalogue": [],
+  "category_not_in_catalogue": [
+   {
+    "promo_code": "BLACKFRI24",
+    "category": "ALL"
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "category": "ALL"
+   }
+  ],
+  "non_flash": [
+   {
+    "promo_code": "BLACKFRI24",
+    "promo_name": "Black Friday",
+    "starts_at_local": "2024-11-29 00:00",
+    "ends_at_local": "2024-11-30 00:00",
+    "discount_pct": "20"
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "promo_name": "Black Friday",
+    "starts_at_local": "2025-11-28 00:00",
+    "ends_at_local": "2025-11-29 00:00",
+    "discount_pct": "20"
+   }
+  ]
+ },
+ "orders": {
+  "rows": 106023,
+  "exports": [
+   {
+    "export_date": "2024-11-02",
+    "schema_version": 1,
+    "rows": 2890,
+    "min_order_ts": "2024-10-01T00:53:56",
+    "max_order_ts": "2024-10-31T23:37:35",
+    "exported_at": "2024-11-02T02:15:00"
+   },
+   {
+    "export_date": "2024-12-02",
+    "schema_version": 1,
+    "rows": 3228,
+    "min_order_ts": "2024-11-01T00:54:48",
+    "max_order_ts": "2024-11-30T23:55:50",
+    "exported_at": "2024-12-02T02:15:00"
+   },
+   {
+    "export_date": "2025-01-02",
+    "schema_version": 1,
+    "rows": 4717,
+    "min_order_ts": "2024-12-01T04:44:43",
+    "max_order_ts": "2024-12-31T23:35:26",
+    "exported_at": "2025-01-02T02:15:00"
+   },
+   {
+    "export_date": "2025-02-02",
+    "schema_version": 1,
+    "rows": 3114,
+    "min_order_ts": "2025-01-01T00:35:46",
+    "max_order_ts": "2025-01-31T22:53:46",
+    "exported_at": "2025-02-02T02:15:00"
+   },
+   {
+    "export_date": "2025-03-02",
+    "schema_version": 1,
+    "rows": 3226,
+    "min_order_ts": "2025-02-01T00:57:05",
+    "max_order_ts": "2025-02-28T23:32:35",
+    "exported_at": "2025-03-02T02:15:00"
+   },
+   {
+    "export_date": "2025-04-02",
+    "schema_version": 1,
+    "rows": 3534,
+    "min_order_ts": "2025-03-01T00:57:47",
+    "max_order_ts": "2025-03-31T23:56:44",
+    "exported_at": "2025-04-02T02:15:00"
+   },
+   {
+    "export_date": "2025-05-02",
+    "schema_version": 1,
+    "rows": 3597,
+    "min_order_ts": "2025-04-01T02:54:41",
+    "max_order_ts": "2025-04-30T23:49:21",
+    "exported_at": "2025-05-02T02:15:00"
+   },
+   {
+    "export_date": "2025-06-02",
+    "schema_version": 1,
+    "rows": 3920,
+    "min_order_ts": "2025-05-01T02:20:43",
+    "max_order_ts": "2025-06-01T00:07:28",
+    "exported_at": "2025-06-02T02:15:00"
+   },
+   {
+    "export_date": "2025-07-02",
+    "schema_version": 1,
+    "rows": 3735,
+    "min_order_ts": "2025-06-01T02:31:29",
+    "max_order_ts": "2025-07-01T00:14:42",
+    "exported_at": "2025-07-02T02:15:00"
+   },
+   {
+    "export_date": "2025-08-02",
+    "schema_version": 2,
+    "rows": 3668,
+    "min_order_ts": "2025-07-01T00:18:45",
+    "max_order_ts": "2025-08-01T00:45:50",
+    "exported_at": "2025-08-02T02:15:00"
+   },
+   {
+    "export_date": "2025-09-02",
+    "schema_version": 2,
+    "rows": 3984,
+    "min_order_ts": "2025-08-01T00:27:50",
+    "max_order_ts": "2025-09-01T00:59:51",
+    "exported_at": "2025-09-02T02:15:00"
+   },
+   {
+    "export_date": "2025-10-02",
+    "schema_version": 2,
+    "rows": 3937,
+    "min_order_ts": "2025-09-01T00:46:51",
+    "max_order_ts": "2025-10-01T00:50:11",
+    "exported_at": "2025-10-02T02:15:00"
+   },
+   {
+    "export_date": "2025-11-02",
+    "schema_version": 2,
+    "rows": 4195,
+    "min_order_ts": "2025-10-01T01:39:29",
+    "max_order_ts": "2025-11-01T00:20:22",
+    "exported_at": "2025-11-02T02:15:00"
+   },
+   {
+    "export_date": "2025-12-02",
+    "schema_version": 2,
+    "rows": 4296,
+    "min_order_ts": "2025-11-01T02:22:57",
+    "max_order_ts": "2025-12-01T00:43:02",
+    "exported_at": "2025-12-02T02:15:00"
+   },
+   {
+    "export_date": "2026-01-02",
+    "schema_version": 2,
+    "rows": 6523,
+    "min_order_ts": "2025-12-01T01:02:31",
+    "max_order_ts": "2026-01-01T00:15:47",
+    "exported_at": "2026-01-02T02:15:00"
+   },
+   {
+    "export_date": "2026-01-05",
+    "schema_version": 2,
+    "rows": 4296,
+    "min_order_ts": "2025-11-01T02:22:57",
+    "max_order_ts": "2025-12-01T00:43:02",
+    "exported_at": "2026-01-05T02:15:00"
+   },
+   {
+    "export_date": "2026-02-02",
+    "schema_version": 2,
+    "rows": 4198,
+    "min_order_ts": "2026-01-01T02:56:21",
+    "max_order_ts": "2026-02-01T00:44:17",
+    "exported_at": "2026-02-02T02:15:00"
+   },
+   {
+    "export_date": "2026-03-02",
+    "schema_version": 2,
+    "rows": 4287,
+    "min_order_ts": "2026-02-01T03:05:02",
+    "max_order_ts": "2026-03-01T00:03:45",
+    "exported_at": "2026-03-02T02:15:00"
+   },
+   {
+    "export_date": "2026-04-02",
+    "schema_version": 2,
+    "rows": 4520,
+    "min_order_ts": "2026-03-01T01:24:19",
+    "max_order_ts": "2026-04-01T00:14:51",
+    "exported_at": "2026-04-02T02:15:00"
+   },
+   {
+    "export_date": "2026-05-02",
+    "schema_version": 2,
+    "rows": 4809,
+    "min_order_ts": "2026-04-01T02:19:33",
+    "max_order_ts": "2026-04-30T23:51:45",
+    "exported_at": "2026-05-02T02:15:00"
+   },
+   {
+    "export_date": "2026-06-02",
+    "schema_version": 2,
+    "rows": 4931,
+    "min_order_ts": "2026-05-01T01:35:39",
+    "max_order_ts": "2026-05-31T23:29:30",
+    "exported_at": "2026-06-02T02:15:00"
+   },
+   {
+    "export_date": "2026-07-02",
+    "schema_version": 2,
+    "rows": 4829,
+    "min_order_ts": "2026-06-01T02:03:15",
+    "max_order_ts": "2026-06-30T23:51:53",
+    "exported_at": "2026-07-02T02:15:00"
+   },
+   {
+    "export_date": "2026-08-02",
+    "schema_version": 2,
+    "rows": 5073,
+    "min_order_ts": "2026-07-01T00:57:17",
+    "max_order_ts": "2026-07-31T23:57:11",
+    "exported_at": "2026-08-02T02:15:00"
+   },
+   {
+    "export_date": "2026-09-02",
+    "schema_version": 2,
+    "rows": 5283,
+    "min_order_ts": "2026-08-01T00:11:31",
+    "max_order_ts": "2026-08-31T23:49:15",
+    "exported_at": "2026-09-02T02:15:00"
+   },
+   {
+    "export_date": "2026-10-02",
+    "schema_version": 2,
+    "rows": 5233,
+    "min_order_ts": "2026-09-01T00:11:05",
+    "max_order_ts": "2026-09-30T23:55:32",
+    "exported_at": "2026-10-02T02:15:00"
+   }
+  ],
+  "nulls": {
+   "order_id__null": 0,
+   "order_id__token": 0,
+   "line_no__null": 0,
+   "customer_id__null": 0,
+   "customer_id__token": 0,
+   "product_id__null": 0,
+   "quantity__null": 0,
+   "unit_price_ghs__null": 0,
+   "discount_ghs__null": 0,
+   "promo_code__null": 99059,
+   "promo_code__token": 0,
+   "order_ts__null": 0,
+   "channel__null": 0,
+   "channel__token": 0,
+   "city__null": 0,
+   "city__token": 0,
+   "status__null": 0,
+   "status__token": 0
+  },
+  "outside_history": 0,
+  "vocab": {
+   "channel": [
+    {
+     "channel": "web",
+     "count": 49686
+    },
+    {
+     "channel": "app",
+     "count": 45714
+    },
+    {
+     "channel": "whatsapp",
+     "count": 10623
+    }
+   ],
+   "status": [
+    {
+     "status": "delivered",
+     "count": 85294
+    },
+    {
+     "status": "pending",
+     "count": 11605
+    },
+    {
+     "status": "cancelled",
+     "count": 5787
+    },
+    {
+     "status": "returned",
+     "count": 3337
+    }
+   ],
+   "city": [
+    {
+     "city": "Accra",
+     "count": 40713
+    },
+    {
+     "city": "Kumasi",
+     "count": 17759
+    },
+    {
+     "city": "Tema",
+     "count": 10595
+    },
+    {
+     "city": "Takoradi",
+     "count": 7163
+    },
+    {
+     "city": "Tamale",
+     "count": 6306
+    },
+    {
+     "city": "Lagos",
+     "count": 5261
+    },
+    {
+     "city": "Ho",
+     "count": 4976
+    },
+    {
+     "city": "Cape Coast",
+     "count": 4869
+    },
+    {
+     "city": "Sunyani",
+     "count": 4310
+    },
+    {
+     "city": "Koforidua",
+     "count": 4071
+    }
+   ],
+   "promo_code": [
+    {
+     "promo_code": null,
+     "count": 99059
+    },
+    {
+     "promo_code": "BLACKFRI25",
+     "count": 634
+    },
+    {
+     "promo_code": "FREEGIFT",
+     "count": 240
+    },
+    {
+     "promo_code": "BLACKFRI24",
+     "count": 209
+    },
+    {
+     "promo_code": "FS2511C",
+     "count": 164
+    },
+    {
+     "promo_code": "FS2609B",
+     "count": 136
+    },
+    {
+     "promo_code": "FS2512A",
+     "count": 132
+    },
+    {
+     "promo_code": "FS2511B",
+     "count": 130
+    },
+    {
+     "promo_code": "FS2604C",
+     "count": 129
+    },
+    {
+     "promo_code": "FS2512B",
+     "count": 127
+    },
+    {
+     "promo_code": "FS2607C",
+     "count": 116
+    },
+    {
+     "promo_code": "FS2604A",
+     "count": 115
+    },
+    {
+     "promo_code": "FS2608B",
+     "count": 113
+    },
+    {
+     "promo_code": "FS2511A",
+     "count": 112
+    },
+    {
+     "promo_code": "FS2606A",
+     "count": 111
+    },
+    {
+     "promo_code": "FS2605A",
+     "count": 108
+    },
+    {
+     "promo_code": "FS2605B",
+     "count": 107
+    },
+    {
+     "promo_code": "FS2412A",
+     "count": 105
+    },
+    {
+     "promo_code": "FS2508C",
+     "count": 105
+    },
+    {
+     "promo_code": "FS2606B",
+     "count": 103
+    },
+    {
+     "promo_code": "FS2507A",
+     "count": 103
+    },
+    {
+     "promo_code": "FS2603B",
+     "count": 102
+    },
+    {
+     "promo_code": "FS2603C",
+     "count": 100
+    },
+    {
+     "promo_code": "FS2608C",
+     "count": 95
+    },
+    {
+     "promo_code": "FS2609A",
+     "count": 91
+    },
+    {
+     "promo_code": "FS2512C",
+     "count": 91
+    },
+    {
+     "promo_code": "FS2602B",
+     "count": 91
+    },
+    {
+     "promo_code": "FS2510B",
+     "count": 89
+    },
+    {
+     "promo_code": "FS2602A",
+     "count": 88
+    },
+    {
+     "promo_code": "FS2607A",
+     "count": 85
+    },
+    {
+     "promo_code": "FS2507B",
+     "count": 85
+    },
+    {
+     "promo_code": "FS2504A",
+     "count": 82
+    },
+    {
+     "promo_code": "FS2504B",
+     "count": 82
+    },
+    {
+     "promo_code": "FS2502C",
+     "count": 82
+    },
+    {
+     "promo_code": "FS2510C",
+     "count": 81
+    },
+    {
+     "promo_code": "FS2506B",
+     "count": 80
+    },
+    {
+     "promo_code": "FS2608A",
+     "count": 80
+    },
+    {
+     "promo_code": "FS2505C",
+     "count": 78
+    },
+    {
+     "promo_code": "FS2601B",
+     "count": 78
+    },
+    {
+     "promo_code": "FS2412C",
+     "count": 77
+    }
+   ]
+  },
+  "customer_id_patterns": {
+   "1": [
+    {
+     "pattern": "999999",
+     "count": 21464
+    },
+    {
+     "pattern": "99999",
+     "count": 9425
+    },
+    {
+     "pattern": "9999",
+     "count": 987
+    },
+    {
+     "pattern": "999",
+     "count": 81
+    },
+    {
+     "pattern": "99",
+     "count": 4
+    }
+   ],
+   "2": [
+    {
+     "pattern": "a9999999",
+     "count": 74062
+    }
+   ]
+  },
+  "order_id_patterns": [
+   {
+    "pattern": "aa-9999999",
+    "count": 106023
+   }
+  ],
+  "duplicates": {
+   "rows": 106023,
+   "distinct_keys": 101727,
+   "distinct_contents": 102290,
+   "extra_rows_identical": 3733,
+   "keys_with_differing_content": 563,
+   "duplicated_keys": 4296,
+   "export_combinations": [
+    {
+     "exports": [
+      "2025-12-02",
+      "2026-01-05"
+     ],
+     "count": 4296
+    }
+   ],
+   "columns_that_differ": {
+    "customer_id": 0,
+    "product_id": 0,
+    "quantity": 0,
+    "unit_price_ghs": 0,
+    "discount_ghs": 0,
+    "promo_code": 0,
+    "order_ts": 0,
+    "channel": 0,
+    "city": 0,
+    "status": 563
+   }
+  },
+  "values": {
+   "quantity_le_0": 0,
+   "unit_price_le_0": 240,
+   "discount_lt_0": 0,
+   "discount_gt_line_value": 0,
+   "discount_without_promo": 0,
+   "promo_without_discount": 268,
+   "promo_without_discount_by_channel": [
+    {
+     "channel": "whatsapp",
+     "count": 24
+    },
+    {
+     "channel": "app",
+     "count": 140
+    },
+    {
+     "channel": "web",
+     "count": 104
+    }
+   ],
+   "promo_lines_by_channel": [
+    {
+     "channel": "whatsapp",
+     "lines": 659,
+     "zero_discount": 24
+    },
+    {
+     "channel": "app",
+     "lines": 3006,
+     "zero_discount": 140
+    },
+    {
+     "channel": "web",
+     "lines": 3299,
+     "zero_discount": 104
+    }
+   ]
+  },
+  "promo_codes": {
+   "lines_with_code": 6964,
+   "unknown_code_lines": 240,
+   "unknown_codes": [
+    {
+     "promo_code": "FREEGIFT",
+     "count": 240
+    }
+   ],
+   "outside_window_lines": 758,
+   "outside_window_minutes_from_start": [
+    {
+     "minutes_from_start": 169.0,
+     "count": 28
+    },
+    {
+     "minutes_from_start": 161.0,
+     "count": 25
+    },
+    {
+     "minutes_from_start": 157.0,
+     "count": 24
+    },
+    {
+     "minutes_from_start": 125.0,
+     "count": 21
+    },
+    {
+     "minutes_from_start": 138.0,
+     "count": 20
+    },
+    {
+     "minutes_from_start": 166.0,
+     "count": 19
+    },
+    {
+     "minutes_from_start": 131.0,
+     "count": 18
+    },
+    {
+     "minutes_from_start": 178.0,
+     "count": 18
+    },
+    {
+     "minutes_from_start": 123.0,
+     "count": 17
+    },
+    {
+     "minutes_from_start": 160.0,
+     "count": 17
+    },
+    {
+     "minutes_from_start": 164.0,
+     "count": 17
+    },
+    {
+     "minutes_from_start": 144.0,
+     "count": 16
+    },
+    {
+     "minutes_from_start": 145.0,
+     "count": 16
+    },
+    {
+     "minutes_from_start": 136.0,
+     "count": 16
+    },
+    {
+     "minutes_from_start": 150.0,
+     "count": 16
+    }
+   ]
+  },
+  "product_not_in_catalogue": 0,
+  "unit_vs_list_price": [
+   {
+    "unit_over_list": 1.0,
+    "count": 105783
+   },
+   {
+    "unit_over_list": 0.0,
+    "count": 240
+   }
+  ],
+  "orders_per_day": {
+   "first_30": [
+    {
+     "day": "2024-10-01",
+     "n": 44
+    },
+    {
+     "day": "2024-10-02",
+     "n": 49
+    },
+    {
+     "day": "2024-10-03",
+     "n": 52
+    },
+    {
+     "day": "2024-10-04",
+     "n": 57
+    },
+    {
+     "day": "2024-10-05",
+     "n": 62
+    },
+    {
+     "day": "2024-10-06",
+     "n": 46
+    },
+    {
+     "day": "2024-10-07",
+     "n": 83
+    },
+    {
+     "day": "2024-10-08",
+     "n": 47
+    },
+    {
+     "day": "2024-10-09",
+     "n": 41
+    },
+    {
+     "day": "2024-10-10",
+     "n": 44
+    },
+    {
+     "day": "2024-10-11",
+     "n": 55
+    },
+    {
+     "day": "2024-10-12",
+     "n": 60
+    },
+    {
+     "day": "2024-10-13",
+     "n": 52
+    },
+    {
+     "day": "2024-10-14",
+     "n": 78
+    },
+    {
+     "day": "2024-10-15",
+     "n": 51
+    },
+    {
+     "day": "2024-10-16",
+     "n": 61
+    },
+    {
+     "day": "2024-10-17",
+     "n": 75
+    },
+    {
+     "day": "2024-10-18",
+     "n": 65
+    },
+    {
+     "day": "2024-10-19",
+     "n": 73
+    },
+    {
+     "day": "2024-10-20",
+     "n": 34
+    },
+    {
+     "day": "2024-10-21",
+     "n": 49
+    },
+    {
+     "day": "2024-10-22",
+     "n": 50
+    },
+    {
+     "day": "2024-10-23",
+     "n": 44
+    },
+    {
+     "day": "2024-10-24",
+     "n": 59
+    },
+    {
+     "day": "2024-10-25",
+     "n": 39
+    },
+    {
+     "day": "2024-10-26",
+     "n": 66
+    },
+    {
+     "day": "2024-10-27",
+     "n": 52
+    },
+    {
+     "day": "2024-10-28",
+     "n": 47
+    },
+    {
+     "day": "2024-10-29",
+     "n": 28
+    },
+    {
+     "day": "2024-10-30",
+     "n": 45
+    }
+   ],
+   "last_30": [
+    {
+     "day": "2026-09-01",
+     "n": 88
+    },
+    {
+     "day": "2026-09-02",
+     "n": 92
+    },
+    {
+     "day": "2026-09-03",
+     "n": 107
+    },
+    {
+     "day": "2026-09-04",
+     "n": 155
+    },
+    {
+     "day": "2026-09-05",
+     "n": 106
+    },
+    {
+     "day": "2026-09-06",
+     "n": 85
+    },
+    {
+     "day": "2026-09-07",
+     "n": 82
+    },
+    {
+     "day": "2026-09-08",
+     "n": 88
+    },
+    {
+     "day": "2026-09-09",
+     "n": 100
+    },
+    {
+     "day": "2026-09-10",
+     "n": 76
+    },
+    {
+     "day": "2026-09-11",
+     "n": 125
+    },
+    {
+     "day": "2026-09-12",
+     "n": 98
+    },
+    {
+     "day": "2026-09-13",
+     "n": 88
+    },
+    {
+     "day": "2026-09-14",
+     "n": 83
+    },
+    {
+     "day": "2026-09-15",
+     "n": 86
+    },
+    {
+     "day": "2026-09-16",
+     "n": 93
+    },
+    {
+     "day": "2026-09-17",
+     "n": 102
+    },
+    {
+     "day": "2026-09-18",
+     "n": 108
+    },
+    {
+     "day": "2026-09-19",
+     "n": 168
+    },
+    {
+     "day": "2026-09-20",
+     "n": 112
+    },
+    {
+     "day": "2026-09-21",
+     "n": 86
+    },
+    {
+     "day": "2026-09-22",
+     "n": 78
+    },
+    {
+     "day": "2026-09-23",
+     "n": 75
+    },
+    {
+     "day": "2026-09-24",
+     "n": 108
+    },
+    {
+     "day": "2026-09-25",
+     "n": 94
+    },
+    {
+     "day": "2026-09-26",
+     "n": 99
+    },
+    {
+     "day": "2026-09-27",
+     "n": 77
+    },
+    {
+     "day": "2026-09-28",
+     "n": 99
+    },
+    {
+     "day": "2026-09-29",
+     "n": 88
+    },
+    {
+     "day": "2026-09-30",
+     "n": 90
+    }
+   ],
+   "gaps": {
+    "first": "2024-10-01",
+    "last": "2026-09-30",
+    "calendar_days": 730,
+    "days_with_rows": 729,
+    "missing_days": [
+     "2025-07-13"
+    ],
+    "low_days": [
+     {
+      "day": "2025-07-12",
+      "n": 2,
+      "median_15d": 65
+     },
+     {
+      "day": "2025-11-30",
+      "n": 46,
+      "median_15d": 107
+     }
+    ]
+   }
+  }
+ },
+ "corrections": {
+  "rows": 35,
+  "unparseable": {
+   "line_no": 0,
+   "correct_discount": 0,
+   "raised_on": 0
+  },
+  "reason": [
+   {
+    "reason": "promo discount not recorded on app orders",
+    "count": 30
+   },
+   {
+    "reason": "customer complaint refund",
+    "count": 5
+   }
+  ],
+  "raised_on": [
+   {
+    "raised_on": "2026-09-18",
+    "count": 35
+   }
+  ],
+  "keys_corrected_more_than_once": [
+   {
+    "n": 2,
+    "values": 1,
+    "count": 2
+   }
+  ],
+  "no_matching_line": 5,
+  "hit_duplicated_line": 0,
+  "correct_gt_line_value": 0,
+  "matched_by_channel": [
+   {
+    "channel": "app",
+    "count": 30
+   }
+  ],
+  "current_discount_on_matched": [
+   {
+    "current_max": 0.0,
+    "count": 30
+   }
+  ],
+  "delta_ghs": {
+   "min": 25.5,
+   "max": 230.0,
+   "sum": 2303.5
+  }
+ },
+ "click_old": {
+  "rows": 713521,
+  "nulls": {
+   "event_id__null": 0,
+   "event_id__token": 0,
+   "session_id__null": 0,
+   "session_id__token": 0,
+   "customer_id__null": 223708,
+   "product_id__null": 44708,
+   "event_type__null": 0,
+   "event_type__token": 0,
+   "event_ts__null": 0,
+   "device__null": 0,
+   "device__token": 0,
+   "city__null": 0,
+   "city__token": 0,
+   "referrer__null": 0,
+   "referrer__token": 0,
+   "order_id__null": 679984,
+   "order_id__token": 0,
+   "price_ghs__null": 44708
+  },
+  "ts_range": {
+   "min": "2024-10-01T00:01:06",
+   "max": "2025-07-11T23:47:10"
+  },
+  "outside_history": [],
+  "vocab": {
+   "event_type": [
+    {
+     "event_type": "page_view",
+     "count": 534569
+    },
+    {
+     "event_type": "cart_add",
+     "count": 72714
+    },
+    {
+     "event_type": "search",
+     "count": 44708
+    },
+    {
+     "event_type": "purchase",
+     "count": 33537
+    },
+    {
+     "event_type": "wishlist",
+     "count": 27993
+    }
+   ],
+   "device": [
+    {
+     "device": "android",
+     "count": 309525
+    },
+    {
+     "device": "mobile_web",
+     "count": 198460
+    },
+    {
+     "device": "desktop",
+     "count": 124136
+    },
+    {
+     "device": "ios",
+     "count": 81400
+    }
+   ],
+   "city": [
+    {
+     "city": "Accra",
+     "count": 275688
+    },
+    {
+     "city": "Kumasi",
+     "count": 116825
+    },
+    {
+     "city": "Tema",
+     "count": 71482
+    },
+    {
+     "city": "Takoradi",
+     "count": 49744
+    },
+    {
+     "city": "Tamale",
+     "count": 42385
+    },
+    {
+     "city": "Lagos",
+     "count": 37109
+    },
+    {
+     "city": "Cape Coast",
+     "count": 35245
+    },
+    {
+     "city": "Sunyani",
+     "count": 28555
+    },
+    {
+     "city": "Ho",
+     "count": 28497
+    },
+    {
+     "city": "Koforidua",
+     "count": 27991
+    }
+   ],
+   "referrer": [
+    {
+     "referrer": "direct",
+     "count": 242495
+    },
+    {
+     "referrer": "google",
+     "count": 170744
+    },
+    {
+     "referrer": "whatsapp",
+     "count": 86261
+    },
+    {
+     "referrer": "facebook",
+     "count": 85437
+    },
+    {
+     "referrer": "instagram",
+     "count": 64405
+    },
+    {
+     "referrer": "tiktok",
+     "count": 35503
+    },
+    {
+     "referrer": "email",
+     "count": 28676
+    }
+   ]
+  },
+  "id_patterns": {
+   "event_id": [
+    {
+     "pattern": "a999999",
+     "count": 613521
+    },
+    {
+     "pattern": "a99999",
+     "count": 90000
+    },
+    {
+     "pattern": "a9999",
+     "count": 9000
+    },
+    {
+     "pattern": "a999",
+     "count": 900
+    },
+    {
+     "pattern": "a99",
+     "count": 90
+    },
+    {
+     "pattern": "a9",
+     "count": 10
+    }
+   ],
+   "session_id": [
+    {
+     "pattern": "a9999999",
+     "count": 713521
+    }
+   ],
+   "order_id": [
+    {
+     "pattern": null,
+     "count": 679984
+    },
+    {
+     "pattern": "aa-9999999",
+     "count": 33537
+    }
+   ]
+  },
+  "folder_lag": [
+   {
+    "event_month_minus_folder_month": -1,
+    "count": 3214
+   },
+   {
+    "event_month_minus_folder_month": 0,
+    "count": 710307
+   }
+  ],
+  "duplicates": {
+   "rows": 713521,
+   "distinct_event_id": 713521,
+   "distinct_full_rows": 713521,
+   "extra_rows_same_event_id": 0,
+   "extra_rows_identical": 0,
+   "same_id_different_content": 0
+  },
+  "price": {
+   "min": 0.0,
+   "max": 9349.99,
+   "null": 44708,
+   "zero_or_negative": 308,
+   "more_than_2_decimals": 0,
+   "vs_list_price": [
+    {
+     "price_over_list": 1.0,
+     "count": 616696
+    },
+    {
+     "price_over_list": 0.8,
+     "count": 16107
+    },
+    {
+     "price_over_list": 0.6,
+     "count": 9782
+    },
+    {
+     "price_over_list": 0.9,
+     "count": 9137
+    },
+    {
+     "price_over_list": 0.85,
+     "count": 7836
+    },
+    {
+     "price_over_list": 0.75,
+     "count": 6711
+    },
+    {
+     "price_over_list": 0.7,
+     "count": 2236
+    },
+    {
+     "price_over_list": 0.0,
+     "count": 308
+    }
+   ]
+  },
+  "product_not_in_catalogue": {
+   "rows": 44708,
+   "ids": 0
+  },
+  "purchases": {
+   "event_types_with_order_id": [
+    {
+     "event_type": "purchase",
+     "count": 33537
+    }
+   ],
+   "order_id_not_in_orders": {
+    "rows": 0,
+    "order_ids": 0
+   }
+  },
+  "daily_gaps": {
+   "first": "2024-10-01",
+   "last": "2025-07-11",
+   "calendar_days": 284,
+   "days_with_rows": 284,
+   "missing_days": [],
+   "low_days": []
+  },
+  "hour_of_day": [
+   {
+    "hour": 0,
+    "count": 10112
+   },
+   {
+    "hour": 1,
+    "count": 6019
+   },
+   {
+    "hour": 2,
+    "count": 4323
+   },
+   {
+    "hour": 3,
+    "count": 3087
+   },
+   {
+    "hour": 4,
+    "count": 2735
+   },
+   {
+    "hour": 5,
+    "count": 4974
+   },
+   {
+    "hour": 6,
+    "count": 10646
+   },
+   {
+    "hour": 7,
+    "count": 18104
+   },
+   {
+    "hour": 8,
+    "count": 23941
+   },
+   {
+    "hour": 9,
+    "count": 30488
+   },
+   {
+    "hour": 10,
+    "count": 38616
+   },
+   {
+    "hour": 11,
+    "count": 43271
+   },
+   {
+    "hour": 12,
+    "count": 44078
+   },
+   {
+    "hour": 13,
+    "count": 44240
+   },
+   {
+    "hour": 14,
+    "count": 36254
+   },
+   {
+    "hour": 15,
+    "count": 34643
+   },
+   {
+    "hour": 16,
+    "count": 37012
+   },
+   {
+    "hour": 17,
+    "count": 38972
+   },
+   {
+    "hour": 18,
+    "count": 47953
+   },
+   {
+    "hour": 19,
+    "count": 57457
+   },
+   {
+    "hour": 20,
+    "count": 61252
+   },
+   {
+    "hour": 21,
+    "count": 56174
+   },
+   {
+    "hour": 22,
+    "count": 38745
+   },
+   {
+    "hour": 23,
+    "count": 20425
+   }
+  ]
+ },
+ "click_new": {
+  "rows": 1451552,
+  "nulls": {
+   "event_id__null": 0,
+   "event_id__token": 0,
+   "session_id__null": 0,
+   "session_id__token": 0,
+   "customer_id__null": 0,
+   "product_id__null": 90811,
+   "event_type__null": 0,
+   "event_type__token": 0,
+   "event_ts__null": 0,
+   "device__null": 0,
+   "device__token": 0,
+   "city__null": 0,
+   "city__token": 0,
+   "referrer__null": 0,
+   "referrer__token": 0,
+   "order_id__null": 1382963,
+   "order_id__token": 0,
+   "price_pesewas__null": 90811,
+   "app_version__null": 659427,
+   "app_version__token": 0
+  },
+  "ts_range": {
+   "min": "2025-07-14T00:22:52",
+   "max": "2026-10-01T00:34:56"
+  },
+  "outside_history": [
+   {
+    "month": "2026-10",
+    "count": 46
+   }
+  ],
+  "vocab": {
+   "event_type": [
+    {
+     "event_type": "view",
+     "count": 1086982
+    },
+    {
+     "event_type": "add_to_cart",
+     "count": 148089
+    },
+    {
+     "event_type": "search",
+     "count": 90811
+    },
+    {
+     "event_type": "purchase",
+     "count": 68589
+    },
+    {
+     "event_type": "wishlist",
+     "count": 57081
+    }
+   ],
+   "device": [
+    {
+     "device": "android",
+     "count": 626052
+    },
+    {
+     "device": "mobile_web",
+     "count": 406307
+    },
+    {
+     "device": "desktop",
+     "count": 253120
+    },
+    {
+     "device": "ios",
+     "count": 166073
+    }
+   ],
+   "city": [
+    {
+     "city": "Accra",
+     "count": 556026
+    },
+    {
+     "city": "Kumasi",
+     "count": 245841
+    },
+    {
+     "city": "Tema",
+     "count": 143851
+    },
+    {
+     "city": "Takoradi",
+     "count": 101325
+    },
+    {
+     "city": "Tamale",
+     "count": 86016
+    },
+    {
+     "city": "Lagos",
+     "count": 72437
+    },
+    {
+     "city": "Cape Coast",
+     "count": 71435
+    },
+    {
+     "city": "Ho",
+     "count": 60046
+    },
+    {
+     "city": "Sunyani",
+     "count": 58261
+    },
+    {
+     "city": "Koforidua",
+     "count": 56314
+    }
+   ],
+   "referrer": [
+    {
+     "referrer": "direct",
+     "count": 495504
+    },
+    {
+     "referrer": "google",
+     "count": 345896
+    },
+    {
+     "referrer": "facebook",
+     "count": 175908
+    },
+    {
+     "referrer": "whatsapp",
+     "count": 174098
+    },
+    {
+     "referrer": "instagram",
+     "count": 129016
+    },
+    {
+     "referrer": "tiktok",
+     "count": 72585
+    },
+    {
+     "referrer": "email",
+     "count": 58545
+    }
+   ]
+  },
+  "id_patterns": {
+   "event_id": [
+    {
+     "pattern": "aa9999999",
+     "count": 1165073
+    },
+    {
+     "pattern": "aa999999",
+     "count": 286479
+    }
+   ],
+   "session_id": [
+    {
+     "pattern": "a-9999999",
+     "count": 1451552
+    }
+   ],
+   "order_id": [
+    {
+     "pattern": null,
+     "count": 1382963
+    },
+    {
+     "pattern": "aa-9999999",
+     "count": 68589
+    }
+   ]
+  },
+  "folder_lag": [
+   {
+    "folder_day_minus_event_day": 0,
+    "count": 1259720
+   },
+   {
+    "folder_day_minus_event_day": 1,
+    "count": 157084
+   },
+   {
+    "folder_day_minus_event_day": 2,
+    "count": 21133
+   },
+   {
+    "folder_day_minus_event_day": 3,
+    "count": 5373
+   },
+   {
+    "folder_day_minus_event_day": 4,
+    "count": 2949
+   },
+   {
+    "folder_day_minus_event_day": 5,
+    "count": 2884
+   },
+   {
+    "folder_day_minus_event_day": 6,
+    "count": 2407
+   },
+   {
+    "folder_day_minus_event_day": 7,
+    "count": 2
+   }
+  ],
+  "duplicates": {
+   "rows": 1451552,
+   "distinct_event_id": 1443310,
+   "distinct_full_rows": 1443310,
+   "extra_rows_same_event_id": 8242,
+   "extra_rows_identical": 8242,
+   "same_id_different_content": 0
+  },
+  "price": {
+   "min": 0,
+   "max": 934999,
+   "null": 90811,
+   "zero_or_negative": 721,
+   "vs_list_price": [
+    {
+     "price_over_list": 1.0,
+     "count": 1264571
+    },
+    {
+     "price_over_list": 0.8,
+     "count": 23580
+    },
+    {
+     "price_over_list": 0.75,
+     "count": 18981
+    },
+    {
+     "price_over_list": 0.85,
+     "count": 14268
+    },
+    {
+     "price_over_list": 0.7,
+     "count": 13314
+    },
+    {
+     "price_over_list": 0.9,
+     "count": 12660
+    },
+    {
+     "price_over_list": 0.6,
+     "count": 12646
+    },
+    {
+     "price_over_list": 0.0,
+     "count": 721
+    }
+   ]
+  },
+  "product_not_in_catalogue": {
+   "rows": 90811,
+   "ids": 0
+  },
+  "purchases": {
+   "event_types_with_order_id": [
+    {
+     "event_type": "purchase",
+     "count": 68589
+    }
+   ],
+   "order_id_not_in_orders": {
+    "rows": 0,
+    "order_ids": 0
+   }
+  },
+  "daily_gaps": {
+   "first": "2025-07-14",
+   "last": "2026-10-01",
+   "calendar_days": 445,
+   "days_with_rows": 445,
+   "missing_days": [],
+   "low_days": [
+    {
+     "day": "2026-10-01",
+     "n": 46,
+     "median_15d": 3484
+    }
+   ]
+  },
+  "hour_of_day": [
+   {
+    "hour": 0,
+    "count": 20469
+   },
+   {
+    "hour": 1,
+    "count": 13145
+   },
+   {
+    "hour": 2,
+    "count": 8205
+   },
+   {
+    "hour": 3,
+    "count": 6150
+   },
+   {
+    "hour": 4,
+    "count": 6472
+   },
+   {
+    "hour": 5,
+    "count": 10124
+   },
+   {
+    "hour": 6,
+    "count": 19900
+   },
+   {
+    "hour": 7,
+    "count": 36241
+   },
+   {
+    "hour": 8,
+    "count": 53195
+   },
+   {
+    "hour": 9,
+    "count": 64730
+   },
+   {
+    "hour": 10,
+    "count": 80334
+   },
+   {
+    "hour": 11,
+    "count": 88094
+   },
+   {
+    "hour": 12,
+    "count": 96722
+   },
+   {
+    "hour": 13,
+    "count": 93275
+   },
+   {
+    "hour": 14,
+    "count": 77043
+   },
+   {
+    "hour": 15,
+    "count": 71436
+   },
+   {
+    "hour": 16,
+    "count": 73111
+   },
+   {
+    "hour": 17,
+    "count": 79329
+   },
+   {
+    "hour": 18,
+    "count": 95787
+   },
+   {
+    "hour": 19,
+    "count": 113033
+   },
+   {
+    "hour": 20,
+    "count": 119020
+   },
+   {
+    "hour": 21,
+    "count": 107168
+   },
+   {
+    "hour": 22,
+    "count": 78594
+   },
+   {
+    "hour": 23,
+    "count": 39975
+   }
+  ]
+ },
+ "overlap": {
+  "daily": [
+   {
+    "day": "2025-06-25",
+    "old": 2507,
+    "new": null
+   },
+   {
+    "day": "2025-06-26",
+    "old": 2424,
+    "new": null
+   },
+   {
+    "day": "2025-06-27",
+    "old": 2824,
+    "new": null
+   },
+   {
+    "day": "2025-06-28",
+    "old": 3143,
+    "new": null
+   },
+   {
+    "day": "2025-06-29",
+    "old": 3347,
+    "new": null
+   },
+   {
+    "day": "2025-06-30",
+    "old": 2493,
+    "new": null
+   },
+   {
+    "day": "2025-07-01",
+    "old": 2431,
+    "new": null
+   },
+   {
+    "day": "2025-07-02",
+    "old": 2684,
+    "new": null
+   },
+   {
+    "day": "2025-07-03",
+    "old": 2765,
+    "new": null
+   },
+   {
+    "day": "2025-07-04",
+    "old": 2601,
+    "new": null
+   },
+   {
+    "day": "2025-07-05",
+    "old": 4915,
+    "new": null
+   },
+   {
+    "day": "2025-07-06",
+    "old": 2601,
+    "new": null
+   },
+   {
+    "day": "2025-07-07",
+    "old": 2649,
+    "new": null
+   },
+   {
+    "day": "2025-07-08",
+    "old": 2367,
+    "new": null
+   },
+   {
+    "day": "2025-07-09",
+    "old": 4243,
+    "new": null
+   },
+   {
+    "day": "2025-07-10",
+    "old": 2702,
+    "new": null
+   },
+   {
+    "day": "2025-07-11",
+    "old": 4717,
+    "new": null
+   },
+   {
+    "day": "2025-07-14",
+    "old": null,
+    "new": 2870
+   },
+   {
+    "day": "2025-07-15",
+    "old": null,
+    "new": 2817
+   },
+   {
+    "day": "2025-07-16",
+    "old": null,
+    "new": 2643
+   },
+   {
+    "day": "2025-07-17",
+    "old": null,
+    "new": 2328
+   },
+   {
+    "day": "2025-07-18",
+    "old": null,
+    "new": 2427
+   },
+   {
+    "day": "2025-07-19",
+    "old": null,
+    "new": 2674
+   },
+   {
+    "day": "2025-07-20",
+    "old": null,
+    "new": 2087
+   },
+   {
+    "day": "2025-07-21",
+    "old": null,
+    "new": 2472
+   },
+   {
+    "day": "2025-07-22",
+    "old": null,
+    "new": 2273
+   },
+   {
+    "day": "2025-07-23",
+    "old": null,
+    "new": 2245
+   },
+   {
+    "day": "2025-07-24",
+    "old": null,
+    "new": 2457
+   },
+   {
+    "day": "2025-07-25",
+    "old": null,
+    "new": 2761
+   },
+   {
+    "day": "2025-07-26",
+    "old": null,
+    "new": 2928
+   },
+   {
+    "day": "2025-07-27",
+    "old": null,
+    "new": 2009
+   },
+   {
+    "day": "2025-07-28",
+    "old": null,
+    "new": 2523
+   },
+   {
+    "day": "2025-07-29",
+    "old": null,
+    "new": 2414
+   },
+   {
+    "day": "2025-07-30",
+    "old": null,
+    "new": 2618
+   },
+   {
+    "day": "2025-07-31",
+    "old": null,
+    "new": 2797
+   },
+   {
+    "day": "2025-08-01",
+    "old": null,
+    "new": 2766
+   },
+   {
+    "day": "2025-08-02",
+    "old": null,
+    "new": 3096
+   },
+   {
+    "day": "2025-08-03",
+    "old": null,
+    "new": 2206
+   },
+   {
+    "day": "2025-08-04",
+    "old": null,
+    "new": 2514
+   },
+   {
+    "day": "2025-08-05",
+    "old": null,
+    "new": 2047
+   },
+   {
+    "day": "2025-08-06",
+    "old": null,
+    "new": 2359
+   },
+   {
+    "day": "2025-08-07",
+    "old": null,
+    "new": 4275
+   },
+   {
+    "day": "2025-08-08",
+    "old": null,
+    "new": 4590
+   },
+   {
+    "day": "2025-08-09",
+    "old": null,
+    "new": 3171
+   }
+  ],
+  "content_match_offset_seconds": [],
+  "matched_type_pairs": []
+ },
+ "promo_traffic": {
+  "peak_hour_offset_histogram": {
+   "old": {
+    "0": 17,
+    "1": 13,
+    "14": 1
+   },
+   "new": {
+    "0": 17,
+    "1": 25,
+    "20": 1
+   }
+  },
+  "cells": [
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 137
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 111
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 143
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 99
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 51
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 102
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 103
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 97
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 218
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 116
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 69
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 195
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 96
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 7,
+    "count": 145
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 8,
+    "count": 113
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 9,
+    "count": 123
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 10,
+    "count": 190
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 11,
+    "count": 190
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 12,
+    "count": 177
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 13,
+    "count": 97
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 14,
+    "count": 288
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 15,
+    "count": 136
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 16,
+    "count": 202
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 17,
+    "count": 230
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 18,
+    "count": 240
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 19,
+    "count": 169
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 20,
+    "count": 225
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 21,
+    "count": 219
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 22,
+    "count": 237
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 23,
+    "count": 118
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 24,
+    "count": 39
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 25,
+    "count": 9
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 26,
+    "count": 22
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 28,
+    "count": 2
+   },
+   {
+    "promo_code": "BLACKFRI24",
+    "platform": "old",
+    "hour_offset": 29,
+    "count": 53
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 128
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 102
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 181
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 166
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 51
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 96
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 200
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 184
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 144
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 185
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 128
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 229
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 149
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 198
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 8,
+    "count": 260
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 9,
+    "count": 243
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 10,
+    "count": 250
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 11,
+    "count": 251
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 12,
+    "count": 307
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 13,
+    "count": 356
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 14,
+    "count": 295
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 15,
+    "count": 229
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 16,
+    "count": 250
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 17,
+    "count": 236
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 18,
+    "count": 283
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 19,
+    "count": 341
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 20,
+    "count": 446
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 21,
+    "count": 302
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 22,
+    "count": 207
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 23,
+    "count": 144
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 24,
+    "count": 52
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 25,
+    "count": 12
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 26,
+    "count": 10
+   },
+   {
+    "promo_code": "BLACKFRI25",
+    "platform": "new",
+    "hour_offset": 29,
+    "count": 1
+   },
+   {
+    "promo_code": "FS2410A",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 77
+   },
+   {
+    "promo_code": "FS2410A",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 176
+   },
+   {
+    "promo_code": "FS2410A",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 86
+   },
+   {
+    "promo_code": "FS2410A",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 57
+   },
+   {
+    "promo_code": "FS2410A",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 100
+   },
+   {
+    "promo_code": "FS2410A",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 235
+   },
+   {
+    "promo_code": "FS2410A",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 535
+   },
+   {
+    "promo_code": "FS2410A",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 815
+   },
+   {
+    "promo_code": "FS2410A",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 76
+   },
+   {
+    "promo_code": "FS2410A",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 22
+   },
+   {
+    "promo_code": "FS2410A",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 10
+   },
+   {
+    "promo_code": "FS2410A",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 7
+   },
+   {
+    "promo_code": "FS2410A",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 6
+   },
+   {
+    "promo_code": "FS2410A",
+    "platform": "old",
+    "hour_offset": 7,
+    "count": 13
+   },
+   {
+    "promo_code": "FS2410B",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 81
+   },
+   {
+    "promo_code": "FS2410B",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 51
+   },
+   {
+    "promo_code": "FS2410B",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 131
+   },
+   {
+    "promo_code": "FS2410B",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 81
+   },
+   {
+    "promo_code": "FS2410B",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 58
+   },
+   {
+    "promo_code": "FS2410B",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 178
+   },
+   {
+    "promo_code": "FS2410B",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 477
+   },
+   {
+    "promo_code": "FS2410B",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 486
+   },
+   {
+    "promo_code": "FS2410B",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 68
+   },
+   {
+    "promo_code": "FS2410B",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 12
+   },
+   {
+    "promo_code": "FS2410B",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 13
+   },
+   {
+    "promo_code": "FS2410B",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 3
+   },
+   {
+    "promo_code": "FS2410B",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 9
+   },
+   {
+    "promo_code": "FS2410C",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 19
+   },
+   {
+    "promo_code": "FS2410C",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 20
+   },
+   {
+    "promo_code": "FS2410C",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 35
+   },
+   {
+    "promo_code": "FS2410C",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 49
+   },
+   {
+    "promo_code": "FS2410C",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 114
+   },
+   {
+    "promo_code": "FS2410C",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 458
+   },
+   {
+    "promo_code": "FS2410C",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 722
+   },
+   {
+    "promo_code": "FS2410C",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 222
+   },
+   {
+    "promo_code": "FS2410C",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 37
+   },
+   {
+    "promo_code": "FS2410C",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 96
+   },
+   {
+    "promo_code": "FS2410C",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 98
+   },
+   {
+    "promo_code": "FS2410C",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 97
+   },
+   {
+    "promo_code": "FS2410C",
+    "platform": "old",
+    "hour_offset": 7,
+    "count": 56
+   },
+   {
+    "promo_code": "FS2411A",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 76
+   },
+   {
+    "promo_code": "FS2411A",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 67
+   },
+   {
+    "promo_code": "FS2411A",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 114
+   },
+   {
+    "promo_code": "FS2411A",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 98
+   },
+   {
+    "promo_code": "FS2411A",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 64
+   },
+   {
+    "promo_code": "FS2411A",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 110
+   },
+   {
+    "promo_code": "FS2411A",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 731
+   },
+   {
+    "promo_code": "FS2411A",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 661
+   },
+   {
+    "promo_code": "FS2411A",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 232
+   },
+   {
+    "promo_code": "FS2411A",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 121
+   },
+   {
+    "promo_code": "FS2411A",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 84
+   },
+   {
+    "promo_code": "FS2411A",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 60
+   },
+   {
+    "promo_code": "FS2411A",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 13
+   },
+   {
+    "promo_code": "FS2411A",
+    "platform": "old",
+    "hour_offset": 7,
+    "count": 20
+   },
+   {
+    "promo_code": "FS2411B",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 4
+   },
+   {
+    "promo_code": "FS2411B",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 22
+   },
+   {
+    "promo_code": "FS2411B",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 33
+   },
+   {
+    "promo_code": "FS2411B",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 39
+   },
+   {
+    "promo_code": "FS2411B",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 51
+   },
+   {
+    "promo_code": "FS2411B",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 111
+   },
+   {
+    "promo_code": "FS2411B",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 472
+   },
+   {
+    "promo_code": "FS2411B",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 516
+   },
+   {
+    "promo_code": "FS2411B",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 167
+   },
+   {
+    "promo_code": "FS2411B",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 69
+   },
+   {
+    "promo_code": "FS2411B",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 138
+   },
+   {
+    "promo_code": "FS2411B",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 69
+   },
+   {
+    "promo_code": "FS2411B",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 113
+   },
+   {
+    "promo_code": "FS2411B",
+    "platform": "old",
+    "hour_offset": 7,
+    "count": 88
+   },
+   {
+    "promo_code": "FS2411C",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 46
+   },
+   {
+    "promo_code": "FS2411C",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 44
+   },
+   {
+    "promo_code": "FS2411C",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 63
+   },
+   {
+    "promo_code": "FS2411C",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 58
+   },
+   {
+    "promo_code": "FS2411C",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 115
+   },
+   {
+    "promo_code": "FS2411C",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 131
+   },
+   {
+    "promo_code": "FS2411C",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 517
+   },
+   {
+    "promo_code": "FS2411C",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 630
+   },
+   {
+    "promo_code": "FS2411C",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 107
+   },
+   {
+    "promo_code": "FS2411C",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 39
+   },
+   {
+    "promo_code": "FS2411C",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 39
+   },
+   {
+    "promo_code": "FS2411C",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 76
+   },
+   {
+    "promo_code": "FS2411C",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 79
+   },
+   {
+    "promo_code": "FS2411C",
+    "platform": "old",
+    "hour_offset": 7,
+    "count": 89
+   },
+   {
+    "promo_code": "FS2412A",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 89
+   },
+   {
+    "promo_code": "FS2412A",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 170
+   },
+   {
+    "promo_code": "FS2412A",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 85
+   },
+   {
+    "promo_code": "FS2412A",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 116
+   },
+   {
+    "promo_code": "FS2412A",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 132
+   },
+   {
+    "promo_code": "FS2412A",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 158
+   },
+   {
+    "promo_code": "FS2412A",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 967
+   },
+   {
+    "promo_code": "FS2412A",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 941
+   },
+   {
+    "promo_code": "FS2412A",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 172
+   },
+   {
+    "promo_code": "FS2412A",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 76
+   },
+   {
+    "promo_code": "FS2412A",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 26
+   },
+   {
+    "promo_code": "FS2412A",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 25
+   },
+   {
+    "promo_code": "FS2412A",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 2
+   },
+   {
+    "promo_code": "FS2412A",
+    "platform": "old",
+    "hour_offset": 7,
+    "count": 14
+   },
+   {
+    "promo_code": "FS2412B",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 103
+   },
+   {
+    "promo_code": "FS2412B",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 168
+   },
+   {
+    "promo_code": "FS2412B",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 120
+   },
+   {
+    "promo_code": "FS2412B",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 49
+   },
+   {
+    "promo_code": "FS2412B",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 174
+   },
+   {
+    "promo_code": "FS2412B",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 142
+   },
+   {
+    "promo_code": "FS2412B",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 833
+   },
+   {
+    "promo_code": "FS2412B",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 821
+   },
+   {
+    "promo_code": "FS2412B",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 257
+   },
+   {
+    "promo_code": "FS2412B",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 165
+   },
+   {
+    "promo_code": "FS2412B",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 110
+   },
+   {
+    "promo_code": "FS2412B",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 60
+   },
+   {
+    "promo_code": "FS2412B",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 27
+   },
+   {
+    "promo_code": "FS2412B",
+    "platform": "old",
+    "hour_offset": 7,
+    "count": 12
+   },
+   {
+    "promo_code": "FS2412C",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 2
+   },
+   {
+    "promo_code": "FS2412C",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 5
+   },
+   {
+    "promo_code": "FS2412C",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 10
+   },
+   {
+    "promo_code": "FS2412C",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 48
+   },
+   {
+    "promo_code": "FS2412C",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 56
+   },
+   {
+    "promo_code": "FS2412C",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 99
+   },
+   {
+    "promo_code": "FS2412C",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 850
+   },
+   {
+    "promo_code": "FS2412C",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 845
+   },
+   {
+    "promo_code": "FS2412C",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 167
+   },
+   {
+    "promo_code": "FS2412C",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 129
+   },
+   {
+    "promo_code": "FS2412C",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 165
+   },
+   {
+    "promo_code": "FS2412C",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 90
+   },
+   {
+    "promo_code": "FS2412C",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 93
+   },
+   {
+    "promo_code": "FS2412C",
+    "platform": "old",
+    "hour_offset": 7,
+    "count": 86
+   },
+   {
+    "promo_code": "FS2501A",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 19
+   },
+   {
+    "promo_code": "FS2501A",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 34
+   },
+   {
+    "promo_code": "FS2501A",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 52
+   },
+   {
+    "promo_code": "FS2501A",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 77
+   },
+   {
+    "promo_code": "FS2501A",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 148
+   },
+   {
+    "promo_code": "FS2501A",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 546
+   },
+   {
+    "promo_code": "FS2501A",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 427
+   },
+   {
+    "promo_code": "FS2501A",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 103
+   },
+   {
+    "promo_code": "FS2501A",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 83
+   },
+   {
+    "promo_code": "FS2501A",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 59
+   },
+   {
+    "promo_code": "FS2501A",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 118
+   },
+   {
+    "promo_code": "FS2501A",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 110
+   },
+   {
+    "promo_code": "FS2501A",
+    "platform": "old",
+    "hour_offset": 7,
+    "count": 106
+   },
+   {
+    "promo_code": "FS2501B",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 60
+   },
+   {
+    "promo_code": "FS2501B",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 112
+   },
+   {
+    "promo_code": "FS2501B",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 115
+   },
+   {
+    "promo_code": "FS2501B",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 64
+   },
+   {
+    "promo_code": "FS2501B",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 137
+   },
+   {
+    "promo_code": "FS2501B",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 157
+   },
+   {
+    "promo_code": "FS2501B",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 689
+   },
+   {
+    "promo_code": "FS2501B",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 511
+   },
+   {
+    "promo_code": "FS2501B",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 68
+   },
+   {
+    "promo_code": "FS2501B",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 30
+   },
+   {
+    "promo_code": "FS2501B",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 22
+   },
+   {
+    "promo_code": "FS2501B",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 7
+   },
+   {
+    "promo_code": "FS2501B",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 10
+   },
+   {
+    "promo_code": "FS2501B",
+    "platform": "old",
+    "hour_offset": 7,
+    "count": 6
+   },
+   {
+    "promo_code": "FS2501C",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 40
+   },
+   {
+    "promo_code": "FS2501C",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 65
+   },
+   {
+    "promo_code": "FS2501C",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 36
+   },
+   {
+    "promo_code": "FS2501C",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 93
+   },
+   {
+    "promo_code": "FS2501C",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 69
+   },
+   {
+    "promo_code": "FS2501C",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 156
+   },
+   {
+    "promo_code": "FS2501C",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 696
+   },
+   {
+    "promo_code": "FS2501C",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 607
+   },
+   {
+    "promo_code": "FS2501C",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 161
+   },
+   {
+    "promo_code": "FS2501C",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 83
+   },
+   {
+    "promo_code": "FS2501C",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 16
+   },
+   {
+    "promo_code": "FS2501C",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 39
+   },
+   {
+    "promo_code": "FS2501C",
+    "platform": "old",
+    "hour_offset": 7,
+    "count": 1
+   },
+   {
+    "promo_code": "FS2502A",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 36
+   },
+   {
+    "promo_code": "FS2502A",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 9
+   },
+   {
+    "promo_code": "FS2502A",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 42
+   },
+   {
+    "promo_code": "FS2502A",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 65
+   },
+   {
+    "promo_code": "FS2502A",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 67
+   },
+   {
+    "promo_code": "FS2502A",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 117
+   },
+   {
+    "promo_code": "FS2502A",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 606
+   },
+   {
+    "promo_code": "FS2502A",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 514
+   },
+   {
+    "promo_code": "FS2502A",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 93
+   },
+   {
+    "promo_code": "FS2502A",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 113
+   },
+   {
+    "promo_code": "FS2502A",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 63
+   },
+   {
+    "promo_code": "FS2502A",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 122
+   },
+   {
+    "promo_code": "FS2502A",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 85
+   },
+   {
+    "promo_code": "FS2502A",
+    "platform": "old",
+    "hour_offset": 7,
+    "count": 92
+   },
+   {
+    "promo_code": "FS2502B",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 3
+   },
+   {
+    "promo_code": "FS2502B",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 6
+   },
+   {
+    "promo_code": "FS2502B",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 20
+   },
+   {
+    "promo_code": "FS2502B",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 48
+   },
+   {
+    "promo_code": "FS2502B",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 86
+   },
+   {
+    "promo_code": "FS2502B",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 127
+   },
+   {
+    "promo_code": "FS2502B",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 582
+   },
+   {
+    "promo_code": "FS2502B",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 645
+   },
+   {
+    "promo_code": "FS2502B",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 160
+   },
+   {
+    "promo_code": "FS2502B",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 129
+   },
+   {
+    "promo_code": "FS2502B",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 55
+   },
+   {
+    "promo_code": "FS2502B",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 99
+   },
+   {
+    "promo_code": "FS2502B",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 108
+   },
+   {
+    "promo_code": "FS2502B",
+    "platform": "old",
+    "hour_offset": 7,
+    "count": 103
+   },
+   {
+    "promo_code": "FS2502C",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 92
+   },
+   {
+    "promo_code": "FS2502C",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 115
+   },
+   {
+    "promo_code": "FS2502C",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 85
+   },
+   {
+    "promo_code": "FS2502C",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 100
+   },
+   {
+    "promo_code": "FS2502C",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 144
+   },
+   {
+    "promo_code": "FS2502C",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 159
+   },
+   {
+    "promo_code": "FS2502C",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 937
+   },
+   {
+    "promo_code": "FS2502C",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 760
+   },
+   {
+    "promo_code": "FS2502C",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 145
+   },
+   {
+    "promo_code": "FS2502C",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 11
+   },
+   {
+    "promo_code": "FS2502C",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 12
+   },
+   {
+    "promo_code": "FS2502C",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 10
+   },
+   {
+    "promo_code": "FS2502C",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 5
+   },
+   {
+    "promo_code": "FS2503A",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 122
+   },
+   {
+    "promo_code": "FS2503A",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 69
+   },
+   {
+    "promo_code": "FS2503A",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 144
+   },
+   {
+    "promo_code": "FS2503A",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 59
+   },
+   {
+    "promo_code": "FS2503A",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 38
+   },
+   {
+    "promo_code": "FS2503A",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 141
+   },
+   {
+    "promo_code": "FS2503A",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 481
+   },
+   {
+    "promo_code": "FS2503A",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 470
+   },
+   {
+    "promo_code": "FS2503A",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 167
+   },
+   {
+    "promo_code": "FS2503A",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 86
+   },
+   {
+    "promo_code": "FS2503A",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 101
+   },
+   {
+    "promo_code": "FS2503A",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 54
+   },
+   {
+    "promo_code": "FS2503A",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 29
+   },
+   {
+    "promo_code": "FS2503A",
+    "platform": "old",
+    "hour_offset": 7,
+    "count": 15
+   },
+   {
+    "promo_code": "FS2503B",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 54
+   },
+   {
+    "promo_code": "FS2503B",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 93
+   },
+   {
+    "promo_code": "FS2503B",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 82
+   },
+   {
+    "promo_code": "FS2503B",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 58
+   },
+   {
+    "promo_code": "FS2503B",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 71
+   },
+   {
+    "promo_code": "FS2503B",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 120
+   },
+   {
+    "promo_code": "FS2503B",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 569
+   },
+   {
+    "promo_code": "FS2503B",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 572
+   },
+   {
+    "promo_code": "FS2503B",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 114
+   },
+   {
+    "promo_code": "FS2503B",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 64
+   },
+   {
+    "promo_code": "FS2503B",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 11
+   },
+   {
+    "promo_code": "FS2503B",
+    "platform": "old",
+    "hour_offset": 7,
+    "count": 7
+   },
+   {
+    "promo_code": "FS2503C",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 80
+   },
+   {
+    "promo_code": "FS2503C",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 107
+   },
+   {
+    "promo_code": "FS2503C",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 121
+   },
+   {
+    "promo_code": "FS2503C",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 87
+   },
+   {
+    "promo_code": "FS2503C",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 125
+   },
+   {
+    "promo_code": "FS2503C",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 188
+   },
+   {
+    "promo_code": "FS2503C",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 690
+   },
+   {
+    "promo_code": "FS2503C",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 833
+   },
+   {
+    "promo_code": "FS2503C",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 224
+   },
+   {
+    "promo_code": "FS2503C",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 114
+   },
+   {
+    "promo_code": "FS2503C",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 27
+   },
+   {
+    "promo_code": "FS2503C",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 31
+   },
+   {
+    "promo_code": "FS2503C",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 65
+   },
+   {
+    "promo_code": "FS2503C",
+    "platform": "old",
+    "hour_offset": 7,
+    "count": 1
+   },
+   {
+    "promo_code": "FS2504A",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 78
+   },
+   {
+    "promo_code": "FS2504A",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 65
+   },
+   {
+    "promo_code": "FS2504A",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 63
+   },
+   {
+    "promo_code": "FS2504A",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 110
+   },
+   {
+    "promo_code": "FS2504A",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 168
+   },
+   {
+    "promo_code": "FS2504A",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 101
+   },
+   {
+    "promo_code": "FS2504A",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 647
+   },
+   {
+    "promo_code": "FS2504A",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 760
+   },
+   {
+    "promo_code": "FS2504A",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 115
+   },
+   {
+    "promo_code": "FS2504A",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 3
+   },
+   {
+    "promo_code": "FS2504A",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 9
+   },
+   {
+    "promo_code": "FS2504A",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 21
+   },
+   {
+    "promo_code": "FS2504A",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 14
+   },
+   {
+    "promo_code": "FS2504B",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 77
+   },
+   {
+    "promo_code": "FS2504B",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 83
+   },
+   {
+    "promo_code": "FS2504B",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 63
+   },
+   {
+    "promo_code": "FS2504B",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 197
+   },
+   {
+    "promo_code": "FS2504B",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 106
+   },
+   {
+    "promo_code": "FS2504B",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 195
+   },
+   {
+    "promo_code": "FS2504B",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 826
+   },
+   {
+    "promo_code": "FS2504B",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 609
+   },
+   {
+    "promo_code": "FS2504B",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 85
+   },
+   {
+    "promo_code": "FS2504B",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 32
+   },
+   {
+    "promo_code": "FS2504B",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 22
+   },
+   {
+    "promo_code": "FS2504B",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 9
+   },
+   {
+    "promo_code": "FS2504C",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 131
+   },
+   {
+    "promo_code": "FS2504C",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 86
+   },
+   {
+    "promo_code": "FS2504C",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 89
+   },
+   {
+    "promo_code": "FS2504C",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 172
+   },
+   {
+    "promo_code": "FS2504C",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 119
+   },
+   {
+    "promo_code": "FS2504C",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 182
+   },
+   {
+    "promo_code": "FS2504C",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 835
+   },
+   {
+    "promo_code": "FS2504C",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 758
+   },
+   {
+    "promo_code": "FS2504C",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 155
+   },
+   {
+    "promo_code": "FS2504C",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 152
+   },
+   {
+    "promo_code": "FS2504C",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 33
+   },
+   {
+    "promo_code": "FS2504C",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 28
+   },
+   {
+    "promo_code": "FS2504C",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 5
+   },
+   {
+    "promo_code": "FS2504C",
+    "platform": "old",
+    "hour_offset": 7,
+    "count": 9
+   },
+   {
+    "promo_code": "FS2505A",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 122
+   },
+   {
+    "promo_code": "FS2505A",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 57
+   },
+   {
+    "promo_code": "FS2505A",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 70
+   },
+   {
+    "promo_code": "FS2505A",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 79
+   },
+   {
+    "promo_code": "FS2505A",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 83
+   },
+   {
+    "promo_code": "FS2505A",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 223
+   },
+   {
+    "promo_code": "FS2505A",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 736
+   },
+   {
+    "promo_code": "FS2505A",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 760
+   },
+   {
+    "promo_code": "FS2505A",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 121
+   },
+   {
+    "promo_code": "FS2505A",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 35
+   },
+   {
+    "promo_code": "FS2505A",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 31
+   },
+   {
+    "promo_code": "FS2505A",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 6
+   },
+   {
+    "promo_code": "FS2505A",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 36
+   },
+   {
+    "promo_code": "FS2505A",
+    "platform": "old",
+    "hour_offset": 7,
+    "count": 5
+   },
+   {
+    "promo_code": "FS2505B",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 71
+   },
+   {
+    "promo_code": "FS2505B",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 89
+   },
+   {
+    "promo_code": "FS2505B",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 125
+   },
+   {
+    "promo_code": "FS2505B",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 118
+   },
+   {
+    "promo_code": "FS2505B",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 141
+   },
+   {
+    "promo_code": "FS2505B",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 208
+   },
+   {
+    "promo_code": "FS2505B",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 646
+   },
+   {
+    "promo_code": "FS2505B",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 512
+   },
+   {
+    "promo_code": "FS2505B",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 77
+   },
+   {
+    "promo_code": "FS2505B",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 16
+   },
+   {
+    "promo_code": "FS2505B",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 57
+   },
+   {
+    "promo_code": "FS2505B",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 4
+   },
+   {
+    "promo_code": "FS2505B",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 20
+   },
+   {
+    "promo_code": "FS2505B",
+    "platform": "old",
+    "hour_offset": 7,
+    "count": 3
+   },
+   {
+    "promo_code": "FS2505C",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 7
+   },
+   {
+    "promo_code": "FS2505C",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 8
+   },
+   {
+    "promo_code": "FS2505C",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 36
+   },
+   {
+    "promo_code": "FS2505C",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 63
+   },
+   {
+    "promo_code": "FS2505C",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 81
+   },
+   {
+    "promo_code": "FS2505C",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 160
+   },
+   {
+    "promo_code": "FS2505C",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 651
+   },
+   {
+    "promo_code": "FS2505C",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 794
+   },
+   {
+    "promo_code": "FS2505C",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 98
+   },
+   {
+    "promo_code": "FS2505C",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 93
+   },
+   {
+    "promo_code": "FS2505C",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 124
+   },
+   {
+    "promo_code": "FS2505C",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 96
+   },
+   {
+    "promo_code": "FS2505C",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 137
+   },
+   {
+    "promo_code": "FS2505C",
+    "platform": "old",
+    "hour_offset": 7,
+    "count": 102
+   },
+   {
+    "promo_code": "FS2506A",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 65
+   },
+   {
+    "promo_code": "FS2506A",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 49
+   },
+   {
+    "promo_code": "FS2506A",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 60
+   },
+   {
+    "promo_code": "FS2506A",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 121
+   },
+   {
+    "promo_code": "FS2506A",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 138
+   },
+   {
+    "promo_code": "FS2506A",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 189
+   },
+   {
+    "promo_code": "FS2506A",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 731
+   },
+   {
+    "promo_code": "FS2506A",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 656
+   },
+   {
+    "promo_code": "FS2506A",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 51
+   },
+   {
+    "promo_code": "FS2506A",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 41
+   },
+   {
+    "promo_code": "FS2506A",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 27
+   },
+   {
+    "promo_code": "FS2506A",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 3
+   },
+   {
+    "promo_code": "FS2506A",
+    "platform": "old",
+    "hour_offset": 7,
+    "count": 11
+   },
+   {
+    "promo_code": "FS2506B",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 135
+   },
+   {
+    "promo_code": "FS2506B",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 181
+   },
+   {
+    "promo_code": "FS2506B",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 152
+   },
+   {
+    "promo_code": "FS2506B",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 146
+   },
+   {
+    "promo_code": "FS2506B",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 126
+   },
+   {
+    "promo_code": "FS2506B",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 161
+   },
+   {
+    "promo_code": "FS2506B",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 909
+   },
+   {
+    "promo_code": "FS2506B",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 648
+   },
+   {
+    "promo_code": "FS2506B",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 293
+   },
+   {
+    "promo_code": "FS2506B",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 183
+   },
+   {
+    "promo_code": "FS2506B",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 96
+   },
+   {
+    "promo_code": "FS2506B",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 50
+   },
+   {
+    "promo_code": "FS2506B",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 12
+   },
+   {
+    "promo_code": "FS2506B",
+    "platform": "old",
+    "hour_offset": 7,
+    "count": 36
+   },
+   {
+    "promo_code": "FS2506C",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 71
+   },
+   {
+    "promo_code": "FS2506C",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 55
+   },
+   {
+    "promo_code": "FS2506C",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 74
+   },
+   {
+    "promo_code": "FS2506C",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 56
+   },
+   {
+    "promo_code": "FS2506C",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 109
+   },
+   {
+    "promo_code": "FS2506C",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 98
+   },
+   {
+    "promo_code": "FS2506C",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 583
+   },
+   {
+    "promo_code": "FS2506C",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 649
+   },
+   {
+    "promo_code": "FS2506C",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 98
+   },
+   {
+    "promo_code": "FS2506C",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 128
+   },
+   {
+    "promo_code": "FS2506C",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 71
+   },
+   {
+    "promo_code": "FS2506C",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 72
+   },
+   {
+    "promo_code": "FS2506C",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 18
+   },
+   {
+    "promo_code": "FS2506C",
+    "platform": "old",
+    "hour_offset": 7,
+    "count": 7
+   },
+   {
+    "promo_code": "FS2507A",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 93
+   },
+   {
+    "promo_code": "FS2507A",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 91
+   },
+   {
+    "promo_code": "FS2507A",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 230
+   },
+   {
+    "promo_code": "FS2507A",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 134
+   },
+   {
+    "promo_code": "FS2507A",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 98
+   },
+   {
+    "promo_code": "FS2507A",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 278
+   },
+   {
+    "promo_code": "FS2507A",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 994
+   },
+   {
+    "promo_code": "FS2507A",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 779
+   },
+   {
+    "promo_code": "FS2507A",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 105
+   },
+   {
+    "promo_code": "FS2507A",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 103
+   },
+   {
+    "promo_code": "FS2507A",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 39
+   },
+   {
+    "promo_code": "FS2507A",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 5
+   },
+   {
+    "promo_code": "FS2507A",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 3
+   },
+   {
+    "promo_code": "FS2507B",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 46
+   },
+   {
+    "promo_code": "FS2507B",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 70
+   },
+   {
+    "promo_code": "FS2507B",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 55
+   },
+   {
+    "promo_code": "FS2507B",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 85
+   },
+   {
+    "promo_code": "FS2507B",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 125
+   },
+   {
+    "promo_code": "FS2507B",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 171
+   },
+   {
+    "promo_code": "FS2507B",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 691
+   },
+   {
+    "promo_code": "FS2507B",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 691
+   },
+   {
+    "promo_code": "FS2507B",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 79
+   },
+   {
+    "promo_code": "FS2507B",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 130
+   },
+   {
+    "promo_code": "FS2507B",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 94
+   },
+   {
+    "promo_code": "FS2507B",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 111
+   },
+   {
+    "promo_code": "FS2507B",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 117
+   },
+   {
+    "promo_code": "FS2507B",
+    "platform": "old",
+    "hour_offset": 7,
+    "count": 117
+   },
+   {
+    "promo_code": "FS2507C",
+    "platform": "old",
+    "hour_offset": -6,
+    "count": 26
+   },
+   {
+    "promo_code": "FS2507C",
+    "platform": "old",
+    "hour_offset": -5,
+    "count": 37
+   },
+   {
+    "promo_code": "FS2507C",
+    "platform": "old",
+    "hour_offset": -4,
+    "count": 56
+   },
+   {
+    "promo_code": "FS2507C",
+    "platform": "old",
+    "hour_offset": -3,
+    "count": 143
+   },
+   {
+    "promo_code": "FS2507C",
+    "platform": "old",
+    "hour_offset": -2,
+    "count": 103
+   },
+   {
+    "promo_code": "FS2507C",
+    "platform": "old",
+    "hour_offset": -1,
+    "count": 109
+   },
+   {
+    "promo_code": "FS2507C",
+    "platform": "old",
+    "hour_offset": 0,
+    "count": 814
+   },
+   {
+    "promo_code": "FS2507C",
+    "platform": "old",
+    "hour_offset": 1,
+    "count": 859
+   },
+   {
+    "promo_code": "FS2507C",
+    "platform": "old",
+    "hour_offset": 2,
+    "count": 195
+   },
+   {
+    "promo_code": "FS2507C",
+    "platform": "old",
+    "hour_offset": 3,
+    "count": 83
+   },
+   {
+    "promo_code": "FS2507C",
+    "platform": "old",
+    "hour_offset": 4,
+    "count": 149
+   },
+   {
+    "promo_code": "FS2507C",
+    "platform": "old",
+    "hour_offset": 5,
+    "count": 123
+   },
+   {
+    "promo_code": "FS2507C",
+    "platform": "old",
+    "hour_offset": 6,
+    "count": 170
+   },
+   {
+    "promo_code": "FS2507C",
+    "platform": "old",
+    "hour_offset": 7,
+    "count": 169
+   },
+   {
+    "promo_code": "FS2508A",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 29
+   },
+   {
+    "promo_code": "FS2508A",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 65
+   },
+   {
+    "promo_code": "FS2508A",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 118
+   },
+   {
+    "promo_code": "FS2508A",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 68
+   },
+   {
+    "promo_code": "FS2508A",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 107
+   },
+   {
+    "promo_code": "FS2508A",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 155
+   },
+   {
+    "promo_code": "FS2508A",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 713
+   },
+   {
+    "promo_code": "FS2508A",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 693
+   },
+   {
+    "promo_code": "FS2508A",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 155
+   },
+   {
+    "promo_code": "FS2508A",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 100
+   },
+   {
+    "promo_code": "FS2508A",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 83
+   },
+   {
+    "promo_code": "FS2508A",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 67
+   },
+   {
+    "promo_code": "FS2508A",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 161
+   },
+   {
+    "promo_code": "FS2508A",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 214
+   },
+   {
+    "promo_code": "FS2508B",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 167
+   },
+   {
+    "promo_code": "FS2508B",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 132
+   },
+   {
+    "promo_code": "FS2508B",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 205
+   },
+   {
+    "promo_code": "FS2508B",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 126
+   },
+   {
+    "promo_code": "FS2508B",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 79
+   },
+   {
+    "promo_code": "FS2508B",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 109
+   },
+   {
+    "promo_code": "FS2508B",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 672
+   },
+   {
+    "promo_code": "FS2508B",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 847
+   },
+   {
+    "promo_code": "FS2508B",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 175
+   },
+   {
+    "promo_code": "FS2508B",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 171
+   },
+   {
+    "promo_code": "FS2508B",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 122
+   },
+   {
+    "promo_code": "FS2508B",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 13
+   },
+   {
+    "promo_code": "FS2508B",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 6
+   },
+   {
+    "promo_code": "FS2508B",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 8
+   },
+   {
+    "promo_code": "FS2508C",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 126
+   },
+   {
+    "promo_code": "FS2508C",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 174
+   },
+   {
+    "promo_code": "FS2508C",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 73
+   },
+   {
+    "promo_code": "FS2508C",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 95
+   },
+   {
+    "promo_code": "FS2508C",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 59
+   },
+   {
+    "promo_code": "FS2508C",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 247
+   },
+   {
+    "promo_code": "FS2508C",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 915
+   },
+   {
+    "promo_code": "FS2508C",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 872
+   },
+   {
+    "promo_code": "FS2508C",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 191
+   },
+   {
+    "promo_code": "FS2508C",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 158
+   },
+   {
+    "promo_code": "FS2508C",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 52
+   },
+   {
+    "promo_code": "FS2508C",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 12
+   },
+   {
+    "promo_code": "FS2508C",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 40
+   },
+   {
+    "promo_code": "FS2508C",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 1
+   },
+   {
+    "promo_code": "FS2509A",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 105
+   },
+   {
+    "promo_code": "FS2509A",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 127
+   },
+   {
+    "promo_code": "FS2509A",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 155
+   },
+   {
+    "promo_code": "FS2509A",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 80
+   },
+   {
+    "promo_code": "FS2509A",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 116
+   },
+   {
+    "promo_code": "FS2509A",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 114
+   },
+   {
+    "promo_code": "FS2509A",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 610
+   },
+   {
+    "promo_code": "FS2509A",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 661
+   },
+   {
+    "promo_code": "FS2509A",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 75
+   },
+   {
+    "promo_code": "FS2509A",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 43
+   },
+   {
+    "promo_code": "FS2509A",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 12
+   },
+   {
+    "promo_code": "FS2509A",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 7
+   },
+   {
+    "promo_code": "FS2509A",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 5
+   },
+   {
+    "promo_code": "FS2509A",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 12
+   },
+   {
+    "promo_code": "FS2509B",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 117
+   },
+   {
+    "promo_code": "FS2509B",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 118
+   },
+   {
+    "promo_code": "FS2509B",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 112
+   },
+   {
+    "promo_code": "FS2509B",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 80
+   },
+   {
+    "promo_code": "FS2509B",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 185
+   },
+   {
+    "promo_code": "FS2509B",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 185
+   },
+   {
+    "promo_code": "FS2509B",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 801
+   },
+   {
+    "promo_code": "FS2509B",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 967
+   },
+   {
+    "promo_code": "FS2509B",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 114
+   },
+   {
+    "promo_code": "FS2509B",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 13
+   },
+   {
+    "promo_code": "FS2509B",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 27
+   },
+   {
+    "promo_code": "FS2509B",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 2
+   },
+   {
+    "promo_code": "FS2509B",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 4
+   },
+   {
+    "promo_code": "FS2509C",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 87
+   },
+   {
+    "promo_code": "FS2509C",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 100
+   },
+   {
+    "promo_code": "FS2509C",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 64
+   },
+   {
+    "promo_code": "FS2509C",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 61
+   },
+   {
+    "promo_code": "FS2509C",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 97
+   },
+   {
+    "promo_code": "FS2509C",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 106
+   },
+   {
+    "promo_code": "FS2509C",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 564
+   },
+   {
+    "promo_code": "FS2509C",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 653
+   },
+   {
+    "promo_code": "FS2509C",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 291
+   },
+   {
+    "promo_code": "FS2509C",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 45
+   },
+   {
+    "promo_code": "FS2509C",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 197
+   },
+   {
+    "promo_code": "FS2509C",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 71
+   },
+   {
+    "promo_code": "FS2509C",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 55
+   },
+   {
+    "promo_code": "FS2509C",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 75
+   },
+   {
+    "promo_code": "FS2510A",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 6
+   },
+   {
+    "promo_code": "FS2510A",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 30
+   },
+   {
+    "promo_code": "FS2510A",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 18
+   },
+   {
+    "promo_code": "FS2510A",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 24
+   },
+   {
+    "promo_code": "FS2510A",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 75
+   },
+   {
+    "promo_code": "FS2510A",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 124
+   },
+   {
+    "promo_code": "FS2510A",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 827
+   },
+   {
+    "promo_code": "FS2510A",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 900
+   },
+   {
+    "promo_code": "FS2510A",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 230
+   },
+   {
+    "promo_code": "FS2510A",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 152
+   },
+   {
+    "promo_code": "FS2510A",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 83
+   },
+   {
+    "promo_code": "FS2510A",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 85
+   },
+   {
+    "promo_code": "FS2510A",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 70
+   },
+   {
+    "promo_code": "FS2510A",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 87
+   },
+   {
+    "promo_code": "FS2510B",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 118
+   },
+   {
+    "promo_code": "FS2510B",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 121
+   },
+   {
+    "promo_code": "FS2510B",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 56
+   },
+   {
+    "promo_code": "FS2510B",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 143
+   },
+   {
+    "promo_code": "FS2510B",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 205
+   },
+   {
+    "promo_code": "FS2510B",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 225
+   },
+   {
+    "promo_code": "FS2510B",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 675
+   },
+   {
+    "promo_code": "FS2510B",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 844
+   },
+   {
+    "promo_code": "FS2510B",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 92
+   },
+   {
+    "promo_code": "FS2510B",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 64
+   },
+   {
+    "promo_code": "FS2510B",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 28
+   },
+   {
+    "promo_code": "FS2510B",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 13
+   },
+   {
+    "promo_code": "FS2510B",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 3
+   },
+   {
+    "promo_code": "FS2510B",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 2
+   },
+   {
+    "promo_code": "FS2510C",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 132
+   },
+   {
+    "promo_code": "FS2510C",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 151
+   },
+   {
+    "promo_code": "FS2510C",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 155
+   },
+   {
+    "promo_code": "FS2510C",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 176
+   },
+   {
+    "promo_code": "FS2510C",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 195
+   },
+   {
+    "promo_code": "FS2510C",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 238
+   },
+   {
+    "promo_code": "FS2510C",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 733
+   },
+   {
+    "promo_code": "FS2510C",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 843
+   },
+   {
+    "promo_code": "FS2510C",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 242
+   },
+   {
+    "promo_code": "FS2510C",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 176
+   },
+   {
+    "promo_code": "FS2510C",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 101
+   },
+   {
+    "promo_code": "FS2510C",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 30
+   },
+   {
+    "promo_code": "FS2510C",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 11
+   },
+   {
+    "promo_code": "FS2510C",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 17
+   },
+   {
+    "promo_code": "FS2511A",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 101
+   },
+   {
+    "promo_code": "FS2511A",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 121
+   },
+   {
+    "promo_code": "FS2511A",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 90
+   },
+   {
+    "promo_code": "FS2511A",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 98
+   },
+   {
+    "promo_code": "FS2511A",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 84
+   },
+   {
+    "promo_code": "FS2511A",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 101
+   },
+   {
+    "promo_code": "FS2511A",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 670
+   },
+   {
+    "promo_code": "FS2511A",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 550
+   },
+   {
+    "promo_code": "FS2511A",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 149
+   },
+   {
+    "promo_code": "FS2511A",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 159
+   },
+   {
+    "promo_code": "FS2511A",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 33
+   },
+   {
+    "promo_code": "FS2511A",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 21
+   },
+   {
+    "promo_code": "FS2511A",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 8
+   },
+   {
+    "promo_code": "FS2511A",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 13
+   },
+   {
+    "promo_code": "FS2511B",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 173
+   },
+   {
+    "promo_code": "FS2511B",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 90
+   },
+   {
+    "promo_code": "FS2511B",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 129
+   },
+   {
+    "promo_code": "FS2511B",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 82
+   },
+   {
+    "promo_code": "FS2511B",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 85
+   },
+   {
+    "promo_code": "FS2511B",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 167
+   },
+   {
+    "promo_code": "FS2511B",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 773
+   },
+   {
+    "promo_code": "FS2511B",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 814
+   },
+   {
+    "promo_code": "FS2511B",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 228
+   },
+   {
+    "promo_code": "FS2511B",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 95
+   },
+   {
+    "promo_code": "FS2511B",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 34
+   },
+   {
+    "promo_code": "FS2511B",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 31
+   },
+   {
+    "promo_code": "FS2511B",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 30
+   },
+   {
+    "promo_code": "FS2511B",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 4
+   },
+   {
+    "promo_code": "FS2511C",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 7
+   },
+   {
+    "promo_code": "FS2511C",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 42
+   },
+   {
+    "promo_code": "FS2511C",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 79
+   },
+   {
+    "promo_code": "FS2511C",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 114
+   },
+   {
+    "promo_code": "FS2511C",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 143
+   },
+   {
+    "promo_code": "FS2511C",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 161
+   },
+   {
+    "promo_code": "FS2511C",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 934
+   },
+   {
+    "promo_code": "FS2511C",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 1037
+   },
+   {
+    "promo_code": "FS2511C",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 327
+   },
+   {
+    "promo_code": "FS2511C",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 158
+   },
+   {
+    "promo_code": "FS2511C",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 135
+   },
+   {
+    "promo_code": "FS2511C",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 102
+   },
+   {
+    "promo_code": "FS2511C",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 166
+   },
+   {
+    "promo_code": "FS2511C",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 173
+   },
+   {
+    "promo_code": "FS2512A",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 239
+   },
+   {
+    "promo_code": "FS2512A",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 179
+   },
+   {
+    "promo_code": "FS2512A",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 260
+   },
+   {
+    "promo_code": "FS2512A",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 164
+   },
+   {
+    "promo_code": "FS2512A",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 142
+   },
+   {
+    "promo_code": "FS2512A",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 219
+   },
+   {
+    "promo_code": "FS2512A",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 1262
+   },
+   {
+    "promo_code": "FS2512A",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 975
+   },
+   {
+    "promo_code": "FS2512A",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 240
+   },
+   {
+    "promo_code": "FS2512A",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 84
+   },
+   {
+    "promo_code": "FS2512A",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 99
+   },
+   {
+    "promo_code": "FS2512A",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 32
+   },
+   {
+    "promo_code": "FS2512A",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 22
+   },
+   {
+    "promo_code": "FS2512A",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 2
+   },
+   {
+    "promo_code": "FS2512B",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 81
+   },
+   {
+    "promo_code": "FS2512B",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 88
+   },
+   {
+    "promo_code": "FS2512B",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 116
+   },
+   {
+    "promo_code": "FS2512B",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 166
+   },
+   {
+    "promo_code": "FS2512B",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 232
+   },
+   {
+    "promo_code": "FS2512B",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 269
+   },
+   {
+    "promo_code": "FS2512B",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 1072
+   },
+   {
+    "promo_code": "FS2512B",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 1390
+   },
+   {
+    "promo_code": "FS2512B",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 238
+   },
+   {
+    "promo_code": "FS2512B",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 248
+   },
+   {
+    "promo_code": "FS2512B",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 157
+   },
+   {
+    "promo_code": "FS2512B",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 184
+   },
+   {
+    "promo_code": "FS2512B",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 367
+   },
+   {
+    "promo_code": "FS2512B",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 257
+   },
+   {
+    "promo_code": "FS2512C",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 85
+   },
+   {
+    "promo_code": "FS2512C",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 127
+   },
+   {
+    "promo_code": "FS2512C",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 151
+   },
+   {
+    "promo_code": "FS2512C",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 141
+   },
+   {
+    "promo_code": "FS2512C",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 127
+   },
+   {
+    "promo_code": "FS2512C",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 145
+   },
+   {
+    "promo_code": "FS2512C",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 635
+   },
+   {
+    "promo_code": "FS2512C",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 794
+   },
+   {
+    "promo_code": "FS2512C",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 197
+   },
+   {
+    "promo_code": "FS2512C",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 94
+   },
+   {
+    "promo_code": "FS2512C",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 112
+   },
+   {
+    "promo_code": "FS2512C",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 52
+   },
+   {
+    "promo_code": "FS2512C",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 28
+   },
+   {
+    "promo_code": "FS2512C",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 13
+   },
+   {
+    "promo_code": "FS2601A",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 136
+   },
+   {
+    "promo_code": "FS2601A",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 78
+   },
+   {
+    "promo_code": "FS2601A",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 57
+   },
+   {
+    "promo_code": "FS2601A",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 82
+   },
+   {
+    "promo_code": "FS2601A",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 187
+   },
+   {
+    "promo_code": "FS2601A",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 210
+   },
+   {
+    "promo_code": "FS2601A",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 656
+   },
+   {
+    "promo_code": "FS2601A",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 573
+   },
+   {
+    "promo_code": "FS2601A",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 74
+   },
+   {
+    "promo_code": "FS2601A",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 58
+   },
+   {
+    "promo_code": "FS2601A",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 35
+   },
+   {
+    "promo_code": "FS2601A",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 21
+   },
+   {
+    "promo_code": "FS2601B",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 120
+   },
+   {
+    "promo_code": "FS2601B",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 162
+   },
+   {
+    "promo_code": "FS2601B",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 88
+   },
+   {
+    "promo_code": "FS2601B",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 178
+   },
+   {
+    "promo_code": "FS2601B",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 228
+   },
+   {
+    "promo_code": "FS2601B",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 210
+   },
+   {
+    "promo_code": "FS2601B",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 957
+   },
+   {
+    "promo_code": "FS2601B",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 827
+   },
+   {
+    "promo_code": "FS2601B",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 139
+   },
+   {
+    "promo_code": "FS2601B",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 47
+   },
+   {
+    "promo_code": "FS2601B",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 50
+   },
+   {
+    "promo_code": "FS2601B",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 27
+   },
+   {
+    "promo_code": "FS2601B",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 8
+   },
+   {
+    "promo_code": "FS2601C",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 10
+   },
+   {
+    "promo_code": "FS2601C",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 25
+   },
+   {
+    "promo_code": "FS2601C",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 37
+   },
+   {
+    "promo_code": "FS2601C",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 45
+   },
+   {
+    "promo_code": "FS2601C",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 40
+   },
+   {
+    "promo_code": "FS2601C",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 108
+   },
+   {
+    "promo_code": "FS2601C",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 685
+   },
+   {
+    "promo_code": "FS2601C",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 749
+   },
+   {
+    "promo_code": "FS2601C",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 239
+   },
+   {
+    "promo_code": "FS2601C",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 129
+   },
+   {
+    "promo_code": "FS2601C",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 107
+   },
+   {
+    "promo_code": "FS2601C",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 172
+   },
+   {
+    "promo_code": "FS2601C",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 136
+   },
+   {
+    "promo_code": "FS2601C",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 108
+   },
+   {
+    "promo_code": "FS2602A",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 4
+   },
+   {
+    "promo_code": "FS2602A",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 9
+   },
+   {
+    "promo_code": "FS2602A",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 5
+   },
+   {
+    "promo_code": "FS2602A",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 63
+   },
+   {
+    "promo_code": "FS2602A",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 200
+   },
+   {
+    "promo_code": "FS2602A",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 193
+   },
+   {
+    "promo_code": "FS2602A",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 875
+   },
+   {
+    "promo_code": "FS2602A",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 860
+   },
+   {
+    "promo_code": "FS2602A",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 192
+   },
+   {
+    "promo_code": "FS2602A",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 214
+   },
+   {
+    "promo_code": "FS2602A",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 76
+   },
+   {
+    "promo_code": "FS2602A",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 122
+   },
+   {
+    "promo_code": "FS2602A",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 101
+   },
+   {
+    "promo_code": "FS2602A",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 155
+   },
+   {
+    "promo_code": "FS2602B",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 124
+   },
+   {
+    "promo_code": "FS2602B",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 71
+   },
+   {
+    "promo_code": "FS2602B",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 89
+   },
+   {
+    "promo_code": "FS2602B",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 78
+   },
+   {
+    "promo_code": "FS2602B",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 168
+   },
+   {
+    "promo_code": "FS2602B",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 209
+   },
+   {
+    "promo_code": "FS2602B",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 812
+   },
+   {
+    "promo_code": "FS2602B",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 785
+   },
+   {
+    "promo_code": "FS2602B",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 116
+   },
+   {
+    "promo_code": "FS2602B",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 53
+   },
+   {
+    "promo_code": "FS2602B",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 48
+   },
+   {
+    "promo_code": "FS2602B",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 32
+   },
+   {
+    "promo_code": "FS2602B",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 11
+   },
+   {
+    "promo_code": "FS2602B",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 59
+   },
+   {
+    "promo_code": "FS2602C",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 88
+   },
+   {
+    "promo_code": "FS2602C",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 119
+   },
+   {
+    "promo_code": "FS2602C",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 124
+   },
+   {
+    "promo_code": "FS2602C",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 69
+   },
+   {
+    "promo_code": "FS2602C",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 56
+   },
+   {
+    "promo_code": "FS2602C",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 109
+   },
+   {
+    "promo_code": "FS2602C",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 747
+   },
+   {
+    "promo_code": "FS2602C",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 946
+   },
+   {
+    "promo_code": "FS2602C",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 223
+   },
+   {
+    "promo_code": "FS2602C",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 148
+   },
+   {
+    "promo_code": "FS2602C",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 78
+   },
+   {
+    "promo_code": "FS2602C",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 59
+   },
+   {
+    "promo_code": "FS2602C",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 21
+   },
+   {
+    "promo_code": "FS2602C",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 21
+   },
+   {
+    "promo_code": "FS2603A",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 83
+   },
+   {
+    "promo_code": "FS2603A",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 115
+   },
+   {
+    "promo_code": "FS2603A",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 177
+   },
+   {
+    "promo_code": "FS2603A",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 160
+   },
+   {
+    "promo_code": "FS2603A",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 138
+   },
+   {
+    "promo_code": "FS2603A",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 132
+   },
+   {
+    "promo_code": "FS2603A",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 730
+   },
+   {
+    "promo_code": "FS2603A",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 1007
+   },
+   {
+    "promo_code": "FS2603A",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 262
+   },
+   {
+    "promo_code": "FS2603A",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 205
+   },
+   {
+    "promo_code": "FS2603A",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 90
+   },
+   {
+    "promo_code": "FS2603A",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 62
+   },
+   {
+    "promo_code": "FS2603A",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 2
+   },
+   {
+    "promo_code": "FS2603A",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 42
+   },
+   {
+    "promo_code": "FS2603B",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 136
+   },
+   {
+    "promo_code": "FS2603B",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 247
+   },
+   {
+    "promo_code": "FS2603B",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 81
+   },
+   {
+    "promo_code": "FS2603B",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 181
+   },
+   {
+    "promo_code": "FS2603B",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 126
+   },
+   {
+    "promo_code": "FS2603B",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 284
+   },
+   {
+    "promo_code": "FS2603B",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 1013
+   },
+   {
+    "promo_code": "FS2603B",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 1132
+   },
+   {
+    "promo_code": "FS2603B",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 275
+   },
+   {
+    "promo_code": "FS2603B",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 111
+   },
+   {
+    "promo_code": "FS2603B",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 17
+   },
+   {
+    "promo_code": "FS2603B",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 18
+   },
+   {
+    "promo_code": "FS2603B",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 8
+   },
+   {
+    "promo_code": "FS2603B",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 17
+   },
+   {
+    "promo_code": "FS2603C",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 155
+   },
+   {
+    "promo_code": "FS2603C",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 150
+   },
+   {
+    "promo_code": "FS2603C",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 71
+   },
+   {
+    "promo_code": "FS2603C",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 107
+   },
+   {
+    "promo_code": "FS2603C",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 70
+   },
+   {
+    "promo_code": "FS2603C",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 222
+   },
+   {
+    "promo_code": "FS2603C",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 725
+   },
+   {
+    "promo_code": "FS2603C",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 801
+   },
+   {
+    "promo_code": "FS2603C",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 194
+   },
+   {
+    "promo_code": "FS2603C",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 176
+   },
+   {
+    "promo_code": "FS2603C",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 110
+   },
+   {
+    "promo_code": "FS2603C",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 116
+   },
+   {
+    "promo_code": "FS2603C",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 13
+   },
+   {
+    "promo_code": "FS2603C",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 53
+   },
+   {
+    "promo_code": "FS2604A",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 141
+   },
+   {
+    "promo_code": "FS2604A",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 130
+   },
+   {
+    "promo_code": "FS2604A",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 57
+   },
+   {
+    "promo_code": "FS2604A",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 122
+   },
+   {
+    "promo_code": "FS2604A",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 191
+   },
+   {
+    "promo_code": "FS2604A",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 264
+   },
+   {
+    "promo_code": "FS2604A",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 927
+   },
+   {
+    "promo_code": "FS2604A",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 916
+   },
+   {
+    "promo_code": "FS2604A",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 177
+   },
+   {
+    "promo_code": "FS2604A",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 38
+   },
+   {
+    "promo_code": "FS2604A",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 82
+   },
+   {
+    "promo_code": "FS2604A",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 41
+   },
+   {
+    "promo_code": "FS2604A",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 6
+   },
+   {
+    "promo_code": "FS2604A",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 15
+   },
+   {
+    "promo_code": "FS2604B",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 32
+   },
+   {
+    "promo_code": "FS2604B",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 6
+   },
+   {
+    "promo_code": "FS2604B",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 31
+   },
+   {
+    "promo_code": "FS2604B",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 76
+   },
+   {
+    "promo_code": "FS2604B",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 69
+   },
+   {
+    "promo_code": "FS2604B",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 212
+   },
+   {
+    "promo_code": "FS2604B",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 894
+   },
+   {
+    "promo_code": "FS2604B",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 963
+   },
+   {
+    "promo_code": "FS2604B",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 192
+   },
+   {
+    "promo_code": "FS2604B",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 221
+   },
+   {
+    "promo_code": "FS2604B",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 112
+   },
+   {
+    "promo_code": "FS2604B",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 144
+   },
+   {
+    "promo_code": "FS2604B",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 215
+   },
+   {
+    "promo_code": "FS2604B",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 175
+   },
+   {
+    "promo_code": "FS2604C",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 108
+   },
+   {
+    "promo_code": "FS2604C",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 188
+   },
+   {
+    "promo_code": "FS2604C",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 118
+   },
+   {
+    "promo_code": "FS2604C",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 151
+   },
+   {
+    "promo_code": "FS2604C",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 254
+   },
+   {
+    "promo_code": "FS2604C",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 172
+   },
+   {
+    "promo_code": "FS2604C",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 1038
+   },
+   {
+    "promo_code": "FS2604C",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 1068
+   },
+   {
+    "promo_code": "FS2604C",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 176
+   },
+   {
+    "promo_code": "FS2604C",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 37
+   },
+   {
+    "promo_code": "FS2604C",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 9
+   },
+   {
+    "promo_code": "FS2604C",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 9
+   },
+   {
+    "promo_code": "FS2604C",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 7
+   },
+   {
+    "promo_code": "FS2604C",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 10
+   },
+   {
+    "promo_code": "FS2605A",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 29
+   },
+   {
+    "promo_code": "FS2605A",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 54
+   },
+   {
+    "promo_code": "FS2605A",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 151
+   },
+   {
+    "promo_code": "FS2605A",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 206
+   },
+   {
+    "promo_code": "FS2605A",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 189
+   },
+   {
+    "promo_code": "FS2605A",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 203
+   },
+   {
+    "promo_code": "FS2605A",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 1056
+   },
+   {
+    "promo_code": "FS2605A",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 900
+   },
+   {
+    "promo_code": "FS2605A",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 192
+   },
+   {
+    "promo_code": "FS2605A",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 197
+   },
+   {
+    "promo_code": "FS2605A",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 126
+   },
+   {
+    "promo_code": "FS2605A",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 142
+   },
+   {
+    "promo_code": "FS2605A",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 156
+   },
+   {
+    "promo_code": "FS2605A",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 237
+   },
+   {
+    "promo_code": "FS2605B",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 12
+   },
+   {
+    "promo_code": "FS2605B",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 59
+   },
+   {
+    "promo_code": "FS2605B",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 97
+   },
+   {
+    "promo_code": "FS2605B",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 74
+   },
+   {
+    "promo_code": "FS2605B",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 118
+   },
+   {
+    "promo_code": "FS2605B",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 295
+   },
+   {
+    "promo_code": "FS2605B",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 949
+   },
+   {
+    "promo_code": "FS2605B",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 923
+   },
+   {
+    "promo_code": "FS2605B",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 200
+   },
+   {
+    "promo_code": "FS2605B",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 149
+   },
+   {
+    "promo_code": "FS2605B",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 111
+   },
+   {
+    "promo_code": "FS2605B",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 113
+   },
+   {
+    "promo_code": "FS2605B",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 170
+   },
+   {
+    "promo_code": "FS2605B",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 208
+   },
+   {
+    "promo_code": "FS2605C",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 94
+   },
+   {
+    "promo_code": "FS2605C",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 144
+   },
+   {
+    "promo_code": "FS2605C",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 123
+   },
+   {
+    "promo_code": "FS2605C",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 97
+   },
+   {
+    "promo_code": "FS2605C",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 151
+   },
+   {
+    "promo_code": "FS2605C",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 278
+   },
+   {
+    "promo_code": "FS2605C",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 645
+   },
+   {
+    "promo_code": "FS2605C",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 765
+   },
+   {
+    "promo_code": "FS2605C",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 106
+   },
+   {
+    "promo_code": "FS2605C",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 30
+   },
+   {
+    "promo_code": "FS2605C",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 13
+   },
+   {
+    "promo_code": "FS2605C",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 7
+   },
+   {
+    "promo_code": "FS2605C",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 9
+   },
+   {
+    "promo_code": "FS2605C",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 12
+   },
+   {
+    "promo_code": "FS2606A",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 157
+   },
+   {
+    "promo_code": "FS2606A",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 146
+   },
+   {
+    "promo_code": "FS2606A",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 93
+   },
+   {
+    "promo_code": "FS2606A",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 87
+   },
+   {
+    "promo_code": "FS2606A",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 132
+   },
+   {
+    "promo_code": "FS2606A",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 229
+   },
+   {
+    "promo_code": "FS2606A",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 894
+   },
+   {
+    "promo_code": "FS2606A",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 776
+   },
+   {
+    "promo_code": "FS2606A",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 202
+   },
+   {
+    "promo_code": "FS2606A",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 58
+   },
+   {
+    "promo_code": "FS2606A",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 64
+   },
+   {
+    "promo_code": "FS2606A",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 49
+   },
+   {
+    "promo_code": "FS2606A",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 14
+   },
+   {
+    "promo_code": "FS2606B",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 2
+   },
+   {
+    "promo_code": "FS2606B",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 21
+   },
+   {
+    "promo_code": "FS2606B",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 19
+   },
+   {
+    "promo_code": "FS2606B",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 59
+   },
+   {
+    "promo_code": "FS2606B",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 162
+   },
+   {
+    "promo_code": "FS2606B",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 815
+   },
+   {
+    "promo_code": "FS2606B",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 844
+   },
+   {
+    "promo_code": "FS2606B",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 156
+   },
+   {
+    "promo_code": "FS2606B",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 158
+   },
+   {
+    "promo_code": "FS2606B",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 134
+   },
+   {
+    "promo_code": "FS2606B",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 117
+   },
+   {
+    "promo_code": "FS2606B",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 97
+   },
+   {
+    "promo_code": "FS2606B",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 79
+   },
+   {
+    "promo_code": "FS2606C",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 127
+   },
+   {
+    "promo_code": "FS2606C",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 112
+   },
+   {
+    "promo_code": "FS2606C",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 126
+   },
+   {
+    "promo_code": "FS2606C",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 91
+   },
+   {
+    "promo_code": "FS2606C",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 129
+   },
+   {
+    "promo_code": "FS2606C",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 173
+   },
+   {
+    "promo_code": "FS2606C",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 1019
+   },
+   {
+    "promo_code": "FS2606C",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 885
+   },
+   {
+    "promo_code": "FS2606C",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 183
+   },
+   {
+    "promo_code": "FS2606C",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 57
+   },
+   {
+    "promo_code": "FS2606C",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 49
+   },
+   {
+    "promo_code": "FS2606C",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 27
+   },
+   {
+    "promo_code": "FS2606C",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 12
+   },
+   {
+    "promo_code": "FS2606C",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 7
+   },
+   {
+    "promo_code": "FS2607A",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 47
+   },
+   {
+    "promo_code": "FS2607A",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 5
+   },
+   {
+    "promo_code": "FS2607A",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 8
+   },
+   {
+    "promo_code": "FS2607A",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 51
+   },
+   {
+    "promo_code": "FS2607A",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 112
+   },
+   {
+    "promo_code": "FS2607A",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 158
+   },
+   {
+    "promo_code": "FS2607A",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 956
+   },
+   {
+    "promo_code": "FS2607A",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 973
+   },
+   {
+    "promo_code": "FS2607A",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 266
+   },
+   {
+    "promo_code": "FS2607A",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 175
+   },
+   {
+    "promo_code": "FS2607A",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 161
+   },
+   {
+    "promo_code": "FS2607A",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 128
+   },
+   {
+    "promo_code": "FS2607A",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 159
+   },
+   {
+    "promo_code": "FS2607A",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 132
+   },
+   {
+    "promo_code": "FS2607B",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 8
+   },
+   {
+    "promo_code": "FS2607B",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 30
+   },
+   {
+    "promo_code": "FS2607B",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 15
+   },
+   {
+    "promo_code": "FS2607B",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 57
+   },
+   {
+    "promo_code": "FS2607B",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 92
+   },
+   {
+    "promo_code": "FS2607B",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 127
+   },
+   {
+    "promo_code": "FS2607B",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 835
+   },
+   {
+    "promo_code": "FS2607B",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 802
+   },
+   {
+    "promo_code": "FS2607B",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 158
+   },
+   {
+    "promo_code": "FS2607B",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 163
+   },
+   {
+    "promo_code": "FS2607B",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 107
+   },
+   {
+    "promo_code": "FS2607B",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 106
+   },
+   {
+    "promo_code": "FS2607B",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 83
+   },
+   {
+    "promo_code": "FS2607B",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 107
+   },
+   {
+    "promo_code": "FS2607C",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 22
+   },
+   {
+    "promo_code": "FS2607C",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 65
+   },
+   {
+    "promo_code": "FS2607C",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 177
+   },
+   {
+    "promo_code": "FS2607C",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 113
+   },
+   {
+    "promo_code": "FS2607C",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 201
+   },
+   {
+    "promo_code": "FS2607C",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 263
+   },
+   {
+    "promo_code": "FS2607C",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 947
+   },
+   {
+    "promo_code": "FS2607C",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 1129
+   },
+   {
+    "promo_code": "FS2607C",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 210
+   },
+   {
+    "promo_code": "FS2607C",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 209
+   },
+   {
+    "promo_code": "FS2607C",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 88
+   },
+   {
+    "promo_code": "FS2607C",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 177
+   },
+   {
+    "promo_code": "FS2607C",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 185
+   },
+   {
+    "promo_code": "FS2607C",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 201
+   },
+   {
+    "promo_code": "FS2608A",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 71
+   },
+   {
+    "promo_code": "FS2608A",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 61
+   },
+   {
+    "promo_code": "FS2608A",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 75
+   },
+   {
+    "promo_code": "FS2608A",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 136
+   },
+   {
+    "promo_code": "FS2608A",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 130
+   },
+   {
+    "promo_code": "FS2608A",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 296
+   },
+   {
+    "promo_code": "FS2608A",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 1176
+   },
+   {
+    "promo_code": "FS2608A",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 929
+   },
+   {
+    "promo_code": "FS2608A",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 192
+   },
+   {
+    "promo_code": "FS2608A",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 117
+   },
+   {
+    "promo_code": "FS2608A",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 121
+   },
+   {
+    "promo_code": "FS2608A",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 200
+   },
+   {
+    "promo_code": "FS2608A",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 128
+   },
+   {
+    "promo_code": "FS2608A",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 158
+   },
+   {
+    "promo_code": "FS2608B",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 65
+   },
+   {
+    "promo_code": "FS2608B",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 48
+   },
+   {
+    "promo_code": "FS2608B",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 90
+   },
+   {
+    "promo_code": "FS2608B",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 186
+   },
+   {
+    "promo_code": "FS2608B",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 111
+   },
+   {
+    "promo_code": "FS2608B",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 277
+   },
+   {
+    "promo_code": "FS2608B",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 1188
+   },
+   {
+    "promo_code": "FS2608B",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 1022
+   },
+   {
+    "promo_code": "FS2608B",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 174
+   },
+   {
+    "promo_code": "FS2608B",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 169
+   },
+   {
+    "promo_code": "FS2608B",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 151
+   },
+   {
+    "promo_code": "FS2608B",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 96
+   },
+   {
+    "promo_code": "FS2608B",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 184
+   },
+   {
+    "promo_code": "FS2608B",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 224
+   },
+   {
+    "promo_code": "FS2608C",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 12
+   },
+   {
+    "promo_code": "FS2608C",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 7
+   },
+   {
+    "promo_code": "FS2608C",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 30
+   },
+   {
+    "promo_code": "FS2608C",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 105
+   },
+   {
+    "promo_code": "FS2608C",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 125
+   },
+   {
+    "promo_code": "FS2608C",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 270
+   },
+   {
+    "promo_code": "FS2608C",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 781
+   },
+   {
+    "promo_code": "FS2608C",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 882
+   },
+   {
+    "promo_code": "FS2608C",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 198
+   },
+   {
+    "promo_code": "FS2608C",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 120
+   },
+   {
+    "promo_code": "FS2608C",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 97
+   },
+   {
+    "promo_code": "FS2608C",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 165
+   },
+   {
+    "promo_code": "FS2608C",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 141
+   },
+   {
+    "promo_code": "FS2608C",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 78
+   },
+   {
+    "promo_code": "FS2609A",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 1
+   },
+   {
+    "promo_code": "FS2609A",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 15
+   },
+   {
+    "promo_code": "FS2609A",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 39
+   },
+   {
+    "promo_code": "FS2609A",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 74
+   },
+   {
+    "promo_code": "FS2609A",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 50
+   },
+   {
+    "promo_code": "FS2609A",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 148
+   },
+   {
+    "promo_code": "FS2609A",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 929
+   },
+   {
+    "promo_code": "FS2609A",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 1013
+   },
+   {
+    "promo_code": "FS2609A",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 316
+   },
+   {
+    "promo_code": "FS2609A",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 160
+   },
+   {
+    "promo_code": "FS2609A",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 131
+   },
+   {
+    "promo_code": "FS2609A",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 113
+   },
+   {
+    "promo_code": "FS2609A",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 149
+   },
+   {
+    "promo_code": "FS2609A",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 133
+   },
+   {
+    "promo_code": "FS2609B",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 115
+   },
+   {
+    "promo_code": "FS2609B",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 193
+   },
+   {
+    "promo_code": "FS2609B",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 127
+   },
+   {
+    "promo_code": "FS2609B",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 166
+   },
+   {
+    "promo_code": "FS2609B",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 193
+   },
+   {
+    "promo_code": "FS2609B",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 274
+   },
+   {
+    "promo_code": "FS2609B",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 1224
+   },
+   {
+    "promo_code": "FS2609B",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 1066
+   },
+   {
+    "promo_code": "FS2609B",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 183
+   },
+   {
+    "promo_code": "FS2609B",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 60
+   },
+   {
+    "promo_code": "FS2609B",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 18
+   },
+   {
+    "promo_code": "FS2609B",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 18
+   },
+   {
+    "promo_code": "FS2609B",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 47
+   },
+   {
+    "promo_code": "FS2609B",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 29
+   },
+   {
+    "promo_code": "FS2609C",
+    "platform": "new",
+    "hour_offset": -6,
+    "count": 9
+   },
+   {
+    "promo_code": "FS2609C",
+    "platform": "new",
+    "hour_offset": -5,
+    "count": 50
+   },
+   {
+    "promo_code": "FS2609C",
+    "platform": "new",
+    "hour_offset": -4,
+    "count": 111
+   },
+   {
+    "promo_code": "FS2609C",
+    "platform": "new",
+    "hour_offset": -3,
+    "count": 162
+   },
+   {
+    "promo_code": "FS2609C",
+    "platform": "new",
+    "hour_offset": -2,
+    "count": 100
+   },
+   {
+    "promo_code": "FS2609C",
+    "platform": "new",
+    "hour_offset": -1,
+    "count": 99
+   },
+   {
+    "promo_code": "FS2609C",
+    "platform": "new",
+    "hour_offset": 0,
+    "count": 832
+   },
+   {
+    "promo_code": "FS2609C",
+    "platform": "new",
+    "hour_offset": 1,
+    "count": 875
+   },
+   {
+    "promo_code": "FS2609C",
+    "platform": "new",
+    "hour_offset": 2,
+    "count": 199
+   },
+   {
+    "promo_code": "FS2609C",
+    "platform": "new",
+    "hour_offset": 3,
+    "count": 68
+   },
+   {
+    "promo_code": "FS2609C",
+    "platform": "new",
+    "hour_offset": 4,
+    "count": 100
+   },
+   {
+    "promo_code": "FS2609C",
+    "platform": "new",
+    "hour_offset": 5,
+    "count": 107
+   },
+   {
+    "promo_code": "FS2609C",
+    "platform": "new",
+    "hour_offset": 6,
+    "count": 92
+   },
+   {
+    "promo_code": "FS2609C",
+    "platform": "new",
+    "hour_offset": 7,
+    "count": 192
+   }
+  ]
+ },
+ "followup": {
+  "order_ts_minus_purchase_event": {
+   "minutes": [
+    {
+     "platform": "new",
+     "schema_version": 2,
+     "minutes": 1.0,
+     "count": 27457
+    },
+    {
+     "platform": "new",
+     "schema_version": 2,
+     "minutes": 0.0,
+     "count": 22577
+    },
+    {
+     "platform": "old",
+     "schema_version": 1,
+     "minutes": 1.0,
+     "count": 13854
+    },
+    {
+     "platform": "old",
+     "schema_version": 1,
+     "minutes": 0.0,
+     "count": 11729
+    },
+    {
+     "platform": "new",
+     "schema_version": 2,
+     "minutes": 61.0,
+     "count": 10054
+    },
+    {
+     "platform": "new",
+     "schema_version": 2,
+     "minutes": 60.0,
+     "count": 8501
+    },
+    {
+     "platform": "old",
+     "schema_version": 1,
+     "minutes": 61.0,
+     "count": 3454
+    },
+    {
+     "platform": "old",
+     "schema_version": 1,
+     "minutes": 60.0,
+     "count": 2924
+    },
+    {
+     "platform": "old",
+     "schema_version": 2,
+     "minutes": 1.0,
+     "count": 483
+    },
+    {
+     "platform": "old",
+     "schema_version": 2,
+     "minutes": 0.0,
+     "count": 392
+    },
+    {
+     "platform": "old",
+     "schema_version": 2,
+     "minutes": 61.0,
+     "count": 386
+    },
+    {
+     "platform": "old",
+     "schema_version": 2,
+     "minutes": 60.0,
+     "count": 315
+    }
+   ],
+   "shift_by_channel": [
+    {
+     "channel": "app",
+     "shift": "plus_0",
+     "count": 18428
+    },
+    {
+     "channel": "app",
+     "shift": "plus_60",
+     "count": 25634
+    },
+    {
+     "channel": "web",
+     "shift": "plus_0",
+     "count": 47879
+    },
+    {
+     "channel": "whatsapp",
+     "shift": "plus_0",
+     "count": 10185
+    }
+   ],
+   "shift_by_month": [
+    {
+     "month": "2024-10",
+     "shift": "plus_0",
+     "count": 2890
+    },
+    {
+     "month": "2024-11",
+     "shift": "plus_0",
+     "count": 3228
+    },
+    {
+     "month": "2024-12",
+     "shift": "plus_0",
+     "count": 4717
+    },
+    {
+     "month": "2025-01",
+     "shift": "plus_0",
+     "count": 3114
+    },
+    {
+     "month": "2025-02",
+     "shift": "plus_0",
+     "count": 3226
+    },
+    {
+     "month": "2025-03",
+     "shift": "plus_0",
+     "count": 1991
+    },
+    {
+     "month": "2025-03",
+     "shift": "plus_60",
+     "count": 1543
+    },
+    {
+     "month": "2025-04",
+     "shift": "plus_0",
+     "count": 2089
+    },
+    {
+     "month": "2025-04",
+     "shift": "plus_60",
+     "count": 1508
+    },
+    {
+     "month": "2025-05",
+     "shift": "plus_0",
+     "count": 2268
+    },
+    {
+     "month": "2025-05",
+     "shift": "plus_60",
+     "count": 1652
+    },
+    {
+     "month": "2025-06",
+     "shift": "plus_0",
+     "count": 2060
+    },
+    {
+     "month": "2025-06",
+     "shift": "plus_60",
+     "count": 1675
+    },
+    {
+     "month": "2025-07",
+     "shift": "plus_0",
+     "count": 2076
+    },
+    {
+     "month": "2025-07",
+     "shift": "plus_60",
+     "count": 1592
+    },
+    {
+     "month": "2025-08",
+     "shift": "plus_0",
+     "count": 2309
+    },
+    {
+     "month": "2025-08",
+     "shift": "plus_60",
+     "count": 1675
+    },
+    {
+     "month": "2025-09",
+     "shift": "plus_0",
+     "count": 2305
+    },
+    {
+     "month": "2025-09",
+     "shift": "plus_60",
+     "count": 1632
+    },
+    {
+     "month": "2025-10",
+     "shift": "plus_0",
+     "count": 2399
+    },
+    {
+     "month": "2025-10",
+     "shift": "plus_60",
+     "count": 1796
+    },
+    {
+     "month": "2025-11",
+     "shift": "plus_0",
+     "count": 2479
+    },
+    {
+     "month": "2025-11",
+     "shift": "plus_60",
+     "count": 1817
+    },
+    {
+     "month": "2025-12",
+     "shift": "plus_0",
+     "count": 3680
+    },
+    {
+     "month": "2025-12",
+     "shift": "plus_60",
+     "count": 2843
+    },
+    {
+     "month": "2026-01",
+     "shift": "plus_0",
+     "count": 2395
+    },
+    {
+     "month": "2026-01",
+     "shift": "plus_60",
+     "count": 1803
+    },
+    {
+     "month": "2026-02",
+     "shift": "plus_0",
+     "count": 2614
+    },
+    {
+     "month": "2026-02",
+     "shift": "plus_60",
+     "count": 2072
+    },
+    {
+     "month": "2026-03",
+     "shift": "plus_0",
+     "count": 2485
+    },
+    {
+     "month": "2026-03",
+     "shift": "plus_60",
+     "count": 2035
+    },
+    {
+     "month": "2026-04",
+     "shift": "plus_0",
+     "count": 2818
+    },
+    {
+     "month": "2026-04",
+     "shift": "plus_60",
+     "count": 1991
+    },
+    {
+     "month": "2026-05",
+     "shift": "plus_0",
+     "count": 4931
+    },
+    {
+     "month": "2026-06",
+     "shift": "plus_0",
+     "count": 4829
+    },
+    {
+     "month": "2026-07",
+     "shift": "plus_0",
+     "count": 5073
+    },
+    {
+     "month": "2026-08",
+     "shift": "plus_0",
+     "count": 5283
+    },
+    {
+     "month": "2026-09",
+     "shift": "plus_0",
+     "count": 5233
+    }
+   ],
+   "shift_by_utc_hour": [
+    {
+     "hour": 0,
+     "shift": "plus_0",
+     "count": 1043
+    },
+    {
+     "hour": 0,
+     "shift": "plus_60",
+     "count": 367
+    },
+    {
+     "hour": 1,
+     "shift": "plus_0",
+     "count": 651
+    },
+    {
+     "hour": 1,
+     "shift": "plus_60",
+     "count": 220
+    },
+    {
+     "hour": 2,
+     "shift": "plus_0",
+     "count": 430
+    },
+    {
+     "hour": 2,
+     "shift": "plus_60",
+     "count": 151
+    },
+    {
+     "hour": 3,
+     "shift": "plus_0",
+     "count": 296
+    },
+    {
+     "hour": 3,
+     "shift": "plus_60",
+     "count": 112
+    },
+    {
+     "hour": 4,
+     "shift": "plus_0",
+     "count": 329
+    },
+    {
+     "hour": 4,
+     "shift": "plus_60",
+     "count": 100
+    },
+    {
+     "hour": 5,
+     "shift": "plus_0",
+     "count": 524
+    },
+    {
+     "hour": 5,
+     "shift": "plus_60",
+     "count": 185
+    },
+    {
+     "hour": 6,
+     "shift": "plus_0",
+     "count": 968
+    },
+    {
+     "hour": 6,
+     "shift": "plus_60",
+     "count": 365
+    },
+    {
+     "hour": 7,
+     "shift": "plus_0",
+     "count": 1995
+    },
+    {
+     "hour": 7,
+     "shift": "plus_60",
+     "count": 668
+    },
+    {
+     "hour": 8,
+     "shift": "plus_0",
+     "count": 2734
+    },
+    {
+     "hour": 8,
+     "shift": "plus_60",
+     "count": 939
+    },
+    {
+     "hour": 9,
+     "shift": "plus_0",
+     "count": 3330
+    },
+    {
+     "hour": 9,
+     "shift": "plus_60",
+     "count": 1137
+    },
+    {
+     "hour": 10,
+     "shift": "plus_0",
+     "count": 4322
+    },
+    {
+     "hour": 10,
+     "shift": "plus_60",
+     "count": 1398
+    },
+    {
+     "hour": 11,
+     "shift": "plus_0",
+     "count": 4581
+    },
+    {
+     "hour": 11,
+     "shift": "plus_60",
+     "count": 1490
+    },
+    {
+     "hour": 12,
+     "shift": "plus_0",
+     "count": 5174
+    },
+    {
+     "hour": 12,
+     "shift": "plus_60",
+     "count": 1614
+    },
+    {
+     "hour": 13,
+     "shift": "plus_0",
+     "count": 4921
+    },
+    {
+     "hour": 13,
+     "shift": "plus_60",
+     "count": 1562
+    },
+    {
+     "hour": 14,
+     "shift": "plus_0",
+     "count": 4160
+    },
+    {
+     "hour": 14,
+     "shift": "plus_60",
+     "count": 1264
+    },
+    {
+     "hour": 15,
+     "shift": "plus_0",
+     "count": 3681
+    },
+    {
+     "hour": 15,
+     "shift": "plus_60",
+     "count": 1238
+    },
+    {
+     "hour": 16,
+     "shift": "plus_0",
+     "count": 3871
+    },
+    {
+     "hour": 16,
+     "shift": "plus_60",
+     "count": 1308
+    },
+    {
+     "hour": 17,
+     "shift": "plus_0",
+     "count": 4286
+    },
+    {
+     "hour": 17,
+     "shift": "plus_60",
+     "count": 1434
+    },
+    {
+     "hour": 18,
+     "shift": "plus_0",
+     "count": 5032
+    },
+    {
+     "hour": 18,
+     "shift": "plus_60",
+     "count": 1771
+    },
+    {
+     "hour": 19,
+     "shift": "plus_0",
+     "count": 5943
+    },
+    {
+     "hour": 19,
+     "shift": "plus_60",
+     "count": 2015
+    },
+    {
+     "hour": 20,
+     "shift": "plus_0",
+     "count": 6126
+    },
+    {
+     "hour": 20,
+     "shift": "plus_60",
+     "count": 2142
+    },
+    {
+     "hour": 21,
+     "shift": "plus_0",
+     "count": 5972
+    },
+    {
+     "hour": 21,
+     "shift": "plus_60",
+     "count": 1961
+    },
+    {
+     "hour": 22,
+     "shift": "plus_0",
+     "count": 4119
+    },
+    {
+     "hour": 22,
+     "shift": "plus_60",
+     "count": 1428
+    },
+    {
+     "hour": 23,
+     "shift": "plus_0",
+     "count": 2004
+    },
+    {
+     "hour": 23,
+     "shift": "plus_60",
+     "count": 765
+    }
+   ]
+  },
+  "new_platform_duplicates": {
+   "rows_by_file_kind": [
+    {
+     "file_kind": "daily",
+     "count": 1201813
+    },
+    {
+     "file_kind": "micro-batch",
+     "count": 249739
+    }
+   ],
+   "dup_rows_by_file_kind": [
+    {
+     "file_kind": "daily",
+     "count": 16484
+    }
+   ],
+   "dup_rows_by_month": [
+    {
+     "month": "2026-02",
+     "count": 16484
+    }
+   ],
+   "copies_spread_over_n_files": [
+    {
+     "files": 2,
+     "count": 8242
+    }
+   ]
+  },
+  "unmatched_corrections": {
+   "unmatched": 5,
+   "order_exists_line_missing": 0,
+   "unmatched_by_reason": [
+    {
+     "reason": "customer complaint refund",
+     "count": 5
+    }
+   ],
+   "examples": [
+    {
+     "order_id": "KK-94277295",
+     "line_no": 1,
+     "correct_discount_ghs": "100.00",
+     "reason": "customer complaint refund"
+    },
+    {
+     "order_id": "KK-97820888",
+     "line_no": 1,
+     "correct_discount_ghs": "346.00",
+     "reason": "customer complaint refund"
+    },
+    {
+     "order_id": "KK-97696443",
+     "line_no": 1,
+     "correct_discount_ghs": "372.00",
+     "reason": "customer complaint refund"
+    },
+    {
+     "order_id": "KK-92266425",
+     "line_no": 1,
+     "correct_discount_ghs": "198.00",
+     "reason": "customer complaint refund"
+    },
+    {
+     "order_id": "KK-91950602",
+     "line_no": 1,
+     "correct_discount_ghs": "120.00",
+     "reason": "customer complaint refund"
+    }
+   ],
+   "max_line_no_of_those_orders": []
+  },
+  "promo_line_minutes_from_start": [
+   {
+    "minutes_from_start": 0,
+    "count": 633
+   },
+   {
+    "minutes_from_start": 15,
+    "count": 539
+   },
+   {
+    "minutes_from_start": 30,
+    "count": 525
+   },
+   {
+    "minutes_from_start": 45,
+    "count": 575
+   },
+   {
+    "minutes_from_start": 60,
+    "count": 683
+   },
+   {
+    "minutes_from_start": 75,
+    "count": 701
+   },
+   {
+    "minutes_from_start": 90,
+    "count": 738
+   },
+   {
+    "minutes_from_start": 105,
+    "count": 737
+   },
+   {
+    "minutes_from_start": 120,
+    "count": 181
+   },
+   {
+    "minutes_from_start": 135,
+    "count": 154
+   },
+   {
+    "minutes_from_start": 150,
+    "count": 221
+   },
+   {
+    "minutes_from_start": 165,
+    "count": 194
+   }
+  ],
+  "misc": {
+   "old_customer_null_by_type": [
+    {
+     "event_type": "page_view",
+     "rows": 534569,
+     "null_customer": 178835
+    },
+    {
+     "event_type": "wishlist",
+     "rows": 27993,
+     "null_customer": 11172
+    },
+    {
+     "event_type": "purchase",
+     "rows": 33537,
+     "null_customer": 0
+    },
+    {
+     "event_type": "search",
+     "rows": 44708,
+     "null_customer": 18027
+    },
+    {
+     "event_type": "cart_add",
+     "rows": 72714,
+     "null_customer": 15674
+    }
+   ],
+   "customer_id_examples": {
+    "1": [
+     {
+      "customer_id": "139744"
+     },
+     {
+      "customer_id": "97128"
+     },
+     {
+      "customer_id": "47140"
+     },
+     {
+      "customer_id": "28334"
+     },
+     {
+      "customer_id": "180891"
+     }
+    ],
+    "2": [
+     {
+      "customer_id": "C0228277"
+     },
+     {
+      "customer_id": "C0019687"
+     },
+     {
+      "customer_id": "C0088909"
+     },
+     {
+      "customer_id": "C0102801"
+     },
+     {
+      "customer_id": "C0228033"
+     }
+    ]
+   },
+   "sept_2024_folder": {
+    "rows": 0,
+    "min_ts": null,
+    "max_ts": null
+   },
+   "zero_price_lines_by_code": [
+    {
+     "promo_code": "FREEGIFT",
+     "count": 240
+    }
+   ],
+   "promo_no_discount_excl_freegift": [
+    {
+     "channel": "app",
+     "schema_version": 2,
+     "count": 28
+    }
+   ]
+  }
+ }
+}

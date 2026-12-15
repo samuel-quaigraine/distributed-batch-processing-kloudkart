@@ -1,0 +1,3555 @@
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+
+                                                          Learning Path
+
+
+      Site:         AmaliTech LMS                                                Printed by:      Samuel Quaigraine
+                    DE05 Big Data and Processing                                 Date:            Monday, 14 December 2026, 1:33 PM
+      Course:
+                    Foundations
+      Book:         Learning Path
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                             1/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+
+                                                         Table of contents
+
+      1. How to use this book
+
+      2. Why Spark, and when not
+      2.1. What the laptop failure proves
+
+      3. Driver, executors and the DAG
+
+      4. Lazy evaluation, transformations and actions
+
+      5. Your Spark, in Docker
+
+      6. Spark SQL and the DataFrame API
+      6.1. Why a built-in beats your UDF
+
+      7. Joins, aggregations and window functions
+
+      8. Partitioning, shuffle and the tuning knobs
+      8.1. Tuning to a number, not to a feeling
+
+      9. Reading the Spark UI
+      9.1. Spill, skew, and what the UI will not tell you
+
+      10. What a folder of files cannot promise
+
+      11. Iceberg, Delta, Hudi: choosing a table format
+
+      12. Schema evolution and time travel
+      12.1. Changing a table without rewriting history
+
+      13. Structured Streaming: the file source
+
+      14. Checkpoints, triggers and what exactly-once means
+
+      15. Watermarks and late data
+
+      16. Enforcing a schema, quarantining bad rows
+
+      17. foreachBatch, and writing to PostgreSQL
+      17.1. Proving it against a re-upload
+
+      18. If the folder were a queue
+
+      19. Architecture decision records
+      19.1. The is-Spark-justified ADR
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                      2/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+                                                 1. How to use this book
+
+
+           D E 0 5 L E A R N I N G PAT H · S TA R T H E R E · 1 4 M I N
+
+
+           How to use this book
+           Eighteen topics, two labs, and the order in which you meet all of it.
+
+
+
+
+      This book teaches both halves of Module 5: processing data at rest with Spark and Iceberg,
+      and processing it as it arrives with Structured Streaming. You build both. Lab 05A is the
+      batch half, lab 5B is the streaming half, and you do them in that order.
+
+
+
+
+      Why the whole book comes before either lab
+      The five objectives belong to the module, and between them the two labs evidence all five. The chapters
+      are not split into an 05A half and a 5B half that you could read separately: the foundation topics serve
+      both, Iceberg underpins the batch lab, and the streaming topics assume the Spark fluency the earlier
+      ones build. Read the book through, then build 05A, then build 5B.
+
+
+           BOTH LABS, IN ORDER, AND 5B NEEDS 05A FINISHED FIRST
+
+           05A is two years of Kloud Kart history, batch. 5B is live shopper activity, streaming. Different
+           clients, different stacks, different briefs — and 5B assumes you have already measured
+           something in Spark and defended the number. Check your module pages for the two windows and
+           the two deadlines. DE05 Start Here chapter 4 continued describes both.
+
+
+
+
+      Every chapter has the same shape
+          What this chapter is for — one sentence, and the objective it serves.
+
+          Framing — two or three sentences on why it matters to these engagements.
+
+          The resources — external pages and videos, each with a Look out for line.
+
+          Core practice — a short exercise, not graded, with a way of telling whether it worked.
+
+
+           CORE AND OPTIONAL MEAN THE RESOURCE, NEVER THE CHAPTER
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                        3/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+             A card marked Optional link is a resource you can skip. Seven chapters in this book have no
+             external resources at all — the audit found nothing free that covers them — and they carry more
+             of the labs than any chapter with a long reading list. Topic 16 continued, which no resource
+             anywhere teaches, is the one your 5B pipeline will stand or fall on.
+
+
+
+
+      The chapter plan
+      Checked 25 October 2026: every resource below is free, needs no sign-up, and still says what this book
+      claims it says.
+
+
+         #       Chapter                                              Objective                        Time         When
+
+
+         —       How to use this book                                 Orientation                      14 min       Day 2
+
+
+         1       Why Spark, and when not                              LO1                              58 min       Day 2
+
+
+         2       Driver, executors and the DAG                        LO1                              29 min       Day 2
+
+
+         3       Lazy evaluation, transformations                     LO1                              54 min       Day 2
+                 and actions
+
+
+         4       Your Spark, in Docker                                Setup                            25 min       Day 2
+
+
+         5       Spark SQL and the DataFrame API                      LO2                              1 h 28 min   Day 2
+
+
+         6       Joins, aggregations and window                       LO2                              1h           Day 2
+                 functions
+
+
+         7       Partitioning, shuffle and the tuning                 LO2                              1 h 8 min    Day 3
+                 knobs
+
+
+         8       Reading the Spark UI                                 LO1, LO2                         1 h 24 min   Day 3
+
+
+         9       What a folder of files cannot                        LO3                              18 min       Day 3
+                 promise
+
+
+         10      Iceberg, Delta, Hudi: choosing a                     LO3                              35 min       Day 3
+                 table format
+
+
+         11      Schema evolution and time travel                     LO3                              1 h 36 min   Day 3
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                   4/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+         #        Chapter                                             Objective                        Time                When
+
+
+         12       Structured Streaming: the file                      LO4                              1 h 1 min           Day 4
+                  source
+
+
+         13       Checkpoints, triggers and what                      LO4                              35 min              Day 4
+                  exactly-once means
+
+
+         14       Watermarks and late data                            LO4                              54 min              Day 4
+
+
+         15       Enforcing a schema, quarantining                    LO4                              50 min              Day 4
+                  bad rows
+
+
+         16       foreachBatch, and writing to                        LO4                              1 h 12 min          Day 4
+                  PostgreSQL
+
+
+         17       If the folder were a queue                          Stretch                          4 min               Day 4
+
+
+         18       Architecture decision records                       LO5                              53 min              Day 4
+
+
+         Total                                                                                         15 h 58 min
+
+
+                                                                                                                                   15
+                                    Read and watch                                                    The 16 core activities       h
+                                      9 h 10 min                                                           6 h 48 min              58
+                                                                                                                                   min
+
+
+
+
+      Which documentation you are reading, and why it is not the newest
+      Your labs run Spark 4.1.3 and Iceberg 1.11.0. Every Spark link in this book points at /docs/4.1.3/
+      and every Iceberg link at /docs/1.11.0/ , because both sites serve something newer by default —
+      Spark 4.2.0 and Iceberg 1.12.0 — and the differences are real.
+
+
+             W H Y T H E L A B I S N O T O N T H E N E W E S T S PA R K
+
+             Not an oversight. The Iceberg runtime in your image, iceberg-spark-runtime-4.1_2.13-
+             1.11.0.jar , is built for Spark 4.1, and no Iceberg runtime exists for Spark 4.2 at any Iceberg
+             version. The table format decides the engine version, which is itself worth knowing before you
+             recommend one to a client.
+
+             If a page you find does not match what your Spark does, check the version in its URL before you
+             change your code.
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                                5/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+
+      Before the first topic
+
+                          Read and watch                                                            Activity      14
+                              6 min                                                                 8 min        min
+
+
+
+           CORE PRACTICE - NOT GRADED - 8 MIN
+
+           Two things, and the second matters more than it looks.
+
+           One. Confirm 05A’s stack is pulling or generating. Starting it is DE05 Start Here chapter 6’s job
+           and the module time table bills it there, along with the waiting; all this asks is that you have done it
+           before you read on, because nothing from topic 4 onwards works without it. 5B’s stack can wait
+           until 05A is submitted.
+
+           Two. Before you read anything else, write three sentences for each brief answering this: does this
+           job need Spark at all? You do not have enough information yet. Write them anyway, date them,
+           and keep them.
+
+           You will know it worked when 05A’s stack is pulling or generating in the background, and you
+           have two short answers you are willing to be wrong about. Both labs end with an ADR answering
+           that exact question with numbers, and comparing them with what you wrote today is the point.
+
+
+
+
+      NEXT     Topic 1, why Spark, and when not.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                              6/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+                                           2. Why Spark, and when not
+
+
+           D E 0 5 L E A R N I N G PAT H · T O P I C 1 O F 1 8 · 2 9 M I N
+
+
+           Why Spark, and when not
+           The question both briefs end with, asked at the beginning.
+
+
+
+
+           W H AT T H I S C H A P T E R I S F O R
+
+            LO1     Analyze a single-machine processing failure by comparing it against distributed Spark
+           processing on identical data.
+
+           What this chapter contributes: what distributed processing is for. Whether this job needs it is
+           measured in the lab, and the measurement is the deliverable.
+
+
+      Nana has been told two things by two people: that she needs a cluster, and that a bigger laptop would
+      do. Both are plausible and neither has been tested. The whole of Module 5 is the habit of not answering
+      that question from reputation.
+
+      One machine is excellent until the data stops fitting in its memory. Then it is not slow — it is killed, or it
+      starts swapping and becomes slower than anything. Distributed processing is the answer to that cliff,
+      and it has a cost: coordination, shuffles across a network, and an engine that is slower than pandas on
+      small data.
+
+
+           Spark is not faster than a laptop. It is faster than a laptop that has run out of
+           memory, and slower than one that has not.
+
+         C O R E R E A D I N G A N D WAT C H I N G - A B O U T 2 5 M I N U T E S
+         What goes wrong at scale, then where Spark came from and what it changed.
+
+
+
+           ARTICLE       Future Processing · about 10 min core · Core
+
+         Big Data Challenges and Issues
+         The problems that appear when data stops fitting in one machine’s memory, stated plainly and
+         without a product attached.
+
+         Look out for: The four Vs, and vertical versus horizontal scaling. Adwoa’s laptop is the vertical
+         answer, and the lab asks you to say whether it is enough.
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                              7/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+         The page is undated on screen and reads as current; it is a general-industry piece rather than anything measured.
+
+
+
+
+           VIDEO      YouTube — edureka! · about 15 min core · Core
+
+
+
+
+         Where Spark came from and what it changed: keeping intermediate results in memory rather than
+         writing them to disk between every stage.
+
+         Look out for: Why the in-memory model matters for an iterative job, and what it costs when the
+         data does not fit. Both halves of that trade are in your labs.
+
+
+         O P T I O N A L - T H E L O N G E R C O M PA R I S O N
+
+
+
+           ARTICLE       Integrate.io · Optional link
+
+         MapReduce vs Spark: Performance, Use Cases, and When to Use Each
+         A longer comparison, if you want the history rather than the decision.
+
+         Look out for: Read it for the shape of the argument, not for its numbers.
+
+         Vendor-authored, with a free-trial overlay and repeated demo prompts. Its “up to 100x faster” headline is cited to
+         nothing, and its own product section quotes latency figures that are its platform’s rather than Spark’s. The title says
+         2026; the article is from 2021.
+
+
+
+           BEFORE YOU MOVE ON
+
+           Before you move on, you should be able to:
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                          8/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+               Say what happens to a single-machine job when the data outgrows memory.
+
+               Name one thing distributed processing costs that a single machine does not pay.
+
+               Explain why “Spark is faster” is not a claim anyone should accept without a measurement.
+
+
+
+
+      NEXT     This topic continues: what the laptop failure proves.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                      9/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+                                       2.1. What the laptop failure proves
+
+
+           D E 0 5 L E A R N I N G PAT H · T O P I C 1 C O N T I N U E D · 2 9 M I N
+
+
+           What the laptop failure proves
+           And what it does not, which is the half that loses marks.
+
+
+
+
+           W H AT T H I S C H A P T E R I S F O R
+
+            LO1     Analyze a single-machine processing failure using evidence rather than assertion.
+
+           What this chapter contributes: how to turn “it crashed” into evidence. No resource in the list
+           does this.
+
+
+
+           T H I S C H A P T E R H A S N O R E S O U R C E S , A N D T H AT I S D E L I B E R AT E
+
+           The reading tells you that single machines run out of memory. What nobody writes down is how to
+           take a job that died and produce from it a statement a client can act on. That is this chapter.
+
+
+      “The script crashed” is not a finding. It is the beginning of one, and the difference is three numbers.
+
+
+
+
+      A killed process is not a bug report
+      When a container runs out of memory, the kernel kills the process and the exit code is 137. Not a Python
+      traceback, not a stack trace: just a death. A learner who reports “it errored” has not looked; a learner
+      who reports the exit code has, and has already said something true about where the limit was.
+
+
+
+
+      Three numbers turn a crash into evidence
+
+         Number                                  How you get it, and what it lets you say
+
+
+         The peak memory before                   docker stats in another terminal while it runs. It lets you say how far past
+         it died                                 the limit the job went rather than that it went past.
+
+
+         The largest scale that                  Run it again on a smaller slice, and again, until it completes. The point
+         survives                                where it stops surviving is the real answer to “how much data can this
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                        10/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+         Number                                  How you get it, and what it lets you say
+
+                                                 machine handle?”
+
+
+         What the same work                      The same job, same data, same machine limits, on Spark — with the UI
+         costs on the other                      evidence for where its time went. Without this, you have proved one thing
+         engine                                  failed, not that anything else is better.
+
+
+
+           T H E C O M PA R I S O N H A S T O B E FA I R , A N D FA I R N E S S I S C H E C K A B L E
+
+           Both briefs pin container limits and say that numbers taken with the limits raised do not count.
+           That is not bureaucracy: an unfair comparison is the commonest way a performance claim turns
+           out to be worthless, and it is the first thing a reviewer checks. State the CPU and memory next to
+           every number you report, every time.
+
+
+
+
+      What it does not prove
+      That the job needs a cluster. Both labs run Spark in local mode — one machine, several cores — and if
+      that is enough, the honest answer to Nana is that she needs a better-written job rather than more
+      hardware. Both briefs accept either verdict and mark the reasoning, so a verdict the numbers support is
+      worth full marks whichever way it falls.
+
+          Read and
+                                                                                 Activity                                    29
+           watch
+                                                                                 25 min                                      min
+           4 min
+
+
+
+           CORE PRACTICE - NOT GRADED - 25 MIN
+
+           Take any script you already have that reads a file and aggregates it, and make it fail on purpose:
+           load far more rows than your machine can hold. Watch docker stats or your system monitor
+           while it runs and record the peak.
+
+           Then halve the data until it completes, and write the three numbers out as one sentence of the
+           kind you would put in a report.
+
+           You will know it worked when you have a sentence with a peak memory figure, a surviving
+           scale and the machine it was measured on — and no adjectives in it at all.
+
+
+
+           BEFORE YOU MOVE ON
+
+           Before you move on, you should be able to:
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                          11/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+               Say what exit code 137 means and what it rules out.
+
+               Produce the three numbers that turn a crash into evidence.
+
+               Explain why container limits are part of a measurement and not an obstacle to one.
+
+               Say what a single-machine failure does not prove.
+
+
+
+
+      NEXT     Topic 2, driver, executors and the DAG.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                      12/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+                                      3. Driver, executors and the DAG
+
+
+           D E 0 5 L E A R N I N G PAT H · T O P I C 2 O F 1 8 · 2 9 M I N
+
+
+           Driver, executors and the DAG
+           What is actually running when you call an action.
+
+
+
+
+           W H AT T H I S C H A P T E R I S F O R
+
+            LO1     Use Spark UI evidence to understand why distributed processing behaves as it does.
+
+           What this chapter contributes: the vocabulary. Every later chapter, and the whole Spark UI,
+           assumes these five words.
+
+
+      A Spark job has a driver that plans and coordinates, and executors that do the work. Your code builds
+      a graph of transformations; when an action asks for a result, the driver cuts that graph into stages at
+      every point where data has to move between executors, and each stage runs as a set of tasks, one per
+      partition.
+
+      In both your labs Spark runs in local mode: the driver and the executors are the same process on one
+      machine. That is a legitimate way to run Spark and it is what the briefs ask you to measure, because it is
+      the honest comparison against a laptop.
+
+         CORE READING - ABOUT 25 MINUTES
+         The official vocabulary, then how a chain of transformations becomes a picture you can read.
+
+
+
+           DOCS      Apache Spark 4.1.3 documentation · about 15 min core · Core
+
+         Cluster Mode Overview
+         The vocabulary every other page assumes: driver, executor, task, stage, cluster manager. Short,
+         official, and the one to come back to.
+
+         Look out for: What the driver does that an executor cannot, and the glossary at the foot. Both labs
+         run Spark in local mode, where the driver also runs the executors — which is why memory settings
+         behave the way they do in your containers.
+
+         Pinned to the Spark 4.1.3 documentation, because that is the Spark your labs runs. /docs/latest/ serves
+         4.2.0, and the two differ in places you would not notice until your code behaved oddly.
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                          13/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+           ARTICLE       Plumbers Of Data Science · about 10 min core · Core
+
+         Understanding Spark DAGs
+         How a chain of transformations becomes a plan, and how that plan becomes stages. The bridge
+         between the code you write and the picture the Spark UI shows you.
+
+         Look out for: Where a stage boundary comes from. Every stage boundary is a shuffle, and every
+         shuffle is the expensive thing you will spend the lab reducing.
+
+         From 2023, so the UI screenshots will not match your Spark exactly. The diagrams carry the explanation; if they do
+         not render for you, say so in the forum.
+
+
+
+         O P T I O N A L - T H E S A M E A N AT O M Y, N A R R AT E D
+
+
+
+           VIDEO      YouTube — DataTalksClub · Optional link
+
+
+
+
+         The same anatomy drawn and narrated, from a well-regarded free course.
+
+         Look out for: Useful if the driver-and-executor split has not landed yet.
+
+         Lesson 5.4.1 of a sequenced course: it assumes the earlier episodes. Take it as a standalone explainer and ignore
+         the references backwards.
+
+
+
+           T H E O N E S E N T E N C E T O C A R RY F O R WA R D
+
+           A stage boundary is a shuffle. Everything expensive in both your labs is on one side or the other of
+           that sentence: reducing shuffles, making the shuffle smaller, or making the work either side of it
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                     14/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+           even.
+
+
+
+           BEFORE YOU MOVE ON
+
+           Before you move on, you should be able to:
+
+               Say what the driver does and what an executor does.
+
+               Explain where a stage boundary comes from.
+
+               Say what local mode means and why it is a fair thing to measure.
+
+
+
+
+      NEXT     Topic 3, lazy evaluation, transformations and actions.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                      15/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+                    4. Lazy evaluation, transformations and actions
+
+
+           D E 0 5 L E A R N I N G PAT H · T O P I C 3 O F 1 8 · 5 4 M I N
+
+
+           Lazy evaluation, transformations and actions
+           Why nothing happens until something asks for an answer.
+
+
+
+
+           W H AT T H I S C H A P T E R I S F O R
+
+            LO1       LO2     Understand how Spark plans work, so that a measurement measures what you
+           think it does.
+
+           What this chapter contributes: the single biggest source of wrong timings in a first Spark report.
+
+
+      A transformation — filter , select , join — does not run. It records what you want. Only an action
+      — count , collect , write , show — makes Spark execute the chain it has been accumulating.
+
+      That is an optimisation: because Spark sees the whole chain before running any of it, it can reorder
+      filters, drop columns you never use, and choose a join strategy from statistics. It is also a trap for anyone
+      timing code.
+
+
+           Timing a cell that only contains transformations times nothing at all.
+
+         CORE READING - ABOUT 25 MINUTES
+         The official reference first, then why laziness buys anything.
+
+
+
+           DOCS      Apache Spark 4.1.3 documentation · about 15 min core · Core
+
+         RDD Programming Guide
+         Transformations and actions, and the fact that nothing runs until an action asks for a result. Read
+         the Basics, Transformations, Actions and Shuffle sections.
+
+         Look out for: The list of which operations are transformations and which are actions, and the
+         Shuffle operations section. “Why did my job do nothing for ten minutes and then everything at
+         once?” is answered here.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                             16/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+         Pinned to the Spark 4.1.3 documentation, because that is the Spark your labs runs. /docs/latest/ serves
+         4.2.0, and the two differ in places you would not notice until your code behaved oddly. The transformation and
+         action tables are language-neutral; Python examples appear only in the Basics and Key-Value Pairs sections.
+
+
+
+
+           ARTICLE       Scaler Topics · about 10 min core · Core
+
+         Lazy Evaluation in Spark
+         Why laziness is an optimisation rather than an inconvenience: Spark sees the whole chain before it
+         runs any of it, and can rearrange what it does.
+
+         Look out for: The Catalyst section, which is the strongest part. The DAG-construction paragraph is
+         one sentence and will not teach you anything the previous chapter did not.
+
+         Heavy course advertising around the article, including placement statistics. The article itself is free and ungated.
+
+
+
+         OPTIONAL - THE SAME THING TYPED OUT
+
+
+
+           VIDEO      YouTube — coder2j · Optional link
+
+
+
+
+         The same ideas typed out in a notebook, if you prefer watching someone run it.
+
+         Look out for: Skip if the documentation above was enough.
+
+
+                                  Read and watch                                                           Activity             54
+                                     29 min                                                                25 min               min
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                             17/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+           CORE PRACTICE - NOT GRADED - 25 MIN
+
+           In a notebook or a script, build a chain of three or four transformations over a reasonably large
+           DataFrame and time just that. Then time an action on it. Then time the action again.
+
+           Write down all three numbers and one sentence explaining why the first is nearly zero and the
+           third is usually smaller than the second.
+
+           You will know it worked when you can say which of your three numbers you would put in a
+           report and why the other two would be dishonest. The measurement template both briefs require
+           — the median of several warm runs plus one cold run — exists because of exactly this.
+
+
+
+           BEFORE YOU MOVE ON
+
+           Before you move on, you should be able to:
+
+               Tell a transformation from an action.
+
+               Say what lazy evaluation buys and what it costs the unwary.
+
+               Explain the difference between a cold run and a warm one, and why a report needs both.
+
+
+
+
+      NEXT     Topic 4, your Spark, in Docker.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                      18/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+                                                5. Your Spark, in Docker
+
+
+           D E 0 5 L E A R N I N G PAT H · T O P I C 4 O F 1 8 · 2 5 M I N
+
+
+           Your Spark, in Docker
+           What is in the image, what the limits mean, and why they are not to be raised.
+
+
+
+
+           W H AT T H I S C H A P T E R I S F O R
+
+            LO1     Produce measurements on a stated machine.
+
+           What this chapter contributes: enough understanding of your own environment that your
+           numbers mean something to somebody else.
+
+
+      Both labs ship a compose file rather than installation instructions, so that everyone measures on the
+      same machine. Read yours before you run it: a container you do not understand is a measurement you
+      cannot defend.
+
+
+                                         Lab 05A                                                 Lab 5B
+
+
+         Spark                           PySpark 4.1.3 in JupyterLab, local                      4.1.3 in a container, local mode
+                                         mode
+
+         Pinned to                       4 CPUs, 6 GB, no swap                                   2 CPUs, 4 GB
+
+
+         Also in the stack               The Iceberg runtime, the Spark UI, a                    PostgreSQL 16, the JDBC driver and
+                                         history server, and a 2 GB “laptop” for                 the Kafka connector; optionally a
+                                         the Pandas baseline                                     Redpanda broker and a mail catcher
+
+         Where your work                 ./work on your disk; the data and the                   ./jobs , ./landing and
+         lives                           warehouse are in Docker volumes                         ./checkpoints on your disk
+
+
+
+         CORE READING - ABOUT 20 MINUTES
+         What PySpark needs, then what a containerised Spark is made of.
+
+
+
+           DOCS      PySpark 4.1.3 documentation · about 10 min core · Core
+
+         Installation
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                             19/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+         What PySpark needs to run, and what the optional extras are for. You will not install it by hand —
+         the lab image has it — but you should know what is in there.
+
+         Look out for: The Java requirement, and the dependency table. Both lab images are Java 17,
+         which this page says is supported.
+
+         Pinned to the Spark 4.1.3 documentation, because that is the Spark your labs runs. /docs/latest/ serves
+         4.2.0, and the two differ in places you would not notice until your code behaved oddly. One thing to know if you
+         compare with a newer page: the 4.1.3 page has no virtual-environment section. That section exists only from
+         4.2.0, so do not go looking for it here.
+
+
+
+
+           ARTICLE       Marin Aglic · about 10 min core · Core
+
+         Setting up a Spark standalone cluster on Docker in layman terms
+         What a containerised Spark actually consists of, which makes each lab’s compose file readable
+         rather than magic.
+
+         Look out for: How the master and worker services find each other, and which ports matter. Then
+         open your own docker-compose.yml and find the same pieces.
+
+         Read it, do not run it. Its Dockerfile pins Spark 3.3.1, a different major version from your labs’ 4.1.3, and the
+         Iceberg runtime in 05A’s image will not load against it. This is an explainer, not a recipe.
+
+
+
+         OPTIONAL - RUNNING IT FROM ZERO
+
+
+
+           VIDEO      YouTube — coder2j · Optional link
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                    20/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+         A from-zero walkthrough of running PySpark locally.
+
+         Look out for: The opening section on starting a session is the part that matters here.
+
+
+
+           DO NOT RAISE THE LIMITS, AND DO NOT SKIP THE VOLUMES
+
+           Both briefs say that numbers taken with the limits raised do not count, and both mean it. If you
+           change a setting, you defend it in an ADR — which is a legitimate answer, and an undefended
+           change is not.
+
+           The second detail is easier to miss. 05A keeps its data and its Iceberg warehouse in Docker
+           volumes rather than in a folder on your disk, and 5B says the same thing about its landing folder,
+           because bind-mounted folders are slow for thousands of files on Windows and macOS. That
+           slowness would end up inside your measurements and you would be tuning the wrong thing.
+
+
+
+           BEFORE YOU MOVE ON
+
+           Before you move on, you should be able to:
+
+               Say what is in each lab’s image and what the CPU and memory limits are.
+
+               Say where your code lives and where your data lives, and why they are not the same place.
+
+               Explain why a bind-mounted folder can distort a timing.
+
+
+
+
+      NEXT     Topic 5, Spark SQL and the DataFrame API.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                       21/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+                                 6. Spark SQL and the DataFrame API
+
+
+           D E 0 5 L E A R N I N G PAT H · T O P I C 5 O F 1 8 · 5 9 M I N
+
+
+           Spark SQL and the DataFrame API
+           The API both labs are written in, and the one rule both briefs enforce.
+
+
+
+
+           W H AT T H I S C H A P T E R I S F O R
+
+            LO2     Create a PySpark ETL pipeline using built-in DataFrame transformations, without user-
+           defined functions.
+
+           What this chapter contributes: the API. Why the no-UDF rule exists is the continuation.
+
+
+      A DataFrame is a table with a schema, and everything you do to it is either a DataFrame method or a
+      SQL statement against the same engine. Both produce the same plan; choose whichever the person
+      maintaining your code will find easier to read.
+
+      One thing to settle now, because both briefs require it: every source is read with an explicit schema.
+      No inference, no merging. Schema inference reads your data twice, guesses, and guesses differently
+      when next month’s export has an empty column — which is how a pipeline silently starts producing
+      different types.
+
+
+         C O R E R E A D I N G A N D WAT C H I N G - A B O U T 3 0 M I N U T E S
+         The map, then the argument for the API, then the same operations typed out.
+
+
+
+           DOCS      Apache Spark 4.1.3 documentation · about 12 min core · Core
+
+         Spark SQL, DataFrames and Datasets Guide
+         The index of everything Spark SQL can do. Use it as a map: the pages it links to are where the
+         detail lives.
+
+         Look out for: The Getting Started and Data Sources links. This page itself is three paragraphs and
+         a table of contents, so do not expect worked code on it.
+
+         Pinned to the Spark 4.1.3 documentation, because that is the Spark your labs runs. /docs/latest/ serves
+         4.2.0, and the two differ in places you would not notice until your code behaved oddly.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                          22/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+           ARTICLE       Databricks · about 10 min core · Core
+
+         A Tale of Three Apache Spark APIs: RDDs, DataFrames and Datasets
+         Why the DataFrame API exists and what it buys over writing RDD code by hand: the engine can
+         see what you meant, and optimise it.
+
+         Look out for: The argument that structure lets the optimiser work. 05A bans Python UDFs on the
+         hot path for exactly this reason, and the next chapter makes that case with a measurement.
+
+         From 2016, and its code blocks do not render on the current site — prose introduces examples that are not there.
+         Read it for the argument. There is no archived banner, so nothing on the page tells you it is nine years old.
+
+
+
+
+           VIDEO      YouTube — coder2j · about 8 min core · Core
+
+
+
+
+         DataFrame operations and the SQL equivalents side by side, which is the fastest way to see that
+         they are the same engine.
+
+         Look out for: That spark.sql(...) and the DataFrame methods produce the same plan. You
+         can write either in the lab; pick the one your reader will understand.
+
+
+                                     Read and watch                                                            Activity   59
+                                        34 min                                                                 25 min     min
+
+
+
+           CORE PRACTICE - NOT GRADED - 25 MIN
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                       23/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+           Take any CSV you have and read it twice: once with inferSchema=True , once with an explicit
+           StructType . Compare printSchema() for both, and time both reads.
+
+           Then delete every value from one column in a copy of the file and read it again both ways.
+
+           You will know it worked when the inferred schema changed when the data changed and the
+           explicit one did not, and you can say how much the second read of the file cost. That is the whole
+           argument for the rule in 05A’s brief.
+
+
+
+           BEFORE YOU MOVE ON
+
+           Before you move on, you should be able to:
+
+               Write the same aggregation as a DataFrame chain and as SQL.
+
+               Declare an explicit schema for a CSV source.
+
+               Say two things schema inference costs you.
+
+
+
+
+      NEXT     This topic continues: why a built-in beats your UDF.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                       24/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+                                        6.1. Why a built-in beats your UDF
+
+
+           D E 0 5 L E A R N I N G PAT H · T O P I C 5 C O N T I N U E D · 2 9 M I N
+
+
+           Why a built-in beats your UDF
+           The rule both briefs enforce, and the reason behind it.
+
+
+
+
+           W H AT T H I S C H A P T E R I S F O R
+
+            LO2     Use built-in DataFrame transformations, without user-defined functions, on the hot path.
+
+           What this chapter contributes: the argument. The resource the curation expected to carry it
+           turned out not to make it at all.
+
+
+
+           T H I S C H A P T E R H A S N O R E S O U R C E S , A N D T H AT I S D E L I B E R AT E
+
+           The curated list recorded a Databricks article as explaining why DataFrame code beats a hand-
+           written UDF. It does not — it explains the optimiser’s four phases and never approaches the
+           comparison. So the argument is written here, where the rule it justifies lives.
+
+
+      05A’s brief bans Python UDFs, including pandas UDFs, over the events and order lines. That reads like
+      a style rule and is not: it is the difference between a job the engine can optimise and a job it cannot see
+      inside.
+
+
+
+
+      What the engine can and cannot see
+
+         A built-in function             Spark knows what upper(col) means. It can push the work down to the file
+                                         reader, drop columns you never reference, reorder filters, and run the whole
+                                         expression on its own internal representation without turning rows into Python
+                                         objects.
+
+
+         A Python UDF                    Spark knows nothing except that it must call your function once per row. Every row
+                                         is serialised out of the engine, into a Python process, and the result serialised
+                                         back. The optimiser cannot look inside, so it cannot push anything down, and it
+                                         cannot reorder around it.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                     25/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+         A pandas UDF                    Better — rows cross in batches rather than one at a time — and still a black box to
+                                         the optimiser. Both briefs ban it on the hot path for that reason, not for speed
+                                         alone.
+
+
+
+
+      What to reach for instead
+      Almost everything a first UDF is written for already exists: when / otherwise for conditional logic,
+       regexp_extract and split for text, to_date and date_trunc for time, coalesce and nullif for
+      missing values, explode for nested data. When you cannot find one, the usual reason is that the work
+      belongs earlier in the pipeline rather than in a function.
+
+
+           I F Y O U D O W R I T E O N E , S AY W H Y I N A N A D R
+
+           “No UDFs on the hot path” is a constraint with a reason, and a reason can be outweighed. A UDF
+           over a small lookup table that runs once is not the thing being banned. Write the ADR, state what
+           you measured, and the constraint has done its job.
+
+
+
+          Read and
+                                                                                 Activity                                   29
+           watch
+                                                                                 25 min                                     min
+           4 min
+
+
+
+           CORE PRACTICE - NOT GRADED - 25 MIN
+
+           Write the same transformation twice over a few million rows: once as a Python UDF, once with
+           built-in functions. Something simple — uppercase a category and strip whitespace is enough.
+
+           Time both with the output discarded, then look at both plans. You are looking for the node that
+           says a Python worker is involved.
+
+           You will know it worked when you have two timings on the same data and the same machine,
+           and you can point at the line in the plan where the rows leave the engine. Keep both numbers:
+           this is the cheapest before-and-after row your measurement report will contain.
+
+
+
+           BEFORE YOU MOVE ON
+
+           Before you move on, you should be able to:
+
+               Say what the optimiser can do with a built-in that it cannot do with a UDF.
+
+               Name four built-in functions you would otherwise have written a UDF for.
+
+               Say when writing a UDF is defensible, and what has to accompany it.
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                         26/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+      NEXT     Topic 6, joins, aggregations and window functions.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                      27/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+                      7. Joins, aggregations and window functions
+
+
+           D E 0 5 L E A R N I N G PAT H · T O P I C 6 O F 1 8 · 6 0 M I N
+
+
+           Joins, aggregations and window functions
+           The three operations your promotion numbers are made of.
+
+
+
+
+           W H AT T H I S C H A P T E R I S F O R
+
+            LO2     Create a PySpark ETL pipeline using built-in DataFrame transformations.
+
+           What this chapter contributes: the operations, and the two that quietly change your row count.
+
+
+      A join is where a row count changes without anyone deciding it should. An aggregation is where a wrong
+      grouping key turns into a plausible wrong number. A window function is how you compare something
+      with its neighbours without collapsing it — which is exactly what “this promotion against comparable
+      ordinary days” means.
+
+
+         C O R E R E A D I N G A N D WAT C H I N G - A B O U T 3 0 M I N U T E S
+         Windows first, because they are the least familiar, then joins, then how a join is actually executed.
+
+
+
+           ARTICLE       Databricks · about 12 min core · Core
+
+         Introducing Window Functions in Spark SQL
+         What a window function is for: a value computed across a group of rows without collapsing them,
+         which is how you compare a promotion window with ordinary days.
+
+         Look out for: The frame specification — which rows the function sees. In the lab, a wrong frame is
+         how a promotion’s lift quietly includes the promotion.
+
+         From 2015. Its code does not render on the current site, and its function table uses pre-2.0 camelCase names
+         ( denseRank , rowNumber ) that will raise an AttributeError on your Spark. The current names are
+          dense_rank , row_number and so on.
+
+
+
+           ARTICLE       Plumbers Of Data Science · about 10 min core · Core
+
+         Exploring the Different Join Types in Spark SQL
+         Eight join types with what each one keeps and drops. The reference to have open when a join
+         changes your row count and you need to say why.
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                               28/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+         Look out for: Left anti and left semi joins, which are the two most useful and least used.
+         Reconciling “which rows did not make it through” is a left anti join.
+
+         Two defects worth knowing: its self-join snippet references an undefined DataFrame and a condition that is always
+         true, and it describes a cross join as more efficient than a full outer join, which is backwards. The join definitions
+         themselves are correct.
+
+
+
+
+           VIDEO      YouTube — Spark Summit East · about 8 min core · Core
+
+
+
+
+         How Spark actually executes a join — broadcast, shuffle hash, sort merge — and when each is
+         chosen. The talk that makes the tuning chapter make sense.
+
+         Look out for: The broadcast threshold, and what happens when one side is small. Most of the
+         tuning wins in this lab are a broadcast that did or did not happen.
+
+         A conference talk that predates adaptive query execution by several years. The join mechanics hold; what has
+         changed is that Spark can now switch strategy at runtime, which the tuning chapter covers.
+
+
+
+
+      Reconciliation is a left anti join
+      Both briefs require you to account for every raw row: what reached the curated tables and, for
+      everything that did not, why. That is not a report you write by hand. It is a left anti join between the
+      source and the result, grouped by the reason — and if you build it as you go rather than at the end, it
+      tells you about a bug the day you introduce it rather than the week you submit.
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                         29/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+                                      Read and watch                                                           Activity   1
+                                         35 min                                                                25 min     h
+
+
+
+           CORE PRACTICE - NOT GRADED - 25 MIN
+
+           Build two small DataFrames where the right-hand side has duplicate keys. Inner join them and
+           compare the row count with the left side’s. Then do it again with the duplicates removed.
+
+           Then write a left anti join that returns exactly the rows that did not match, and a window function
+           that ranks each row within its group.
+
+           You will know it worked when you can explain why an inner join returned more rows than you
+           started with, and you have a reconciliation query you can reuse in the lab.
+
+
+
+           BEFORE YOU MOVE ON
+
+           Before you move on, you should be able to:
+
+               Say what each of the eight join types keeps and drops.
+
+               Explain how a join can increase a row count, and how to detect it.
+
+               Use a window function to compare a row with its group.
+
+               Write the query that lists what did not make it through, and why.
+
+
+
+
+      NEXT     Topic 7, partitioning, shuffle and the tuning knobs.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                     30/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+                       8. Partitioning, shuffle and the tuning knobs
+
+
+           D E 0 5 L E A R N I N G PAT H · T O P I C 7 O F 1 8 · 3 4 M I N
+
+
+           Partitioning, shuffle and the tuning knobs
+           The settings your tuning ADR argues from.
+
+
+
+
+           W H AT T H I S C H A P T E R I S F O R
+
+            LO2     Apply optimal partitioning configurations to meet a performance target.
+
+           What this chapter contributes: what each knob does. Turning them to hit a number is the
+           continuation, and then the lab.
+
+
+      A partition is a unit of parallel work: one task per partition, per stage. Too few and your cores sit idle; too
+      many and you pay scheduling overhead on work that takes milliseconds. The default for a shuffle is 200
+      partitions regardless of how much data you have, which is wrong in both directions for most jobs.
+
+      Adaptive query execution changes this at runtime: Spark looks at the actual data sizes between stages
+      and can coalesce partitions, switch a join to a broadcast, or split a skewed partition. It is on by default
+      and it is not magic — it is worth knowing what it did, which the Spark UI will tell you.
+
+
+         C O R E R E A D I N G A N D WAT C H I N G - A B O U T 3 0 M I N U T E S
+         The reference with every default, then the shuffle-partition setting changed on a real job.
+
+
+
+           DOCS      Apache Spark 4.1.3 documentation · about 20 min core · Core
+
+         Performance Tuning
+         Every knob the lab expects you to turn, with its default and what it does. This is the page your
+         tuning ADR argues from.
+
+         Look out for: spark.sql.shuffle.partitions and its default of 200; adaptive query execution,
+         including coalescing partitions and the skew-join settings; and the broadcast threshold. A default of
+         200 partitions on a small job is the commonest cause of a Spark run being slower than a laptop.
+
+         Pinned to the Spark 4.1.3 documentation, because that is the Spark your labs runs. /docs/latest/ serves
+         4.2.0, and the two differ in places you would not notice until your code behaved oddly.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                               31/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+           VIDEO      YouTube — Afaque Ahmad · about 10 min core · Core
+
+
+
+
+         The shuffle-partition setting changed on a real job, with the UI open. Seeing the stage count
+         change is worth more than reading the setting’s description.
+
+         Look out for: What the task list looks like before and after. You are about to do this to your own job
+         and report it as a before-and-after row.
+
+
+
+         O P T I O N A L - W H AT C ATA LY S T D O E S U N D E R N E AT H
+
+
+
+           ARTICLE       Databricks · Optional link
+
+         Deep Dive into Spark SQL's Catalyst Optimizer
+         How Catalyst turns your query into a plan, in four phases, if you want the machinery behind the
+         optimisation.
+
+         Look out for: Background only. Nothing in the lab is graded on it.
+
+         From 2015, code blocks do not render, and one claim is out of date: it says cost-based optimisation only picks join
+         algorithms, which is no longer true. It does not make the DataFrame-versus-UDF argument the curated note
+         claimed — that argument is in the next chapter, written here.
+
+
+
+           T H E O R D E R T O T RY T H I N G S I N
+
+               Measure first. You cannot tune what you have not timed, and the first run is usually dominated
+               by something you did not expect.
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                      32/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+               Fix the data layout before the settings. Reading ten thousand small files is a layout problem,
+               and no shuffle setting fixes it.
+
+               Change one thing at a time, and keep the before and after. Two changes at once is a result
+               you cannot report.
+
+               Check what AQE already did before you set something by hand. Overriding an adaptive
+               decision with a worse static one is a common way to make a job slower while believing you
+               tuned it.
+
+
+
+
+           BEFORE YOU MOVE ON
+
+           Before you move on, you should be able to:
+
+               Say what a partition is and what decides how many you get.
+
+               Name the shuffle-partition setting and its default.
+
+               Say what adaptive query execution can change at runtime.
+
+               Give the order in which to try things, and why measuring comes first.
+
+
+
+
+      NEXT     This topic continues: tuning to a number, not to a feeling.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                       33/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+                                 8.1. Tuning to a number, not to a feeling
+
+
+           D E 0 5 L E A R N I N G PAT H · T O P I C 7 C O N T I N U E D · 3 4 M I N
+
+
+           Tuning to a number, not to a feeling
+           Both briefs set a target. This is how you work towards one honestly.
+
+
+
+
+           W H AT T H I S C H A P T E R I S F O R
+
+              LO2   Apply optimal partitioning configurations to meet a performance target.
+
+           What this chapter contributes: the loop. The documentation lists settings; nothing tells you how
+           to iterate towards a budget without fooling yourself.
+
+
+
+           T H I S C H A P T E R H A S N O R E S O U R C E S , A N D T H AT I S D E L I B E R AT E
+
+           Every resource in the previous chapter explains a setting. None of them tells you what to do when
+           you are four minutes over a twenty-minute target and have six things you could change.
+
+
+      Both briefs set numbers. 05A wants a full rebuild in under 20 minutes and one month reprocessed in
+      under 3, measured rather than estimated. 5B wants a file queryable within 30 seconds of landing,
+      demonstrated on a real run. A target changes how you work: you are not making it faster, you are getting
+      it under a line, and you stop when you are under it.
+
+
+
+
+      The loop
+
+         Step                                 What it means in practice
+
+
+         1. Measure the thing                 The whole job, output discarded, on the pinned container. The median of
+         itself                               several warm runs plus one cold run, as the shared measurement template
+                                              asks. One run is not a measurement.
+
+
+         2. Find where the time               The Spark UI, by stage, by the stage’s own time rather than the total. The next
+         is                                   chapter is about reading it.
+
+         3. Form one                          Written down, before you change anything: “stage 4 is slow because it reads
+         hypothesis                           9,000 files of 40 KB each”. A hypothesis you cannot state is a change you
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                       34/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+         Step                                 What it means in practice
+
+                                              cannot evaluate.
+
+
+         4. Change one thing                  One setting, one layout change, one rewritten join. Two changes give you one
+                                              number and no knowledge.
+
+
+         5. Measure again, and                A row in your report: what you changed, before, after, and whether the
+         record both                          hypothesis held. Including the changes that made it worse.
+
+
+
+           A tuning report with no failed experiments in it is a report somebody edited rather
+           than wrote.
+
+
+
+      When to stop
+      When you are under the target, with margin for the data growing. Both briefs ask what happens at triple
+      today’s volume, so a job that scrapes under the line today has not really met it. And if you cannot get
+      under the line, say so plainly with the numbers and what you would need — an honest miss with
+      evidence scores better than a claim that does not survive being checked.
+
+         Read and
+                                                                                Activity                                34
+          watch
+                                                                                30 min                                  min
+          4 min
+
+
+
+           CORE PRACTICE - NOT GRADED - 30 MIN
+
+           Take any job of yours that takes more than a few seconds and give it a target: half its current time.
+           Then run the loop above properly, writing down every step, until you either beat the target or can
+           say exactly why it is not reachable.
+
+           Keep the failed attempts in the table.
+
+           You will know it worked when you have a table with at least three rows, at least one of which
+           made things worse, and a sentence saying whether the target was met. That table is the shape of
+           the measurement report both labs require.
+
+
+
+           BEFORE YOU MOVE ON
+
+           Before you move on, you should be able to:
+
+                Run a measure-hypothesise-change-measure loop and record it.
+
+                Say why a single run is not a measurement.
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                     35/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+               Say what to do when the target is not reachable.
+
+               Explain why a failed experiment belongs in the report.
+
+
+
+
+      NEXT     Topic 8, reading the Spark UI.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                      36/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+                                                 9. Reading the Spark UI
+
+
+           D E 0 5 L E A R N I N G PAT H · T O P I C 8 O F 1 8 · 5 4 M I N
+
+
+           Reading the Spark UI
+           Where the evidence for every performance claim comes from.
+
+
+
+
+           W H AT T H I S C H A P T E R I S F O R
+
+            LO1       LO2     Use Spark UI evidence - stages, shuffle, spill, task skew - to explain why something
+           is slow or fast.
+
+           What this chapter contributes: how to read it. Both briefs require UI evidence rather than
+           assertion for any claim about speed.
+
+
+      The UI is at localhost:4040 while a job runs, and in the history server afterwards. Both labs keep
+      event logs on purpose so that the evidence survives the job that produced it — which matters, because
+      you will want to compare a run from Tuesday with one from Thursday.
+
+      Read it in this order: Jobs to find the slow job, Stages to find the slow stage, then that stage’s
+      summary metrics to find out whether the problem is the amount of work, the distribution of it, or
+      memory.
+
+
+         CORE READING - ABOUT 25 MINUTES
+         The guided tour first if the UI is new to you, then the reference for what each number means.
+
+
+
+           ARTICLE       Suffyan Asad · about 13 min core · Core
+
+         Beginner's Guide to Spark UI: How to Monitor and Analyze Spark Jobs
+         A guided tour of the same UI with real screenshots, which is far easier to follow the first time than
+         the reference.
+
+         Look out for: The per-task percentile table. A gap between the median task and the maximum is
+         skew, and skew is one of the things your ADRs have to account for.
+
+         Thorough on stages, shuffle and skew, and silent on spill. For spill use the official page above.
+
+
+
+
+           DOCS      Apache Spark 4.1.3 documentation · about 12 min core · Core
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                            37/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+         Web UI
+         What every tab and column in the Spark UI means, from the people who wrote it. The only
+         resource in this list that defines spill.
+
+         Look out for: The Stages tab and its summary metrics, and the definition of spill — memory and
+         disk. Any claim you make about why something was slow has to point at one of these numbers.
+
+         Pinned to the Spark 4.1.3 documentation, because that is the Spark your labs runs. /docs/latest/ serves
+         4.2.0, and the two differ in places you would not notice until your code behaved oddly. Nine tabs, not the six you
+         may see listed elsewhere.
+
+
+
+         OPTIONAL - THE SAME TOUR ON VIDEO
+
+
+
+           VIDEO      YouTube — DataBeli · Optional link
+
+
+
+
+         The UI walked through on screen, if you would rather watch than read.
+
+         Look out for: The jobs-to-stages-to-tasks hierarchy.
+
+         Its own title says “in PySpark and Databricks”. On Databricks the UI is reached through a cluster tab rather than at
+          localhost:4040 , so some of it will not match what you see.
+
+
+
+                                  Read and watch                                                           Activity           54
+                                     29 min                                                                25 min             min
+
+
+
+           CORE PRACTICE - NOT GRADED - 25 MIN
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                           38/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+           Run any job that shuffles — a groupBy over a few million rows will do — and open the UI while it
+           runs. Find the stage boundary you predicted in topic 2, and the shuffle read and write figures on
+           either side of it.
+
+           Then open the summary metrics for that stage and write down the median task duration and the
+           maximum.
+
+           You will know it worked when you can point at the shuffle in the UI, and you have two numbers
+           whose ratio tells you whether your work is evenly spread. The next chapter is about what to do
+           when it is not.
+
+
+
+           BEFORE YOU MOVE ON
+
+           Before you move on, you should be able to:
+
+               Find the slowest stage of a job by its own time.
+
+               Read shuffle read and write figures for a stage.
+               Find the per-task summary metrics and say what the median and maximum mean together.
+
+
+
+
+      NEXT     This topic continues: spill, skew, and what the UI will not tell you.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                      39/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+                         9.1. Spill, skew, and what the UI will not tell you
+
+
+           D E 0 5 L E A R N I N G PAT H · T O P I C 8 C O N T I N U E D · 3 0 M I N
+
+
+           Spill, skew, and what the UI will not tell you
+           Three numbers that explain most slow Spark jobs, and the limits of the evidence.
+
+
+
+
+           W H AT T H I S C H A P T E R I S F O R
+
+            LO1       LO2     Use Spark UI evidence to explain why something is slow.
+
+           What this chapter contributes: the diagnosis. Exactly one resource in the list mentions spill at
+           all.
+
+
+
+           T H I S C H A P T E R H A S N O R E S O U R C E S , A N D T H AT I S D E L I B E R AT E
+
+           The best learner-facing guide to the UI is silent on spill, and the official page defines it without
+           saying what to do about it. The lab grades you on both, so both are here.
+
+
+
+
+      Spill: the work did not fit in memory
+      Spill is Spark writing intermediate data to disk because it did not fit in memory. The UI reports it twice —
+      spill (memory) and spill (disk) — and the second is the one that costs you. A stage with spill is doing the
+      same logical work as one without, and paying a disk round trip for it.
+
+      What to do about it, in the order worth trying: reduce how much data reaches the stage at all (filter and
+      select earlier), raise the number of shuffle partitions so each task handles less, or change a join so that
+      one side is broadcast instead of shuffled. Raising the container’s memory is not on the list, because both
+      briefs pins it.
+
+
+
+
+      Skew: the work was not spread evenly
+      Skew is one task doing far more than the others. The tell is in the per-task summary metrics: a median
+      of two seconds and a maximum of ninety is not a slow stage, it is one slow task holding up a stage. It
+      happens whenever a grouping or join key is wildly uneven — one enormous category, one null key
+      standing in for “unknown”, one promotion with ten times the traffic of the others.
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                            40/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+      Adaptive query execution can split a skewed partition for you, and the UI will say so in the plan. When it
+      cannot, the usual fixes are to filter the dominant key out and handle it separately, or to salt the key —
+      spread it across several synthetic keys and combine afterwards. Both are decisions to record, because
+      both make the code harder to read.
+
+
+
+
+      What the UI will not tell you
+          Whether the job is correct. A fast job producing wrong numbers looks exactly like a fast job.
+
+          What your code meant. The UI shows stages and operators, not intent. The plan is the bridge,
+          which is why both briefs ask for plans as well as timings.
+
+          Why a file layout is bad. You will see a stage reading for a long time; that it is reading nine
+          thousand small files is something you find out by looking at the files.
+
+          Anything about the other machine. Numbers from an unstated machine are not evidence, which is
+          why both briefs require the CPU and memory beside every figure.
+
+        Read and watch                                                             Activity                       30
+            5 min                                                                  25 min                         min
+
+
+
+           CORE PRACTICE - NOT GRADED - 25 MIN
+
+           Make a skewed dataset on purpose: a few million rows where one key accounts for most of them.
+           Group by that key and look at the per-task metrics.
+
+           Then force spill: lower the shuffle partition count until a stage reports it, and record the figure. Put
+           both back and note what the fix was.
+
+           You will know it worked when you have seen a median-versus-maximum gap and a non-zero
+           spill figure in your own UI, and you can say which fix addresses which. Both will appear in 05A,
+           and recognising them by their shape is faster than rediscovering them.
+
+
+
+           BEFORE YOU MOVE ON
+
+           Before you move on, you should be able to:
+
+               Define spill and say what it costs.
+
+               Recognise skew from the per-task summary metrics.
+
+               Give two fixes for each, and say what each fix costs.
+
+               Name three things the UI cannot tell you.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                               41/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+      NEXT     Topic 9, what a folder of files cannot promise.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                      42/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+                           10. What a folder of files cannot promise
+
+
+           D E 0 5 L E A R N I N G PAT H · T O P I C 9 O F 1 8 · 1 8 M I N
+
+
+           What a folder of files cannot promise
+           The problem every table format exists to solve.
+
+
+
+
+           W H AT T H I S C H A P T E R I S F O R
+
+            LO3     Apply schema evolution and time-travel features in an Apache Iceberg table and
+           understand its business value.
+
+           What this chapter contributes: the problem, before the solution. A format you adopt without
+           knowing what it fixes is a format you cannot defend.
+
+
+      A table that is really a folder of Parquet files works until two things happen at once. A reader lists the
+      folder while a writer is half way through adding to it, and sees a table that never existed. Or someone
+      needs last month’s numbers as they were before a correction, and the only copy of them has been
+      overwritten.
+
+      Neither is exotic. Both are in your briefs: 05A asks you to show figures before and after Finance’s
+      corrections, and both labs have an instructor stop a job part way through a write.
+
+
+         CORE READING - ABOUT 15 MINUTES
+         What the file-and-folder model cannot do, from the engine that made it popular.
+
+
+
+           ARTICLE       GeeksforGeeks · about 15 min core · Core
+
+         Apache Hive - Features And Limitations
+         What a table that is really a folder of files cannot do. Everything Iceberg adds is an answer to
+         something on this page.
+
+         Look out for: The limitations table: no OLTP, high latency, no transaction processing. The one
+         thing it does not say, despite what you may have read, is that there are no row-level updates —
+         that argument comes from the table-format chapter.
+
+
+
+           FOUR PROMISES A FOLDER CANNOT MAKE
+
+               Atomicity. A reader sees either all of a write or none of it.
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                          43/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+               A known history. What the table contained at a point in time, still readable now.
+
+               Safe schema change. Add or rename a column without rewriting the data or breaking a
+               reader.
+
+               Changing the layout later. Repartition by day instead of by month without rebuilding the
+               table.
+
+
+
+
+           BEFORE YOU MOVE ON
+
+           Before you move on, you should be able to:
+
+               Say what a reader can see while a folder-based table is being written.
+
+               Name the four promises a folder cannot make.
+
+               Give one question from 05A’s brief that a folder of files cannot answer.
+
+
+
+
+      NEXT     Topic 10, choosing a table format.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                      44/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+                    11. Iceberg, Delta, Hudi: choosing a table format
+
+
+           D E 0 5 L E A R N I N G PAT H · T O P I C 1 0 O F 1 8 · 3 5 M I N
+
+
+           Iceberg, Delta, Hudi: choosing a table format
+           Three answers to the same problem, and how to read a comparison written by a competitor.
+
+
+
+
+           W H AT T H I S C H A P T E R I S F O R
+
+            LO3     Understand an open table format's business value.
+
+           What this chapter contributes: what the three have in common, where they differ, and a reading
+           habit you will need for the rest of your career.
+
+
+      All three keep a list of which files belong to the table, update that list atomically, and let you read an
+      older version of it. That shared core is most of the value. The differences — how they handle updates,
+      which engines support them best, how maintenance works — matter, and they matter less than the
+      vendor blogs suggest.
+
+      05A uses Iceberg because its stack does. That is a perfectly good reason, and it is not an argument,
+      which is why this chapter exists.
+
+         C O R E R E A D I N G A N D WAT C H I N G - A B O U T 3 0 M I N U T E S
+         What a table format is for, then a feature comparison, then Iceberg’s own architecture.
+
+
+
+           VIDEO      YouTube — Dremio · about 10 min core · Core
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                          45/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+
+         Why a table format exists at all: a list of which files are in the table, kept transactionally, so two
+         readers never disagree about what the table contains.
+
+         Look out for: The problem being solved, before any product name. If you can state that in one
+         sentence, the comparison below is easy.
+
+         Written by a vendor with a product in this argument. Worth reading, worth noticing who is paying for it.
+
+
+
+
+           ARTICLE       Onehouse · about 12 min core · Core
+
+         Apache Iceberg vs Delta Lake vs Apache Hudi: Feature Comparison
+         The three formats feature by feature. The most complete free comparison in the list, and the one to
+         read most carefully for the reason below.
+
+         Look out for: The feature matrix, and then the section that claims performance. Ask yourself what
+         evidence is actually presented for each claim.
+
+         Published by the company behind one of the three formats. Its performance section names a winner and contains
+         no numbers at all, and it compares an Iceberg version older than the one 05A runs. A good exercise in reading a
+         comparison written by a competitor.
+
+
+
+
+           ARTICLE       Dremio · about 8 min core — the first half · Core
+
+         Apache Iceberg 101
+         Iceberg’s architecture in one place: catalog, metadata file, manifest list, manifests, data files.
+         Knowing that chain is what makes time travel obvious rather than magic.
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                  46/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+         Look out for: The metadata chain, and what a snapshot is. A snapshot is a list of manifests; time
+         travel is reading an older list.
+
+         Read the first half; the second is a link directory and the page self-reports a 56-minute read. Written by a vendor
+         with a product in this argument. Worth reading, worth noticing who is paying for it. It also carries a corporate-
+         acquisition banner and some stale product references its own editor’s note admits.
+
+
+
+         O P T I O N A L - A N I N D E P E N D E N T TA K E
+
+
+
+           VIDEO      YouTube — Anuj Syal · Optional link
+
+
+
+
+         An independent take on the same comparison, which is worth having beside the two vendor ones.
+
+         Look out for: Where the speaker disagrees with the vendor pages above.
+
+
+
+           T H R E E O F T H E S E F O U R A R E W R I T T E N B Y V E N D O R S W I T H A S TA K E I N T H E A N S W E R
+
+           One is published by the company behind one of the three formats, and its performance section
+           names a winner without printing a single number. Two more are from a vendor whose product
+           reads these tables. None of that makes them worthless — they are among the best free material
+           on the subject — but it changes how you read them.
+
+           The habit to build: when a comparison reaches a verdict, look for what it is based on. If the
+           answer is “an assertion”, the verdict is an opinion with a logo on it. Your own ADRs will be read the
+           same way.
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                      47/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+           BEFORE YOU MOVE ON
+
+           Before you move on, you should be able to:
+
+               Say what all three formats have in common.
+
+               Name two ways they differ that would matter to a real decision.
+
+               Read a vendor comparison and say which of its claims carry evidence.
+
+
+
+
+      NEXT     Topic 11, schema evolution and time travel.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                      48/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+                                12. Schema evolution and time travel
+
+
+           D E 0 5 L E A R N I N G PAT H · T O P I C 11 O F 1 8 · 6 1 M I N
+
+
+           Schema evolution and time travel
+           Changing a table that people are already using, and reading it as it used to be.
+
+
+
+
+           W H AT T H I S C H A P T E R I S F O R
+
+            LO3     Apply schema evolution and time-travel features in an Apache Iceberg table and
+           understand its business value.
+
+           What this chapter contributes: the two features and the SQL for them. Applying them to a table
+           that already has history in it is the continuation.
+
+
+      Iceberg tracks every column by an id rather than by name or position, and keeps each version of the
+      table as a snapshot: a list of the files that made up the table at that moment. Those two decisions are
+      what make the rest possible.
+
+      Schema changes become metadata operations: add, drop, rename, widen, reorder — none of them
+      rewrites a data file. And because old snapshots still exist, the table as it was last Tuesday is one query
+      away.
+
+
+         C O R E R E A D I N G A N D WAT C H I N G - A B O U T 3 0 M I N U T E S
+         What can change and what is guaranteed, then the SQL, then good practice from the project itself.
+
+
+
+           DOCS      Apache Iceberg 1.11.0 documentation · about 10 min core · Core
+
+         Evolution
+         What Iceberg lets you change in place and what it guarantees while you do it: schema changes
+         and partition changes as metadata operations, with no data rewritten.
+
+         Look out for: The Correctness section, and the five schema changes it supports. The guarantee
+         that matters for 05A is that a new partition layout does not touch data already written — old and
+         new layouts coexist in one table.
+
+         Pinned to the Iceberg 1.11.0 documentation, which is the runtime in lab 05A’s image. The site serves 1.12.0 by
+         default.
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                 49/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+           DOCS      Apache Iceberg 1.11.0 documentation · about 15 min core · Core
+
+         Queries
+         The SQL you will actually type: time travel by timestamp or by snapshot, the metadata tables, and
+         incremental reads.
+
+         Look out for: TIMESTAMP AS OF and VERSION AS OF , and the history and snapshots
+         metadata tables. Showing a number before and after a correction is one query against an older
+         snapshot.
+
+         Pinned to the Iceberg 1.11.0 documentation, which is the runtime in lab 05A’s image. The site serves 1.12.0 by
+         default. One trap the page states plainly: if a tag is named like a snapshot id, the id wins.
+
+
+
+
+           VIDEO      YouTube — Apache Iceberg · about 5 min core · Core
+
+
+
+
+         Schema evolution from the project itself rather than from a vendor — the only unaligned source on
+         this topic in the list.
+
+         Look out for: What they recommend doing before a change, not just how to make one.
+
+
+
+
+      The two shapes of time travel
+
+          -- as the table stood at a moment
+          SELECT * FROM lake.db.orders TIMESTAMP AS OF '2026-09-30 23:59:59';
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                 50/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+          -- as of a particular snapshot
+          SELECT * FROM lake.db.orders VERSION AS OF 3821550127947089009;
+
+          -- which snapshots exist, and when
+          SELECT * FROM lake.db.orders.history;
+          SELECT * FROM lake.db.orders.snapshots;
+
+
+      That is the whole of “show me the numbers before the correction”: find the snapshot before you applied
+      it, and run the same aggregation against it. The metadata tables are ordinary tables — you can join
+      them, filter them and put them in a report.
+
+                                                                                                                          1h
+                                      Read and watch                                                           Activity
+                                                                                                                           1
+                                         36 min                                                                25 min
+                                                                                                                          min
+
+
+
+           CORE PRACTICE - NOT GRADED - 25 MIN
+
+           In your own Iceberg catalog, create a small table and write to it three times. Query .history and
+           .snapshots and work out which snapshot is which.
+
+           Then add a column, write again, and query an older snapshot. Note what the new column shows
+           for rows written before it existed.
+
+           You will know it worked when you can get the table as it was before your change, in one query,
+           and you have seen what an added column does to older rows. Keep the snapshot ids: showing a
+           number before and after is a deliverable in one lab and a recovery step in both.
+
+
+
+           BEFORE YOU MOVE ON
+
+           Before you move on, you should be able to:
+
+               List the schema changes Iceberg supports in place.
+
+               Write a time-travel query by timestamp and by snapshot id.
+
+               Find the snapshot that preceded a change.
+
+               Say why tracking columns by id rather than by name matters.
+
+
+
+
+      NEXT     This topic continues: changing a table without rewriting history.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                       51/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+                        12.1. Changing a table without rewriting history
+
+
+           D E 0 5 L E A R N I N G PAT H · T O P I C 11 C O N T I N U E D · 3 5 M I N
+
+
+           Changing a table without rewriting history
+           The mid-lab change request, and the wrong way to satisfy it.
+
+
+
+
+           W H AT T H I S C H A P T E R I S F O R
+
+            LO3     Evaluate how a model accommodates a change request.
+
+           What this chapter contributes: the DDL, and the judgement about when a metadata change is
+           enough.
+
+
+
+           T H I S C H A P T E R H A S N O R E S O U R C E S , A N D T H AT I S D E L I B E R AT E
+
+           The documentation states that evolution is a metadata operation. What it does not do is work
+           through the request 05A’s brief actually makes, which arrives after your tables are built and full.
+
+
+      Part way through the lab the requirements move, as they do in the engagement this is modelled on.
+      Analysts now mostly query the last ninety days by day and by category; Finance wants every corrected
+      row to say why it was corrected. Two changes, both landing on tables that already hold two years of
+      data.
+
+
+
+
+      Both are metadata operations
+
+          -- Finance's reason column: added, not backfilled
+          ALTER TABLE lake.kk.order_lines
+          ADD COLUMNS (correction_reason string COMMENT 'why this row was corrected');
+
+          -- the new query pattern: partition by day from here on
+          ALTER TABLE lake.kk.order_lines ADD PARTITION FIELD day(order_ts);
+
+          -- or replace an existing partition field outright
+          ALTER TABLE lake.kk.order_lines REPLACE PARTITION FIELD order_month WITH day(order_ts);
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                        52/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+      Neither statement touches a data file. The new column reads as null for every row written before it
+      existed, which is correct: those rows were not corrected. The new partition layout applies to data written
+      from now on, and the old data stays in the old layout — both coexist in one table, and Iceberg plans
+      each layout separately when you query across the boundary.
+
+
+           THE WRONG ANSWER IS A REBUILD, AND IT IS THE TEMPTING ONE
+
+           Rewriting two years of history so that everything is partitioned the new way “properly” is a day’s
+           compute, a window where the table is inconsistent, and the exact thing the format exists to avoid.
+           It also throws away the evidence of what the table used to be.
+
+           There is a case for rewriting part of it — the hot ninety days, so the common query is fast — and
+           that case is an ADR, with the cost stated. The difference between a rebuild you chose and a
+           rebuild you defaulted to is the thing being marked.
+
+
+
+
+      What to check afterwards
+          A query that spans the boundary still returns the right answer, and you have run it rather than
+          assumed it.
+
+          The older files show null for the new partition field in the metadata tables — expected, not a fault.
+
+          Your reconciliation still balances: the row counts did not move because none of this touched a row.
+
+          The maintenance jobs still work. Compaction, snapshot expiry and orphan-file clean-up all have
+          opinions about multiple layouts.
+
+       Read and watch                                                            Activity                         35
+           5 min                                                                 30 min                         min
+
+
+
+           CORE PRACTICE - NOT GRADED - 30 MIN
+
+           On the table you made in the previous chapter, add a column and add a partition field. Write new
+           rows. Then query across the change and check the answer against what you know it should be.
+
+           Look at the files on disk before and after, and at the metadata tables. Write one sentence on what
+           changed and one on what did not.
+
+           You will know it worked when no data file was rewritten, the query across the boundary is right,
+           and you can say in a sentence why that is possible. When the change request lands mid-lab you
+           will have done it once already.
+
+
+
+           BEFORE YOU MOVE ON
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                              53/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+           Before you move on, you should be able to:
+
+               Add a column and a partition field to a populated table.
+
+               Say what happens to data written before each change.
+
+               Explain when rewriting part of the history is the right answer, and what has to accompany that
+               decision.
+
+
+
+
+      NEXT     Topic 12, Structured Streaming: the file source.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                       54/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+                            13. Structured Streaming: the file source
+
+
+           D E 0 5 L E A R N I N G PAT H · T O P I C 1 2 O F 1 8 · 6 1 M I N
+
+
+           Structured Streaming: the file source
+           A stream is a table that keeps growing, and your query runs against it as if it were finite.
+
+
+
+
+           W H AT T H I S C H A P T E R I S F O R
+
+            LO4     Create a Spark Structured Streaming pipeline ingesting a live event stream and enforcing
+           schema.
+
+           What this chapter contributes: the model and the file source both labs’ feed arrives through.
+
+
+      The idea that makes Structured Streaming learnable: you write the same query you would write against
+      a static table, and Spark runs it repeatedly over the rows that have arrived since last time. The result is a
+      table that keeps being updated rather than a program that handles events.
+
+      A file source watches a folder and treats each new file as more rows. That is the feed in 5B, and it has
+      two properties worth knowing before you measure anything: Spark lists the folder to find new files, and
+      listing a folder gets slower as the folder grows.
+
+
+         CORE READING - ABOUT 30 MINUTES
+         The model first, then the detail. These are two pages of the same guide, which Spark 4 split into five.
+
+
+
+           DOCS      Apache Spark 4.1.3 documentation · about 12 min core · Core
+
+         Structured Streaming: Getting Started
+         The quick example, and the idea the whole model rests on: a stream is a table that keeps growing,
+         and your query runs against it as if it were finite.
+
+         Look out for: The unbounded-table picture. Once you have it, output modes stop being arbitrary.
+
+         Pinned to the Spark 4.1.3 documentation, because that is the Spark your labs runs. /docs/latest/ serves
+         4.2.0, and the two differ in places you would not notice until your code behaved oddly. In Spark 4.x this guide is
+         split across five pages. This is the introduction; the detail is on the next card.
+
+
+
+
+           DOCS      Apache Spark 4.1.3 documentation · about 18 min core · Core
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                     55/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+         Structured Streaming: APIs on DataFrames and Datasets
+         The substance of the streaming guide: sources, the file-source options, schema handling, output
+         modes, sinks, and their fault-tolerance guarantees.
+
+         Look out for: The file-source option table — maxFilesPerTrigger , cleanSource ,
+          sourceArchiveDir — and the Output Sinks table. Find the row for foreachBatch and read what
+         it says about fault tolerance: depends on the implementation. That sentence is the whole of topic
+         16.
+
+         Pinned to the Spark 4.1.3 documentation, because that is the Spark your labs runs. /docs/latest/ serves
+         4.2.0, and the two differ in places you would not notice until your code behaved oddly. Long. Do not look for
+         triggers or checkpoint recovery on the “performance tips” page — they are not there.
+
+
+
+         O P T I O N A L - A WA L K T H R O U G H A N D A L O N G E R S E S S I O N
+
+
+
+           ARTICLE       Analytics Vidhya · Optional link
+
+         Apache Spark Structured Streaming with PySpark
+         A folder-source walkthrough in PySpark, close to what 5B does.
+
+         Look out for: The readStream call and the schema it supplies.
+
+
+
+           VIDEO      YouTube — Fikrat Azizov · Optional link
+
+
+
+
+         A session-length treatment of streaming end to end.
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                56/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+         Look out for: Useful as background; the platform-specific parts will not apply to 5B.
+
+         Demonstrated on a commercial platform rather than on plain Spark.
+
+
+
+
+      Three options that decide how your stream behaves
+
+         Option                               What it does, and why you care
+
+
+         maxFilesPerTrigger                   How many new files one micro-batch takes. Left unset, a backlog of a
+                                              thousand files becomes one enormous batch. Setting it makes behaviour
+                                              under a backlog predictable, which is what a freshness target needs.
+
+         cleanSource /                        What happens to a file after it is read. Moving processed files out keeps the
+         sourceArchiveDir                     listing fast. Both briefs treat the raw feed as evidence, so archive rather than
+                                              delete, and say which you chose.
+
+
+         The schema you supply                Not optional here. A streaming read either gets an explicit schema or infers
+                                              one from whatever arrived first, and “whatever arrived first” is not a contract.
+
+
+
+                                                                                                                                 1h
+                                      Read and watch                                                           Activity
+                                                                                                                                  1
+                                         36 min                                                                25 min
+                                                                                                                                 min
+
+
+
+           CORE PRACTICE - NOT GRADED - 25 MIN
+
+           Start a streaming read over a folder with an explicit schema and a console sink. Drop files into the
+           folder by hand and watch batches appear.
+
+           Then set maxFilesPerTrigger to 1, drop ten files at once, and watch what changes. Finally drop
+           a file whose columns are in a different order and see what your schema does about it.
+
+           You will know it worked when you have seen one batch become ten, and you know what your
+           pipeline does with a file that does not match. Both are things an instructor can do to you without
+           warning.
+
+
+
+           BEFORE YOU MOVE ON
+
+           Before you move on, you should be able to:
+
+               Explain the unbounded-table model in one sentence.
+
+               Say what maxFilesPerTrigger controls and why it matters under a backlog.
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                              57/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+               Say why a streaming source needs an explicit schema.
+
+
+
+
+      NEXT     Topic 13, checkpoints, triggers and what exactly-once means.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                      58/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+         14. Checkpoints, triggers and what exactly-once means
+
+
+           D E 0 5 L E A R N I N G PAT H · T O P I C 1 3 O F 1 8 · 3 5 M I N
+
+
+           Checkpoints, triggers and what exactly-once means
+           What survives a restart, and what the guarantee actually covers.
+
+
+
+
+           W H AT T H I S C H A P T E R I S F O R
+
+            LO4     Create an idempotent Spark Structured Streaming pipeline.
+
+           What this chapter contributes: what Spark promises. What it does not promise is topic 16, and
+           that is where 5B is won or lost.
+
+
+      A checkpoint is how a streaming query knows where it got to: which input it has consumed, and what
+      state an aggregation was holding. Delete it and the query starts from nothing. Keep it and a restarted job
+      carries on from where it stopped, which is what makes a streaming job survivable.
+
+      A trigger decides how often a micro-batch runs. The default is as often as possible; a fixed interval is
+      usually what you want when a downstream database has opinions about being written to constantly.
+
+         C O R E R E A D I N G A N D WAT C H I N G - A B O U T 3 0 M I N U T E S
+         What a checkpoint holds and when it cannot be reused, then the three pieces of exactly-once, then all of it
+         demonstrated.
+
+
+
+           DOCS      Microsoft Learn · about 12 min core · Core
+
+         Structured Streaming checkpoints
+         What a checkpoint contains, why it is what makes a restart safe, and when a checkpoint cannot be
+         reused. The clearest free write-up of a subject the official guide covers in pieces.
+
+         Look out for: Which query changes a checkpoint can survive and which it cannot. 5B’s second
+         drill is exactly a change the checkpoint cannot absorb, so read this before the drill rather than
+         during it.
+
+         Written for a commercial platform: the paths ( /Volumes/... ), the three-part table names and the auto-loading
+         source are that platform’s, not plain Spark’s. The checkpoint behaviour itself is open-source Spark.
+
+
+
+
+           ARTICLE       waitingforcode.com · about 10 min core · Core
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                 59/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+         Fault tolerance in Apache Spark Structured Streaming
+         The three pieces that together make exactly-once possible — a replayable source, the offset and
+         commit logs, and an idempotent sink — and why the first two are not enough on their own.
+
+         Look out for: The point that the offset log and commit log do not guarantee exactly-once by
+         themselves. The sink has to be idempotent, and making yours idempotent is your job rather than
+         Spark’s.
+
+         From 2018 and written against Spark 2.3, so the APIs shown are older than yours. The argument is unchanged
+         and is the best statement of it in the list. The site carries a paid-workshop banner.
+
+
+
+
+           VIDEO      YouTube — Big Tech Talk · about 8 min core · Core
+
+
+
+
+         Checkpoint, output mode and trigger demonstrated together, which is how they actually interact.
+
+         Look out for: What happens on restart with the checkpoint intact, and what happens without it.
+
+
+
+
+      Exactly-once, stated precisely
+      Spark can give you exactly-once processing, through a replayable source and its offset and commit
+      logs. What reaches your sink is a different question, and the answer depends on the sink. A sink that
+      can be written twice with the same effect as once makes the whole pipeline exactly-once; a sink that
+      cannot makes it at-least-once however good the source is.
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                             60/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+           The replayable source and the commit log do not guarantee exactly-once by
+           themselves. The third piece is a sink you made idempotent.
+
+
+           THE CHECKPOINT YOUR INSTRUCTOR WILL BREAK
+
+           Some query changes a checkpoint can absorb and some it cannot: changing what an aggregation
+           groups by, or its output schema, changes the shape of the state it holds. Restarting from the old
+           checkpoint then fails, or quietly does something you did not mean.
+
+           Your second drill is exactly that change, handed to you on the day. Read the checkpoint page
+           above before the drill, and write the recovery steps into your runbook while you are calm.
+
+
+
+           BEFORE YOU MOVE ON
+
+           Before you move on, you should be able to:
+
+               Say what a checkpoint contains.
+
+               Name the three pieces that together make exactly-once possible.
+
+               Say which query changes a checkpoint cannot absorb, and what to do about one.
+
+
+
+
+      NEXT     Topic 14, watermarks and late data.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                      61/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+                                          15. Watermarks and late data
+
+
+           D E 0 5 L E A R N I N G PAT H · T O P I C 1 4 O F 1 8 · 5 4 M I N
+
+
+           Watermarks and late data
+           How long you wait for a straggler, and what it costs either way.
+
+
+
+
+           W H AT T H I S C H A P T E R I S F O R
+
+            LO4     Handle late-arriving data against a defended threshold.
+
+           What this chapter contributes: the trade-off, and the fact that it is yours to decide rather than
+           Spark’s.
+
+
+      Events arrive late. A phone was offline; a file was re-sent; a batch got stuck behind something. If your
+      pipeline aggregates by event time — and a scoreboard for a promotion window does — it has to decide
+      how long to keep a window open for rows that have not come yet.
+
+      A watermark is that decision, written down: how far behind the latest event time you are still willing to
+      accept data. Everything later is dropped. Without one, Spark must keep every window open for ever,
+      and the state it holds grows until the job dies.
+
+         C O R E R E A D I N G A N D WAT C H I N G - A B O U T 2 5 M I N U T E S
+         The mechanism and the trade, then late rows demonstrated arriving.
+
+
+
+           ARTICLE       Databricks · about 12 min core · Core
+
+         Event-time Aggregation and Watermarking in Apache Spark's Structured
+         Streaming
+         Why a streaming aggregation needs a watermark at all: without one, the state it keeps grows for
+         ever, because any row might still be late.
+
+         Look out for: The trade it describes — how late you are willing to accept against how much state
+         you are willing to hold. That is the number your ADR has to defend.
+
+         From 2017, Spark 2.1-era, and its code blocks do not render on the current site. Nothing on the page says it is old:
+         there is no archived banner, and the footer carries the current year.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                       62/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+           VIDEO      YouTube — Anirvan Decodes · about 13 min core · Core
+
+
+
+
+         Late data demonstrated rather than described: rows arriving after the watermark, and what
+         happens to them.
+
+         Look out for: What happens to a row that arrives too late. “Dropped silently” is an answer your
+         client will not like, and the lab asks you to decide on purpose.
+
+
+
+           T H E T R A D E I S L AT E N E S S A G A I N S T S TAT E , A N D T H E C O S T I S C O R R E C T N E S S
+
+           A long watermark accepts more late data and holds more state, so the job needs more memory
+           and results settle later. A short one is cheap and silently drops stragglers. Neither is right in
+           general; what is wrong in every case is choosing one without knowing what you dropped.
+
+           Count the rows your watermark rejects, and put the number in your report. “We accept up to ten
+           minutes late; in the test run that dropped 41 rows out of 180,000, all from one device” is an
+           answer. “We use a ten-minute watermark” is a setting.
+
+
+
+                                  Read and watch                                                           Activity   54
+                                     29 min                                                                25 min     min
+
+
+
+           CORE PRACTICE - NOT GRADED - 25 MIN
+
+           Build a windowed count over a file source with a watermark of a minute or two. Feed it normal
+           data, then hand-write a file whose event times are an hour old and drop it in.
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                   63/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+           Record what happened to those rows. Then add a branch that writes rejected rows somewhere
+           instead of letting them vanish.
+
+           You will know it worked when you have seen a late row dropped, and then the same row land in
+           a quarantine table with a reason beside it. Your client cares about the second behaviour and will
+           never see the first until it matters.
+
+
+
+           BEFORE YOU MOVE ON
+
+           Before you move on, you should be able to:
+
+               Say what a watermark is and what it protects.
+
+               State the trade-off in terms of state and correctness.
+
+               Say how you would report what a watermark dropped.
+
+
+
+
+      NEXT     Topic 15, enforcing a schema, quarantining bad rows.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                      64/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+                    16. Enforcing a schema, quarantining bad rows
+
+
+           D E 0 5 L E A R N I N G PAT H · T O P I C 1 5 O F 1 8 · 5 0 M I N
+
+
+           Enforcing a schema, quarantining bad rows
+           The third option, between crashing and losing the row.
+
+
+
+
+           W H AT T H I S C H A P T E R I S F O R
+
+            LO4     Enforce schema on an ingested stream, quarantining bad rows rather than dropping them
+           or crashing.
+
+           What this chapter contributes: the three parse modes and the pattern. Both briefs grade this
+           directly.
+
+
+      The feed is messy on purpose. A row will have a missing column, a number where a date should be, or
+      a quoted comma that shifts everything right by one. Your pipeline has three possible responses and only
+      one of them is defensible.
+
+
+         Mode                                 What it does, and when it is wrong
+
+
+         FAILFAST                             The job dies on the first bad row. Correct for a load you can retry by hand;
+                                              wrong for a stream, where one malformed row from one device stops
+                                              everything for everyone.
+
+
+         DROPMALFORMED                        Bad rows disappear. Nothing errors, your counts are quietly wrong, and
+                                              nobody finds out until a reconciliation. This is the one that loses marks.
+
+         PERMISSIVE with a                    The row survives, with its unparseable form kept in a column you name. You
+         corrupt-record column                then route those rows to a quarantine table with a reason. This is the pattern
+                                              both briefs expect.
+
+
+
+         CORE READING - ABOUT 20 MINUTES
+         Every option the CSV reader takes, then the quarantine pattern stated as a pattern.
+
+
+
+           DOCS        Apache Spark 4.1.3 documentation · about 10 min core · Core
+
+         CSV Files
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                      65/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+         Every option the CSV reader takes, including the three parse modes that decide what happens to a
+         row that does not fit your schema.
+
+         Look out for: PERMISSIVE , DROPMALFORMED and FAILFAST , and the
+          columnNameOfCorruptRecord option. Permissive plus a corrupt-record column is how you
+         quarantine a bad row instead of losing it.
+
+         Pinned to the Spark 4.1.3 documentation, because that is the Spark your labs runs. /docs/latest/ serves
+         4.2.0, and the two differ in places you would not notice until your code behaved oddly. Two things that catch
+         people: the page recommends disabling enforceSchema despite its default of true, “to avoid incorrect results”;
+         and DROPMALFORMED is unsupported in the CSV built-in functions.
+
+
+
+
+           DOCS      Microsoft Learn · about 10 min core · Core
+
+         Handle bad records and files
+         The quarantine pattern stated as a pattern: bad rows written somewhere you can look at them later,
+         rather than dropped or crashed on.
+
+         Look out for: The caveat that the bad-records path is written non-transactionally. If your job fails
+         part way, what is in that folder may not match what is in your tables.
+
+         About 450 words, and it documents a platform-specific option. 5B uses the CSV reader’s own modes above; take
+         the pattern from here, not the option.
+
+
+
+           Q U A R A N T I N E I S O N LY U S E F U L I F S O M E B O D Y L O O K S
+
+           A quarantine table nobody reads is a slower way of dropping rows. Count what is in it as part of
+           your reconciliation, and say in your runbook who looks at it and when. If a tenth of yesterday’s
+           feed is in there, that is the finding — not the pipeline continuing smoothly.
+
+
+
+                               Read and watch                                                           Activity          50
+                                  25 min                                                                25 min           min
+
+
+
+           CORE PRACTICE - NOT GRADED - 25 MIN
+
+           Read a CSV with an explicit schema in all three modes, against a file where you have broken two
+           rows on purpose. Record what each mode does.
+
+           Then build the permissive version properly: good rows to one table, bad rows plus their raw text
+           and a reason to another, and a count of both that adds up to the number of lines in the file.
+
+           You will know it worked when your two counts add up to the input exactly, and you can show
+           the original text of every row that failed. Both briefs ask you to reconcile every row top to bottom;
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                      66/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+           this is where that starts.
+
+
+
+           BEFORE YOU MOVE ON
+
+           Before you move on, you should be able to:
+
+               Name the three parse modes and what each does.
+
+               Build a quarantine path that keeps the original row and a reason.
+
+               Say why dropping malformed rows is the answer that loses marks.
+
+               Say who looks at the quarantine table, and when.
+
+
+
+
+      NEXT     Topic 16, foreachBatch, and writing to PostgreSQL.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                      67/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+                       17. foreachBatch, and writing to PostgreSQL
+
+
+           D E 0 5 L E A R N I N G PAT H · T O P I C 1 6 O F 1 8 · 2 9 M I N
+
+
+           foreachBatch, and writing to PostgreSQL
+           The escape hatch, and the guarantee it does not give you.
+
+
+
+
+           W H AT T H I S C H A P T E R I S F O R
+
+            LO4     Sink results via foreachBatch to PostgreSQL.
+
+           What this chapter contributes: the mechanism and the warning. The pattern that actually works
+           is the continuation.
+
+
+      Spark’s built-in JDBC writer can append rows to a table. It cannot express “insert this row unless it is
+      already there”, and it cannot update a running total. For anything beyond an append you need
+       foreachBatch , which hands you each micro-batch as an ordinary DataFrame and lets you do whatever
+      you like with it — including opening a database connection and running SQL the writer cannot.
+
+      That is the escape hatch, and it comes with a sentence worth memorising: foreachBatch gives at-
+      least-once guarantees. The same batch can be handed to your function twice. What happens then is
+      entirely your design.
+
+
+         CORE READING - ABOUT 25 MINUTES
+         What the plain writer does, then the escape hatch - and read the second one critically.
+
+
+
+           DOCS      Apache Spark 4.1.3 documentation · about 12 min core · Core
+
+         JDBC To Other Databases
+         How Spark writes to a relational database, and every option that governs it. Your sink is
+         PostgreSQL, and this is what the plain writer can and cannot do.
+
+         Look out for: isolationLevel , whose default is READ_UNCOMMITTED , and the absence of
+         anything resembling an upsert. The plain JDBC writer cannot express ON CONFLICT , which is why
+         the next chapter exists.
+
+         Pinned to the Spark 4.1.3 documentation, because that is the Spark your labs runs. /docs/latest/ serves
+         4.2.0, and the two differ in places you would not notice until your code behaved oddly. Its examples omit the
+          driver option and pin a 2016 PostgreSQL jar; yours is newer and already in the image.
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                68/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+           DOCS      Databricks documentation · about 13 min core · Core
+
+         Use foreachBatch to write to arbitrary data sinks
+         The clearest statement of the guarantee you are working against: foreachBatch gives at-least-
+         once writes, and the batch id is what you can use to make a sink idempotent.
+
+         Look out for: Two things, in this order. First the guarantee, stated plainly. Then the implementation
+         it offers — and the fact that txnAppId and txnVersion are Delta Lake options that PostgreSQL
+         silently ignores. The page never says so.
+
+         Read this one as a warning as well as a reference. A learner who copies its implementation into a JDBC write
+         ships a pipeline that fails the re-upload test while believing the documentation said it was safe. Vendor
+         documentation that does not mark its own vendor-specific parts is common, and spotting it is part of the job. The
+         next chapter builds the pattern that does work.
+
+
+
+         O P T I O N A L - F O R E A C H B AT C H W R I T T E N O U T O N S C R E E N
+
+
+
+           VIDEO      YouTube — Ease With Data · Optional link
+
+
+
+
+          foreachBatch written out on screen, including a JDBC write to PostgreSQL.
+
+         Look out for: The shape of the function, not its idempotency — the video does not claim any.
+
+
+
+           A W O R K E D E X A M P L E T H AT W O U L D FA I L 5 B
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                    69/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+           The second resource is the clearest statement of the guarantee in the list, and its implementation
+           uses two options, txnAppId and txnVersion , that belong to Delta Lake. PostgreSQL ignores
+           them silently. The page never says they are format-specific.
+
+           Copy it into a JDBC write and you get a pipeline that looks deduplicated, passes a casual test,
+           and doubles your numbers the first time a batch is replayed. Reading vendor documentation for
+           what it quietly assumes is a skill worth more than this chapter’s content.
+
+
+
+           BEFORE YOU MOVE ON
+
+           Before you move on, you should be able to:
+
+               Say what the plain JDBC writer can and cannot express.
+
+               State the guarantee foreachBatch gives.
+
+               Say why a Delta-specific option in a PostgreSQL write is dangerous rather than merely
+               useless.
+
+
+
+
+      NEXT     This topic continues: proving it against a re-upload.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                       70/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+                                       17.1. Proving it against a re-upload
+
+
+           D E 0 5 L E A R N I N G PAT H · T O P I C 1 6 C O N T I N U E D · 4 3 M I N
+
+
+           Proving it against a re-upload
+           The chapter your pipeline stands or falls on. Everything in it was measured.
+
+
+
+
+           W H AT T H I S C H A P T E R I S F O R
+
+            LO4     Create an idempotent pipeline, verified against injected duplicate-batch faults.
+
+           What this chapter contributes: the pattern itself, and the measurement that shows why the
+           obvious version is not enough. No resource anywhere in the curated list contains it.
+
+
+
+           T H I S C H A P T E R H A S N O R E S O U R C E S , A N D T H AT I S D E L I B E R AT E
+
+           The official documentation says foreachBatch ’s fault tolerance “depends on the implementation”,
+           and the one resource with an implementation is for a different storage format. So the pattern
+           below was built and tested while this module was written, against Spark 4.1.3 and PostgreSQL 16.
+           The numbers are from that run.
+
+
+      Nana’s requirement is one sentence: a day’s purchases must match Finance exactly, nothing counted
+      twice. Double-counting scares her more than slowness. 5B’s brief turns that into a test — a whole
+      afternoon of files re-uploaded, exactly as happened during last month’s outage.
+
+
+
+
+      What was measured
+      Six hundred events in three micro-batches, then the same three files re-uploaded under new names.
+      Three sinks, same job shape, same data.
+
+
+         The sink                                                       After the first load                   After the re-upload
+
+
+         Plain append, no key                                           600                                    1,200 — doubled
+
+         ON CONFLICT DO NOTHING on the raw                              600 events / 600                       600 events, 1,200 on the
+         table, scoreboard counted from the batch                       scoreboard                             scoreboard
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                                 71/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+         The sink                                                       After the first load                   After the re-upload
+
+
+         ON CONFLICT … RETURNING , scoreboard                           600 / 600                              600 / 600
+         counted from what was actually inserted
+
+
+
+           The middle row is the one to look at. The raw table reconciles perfectly and the
+           number Nana watches has doubled.
+
+      A business key on the raw table is the obvious answer and it is what most tutorials show. On its own it
+      leaves every aggregate wrong, because the aggregate was computed from the rows that arrived rather
+      than from the rows that were new. Nothing errors. Your reconciliation on raw events passes. The
+      scoreboard is wrong, which is the only number anybody is watching during a promotion.
+
+
+
+
+      The pattern
+
+          def write_batch(df, batch_id):
+              rows = [tuple(r) for r in df.collect()]
+                with psycopg.connect(DSN) as cx, cx.cursor() as cur:
+                    # 1. claim the batch; if it is already applied, do nothing at all
+                      cur.execute('INSERT INTO processed_batches (batch_id, rows) VALUES (%s,%s) '
+                                  'ON CONFLICT (batch_id) DO NOTHING RETURNING batch_id',
+                                  (batch_id, len(rows)))
+                      if cur.fetchone() is None:
+                          return
+                      # 2. insert the raw rows, keyed; RETURNING gives back only the new ones
+                      inserted = []
+                      for r in rows:
+                            cur.execute('INSERT INTO events VALUES (%s,%s,%s,%s) '
+                                        'ON CONFLICT (event_id) DO NOTHING '
+                                        'RETURNING event_type, category', r)
+                            got = cur.fetchone()
+                            if got is not None:
+                                inserted.append(got)
+                      # 3. move the scoreboard by the NEW rows only, never by the batch
+                      delta = Counter(inserted)
+                      cur.executemany('INSERT INTO scoreboard (category, event_type, n) '
+                                      'VALUES (%s,%s,%s) '
+                                              'ON CONFLICT (category, event_type) DO UPDATE '
+                                              'SET n = scoreboard.n + EXCLUDED.n',
+                                              [(c, e, n) for (e, c), n in delta.items()])
+
+
+      All three steps are inside one transaction. A crash between them leaves the batch unclaimed and the
+      rows unwritten, so the retry does the whole thing again cleanly — which is the behaviour the first drill
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                            72/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+      tests.
+
+
+
+
+      Two protections, and they are not interchangeable
+
+         The batch sentinel                Blocks the same batch id being applied twice — what happens when a job dies
+                                           mid-write and Spark replays that batch on restart. Tested: the second attempt is
+                                           skipped and nothing is doubled.
+
+         The business key                  Blocks the same data arriving again. A re-upload is new files, so Spark gives it
+                                           new batch ids — six batches were recorded for three files’ worth of data. The
+                                           sentinel cannot help; only the key can.
+
+
+      You need both, and an ADR that says which protects against what. “We used ON CONFLICT ” is not an
+      answer to Nana’s question. “A re-upload cannot double anything, because every event carries a key the
+      database enforces and the scoreboard only ever moves by rows that were new; a replayed batch cannot
+      either, because the batch id is recorded in the same transaction as the rows” is.
+
+
+           CHOOSING THE BUSINESS KEY IS THE REAL DECISION
+
+           All of this rests on a column, or a set of columns, that identifies an event uniquely and is stable
+           across a re-upload. If the feed gives you one, check that it really is unique before you trust it. If it
+           does not, you are constructing one — from the source file, a row position, and the event’s own
+           fields — and that construction is the most important ADR in 5B.
+
+
+
+          Read and watch                                                            Activity                                  43
+              8 min                                                                 35 min                                    min
+
+
+
+           CORE PRACTICE - NOT GRADED - 35 MIN
+
+           Build all three sinks above against your own PostgreSQL, run a handful of files through each, then
+           copy those files under new names and run again. Record the three pairs of numbers.
+
+           Then kill your job mid-batch and restart it, and show the sentinel doing its job.
+
+           You will know it worked when you have reproduced the table at the top of this chapter with your
+           own numbers, and you have a sentence for Nana that is a yes-or-no with a reason. That sentence
+           is a deliverable in one lab and the answer to the first drill in the other.
+
+
+
+           BEFORE YOU MOVE ON
+
+           Before you move on, you should be able to:
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                           73/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+               Explain why a business key alone leaves an aggregate wrong.
+
+               Write a foreachBatch function that is safe to run twice.
+
+               Say what the batch sentinel protects against and what it does not.
+
+               Choose a business key, and say how you confirmed it is unique and stable.
+
+
+
+
+      NEXT     Topic 17, if the folder were a queue.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                      74/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+                                          18. If the folder were a queue
+
+
+           D E 0 5 L E A R N I N G PAT H · T O P I C 1 7 O F 1 8 · 4 M I N
+
+
+           If the folder were a queue
+           The stretch, and what it is really asking.
+
+
+
+
+           W H AT T H I S C H A P T E R I S F O R
+
+            LO5     Evaluate real-time pipeline architecture decisions.
+
+           What this chapter contributes: enough vocabulary to write the stretch ADR. Its resources sit
+           outside the module’s counted hours.
+
+
+      Nana does not need a queue. She has been burned by rework and wants to know what the swap would
+      cost if she ever did — which is a better question than whether queues are good.
+
+      What changes when a folder becomes a topic: the feed is pushed rather than listed, so the listing cost
+      disappears; your position in the stream can live in the broker as a consumer-group offset as well as in
+      Spark’s checkpoint; messages have a retention period, after which replay is no longer possible; and
+      partitions decide both ordering and how far you can scale out.
+
+      What does not change: your schema enforcement, your quarantine, your idempotent write. If those are
+      built properly against the folder, pointing the same job at a topic is a small change — and demonstrating
+      that is the whole point of the stretch.
+
+
+         O P T I O N A L - E V E RY T H I N G I N T H I S C H A P T E R S I T S O U T S I D E T H E M O D U L E H O U R S
+         Take these only if you are attempting the stretch.
+
+
+
+           ARTICLE       Confluent · Optional link
+
+         Event-Driven Architecture (EDA): A Complete Introduction
+         The vocabulary of queues and topics: producers, consumers, partitions, offsets, retention.
+
+         Look out for: The terms, so that the stretch ADR can use them correctly.
+
+         Written by a vendor with a product in this argument. Worth reading, worth noticing who is paying for it. It calls its
+         own product “considered the best solution” and cites an adoption statistic to nothing.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                        75/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+           VIDEO      YouTube — Alex Hyett · Optional link
+
+
+
+
+         The same ideas, short and independent, if you want the shape before the detail.
+
+         Look out for: When an event-driven design is worth its operational cost.
+
+
+
+           DOCS      Apache Spark 4.1.3 documentation · Optional link
+
+         Structured Streaming + Kafka Integration Guide
+         What changes in your job when the source is a topic rather than a folder: how offsets are read, and
+         where your position in the stream is recorded.
+
+         Look out for: The offset options and the note on where the job’s position lives. Skip the security
+         and deployment sections for a single-node lab.
+
+         Pinned to the Spark 4.1.3 documentation, because that is the Spark your labs runs. /docs/latest/ serves
+         4.2.0, and the two differ in places you would not notice until your code behaved oddly. Needed only for the stretch.
+
+
+
+           I F Y O U AT T E M P T I T, T H E A D R I S T H E D E L I V E R A B L E
+
+           Not the code. The brief asks what changed in your job and what did not, where your position in the
+           stream is recorded and why that matters when a checkpoint is lost, what the partition count means
+           for ordering and scaling, how long the broker keeps messages, and whether Kloud Kart should
+           make the swap and when. Four of those six are answerable without writing a line.
+
+
+
+           BEFORE YOU MOVE ON
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                       76/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+           Before you move on, you should be able to:
+
+               Say what a queue changes about a feed, and what it does not.
+
+               Explain where a job’s position in a stream can be recorded, and the consequence of each.
+
+               Say what message retention means for recovery.
+
+
+
+
+      NEXT     Topic 18, architecture decision records.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                      77/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+                                      19. Architecture decision records
+
+
+           D E 0 5 L E A R N I N G PAT H · T O P I C 1 8 O F 1 8 · 1 8 M I N
+
+
+           Architecture decision records
+           The deliverable that carries the most marks in both labs.
+
+
+
+
+           W H AT T H I S C H A P T E R I S F O R
+
+            LO5     Evaluate real-time pipeline architecture decisions in Architecture Decision Records.
+
+           What this chapter contributes: the form. The hardest one you have to write is the continuation.
+
+
+      An ADR is one page recording one decision: what you were deciding, what you chose, what else you
+      considered, and what it costs. It exists because the person who maintains your pipeline in a year will
+      otherwise have to guess whether a strange choice was deliberate.
+
+      Both briefs ask for four to six. Both mark them on whether the decision is defended rather than on
+      length, and both say the rejected alternatives have to be real.
+
+         CORE READING - ABOUT 15 MINUTES
+         The template, then worked examples.
+
+
+
+           DOCS      adr.github.io · about 7 min core · Core
+
+         ADR Templates
+         The structure an ADR actually has: title, status, context, decision, consequences. Each lab asks for
+         four to six of them and marks them on whether the decision is defended, not on how long it is.
+
+         Look out for: The consequences section. An ADR that lists only benefits has not been written
+         honestly, and the rubric asks for what it costs if you are wrong.
+
+         The curated list pointed at this site’s front page, which defines an ADR in one sentence and contains no template
+         at all. This is the page with the templates on it.
+
+
+
+
+           ARTICLE       Joel Parker Henderson, GitHub · about 8 min core · Core
+
+         Architecture decision record: examples and templates
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                    78/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+         Worked ADRs rather than a blank form, including several on exactly the kind of build-or-buy
+         question both your labs ask.
+
+         Look out for: One complete example, read end to end. Notice how short the good ones are and
+         how much of the length is the alternatives that were rejected.
+
+
+
+
+      What makes one good, and the three failure modes
+
+         The decision with no                    “We used Iceberg.” Nothing was decided; something was done. If you
+         alternative                             cannot name what you rejected, you have not made a decision yet.
+
+
+         The alternative that was                Two serious options and one obviously silly one is a decision pretending to
+         never real                              have been difficult. Reviewers notice.
+
+
+         The consequences                        Every choice costs something. An ADR whose consequences are all
+         section that only lists                 positive has not been written honestly, and the rubric asks for the cost if you
+         benefits                                are wrong.
+
+
+
+           BEFORE YOU MOVE ON
+
+           Before you move on, you should be able to:
+
+               Name the five sections of an ADR.
+
+               Say what makes an alternative a real one.
+
+               Write a consequences section that states a cost.
+
+
+
+
+      NEXT     This topic continues: the “is Spark justified?” ADR.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                          79/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+
+                                           19.1. The is-Spark-justified ADR
+
+
+           D E 0 5 L E A R N I N G PAT H · T O P I C 1 8 C O N T I N U E D · 3 5 M I N
+
+
+           The "is Spark justified?" ADR
+           The one both briefs name, and the one where either answer can score full marks.
+
+
+
+
+           W H AT T H I S C H A P T E R I S F O R
+
+            LO5       LO1     Evaluate architecture decisions in an ADR, from measurements rather than
+           reputation.
+
+           What this chapter contributes: how to write the specific ADR both briefs require. Nothing in the
+           resource list is about writing one from your own measurements.
+
+
+
+           T H I S C H A P T E R H A S N O R E S O U R C E S , A N D T H AT I S D E L I B E R AT E
+
+           The ADR resources give you the form. What they cannot give you is an argument built from
+           numbers you produced on a machine you can name, which is what both briefs ask for by name.
+
+
+      Both labs end with the same question in different words. 05A: does this job need distributed processing
+      at today’s volume and at triple it, and what was the cheaper alternative? 5B: is Spark justified at this
+      volume, and at what volume does the answer flip?
+
+
+           Either verdict can score full marks. A verdict the numbers do not support cannot.
+
+
+
+      What the ADR has to contain
+
+         Section                           What goes in it for this decision
+
+
+         Context                           Today’s volume, measured rather than quoted from the brief. The target. The
+                                           machine, with CPU and memory. The constraint that there is no cloud budget.
+
+         The alternative,                  Not described — run. The Pandas baseline on the pinned container, or the
+         actually run                      simplest non-Spark design that could work for 5B. With its peak memory, the
+                                           scale it survives, and where it stops.
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                80/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+         Section                           What goes in it for this decision
+
+
+         The numbers                       A table: data size, the engine, the time, the machine. For 5B, the rate asked for,
+                                           the rate achieved and the landed-to-queryable time at each step of the load test,
+                                           up to where freshness breaks or the generator cannot keep up.
+
+
+         The flip point                    The volume at which your answer changes. This is the sentence that makes the
+                                           ADR useful next year rather than this week, and it is the one most submissions
+                                           leave out.
+
+
+         The decision, and                 Including the costs of being right: a Spark job is more to learn, more to operate,
+         what it costs                     and slower on small data than the thing it replaced.
+
+
+
+
+      If the honest answer is no
+      Then say so. A learner who measures carefully, finds that one machine handles today’s volume and
+      triple it comfortably, and recommends not paying for a cluster has answered the client’s actual question.
+      Add what would have to change for the answer to flip, and that is a stronger submission than one that
+      reaches for Spark because the module is called Big Data.
+
+
+           T H E G E N E R AT O R ’ S C E I L I N G I S A L E G I T I M AT E A N S W E R
+
+           In 5B, you may find the event generator cannot produce events fast enough to break your
+           pipeline. That is a result: report the highest rate you achieved, say that the limit was the generator
+           rather than the consumer, and state what you could and could not conclude. Pretending to have
+           found a breaking point you did not find is the only wrong answer here.
+
+
+
+       Read and watch                                                            Activity                                   35
+           5 min                                                                 30 min                                     min
+
+
+
+           CORE PRACTICE - NOT GRADED - 30 MIN
+
+           Write the ADR now, before the lab, with the numbers left blank. Context, alternatives, the table
+           with its column headings, the flip point, the decision, the consequences.
+
+           Then look at the blanks. Each one is a measurement you have to take, and the list of them is your
+           measurement plan.
+
+           You will know it worked when you have a one-page document with holes in it, and the holes tell
+           you exactly which runs to do. Filling them in is most of the lab.
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                                         81/82
+12/14/26, 1:33 PM                                                           Learning Path | AmaliTech Moodle
+
+
+           BEFORE YOU MOVE ON
+
+           Before you move on, you should be able to:
+
+               Write an ADR whose alternative was actually run.
+
+               State a flip point, with the volume attached.
+
+               Say what your own recommendation costs.
+
+               Report a limit you hit honestly, including when the limit was your own test harness.
+
+
+
+
+      NEXT     Lab 05A. Open its brief on Evalu8 and start with the diagnosis. 5B comes after it is submitted.
+
+
+
+
+https://beta.learning.amalitech.org/mod/book/tool/print/index.php?id=2185                                        82/82
+
