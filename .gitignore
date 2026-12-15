@@ -53,3 +53,6 @@ Thumbs.db
 # Claude Code project settings and instructions (kept local)
 .claude/
 CLAUDE.md
+
+# Throwaway work (context/conventions.md): never committed
+work/scratch/
