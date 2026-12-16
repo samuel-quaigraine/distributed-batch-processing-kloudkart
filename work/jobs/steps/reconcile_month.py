@@ -33,13 +33,23 @@ def _in(column: str, low_high: tuple) -> F.Column:
     return (F.col(column) >= low) & (F.col(column) < high)
 
 
+def month_curated_events(spark: SparkSession, ns: str, month: str) -> DataFrame:
+    """Row ids of the curated events of month M (source, source_file, source_row, data_month).
+
+    Selects by an event_ts range [first of M, first of M+1) so Iceberg prunes to month M's files
+    (the table is partitioned by months(event_ts)). The session timezone is UTC (config.py), so the
+    range keeps exactly the rows whose date_format(event_ts, 'yyyy-MM') equals M.
+    """
+    return load_events.curated_ids(spark, ns, _in("event_ts", month_scope.bounds(month)))
+
+
 def events(spark: SparkSession, ns: str, run_id: str, month: str, files: dict) -> tuple[list[dict], dict, dict]:
     """Balance rows for the month, the row-id check and rows read per source (for the gate check)."""
     sources = list(load_events.SOURCES.values())
     raw_ids = load_events.read_raw_ids(spark, files)
     raw = reconcile.counts(raw_ids)
     read = {s: sum(n for (src, _), n in raw.items() if src == s) for s in sources}
-    curated = load_events.curated_ids(spark, ns).where(F.col("data_month") == month)
+    curated = month_curated_events(spark, ns, month)
     rejected = {k: v for k, v in reconcile.rejected_counts(spark, ns, sources).items() if k[1] == month}
     rows = reconcile.balance_rows({k: v for k, v in raw.items() if k[1] == month},
                                   reconcile.counts(curated), rejected, run_id)

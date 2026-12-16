@@ -185,8 +185,12 @@ def read_raw_ids(spark: SparkSession, files: dict[str, list[str]]) -> DataFrame:
     return reduce(DataFrame.unionByName, frames)
 
 
-def curated_ids(spark: SparkSession, ns: str) -> DataFrame:
-    return spark.table(f"{ns}.events").select(
+def curated_ids(spark: SparkSession, ns: str, rows: Column | None = None) -> DataFrame:
+    """Row ids of curated events; `rows` filters the table before the select, so it can prune files."""
+    table = spark.table(f"{ns}.events")
+    if rows is not None:
+        table = table.where(rows)
+    return table.select(
         F.concat(F.lit("events_"), F.col("platform")).alias("source"), "source_file",
         "source_row", F.date_format("event_ts", "yyyy-MM").alias("data_month"))
 

@@ -1,0 +1,63 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/16 14:52:17 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/16 14:52:23 INFO SparkContext: Running Spark version 4.1.2
+26/12/16 14:52:23 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 14:52:23 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/16 14:52:23 INFO ResourceUtils: ==============================================================
+26/12/16 14:52:23 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/16 14:52:23 INFO ResourceUtils: ==============================================================
+26/12/16 14:52:23 INFO SparkContext: Submitted application: check_month_reconcile_prunes
+26/12/16 14:52:23 INFO SecurityManager: Changing view acls to: jovyan
+26/12/16 14:52:23 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/16 14:52:23 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/16 14:52:23 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/16 14:52:23 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 14:52:24 INFO Utils: Successfully started service 'sparkDriver' on port 40025.
+26/12/16 14:52:24 INFO SparkEnv: Registering MapOutputTracker
+26/12/16 14:52:24 INFO SparkEnv: Registering BlockManagerMaster
+26/12/16 14:52:24 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/16 14:52:24 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/16 14:52:24 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/16 14:52:24 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-628fe8fb-97f7-43cb-9719-60ff3a3b66d4
+26/12/16 14:52:24 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/16 14:52:25 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/16 14:52:25 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/16 14:52:25 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:40025/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797432742941
+26/12/16 14:52:25 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/16 14:52:25 INFO ResourceProfile: Limiting resource is cpu
+26/12/16 14:52:25 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/16 14:52:25 INFO SecurityManager: Changing view acls to: jovyan
+26/12/16 14:52:25 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/16 14:52:25 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/16 14:52:25 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/16 14:52:25 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 14:52:26 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/16 14:52:26 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 14:52:26 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/16 14:52:26 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/16 14:52:26 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@4e65c85e for default.
+26/12/16 14:52:26 INFO Executor: Fetching spark://65bd0999553a:40025/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797432742941
+26/12/16 14:52:26 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:40025 after 73 ms (0 ms spent in bootstraps)
+26/12/16 14:52:26 INFO Utils: Fetching spark://65bd0999553a:40025/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-a51c0a7d-07ea-42cb-8e9d-86ae7aac705c/userFiles-a747613d-b1c0-45ec-8198-fd68f088b71a/fetchFileTemp7252443684959146004.tmp
+26/12/16 14:52:27 INFO Executor: Adding file:/tmp/spark-a51c0a7d-07ea-42cb-8e9d-86ae7aac705c/userFiles-a747613d-b1c0-45ec-8198-fd68f088b71a/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/16 14:52:27 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 44645.
+26/12/16 14:52:27 INFO NettyBlockTransferService: Server created on 65bd0999553a:44645
+26/12/16 14:52:27 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/16 14:52:27 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 44645, None)
+26/12/16 14:52:27 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:44645 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 44645, None)
+26/12/16 14:52:27 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 44645, None)
+26/12/16 14:52:27 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 44645, None)
+26/12/16 14:52:27 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797432745918/events_1_local-1797432745918.zstd
+2026-12-16 14:52:42,009 INFO check_month_reconcile_prunes 2024-10 check 1 pruning OK: filters=event_ts IS NOT NULL, event_ts >= 1727740800000000, event_ts < 1730419200000000, runtimeFilters=, groupedBy=) RuntimeFilters: []
+2026-12-16 14:52:52,087 INFO check_month_reconcile_prunes 2024-10 check 2 same rows OK: rows 65105 vs 65105
+2026-12-16 14:52:52,585 INFO check_month_reconcile_prunes 2025-07 check 1 pruning OK: filters=event_ts IS NOT NULL, event_ts >= 1751328000000000, event_ts < 1754006400000000, runtimeFilters=, groupedBy=) RuntimeFilters: []
+2026-12-16 14:52:57,039 INFO check_month_reconcile_prunes 2025-07 check 2 same rows OK: rows 80018 vs 80018
+2026-12-16 14:52:57,289 INFO check_month_reconcile_prunes 2025-11 check 1 pruning OK: filters=event_ts IS NOT NULL, event_ts >= 1761955200000000, event_ts < 1764547200000000, runtimeFilters=, groupedBy=) RuntimeFilters: []
+2026-12-16 14:52:59,562 INFO check_month_reconcile_prunes 2025-11 check 2 same rows OK: rows 93531 vs 93531
+2026-12-16 14:52:59,789 INFO check_month_reconcile_prunes 2026-03 check 1 pruning OK: filters=event_ts IS NOT NULL, event_ts >= 1772323200000000, event_ts < 1775001600000000, runtimeFilters=, groupedBy=) RuntimeFilters: []
+2026-12-16 14:53:02,716 INFO check_month_reconcile_prunes 2026-03 check 2 same rows OK: rows 99302 vs 99302
+2026-12-16 14:53:02,955 INFO check_month_reconcile_prunes 2026-09 check 1 pruning OK: filters=event_ts IS NOT NULL, event_ts >= 1788220800000000, event_ts < 1790812800000000, runtimeFilters=, groupedBy=) RuntimeFilters: []
+2026-12-16 14:53:05,170 INFO check_month_reconcile_prunes 2026-09 check 2 same rows OK: rows 106946 vs 106946
+2026-12-16 14:53:05,173 INFO check_month_reconcile_prunes PASS: 5 month(s), 0 failure(s)
+exit=0
