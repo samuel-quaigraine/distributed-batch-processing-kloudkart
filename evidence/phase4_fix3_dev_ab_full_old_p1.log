@@ -1,0 +1,192 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/16 16:42:47 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-12-16 16:42:49,652 INFO build_history run 20261216T164249Z-087973b7 dataset=dev namespace=lake.kk_dev from_step=reference
+2026-12-16 16:42:49,653 INFO build_history START schema gate
+2026-12-16 16:42:51,798 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev.json
+2026-12-16 16:42:51,800 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-16 16:42:51,801 INFO build_history END schema gate ok in 2.1s files=9226 skipped_hidden=1 events_new=1451552 events_old=713521 corrections=35 order_lines=106023 products=1200 promotions=74
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/16 16:42:52 INFO SparkContext: Running Spark version 4.1.2
+26/12/16 16:42:52 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 16:42:52 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/16 16:42:52 INFO ResourceUtils: ==============================================================
+26/12/16 16:42:52 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/16 16:42:52 INFO ResourceUtils: ==============================================================
+26/12/16 16:42:52 INFO SparkContext: Submitted application: build_history_dev
+26/12/16 16:42:52 INFO SecurityManager: Changing view acls to: jovyan
+26/12/16 16:42:52 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/16 16:42:52 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/16 16:42:52 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/16 16:42:52 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 16:42:52 INFO Utils: Successfully started service 'sparkDriver' on port 34481.
+26/12/16 16:42:52 INFO SparkEnv: Registering MapOutputTracker
+26/12/16 16:42:52 INFO SparkEnv: Registering BlockManagerMaster
+26/12/16 16:42:52 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/16 16:42:52 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/16 16:42:52 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/16 16:42:52 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-2cac444c-c3f8-47f3-adbb-cd8f2d0b01f8
+26/12/16 16:42:52 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/16 16:42:52 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/16 16:42:53 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/16 16:42:53 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:34481/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797439372208
+26/12/16 16:42:53 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/16 16:42:53 INFO ResourceProfile: Limiting resource is cpu
+26/12/16 16:42:53 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/16 16:42:53 INFO SecurityManager: Changing view acls to: jovyan
+26/12/16 16:42:53 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/16 16:42:53 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/16 16:42:53 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/16 16:42:53 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 16:42:53 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/16 16:42:53 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 16:42:53 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/16 16:42:53 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/16 16:42:53 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@27d97b78 for default.
+26/12/16 16:42:53 INFO Executor: Fetching spark://65bd0999553a:34481/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797439372208
+26/12/16 16:42:53 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:34481 after 27 ms (0 ms spent in bootstraps)
+26/12/16 16:42:53 INFO Utils: Fetching spark://65bd0999553a:34481/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-e793865f-c732-4f4d-9c7c-ce80c846e3d9/userFiles-738d2694-32cd-4f80-ab24-d072ca15a7da/fetchFileTemp632414637663324590.tmp
+26/12/16 16:42:53 INFO Executor: Adding file:/tmp/spark-e793865f-c732-4f4d-9c7c-ce80c846e3d9/userFiles-738d2694-32cd-4f80-ab24-d072ca15a7da/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/16 16:42:53 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 34705.
+26/12/16 16:42:53 INFO NettyBlockTransferService: Server created on 65bd0999553a:34705
+26/12/16 16:42:53 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/16 16:42:53 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 34705, None)
+26/12/16 16:42:53 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:34705 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 34705, None)
+26/12/16 16:42:53 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 34705, None)
+26/12/16 16:42:53 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 34705, None)
+26/12/16 16:42:53 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797439373155/events_1_local-1797439373155.zstd
+2026-12-16 16:42:56,102 INFO build_history START reference
+2026-12-16 16:43:06,224 INFO build_history END reference ok in 10.1s products=1200 promotions=74
+2026-12-16 16:43:06,229 INFO build_history START events
+26/12/16 16:45:41 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+2026-12-16 16:45:50,077 INFO build_history END events ok in 163.9s events_new.kept=1443264 events_new.DUPLICATE_EVENT=8242 events_old.kept=713521 events_new.OUT_OF_HISTORY=46
+2026-12-16 16:45:50,303 INFO build_history lineage {'from_step': 'reference', 'full_rebuild': True, 'reused_snapshots': {}, 'order_lines_from_events_snapshot': 8118648846750250992}
+2026-12-16 16:45:50,305 INFO build_history START order lines
+2026-12-16 16:46:15,696 INFO build_history END order lines ok in 25.4s order_lines.kept=101727 order_lines.REEXPORT_DUPLICATE=4296 rule.ORDER_TS_APP_PLUS_1H=25469 rule.PURCHASE_EVENT=76258 orders=57909 product_not_in_catalogue=0
+2026-12-16 16:46:15,697 INFO build_history START corrections
+2026-12-16 16:46:26,812 INFO build_history corrections verify {'rows_only_one_side': 0, 'other_columns_changed': 0, 'lines_changed': 28, 'discount_added': '2209.00', 'applied_rows': 28, 'applied_change_sum': '2209.00', 'changed_not_in_applied': 0, 'per_line_mismatches': 0, 'duplicate_keys': 0, 'promo_lines_zero_discount_after': 0}
+2026-12-16 16:46:26,813 INFO build_history corrections before {'lines': 101727, 'discount_ghs': '2575744.09', 'net_ghs': '117984455.60'} after {'lines': 101727, 'discount_ghs': '2577953.09', 'net_ghs': '117982246.60'}
+2026-12-16 16:46:26,814 INFO build_history END corrections ok in 11.1s corrections.applied=28 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=5 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=2
+2026-12-16 16:46:26,815 INFO build_history START reconcile
+26/12/16 16:47:20 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:20 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:20 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:20 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:26 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:26 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:26 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:26 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:26 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:26 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:26 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:26 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:26 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:26 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:26 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:26 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:39 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:39 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:44 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:44 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:44 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:44 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:46 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:46 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:46 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:46 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:46 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:46 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:46 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:46 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:46 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:46 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:46 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:46 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:46 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:46 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:46 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:46 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:47 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:47 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:47 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:47 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:47 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:47 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:48 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:48 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:48 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:48 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:48 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:48 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:48 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:48 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:48 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:48 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:48 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:48 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:49 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:49 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:49 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:49 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:49 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 16:47:49 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+2026-12-16 16:47:50,078 INFO build_history balance events_new 2025-07 raw=45343 curated=45343 rejected=0 {} OK
+2026-12-16 16:47:50,079 INFO build_history balance events_new 2025-08 raw=83750 curated=83750 rejected=0 {} OK
+2026-12-16 16:47:50,080 INFO build_history balance events_new 2025-09 raw=83265 curated=83265 rejected=0 {} OK
+2026-12-16 16:47:50,081 INFO build_history balance events_new 2025-10 raw=90342 curated=90342 rejected=0 {} OK
+2026-12-16 16:47:50,082 INFO build_history balance events_new 2025-11 raw=93531 curated=93531 rejected=0 {} OK
+2026-12-16 16:47:50,083 INFO build_history balance events_new 2025-12 raw=136291 curated=136291 rejected=0 {} OK
+2026-12-16 16:47:50,084 INFO build_history balance events_new 2026-01 raw=90302 curated=90302 rejected=0 {} OK
+2026-12-16 16:47:50,085 INFO build_history balance events_new 2026-02 raw=96603 curated=88361 rejected=8242 {"DUPLICATE_EVENT": 8242} OK
+2026-12-16 16:47:50,086 INFO build_history balance events_new 2026-03 raw=99302 curated=99302 rejected=0 {} OK
+2026-12-16 16:47:50,087 INFO build_history balance events_new 2026-04 raw=100495 curated=100495 rejected=0 {} OK
+2026-12-16 16:47:50,089 INFO build_history balance events_new 2026-05 raw=104270 curated=104270 rejected=0 {} OK
+2026-12-16 16:47:50,090 INFO build_history balance events_new 2026-06 raw=102320 curated=102320 rejected=0 {} OK
+2026-12-16 16:47:50,091 INFO build_history balance events_new 2026-07 raw=107420 curated=107420 rejected=0 {} OK
+2026-12-16 16:47:50,092 INFO build_history balance events_new 2026-08 raw=111326 curated=111326 rejected=0 {} OK
+2026-12-16 16:47:50,093 INFO build_history balance events_new 2026-09 raw=106946 curated=106946 rejected=0 {} OK
+2026-12-16 16:47:50,094 INFO build_history balance events_new 2026-10 raw=46 curated=0 rejected=46 {"OUT_OF_HISTORY": 46} OK
+2026-12-16 16:47:50,095 INFO build_history balance events_old 2024-10 raw=65105 curated=65105 rejected=0 {} OK
+2026-12-16 16:47:50,096 INFO build_history balance events_old 2024-11 raw=69379 curated=69379 rejected=0 {} OK
+2026-12-16 16:47:50,098 INFO build_history balance events_old 2024-12 raw=99500 curated=99500 rejected=0 {} OK
+2026-12-16 16:47:50,099 INFO build_history balance events_old 2025-01 raw=66927 curated=66927 rejected=0 {} OK
+2026-12-16 16:47:50,100 INFO build_history balance events_old 2025-02 raw=67682 curated=67682 rejected=0 {} OK
+2026-12-16 16:47:50,101 INFO build_history balance events_old 2025-03 raw=75008 curated=75008 rejected=0 {} OK
+2026-12-16 16:47:50,102 INFO build_history balance events_old 2025-04 raw=76400 curated=76400 rejected=0 {} OK
+2026-12-16 16:47:50,102 INFO build_history balance events_old 2025-05 raw=80625 curated=80625 rejected=0 {} OK
+2026-12-16 16:47:50,103 INFO build_history balance events_old 2025-06 raw=78220 curated=78220 rejected=0 {} OK
+2026-12-16 16:47:50,104 INFO build_history balance events_old 2025-07 raw=34675 curated=34675 rejected=0 {} OK
+2026-12-16 16:47:50,106 INFO build_history balance products None raw=1200 curated=1200 rejected=0 {} OK
+2026-12-16 16:47:50,107 INFO build_history balance promotions None raw=74 curated=74 rejected=0 {} OK
+2026-12-16 16:47:50,108 INFO build_history balance order_lines export_date=2024-11-02 raw=2890 curated=2890 rejected=0 {} OK
+2026-12-16 16:47:50,109 INFO build_history balance order_lines export_date=2024-12-02 raw=3228 curated=3228 rejected=0 {} OK
+2026-12-16 16:47:50,110 INFO build_history balance order_lines export_date=2025-01-02 raw=4717 curated=4717 rejected=0 {} OK
+2026-12-16 16:47:50,111 INFO build_history balance order_lines export_date=2025-02-02 raw=3114 curated=3114 rejected=0 {} OK
+2026-12-16 16:47:50,112 INFO build_history balance order_lines export_date=2025-03-02 raw=3226 curated=3226 rejected=0 {} OK
+2026-12-16 16:47:50,113 INFO build_history balance order_lines export_date=2025-04-02 raw=3534 curated=3534 rejected=0 {} OK
+2026-12-16 16:47:50,114 INFO build_history balance order_lines export_date=2025-05-02 raw=3597 curated=3597 rejected=0 {} OK
+2026-12-16 16:47:50,114 INFO build_history balance order_lines export_date=2025-06-02 raw=3920 curated=3920 rejected=0 {} OK
+2026-12-16 16:47:50,115 INFO build_history balance order_lines export_date=2025-07-02 raw=3735 curated=3735 rejected=0 {} OK
+2026-12-16 16:47:50,117 INFO build_history balance order_lines export_date=2025-08-02 raw=3668 curated=3668 rejected=0 {} OK
+2026-12-16 16:47:50,118 INFO build_history balance order_lines export_date=2025-09-02 raw=3984 curated=3984 rejected=0 {} OK
+2026-12-16 16:47:50,119 INFO build_history balance order_lines export_date=2025-10-02 raw=3937 curated=3937 rejected=0 {} OK
+2026-12-16 16:47:50,121 INFO build_history balance order_lines export_date=2025-11-02 raw=4195 curated=4195 rejected=0 {} OK
+2026-12-16 16:47:50,122 INFO build_history balance order_lines export_date=2025-12-02 raw=4296 curated=0 rejected=4296 {"REEXPORT_DUPLICATE": 4296} OK
+2026-12-16 16:47:50,123 INFO build_history balance order_lines export_date=2026-01-02 raw=6523 curated=6523 rejected=0 {} OK
+2026-12-16 16:47:50,125 INFO build_history balance order_lines export_date=2026-01-05 raw=4296 curated=4296 rejected=0 {} OK
+2026-12-16 16:47:50,125 INFO build_history balance order_lines export_date=2026-02-02 raw=4198 curated=4198 rejected=0 {} OK
+2026-12-16 16:47:50,127 INFO build_history balance order_lines export_date=2026-03-02 raw=4287 curated=4287 rejected=0 {} OK
+2026-12-16 16:47:50,128 INFO build_history balance order_lines export_date=2026-04-02 raw=4520 curated=4520 rejected=0 {} OK
+2026-12-16 16:47:50,128 INFO build_history balance order_lines export_date=2026-05-02 raw=4809 curated=4809 rejected=0 {} OK
+2026-12-16 16:47:50,129 INFO build_history balance order_lines export_date=2026-06-02 raw=4931 curated=4931 rejected=0 {} OK
+2026-12-16 16:47:50,130 INFO build_history balance order_lines export_date=2026-07-02 raw=4829 curated=4829 rejected=0 {} OK
+2026-12-16 16:47:50,132 INFO build_history balance order_lines export_date=2026-08-02 raw=5073 curated=5073 rejected=0 {} OK
+2026-12-16 16:47:50,133 INFO build_history balance order_lines export_date=2026-09-02 raw=5283 curated=5283 rejected=0 {} OK
+2026-12-16 16:47:50,134 INFO build_history balance order_lines export_date=2026-10-02 raw=5233 curated=5233 rejected=0 {} OK
+2026-12-16 16:47:50,135 INFO build_history balance corrections None raw=35 curated=28 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-16 16:47:50,137 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}
+2026-12-16 16:47:50,138 INFO build_history order lines per corrected month {'2024-10': 2890, '2024-11': 3228, '2024-12': 4717, '2025-01': 3114, '2025-02': 3226, '2025-03': 3534, '2025-04': 3597, '2025-05': 3920, '2025-06': 3735, '2025-07': 3668, '2025-08': 3984, '2025-09': 3937, '2025-10': 4195, '2025-11': 4296, '2025-12': 6523, '2026-01': 4198, '2026-02': 4287, '2026-03': 4520, '2026-04': 4809, '2026-05': 4931, '2026-06': 4829, '2026-07': 5073, '2026-08': 5283, '2026-09': 5233}; lines moved month 23
+2026-12-16 16:47:50,606 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-16 16:47:50,607 INFO build_history END reconcile ok in 83.8s 
+2026-12-16 16:47:50,608 INFO build_history START promo performance
+2026-12-16 16:47:58,607 INFO build_history END promo performance ok in 8.0s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=5655 coded_lines_outside_window=38 snapshots={'events': 8118648846750250992, 'order_lines': 8548410204495027862}
+HOST exit=0 wall_seconds=316 start_utc=2026-12-16T16:42:44Z side=old git=475e154 cpus=4 mem_gb=6

@@ -225,6 +225,26 @@ All rows: Spark 4.1.2 local mode, 4 CPU / 6 GB, sleep off.
 
 **Fix 3b, measured before it is built:** the single-task window stages that log "No Partition Defined" took 3.1 s in total (9 stages, longest 2.76 s) of a 451 s month run, so 3b can save at most 0.7% of a month run. It removes a misleading warning; it is not a speed fix (`evidence/phase4_fix3b_window_stages_month_2026-03.txt`).
 
+**Fixes 3 and 3b (dev before/after, 4.d1):** full dev rebuild, old `475e154` (fix 2a) then new `50c7816` (fixes 3 and 3b), back to back (`run_ab_months.sh fix3_dev 475e154 full 1 dev`; logs `evidence/phase4_fix3_dev_ab_full_{old,new}_p1.log`; stages `evidence/phase4_fix3_dev_stages_{old,new}.txt`). Both fixes are in one commit range, so one pair measures them together; the stages show which part each removed.
+
+| Fix | Query or stage | Before | After | Change |
+|---|---|---|---|---|
+| 3 | File-listing job in the events step (dev; old stage 27, 9,188 tasks) | 49.0 s | none | removed |
+| 3 | File-listing job in the reconcile step (dev; old stage 203, 9,188 tasks) | 40.9 s | none | removed |
+| 3 + 3b | Events step wall (dev) | 163.9 s | 109.0 s | −54.9 s (−33%) |
+| 3 + 3b | Reconcile step wall (dev) | 83.8 s | 49.0 s | −34.8 s (−42%) |
+| 3b | Reconcile step: raw-file reads (292-task stages) | 4 | 3 | the cached file list adds no read |
+| 3b | "No Partition Defined" warnings, whole run | 62 | 0 | removed |
+| 3 + 3b | Whole dev rebuild, host wall | 316 s | 226 s | −90 s (−28%; one pair; supporting only) |
+| 3 + 3b | Spill (dev, every step) | 0 | 0 | none either side at dev size |
+
+**Fix 3, hypothesis:** with 9,198 raw files, above Spark's default of 32 paths, every raw read starts a distributed listing job of one task per file, and that overhead is paid in the events step and again in reconcile. Listing on the driver removes it. **Held on dev.** Both 9,188-task stages are gone (89.9 s of stage wall), which accounts for the 90 s saved. The test went from FAIL to PASS with the same rows and hash (`evidence/phase4_fix3_test_{before,after}.txt`).
+
+**Fix 3b, result:** as bounded above, it is not a speed fix. The single-partition window stages are replaced by hash numbering with a collision check (`evidence/phase4_fix3b_test_{before,after}.txt`). The warnings are gone, and the reconcile step reads the raw files once fewer, not once more.
+
+- Conditions: the steps the fixes do not touch matched: order lines 50 / 50 s executor time, corrections 18 / 17 s. Promo performance was 17 / 13 s, a 4 s difference on a small step.
+- Correctness: both runs balance in every source and month, with 0 missing, 0 written twice and 0 without a raw ancestor. Month 2026-02 reprocessed alone equals the new rebuild in all 24 months (compare PASS, `evidence/phase4_fix3_dev_month_2026-02_compare.txt`).
+
 ## Caveats
 
 - **The Spark figures are single runs.** The measurement rule is one first run and at least 3 repeats. The rebuild and the months are repeated in Phase 4 before any before/after claim. The same events step took 37 min 18 s in an earlier run (step 2, 2026-12-15) and 23 min 34 s here. The cause is not known `[guess: operating-system file cache, or other load on the laptop]`.

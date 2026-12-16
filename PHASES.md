@@ -491,6 +491,8 @@ Phase 7: client memo (no jargon, caveats first), the improvement beyond the brie
 
 **Fix 2a done (2026-12-16, 16:05-16:31 UTC, 4 CPU / 6 GB):** tests FAIL before / PASS after; on dev every raw event keeps its outcome (2,165,073 rows, 0 differ). Dev pair: duplicate-check shuffle 231 -> 30 MB, events step 202.6 -> 152.2 s, rebuild 423 -> 329 s; reconciles 0/0/0; month 2026-02 equals the rebuild (compare PASS). Cost: the raw files are read twice. Report rows and CLAIMS row added.
 
+**Fixes 3 and 3b done (2026-12-16, 16:42-16:54 UTC, 4 CPU / 6 GB):** tests FAIL before / PASS after. Dev pair: the two 9,188-task listing jobs are gone (89.9 s of stage wall), events step 163.9 -> 109.0 s, reconcile 83.8 -> 49.0 s, rebuild 316 -> 226 s; 62 "No Partition Defined" warnings -> 0; reconcile reads the raw files 3 times instead of 4. Reconciles 0/0/0; month 2026-02 equals the rebuild (compare PASS). Decision on fix 4: measure `write.distribution-mode=none` plus the compaction back to one file per month against today's hash write; keep it only if write + compaction is faster (alternative rejected for now: switch it on unmeasured, which would trade one shuffle for ~300 small files). Report rows and CLAIMS row added.
+
 Circle back further if: a fix breaks correctness (revert, keep the row); targets still missed after all seven (report the measured gap and the next lever, e.g. days partitioning or ADR-005's trade-off); the laptop too unstable (only conditions-checked quiet runs count).
 
 ## Phase 5: Change request
