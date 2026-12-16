@@ -1,0 +1,3 @@
+SUMMARY {'corrections.applied': 3, 'corrections.INVALID_VALUE': 1, 'corrections.NO_MATCHING_LINE': 1, 'corrections.NO_CHANGE': 1, 'corrections.REPEATED_CORRECTION': 1, 'verify': {'rows_only_one_side': 0, 'other_columns_changed': 0, 'lines_changed': 3, 'discount_added': '75.00', 'applied_rows': 3, 'applied_change_sum': '75.00', 'changed_not_in_applied': 0, 'per_line_mismatches': 0, 'duplicate_keys': 0, 'promo_lines_zero_discount_after': 0}, 'before': {'lines': 6, 'discount_ghs': '5.00', 'net_ghs': '415.00'}, 'after': {'lines': 6, 'discount_ghs': '80.00', 'net_ghs': '340.00'}}
+FAIL PySparkAttributeError: [ATTRIBUTE_NOT_SUPPORTED] Attribute `correction_reason` is not supported.
+1 FAILURES (tables kept in lake.kk_test for inspection)
