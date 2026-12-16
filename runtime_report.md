@@ -245,6 +245,21 @@ All rows: Spark 4.1.2 local mode, 4 CPU / 6 GB, sleep off.
 - Conditions: the steps the fixes do not touch matched: order lines 50 / 50 s executor time, corrections 18 / 17 s. Promo performance was 17 / 13 s, a 4 s difference on a small step.
 - Correctness: both runs balance in every source and month, with 0 missing, 0 written twice and 0 without a raw ancestor. Month 2026-02 reprocessed alone equals the new rebuild in all 24 months (compare PASS, `evidence/phase4_fix3_dev_month_2026-02_compare.txt`).
 
+**Fix 4 (dev before/after, 4.d1): measured, not kept.** Full dev rebuild, old `50c7816` (fixes 1-3b) then new `999c882`, back to back (`run_ab_months.sh fix4_dev 50c7816 full 1 dev`; logs `evidence/phase4_fix4_dev_ab_full_{old,new}_p1.log`; stages `evidence/phase4_fix4_dev_stages_{old,new}.txt`). The new code wrote events with the Iceberg write option `distribution-mode=none`, so there was no shuffle by month, then compacted each month back to one file (`rewrite_data_files`). The test went from FAIL to PASS on a throwaway table (`evidence/phase4_fix4_test_{before,after}.txt`). The code was reverted after this run.
+
+| Fix | Query or stage | Before | After | Change |
+|---|---|---|---|---|
+| 4 | Events write: shuffle by month + write (old stages 37 + 40) vs write without shuffle (new stage 37) | 6.3 + 6.1 = 12.4 s, 176 MB shuffled | 24.3 s, 0 MB shuffled, 1,385 small files | write alone is slower |
+| 4 | Compaction back to one file per month (new stages 38-58, 21 one-task jobs) | none | 1,385 files -> 21; 73.1 s of stage time, about 16 s elapsed (17:10:51 to 17:11:07) | added cost |
+| 4 | Events step wall (dev) | 111.3 s | 138.6 s | +27.3 s (+25%) |
+| 4 | Events step executor run time (dev) | 354 s | 446 s | +26% |
+| 4 | Whole dev rebuild, host wall | 225 s | 255 s | +30 s (one pair; supporting only) |
+
+**Fix 4, hypothesis:** the shuffle by month before the events write is the largest cost left, so writing without it and compacting afterwards is cheaper. **Rejected on dev.** The shuffle was small (176 MB), and writing 1,385 small files without it took longer than shuffling and writing 24 files. The compaction then re-read and re-wrote every event. Decision rule agreed before the run: keep only if write plus compaction is faster. It was not, so the hash write stays (ADR-004 layout unchanged: one file per month).
+- Conditions: the untouched steps matched: order lines 50 / 46 s executor time, reconcile 128 / 129 s.
+- Correctness was not the issue: both runs balance in every source and month. Month 2026-02 equals the new rebuild, with 1 file per month (compare PASS, end of the student's run; same checks as fix 3).
+- Not tested: the history, where the shuffle was 10.0 GB in run 1 (stage 34). The trade could differ there `[guess]`; the compaction would also have to re-read all 107.5M events. It is not re-run, for lack of time; the final series measures the kept code.
+
 ## Caveats
 
 - **The Spark figures are single runs.** The measurement rule is one first run and at least 3 repeats. The rebuild and the months are repeated in Phase 4 before any before/after claim. The same events step took 37 min 18 s in an earlier run (step 2, 2026-12-15) and 23 min 34 s here. The cause is not known `[guess: operating-system file cache, or other load on the laptop]`.
