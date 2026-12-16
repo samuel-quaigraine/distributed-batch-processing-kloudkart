@@ -260,6 +260,49 @@ All rows: Spark 4.1.2 local mode, 4 CPU / 6 GB, sleep off.
 - Correctness was not the issue: both runs balance in every source and month. Month 2026-02 equals the new rebuild, with 1 file per month (compare PASS, `evidence/phase4_fix4_dev_month_2026-02_compare.txt`).
 - Not tested: the history, where the shuffle was 10.0 GB in run 1 (stage 34). The trade could differ there `[guess]`; the compaction would also have to re-read all 107.5M events. It is not re-run, for lack of time; the final series measures the kept code.
 
+### Layout experiments (ADR-004)
+
+**Question:** does the chosen layout of `events` (partitioned by month, zstd, about one file per month after compaction) make the readers' queries cheap, against one-change alternatives? `events` is the only table large enough to matter (2,333.1 MB of 2,471.6 MB across the three large tables, `evidence/phase3_layout_state_history.txt`).
+
+**Method:**
+- `work/jobs/layout_variants.py` copies the curated `events` table at one snapshot into the experiment namespace `kk_layout`. Each copy changes one thing:
+  - `day`: partitioned by day instead of month (ADR-004 alternative A).
+  - `snappy`: snappy compression instead of zstd (alternative D).
+  - `small`: a file-size target of the base median / 12, the state of a table that is never compacted.
+- Every copy is checked to hold the same rows (row count and content hash) as the base, or the script fails.
+- `work/jobs/layout_queries.py` runs four queries on the base and each copy:
+  - q1: last 90 days by day, category and event type (Adwoa after the mid-lab change).
+  - q2: one promotion's own window plus its comparison windows (Adwoa today).
+  - q3: one month (the month reprocess; Module 5B reading a month).
+  - q4: the full history by month, with a value column (5B reading everything).
+- Each query runs once cold and 3 times warm, with the order of the layouts rotated per run, on 4 CPU / 6 GB.
+- Per run it records:
+  - wall time around `collect()`;
+  - the Iceberg scan metrics: data files read, and the total size of those files;
+  - the input bytes of the run's stages, which count only the columns read.
+- All four layouts must return identical answers to every query, or the script fails.
+- Dev check run, used to prove the scripts work, not for figures: `evidence/phase4_layout_queries_dev.log`, PASS.
+
+**Results, full history (107,493,310 events; 2026-12-16 19:25-19:31 UTC; 4 CPU / 6 GB; warm median of 3 runs after 1 cold run).** Base = the curated table at snapshot 3111447944107726912: 33 files, not one per month, because maintenance has not run since its last write. Every layout returned the same answers to every query (PASS). Sources: `evidence/phase4_layout_variants_history.{log,json}`, `evidence/phase4_layout_queries_history.{log,json}`.
+
+| Layout | Files in table | Size on disk | q1 last 90 days by day and category | q2 one promotion, 9 windows | q3 one month | q4 full history by month |
+|---|---|---|---|---|---|---|
+| base: month, zstd | 33 | 2,227.3 MB | 2.55 s; 7 files, 340.6 MB | 0.44 s; 6 files, 340.6 MB | 0.56 s; 1 file, 102.5 MB | 14.22 s; 33 files |
+| day: day, zstd | 730 | 1,931.2 MB | 2.60 s; 91 files, 294.7 MB | 0.23 s; 9 files, 25.9 MB | 0.40 s; 31 files, 90.6 MB | 16.27 s (max 26.09 s); 730 files |
+| snappy: month, snappy | 32 | 3,155.2 MB | 2.54 s; 7 files, 483.3 MB | 0.44 s; 6 files, 483.2 MB | 0.61 s; 1 file, 145.5 MB | 14.52 s; 32 files |
+| small: month, zstd, ~6.4 MB target | 626 | 2,306.1 MB | 2.57 s; 97 files, 356.5 MB | 0.61 s; 95 files, 356.4 MB | 0.35 s; 28 files, 107.6 MB | 15.06 s; 626 files |
+
+"Files" and "MB" per query are Iceberg's scan metrics: the data files the query had to open and their total size, after partition pruning. q1 covers 2026-07-03 to 2026-10-01 (end exclusive); q2 is promotion FS2609C, its own window plus 8 comparison windows; q3 is 2026-03.
+
+**What this shows:**
+- **Adwoa's 90-day question does not get faster by day.** 2.55 s by month against 2.60 s by day. The 90 days span 3-4 monthly files either way, and the query time is not spent opening files.
+- **Day partitions help only narrow windows:** a promotion's 9 two-hour windows scan 25.9 MB instead of 340.6 MB (13 times less), but that saves 0.21 s.
+- **Day partitions hurt the full read:** 730 files make 5B's full read 2.05 s slower (16.27 against 14.22 s), and less steady (worst 26.09 s).
+- **Snappy saves no time and costs 42% more disk** (3,155.2 against 2,227.3 MB). zstd stays.
+- **Uncompacted small files** cost 0.84 s on the full read and 0.17 s on the promotion query. They make a one-month read 0.21 s faster, because 28 files spread over 4 cores while one file is read by one task. Compaction stays.
+- **Decision for ADR-004:** months, zstd and compaction are confirmed. The mid-lab change (Phase 5) is made as partition evolution for new data, but rewriting the existing 90 days by day is not worth its cost: it would not speed up the 90-day query.
+- **Not used:** the stage input bytes. Iceberg reads report almost none (54,550 bytes for q1 on base), so that column is not a measure of data read here. The scan metrics above are.
+
 ## Caveats
 
 - **The Spark figures are single runs.** The measurement rule is one first run and at least 3 repeats. The rebuild and the months are repeated in Phase 4 before any before/after claim. The same events step took 37 min 18 s in an earlier run (step 2, 2026-12-15) and 23 min 34 s here. The cause is not known `[guess: operating-system file cache, or other load on the laptop]`.

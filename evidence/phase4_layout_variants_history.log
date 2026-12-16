@@ -1,0 +1,11 @@
+26/12/16 19:05:22 INFO SparkContext: Submitted application: layout_variants_history
+2026-12-16 19:06:00,500 INFO layout_variants START build day
+2026-12-16 19:12:03,606 INFO layout_variants END build day ok in 363.1s 
+2026-12-16 19:12:28,815 INFO layout_variants day {'table': 'lake.kk_layout.events_day', 'partition': 'days(event_ts)', 'properties': {'write.parquet.compression-codec': 'zstd'}, 'files': 730, 'bytes': 2025028039, 'median_bytes': 2671189, 'same_rows': True} rows/hash (107493310, '-28798175956169720409474') vs base (107493310, '-28798175956169720409474')
+2026-12-16 19:12:28,817 INFO layout_variants START build snappy
+2026-12-16 19:17:16,653 INFO layout_variants END build snappy ok in 287.9s 
+2026-12-16 19:17:35,257 INFO layout_variants snappy {'table': 'lake.kk_layout.events_snappy', 'partition': 'months(event_ts)', 'properties': {'write.parquet.compression-codec': 'snappy'}, 'files': 32, 'bytes': 3308419943, 'median_bytes': 117709019, 'same_rows': True} rows/hash (107493310, '-28798175956169720409474') vs base (107493310, '-28798175956169720409474')
+2026-12-16 19:17:35,258 INFO layout_variants START build small
+2026-12-16 19:23:23,650 INFO layout_variants END build small ok in 348.4s 
+2026-12-16 19:23:43,830 INFO layout_variants small {'table': 'lake.kk_layout.events_small', 'partition': 'months(event_ts)', 'properties': {'write.parquet.compression-codec': 'zstd', 'write.target-file-size-bytes': '6751020'}, 'files': 626, 'bytes': 2418079964, 'median_bytes': 4026773, 'same_rows': True} rows/hash (107493310, '-28798175956169720409474') vs base (107493310, '-28798175956169720409474')
+2026-12-16 19:23:44,180 INFO layout_variants PASS: report /home/jovyan/work/reports/layout_variants_history.json; copies with different rows: none
