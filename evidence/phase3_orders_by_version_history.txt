@@ -1,0 +1,93 @@
+ROWS raw [(1, 1594772), (2, 3715518)]
+LINES_ORDERS [('V1', 1594772, 906739, 1.759, '2024-10-01 00:01:57', '2025-07-01 00:58:31'), ('V2', 3494707, 1987471, 1.758, '2025-07-01 00:03:39', '2026-09-30 23:59:42')]
+NULLS [('V1', 0, 0, 0, 0, 0, 0, 0, 1494195, 0, 0, 0, 0, 0), ('V2', 0, 0, 0, 0, 0, 0, 0, 3269987, 0, 0, 0, 0, 0)]
+NULL_COLUMNS ['order_id', 'line_no', 'customer_id', 'product_id', 'quantity', 'unit_price_ghs', 'discount_ghs', 'promo_code', 'order_ts_raw', 'channel', 'city', 'status', 'exported_at']
+SHARE channel V1 web 748137 46.91%
+SHARE channel V1 app 686033 43.02%
+SHARE channel V1 whatsapp 160602 10.07%
+SHARE channel V2 web 1642426 47.0%
+SHARE channel V2 app 1501659 42.97%
+SHARE channel V2 whatsapp 350622 10.03%
+SHARE status V1 delivered 1279387 80.22%
+SHARE status V1 pending 180785 11.34%
+SHARE status V1 cancelled 85310 5.35%
+SHARE status V1 returned 49290 3.09%
+SHARE status V2 delivered 2825221 80.84%
+SHARE status V2 pending 373307 10.68%
+SHARE status V2 cancelled 187032 5.35%
+SHARE status V2 returned 109147 3.12%
+SHARE city V1 Accra 609812 38.24%
+SHARE city V1 Kumasi 265275 16.63%
+SHARE city V1 Tema 159944 10.03%
+SHARE city V1 Takoradi 111201 6.97%
+SHARE city V1 Tamale 92371 5.79%
+SHARE city V1 Lagos 79586 4.99%
+SHARE city V1 Cape Coast 77112 4.84%
+SHARE city V1 Ho 73130 4.59%
+SHARE city V1 Sunyani 63623 3.99%
+SHARE city V1 Koforidua 62718 3.93%
+SHARE city V2 Accra 1339107 38.32%
+SHARE city V2 Kumasi 583048 16.68%
+SHARE city V2 Tema 348060 9.96%
+SHARE city V2 Takoradi 241116 6.9%
+SHARE city V2 Tamale 202726 5.8%
+SHARE city V2 Lagos 175349 5.02%
+SHARE city V2 Cape Coast 169810 4.86%
+SHARE city V2 Ho 161400 4.62%
+SHARE city V2 Sunyani 137869 3.95%
+SHARE city V2 Koforidua 136222 3.9%
+VALUES [{'v': 'V1', 'qty_min': 1, 'qty_max': 200, 'qty_avg': 2.145, 'price_min': Decimal('0.00'), 'price_max': Decimal('9349.99'), 'disc_min': Decimal('0.00'), 'disc_max': Decimal('320230.00'), 'disc_gt_line': 0, 'disc_pos': 97038, 'disc_without_promo': 0, 'promo_lines': 100577, 'freegift': 3539}, {'v': 'V2', 'qty_min': 1, 'qty_max': 200, 'qty_avg': 2.15, 'price_min': Decimal('0.00'), 'price_max': Decimal('9349.99'), 'disc_min': Decimal('0.00'), 'disc_max': Decimal('482491.81'), 'disc_gt_line': 0, 'disc_pos': 215602, 'disc_without_promo': 0, 'promo_lines': 224720, 'freegift': 7234}]
+PROMO_ZERO_DISCOUNT_BY_CHANNEL [('V1', 'app', 41696, 0), ('V1', 'web', 45649, 0), ('V1', 'whatsapp', 9693, 0), ('V2', 'app', 93321, 1884), ('V2', 'web', 102647, 0), ('V2', 'whatsapp', 21518, 0)]
+DISCOUNT_RATE_VS_ADVERTISED [('V1', True, 97038), ('V2', True, 215602)]
+UNIT_VS_LIST [('V1', 'equal', 1591233), ('V1', 'zero', 3539), ('V2', 'equal', 3487473), ('V2', 'zero', 7234)]
+SWITCH_DAYS [('2025-06-28', 'V1', '3861', '6787'), ('2025-06-29', 'V1', '4666', '8278'), ('2025-06-30', 'V1', '3216', '5665'), ('2025-07-01', 'V1', '40', '77'), ('2025-07-01', 'V2', '3308', '5770'), ('2025-07-02', 'V2', '3233', '5583'), ('2025-07-03', 'V2', '3300', '5815'), ('2025-07-04', 'V2', '3704', '6456'), ('2025-07-05', 'V2', '6418', '11480'), ('2025-07-06', 'V2', '2980', '5281'), ('2025-07-07', 'V2', '3232', '5651'), ('2025-07-08', 'V2', '3249', '5689'), ('2025-07-09', 'V2', '5470', '9686'), ('2025-07-10', 'V2', '3284', '5765'), ('2025-07-11', 'V2', '5925', '10470'), ('2025-07-12', 'V2', '36', '71'), ('2025-07-14', 'V2', '3300', '5791'), ('2025-07-15', 'V2', '3174', '5583'), ('2025-07-16', 'V2', '3312', '5758'), ('2025-07-17', 'V2', '3403', '5911'), ('2025-07-18', 'V2', '3695', '6397'), ('2025-07-19', 'V2', '3853', '6773'), ('2025-07-20', 'V2', '2952', '5187'), ('2025-07-21', 'V2', '3349', '5830'), ('2025-07-22', 'V2', '3221', '5642'), ('2025-07-23', 'V2', '3228', '5660'), ('2025-07-24', 'V2', '3360', '5939'), ('2025-07-25', 'V2', '3838', '6724'), ('2025-07-26', 'V2', '3944', '6853'), ('2025-07-27', 'V2', '3001', '5281')]
+MONTH status 2024-10 V1 {'cancelled': '5.3%', 'delivered': '81.4%', 'pending': '10.2%', 'returned': '3.1%'}
+MONTH status 2024-11 V1 {'cancelled': '5.3%', 'delivered': '77.4%', 'pending': '14.3%', 'returned': '3.0%'}
+MONTH status 2024-12 V1 {'cancelled': '5.7%', 'delivered': '83.8%', 'pending': '7.4%', 'returned': '3.2%'}
+MONTH status 2025-01 V1 {'cancelled': '5.1%', 'delivered': '79.1%', 'pending': '12.9%', 'returned': '2.9%'}
+MONTH status 2025-02 V1 {'cancelled': '5.3%', 'delivered': '79.7%', 'pending': '11.9%', 'returned': '3.1%'}
+MONTH status 2025-03 V1 {'cancelled': '5.3%', 'delivered': '79.3%', 'pending': '12.4%', 'returned': '3.1%'}
+MONTH status 2025-04 V1 {'cancelled': '5.2%', 'delivered': '80.6%', 'pending': '11.0%', 'returned': '3.1%'}
+MONTH status 2025-05 V1 {'cancelled': '5.4%', 'delivered': '80.4%', 'pending': '11.0%', 'returned': '3.2%'}
+MONTH status 2025-06 V1 {'cancelled': '5.4%', 'delivered': '79.0%', 'pending': '12.5%', 'returned': '3.1%'}
+MONTH status 2025-07 V2 {'cancelled': '5.3%', 'delivered': '80.6%', 'pending': '11.0%', 'returned': '3.1%'}
+MONTH status 2025-07 V1 {'cancelled': '1.3%', 'delivered': '28.6%', 'pending': '68.8%', 'returned': '1.3%'}
+MONTH status 2025-08 V2 {'cancelled': '5.4%', 'delivered': '80.5%', 'pending': '11.0%', 'returned': '3.1%'}
+MONTH status 2025-09 V2 {'cancelled': '5.2%', 'delivered': '79.4%', 'pending': '12.4%', 'returned': '3.0%'}
+MONTH status 2025-10 V2 {'cancelled': '5.1%', 'delivered': '79.5%', 'pending': '12.3%', 'returned': '3.1%'}
+MONTH status 2025-11 V2 {'cancelled': '6.0%', 'delivered': '90.5%', 'pending': '0.0%', 'returned': '3.5%'}
+MONTH status 2025-12 V2 {'cancelled': '5.6%', 'delivered': '83.2%', 'pending': '8.0%', 'returned': '3.2%'}
+MONTH status 2026-01 V2 {'cancelled': '5.2%', 'delivered': '78.7%', 'pending': '13.1%', 'returned': '3.0%'}
+MONTH status 2026-02 V2 {'cancelled': '5.1%', 'delivered': '78.0%', 'pending': '13.8%', 'returned': '3.0%'}
+MONTH status 2026-03 V2 {'cancelled': '5.1%', 'delivered': '78.2%', 'pending': '13.7%', 'returned': '3.0%'}
+MONTH status 2026-04 V2 {'cancelled': '5.4%', 'delivered': '81.0%', 'pending': '10.5%', 'returned': '3.1%'}
+MONTH status 2026-05 V2 {'cancelled': '5.4%', 'delivered': '80.6%', 'pending': '10.8%', 'returned': '3.2%'}
+MONTH status 2026-06 V2 {'cancelled': '5.3%', 'delivered': '80.3%', 'pending': '11.4%', 'returned': '3.1%'}
+MONTH status 2026-07 V2 {'cancelled': '5.4%', 'delivered': '80.9%', 'pending': '10.6%', 'returned': '3.1%'}
+MONTH status 2026-08 V2 {'cancelled': '5.2%', 'delivered': '79.6%', 'pending': '12.2%', 'returned': '3.1%'}
+MONTH status 2026-09 V2 {'cancelled': '5.5%', 'delivered': '80.6%', 'pending': '10.9%', 'returned': '3.1%'}
+MONTH channel 2024-10 V1 {'app': '42.9%', 'web': '47.1%', 'whatsapp': '10.0%'}
+MONTH channel 2024-11 V1 {'app': '43.0%', 'web': '46.9%', 'whatsapp': '10.1%'}
+MONTH channel 2024-12 V1 {'app': '42.9%', 'web': '47.0%', 'whatsapp': '10.2%'}
+MONTH channel 2025-01 V1 {'app': '43.1%', 'web': '46.8%', 'whatsapp': '10.1%'}
+MONTH channel 2025-02 V1 {'app': '42.8%', 'web': '47.3%', 'whatsapp': '9.9%'}
+MONTH channel 2025-03 V1 {'app': '43.3%', 'web': '46.7%', 'whatsapp': '10.0%'}
+MONTH channel 2025-04 V1 {'app': '43.4%', 'web': '46.6%', 'whatsapp': '10.0%'}
+MONTH channel 2025-05 V1 {'app': '42.8%', 'web': '47.1%', 'whatsapp': '10.1%'}
+MONTH channel 2025-06 V1 {'app': '43.1%', 'web': '46.9%', 'whatsapp': '10.0%'}
+MONTH channel 2025-07 V2 {'app': '42.9%', 'web': '47.0%', 'whatsapp': '10.1%'}
+MONTH channel 2025-07 V1 {'app': '100.0%', 'web': '0.0%', 'whatsapp': '0.0%'}
+MONTH channel 2025-08 V2 {'app': '42.8%', 'web': '47.2%', 'whatsapp': '10.0%'}
+MONTH channel 2025-09 V2 {'app': '43.1%', 'web': '46.8%', 'whatsapp': '10.1%'}
+MONTH channel 2025-10 V2 {'app': '43.0%', 'web': '47.0%', 'whatsapp': '10.0%'}
+MONTH channel 2025-11 V2 {'app': '43.1%', 'web': '46.9%', 'whatsapp': '10.0%'}
+MONTH channel 2025-12 V2 {'app': '42.9%', 'web': '47.0%', 'whatsapp': '10.1%'}
+MONTH channel 2026-01 V2 {'app': '42.9%', 'web': '47.1%', 'whatsapp': '10.0%'}
+MONTH channel 2026-02 V2 {'app': '43.0%', 'web': '47.1%', 'whatsapp': '9.9%'}
+MONTH channel 2026-03 V2 {'app': '43.2%', 'web': '46.9%', 'whatsapp': '9.9%'}
+MONTH channel 2026-04 V2 {'app': '43.1%', 'web': '47.0%', 'whatsapp': '9.9%'}
+MONTH channel 2026-05 V2 {'app': '42.9%', 'web': '47.1%', 'whatsapp': '10.1%'}
+MONTH channel 2026-06 V2 {'app': '43.0%', 'web': '46.8%', 'whatsapp': '10.2%'}
+MONTH channel 2026-07 V2 {'app': '43.1%', 'web': '47.0%', 'whatsapp': '9.9%'}
+MONTH channel 2026-08 V2 {'app': '42.9%', 'web': '46.9%', 'whatsapp': '10.1%'}
+MONTH channel 2026-09 V2 {'app': '42.8%', 'web': '47.2%', 'whatsapp': '10.0%'}

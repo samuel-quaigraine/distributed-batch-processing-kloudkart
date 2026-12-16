@@ -1,0 +1,28 @@
+PROMOS 74 | not on a whole minute 0 | not on the hour 0
+PROMO_WINDOW_MINUTES [120, 1440]
+PROMO_CATEGORIES ['ALL', 'Appliances', 'Fashion', 'Groceries', 'Phones and Accessories']
+PRODUCT_CATEGORIES ['Appliances', 'Fashion', 'Groceries', 'Phones and Accessories']
+PROMO_DOW [('Fri', 13), ('Mon', 4), ('Sat', 13), ('Sun', 13), ('Thu', 9), ('Tue', 5), ('Wed', 17)]
+PROMO_START_HOURS [0, 10, 12, 18, 19, 20, 21]
+DAYS_WITH_2PLUS_PROMOS {}
+   LONG_WINDOW BLACKFRI24 ALL 2024-11-29 00:00:00 2024-11-30 00:00:00 Fri
+   LONG_WINDOW BLACKFRI25 ALL 2025-11-28 00:00:00 2025-11-29 00:00:00 Fri
+DAYS 730 | lowest 12 ratios to the centred 15-day median:
+   2025-07-13 Sun events=87 median15=121924 ratio=0.001
+   2025-07-12 Sat events=258 median15=122287 ratio=0.002
+   2025-11-30 Sun events=120853 median15=196665 ratio=0.615
+   2025-12-25 Thu events=143475 median15=201094 ratio=0.713
+   2026-01-04 Sun events=100783 median15=126449 ratio=0.797
+   2025-12-28 Sun events=124337 median15=155347 ratio=0.800
+   2025-01-05 Sun events=75314 median15=92363 ratio=0.815
+   2025-12-26 Fri events=155347 median15=189970 ratio=0.818
+   2024-11-30 Sat events=119123 median15=144904 ratio=0.822
+   2025-11-26 Wed events=134545 median15=161611 ratio=0.833
+   2026-01-05 Mon events=107888 median15=127176 ratio=0.848
+   2024-12-25 Wed events=104002 median15=122393 ratio=0.850
+DAYS_BELOW {0.3: 2, 0.5: 2, 0.6: 2, 0.7: 3, 0.8: 5, 0.9: 73}
+HIGHEST 5 ratios: [('2025-02-22', 1.979), ('2026-08-08', 1.99), ('2025-07-05', 1.99), ('2025-11-28', 2.322), ('2024-11-29', 2.333)]
+STATUS_SHARE [Row(status='delivered', lines=4104608, pct=80.65, net=Decimal('5123983770.54')), Row(status='pending', lines=554092, pct=10.89, net=Decimal('698419786.24')), Row(status='cancelled', lines=272342, pct=5.35, net=Decimal('350866649.98')), Row(status='returned', lines=158437, pct=3.11, net=Decimal('185621555.41'))]
+CODED_LINES_BY_WINDOW [Row(window_minutes=120, inside=287042, outside=1658, other_category=0), Row(window_minutes=1440, inside=25817, outside=7, other_category=0)]
+CLEAN_IN_8_WEEKS (before the low-traffic rule) [0, 2, 4] | promos with < 4: {'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2}
+WEEKS_BACK_NEEDED_FOR_4 [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 7, 7, 99, 99, 99]

@@ -1,0 +1,400 @@
+{
+ "run_id": "20261216T052915Z-9bbcbb1d",
+ "dataset": "history",
+ "checked": [
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-01/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 165723
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-02/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 127841
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-03/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 132577
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-04/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 131466
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-05/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 134277
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-06/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 136277
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-07/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 151422
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-08/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 158715
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-09/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 124506
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-10/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 130365
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-11/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 130814
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-12/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 133748
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-13/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 135897
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-14/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 150707
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-15/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 156515
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-16/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 194407
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-17/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 142861
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-18/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 131714
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-19/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 210818
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-20/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 150448
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-21/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 252558
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-22/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 163610
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-23/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 130107
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-24/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 132953
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-25/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 131648
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-26/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 134375
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-27/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 138922
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-28/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 355789
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-29/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 183239
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-11-30/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 129618
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-12-01/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 205290
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-12-02/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 214192
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-12-03/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 328456
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-12-04/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 257247
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-12-05/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 244663
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-12-06/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 258931
+  },
+  {
+   "source": "events_new",
+   "path": "/home/jovyan/data/history/clickstream/ingest_date=2025-12-07/part-00000.parquet",
+   "contract": "CLICKSTREAM_NEW",
+   "rows": 204807
+  },
+  {
+   "source": "corrections",
+   "path": "/home/jovyan/data/history/corrections/finance_corrections.csv",
+   "contract": "header:order_id,line_no,correct_discount_ghs,reason,raised_on",
+   "rows": 1891
+  },
+  {
+   "source": "order_lines",
+   "path": "/home/jovyan/data/history/orders/export_date=2024-11-02/part-00000.parquet",
+   "contract": "ORDERS_V1",
+   "rows": 152021
+  },
+  {
+   "source": "order_lines",
+   "path": "/home/jovyan/data/history/orders/export_date=2024-12-02/part-00000.parquet",
+   "contract": "ORDERS_V1",
+   "rows": 162997
+  },
+  {
+   "source": "order_lines",
+   "path": "/home/jovyan/data/history/orders/export_date=2025-01-02/part-00000.parquet",
+   "contract": "ORDERS_V1",
+   "rows": 237261
+  },
+  {
+   "source": "order_lines",
+   "path": "/home/jovyan/data/history/orders/export_date=2025-02-02/part-00000.parquet",
+   "contract": "ORDERS_V1",
+   "rows": 156542
+  },
+  {
+   "source": "order_lines",
+   "path": "/home/jovyan/data/history/orders/export_date=2025-03-02/part-00000.parquet",
+   "contract": "ORDERS_V1",
+   "rows": 156374
+  },
+  {
+   "source": "order_lines",
+   "path": "/home/jovyan/data/history/orders/export_date=2025-04-02/part-00000.parquet",
+   "contract": "ORDERS_V1",
+   "rows": 178108
+  },
+  {
+   "source": "order_lines",
+   "path": "/home/jovyan/data/history/orders/export_date=2025-05-02/part-00000.parquet",
+   "contract": "ORDERS_V1",
+   "rows": 177483
+  },
+  {
+   "source": "order_lines",
+   "path": "/home/jovyan/data/history/orders/export_date=2025-06-02/part-00000.parquet",
+   "contract": "ORDERS_V1",
+   "rows": 188637
+  },
+  {
+   "source": "order_lines",
+   "path": "/home/jovyan/data/history/orders/export_date=2025-07-02/part-00000.parquet",
+   "contract": "ORDERS_V1",
+   "rows": 185349
+  },
+  {
+   "source": "order_lines",
+   "path": "/home/jovyan/data/history/orders/export_date=2025-08-02/part-00000.parquet",
+   "contract": "ORDERS_V2",
+   "rows": 184916
+  },
+  {
+   "source": "order_lines",
+   "path": "/home/jovyan/data/history/orders/export_date=2025-09-02/part-00000.parquet",
+   "contract": "ORDERS_V2",
+   "rows": 203609
+  },
+  {
+   "source": "order_lines",
+   "path": "/home/jovyan/data/history/orders/export_date=2025-10-02/part-00000.parquet",
+   "contract": "ORDERS_V2",
+   "rows": 198930
+  },
+  {
+   "source": "order_lines",
+   "path": "/home/jovyan/data/history/orders/export_date=2025-11-02/part-00000.parquet",
+   "contract": "ORDERS_V2",
+   "rows": 211854
+  },
+  {
+   "source": "order_lines",
+   "path": "/home/jovyan/data/history/orders/export_date=2025-12-02/part-00000.parquet",
+   "contract": "ORDERS_V2",
+   "rows": 220811
+  },
+  {
+   "source": "order_lines",
+   "path": "/home/jovyan/data/history/orders/export_date=2026-01-02/part-00000.parquet",
+   "contract": "ORDERS_V2",
+   "rows": 321352
+  },
+  {
+   "source": "order_lines",
+   "path": "/home/jovyan/data/history/orders/export_date=2026-01-05/part-00000.parquet",
+   "contract": "ORDERS_V2",
+   "rows": 220811
+  },
+  {
+   "source": "order_lines",
+   "path": "/home/jovyan/data/history/orders/export_date=2026-02-02/part-00000.parquet",
+   "contract": "ORDERS_V2",
+   "rows": 212315
+  },
+  {
+   "source": "order_lines",
+   "path": "/home/jovyan/data/history/orders/export_date=2026-03-02/part-00000.parquet",
+   "contract": "ORDERS_V2",
+   "rows": 209168
+  },
+  {
+   "source": "order_lines",
+   "path": "/home/jovyan/data/history/orders/export_date=2026-04-02/part-00000.parquet",
+   "contract": "ORDERS_V2",
+   "rows": 233853
+  },
+  {
+   "source": "order_lines",
+   "path": "/home/jovyan/data/history/orders/export_date=2026-05-02/part-00000.parquet",
+   "contract": "ORDERS_V2",
+   "rows": 234760
+  },
+  {
+   "source": "order_lines",
+   "path": "/home/jovyan/data/history/orders/export_date=2026-06-02/part-00000.parquet",
+   "contract": "ORDERS_V2",
+   "rows": 247538
+  },
+  {
+   "source": "order_lines",
+   "path": "/home/jovyan/data/history/orders/export_date=2026-07-02/part-00000.parquet",
+   "contract": "ORDERS_V2",
+   "rows": 240917
+  },
+  {
+   "source": "order_lines",
+   "path": "/home/jovyan/data/history/orders/export_date=2026-08-02/part-00000.parquet",
+   "contract": "ORDERS_V2",
+   "rows": 256796
+  },
+  {
+   "source": "order_lines",
+   "path": "/home/jovyan/data/history/orders/export_date=2026-09-02/part-00000.parquet",
+   "contract": "ORDERS_V2",
+   "rows": 261216
+  },
+  {
+   "source": "order_lines",
+   "path": "/home/jovyan/data/history/orders/export_date=2026-10-02/part-00000.parquet",
+   "contract": "ORDERS_V2",
+   "rows": 256672
+  },
+  {
+   "source": "products",
+   "path": "/home/jovyan/data/history/reference/products.parquet",
+   "contract": "PRODUCTS",
+   "rows": 1200
+  },
+  {
+   "source": "promotions",
+   "path": "/home/jovyan/data/history/reference/promotions.csv",
+   "contract": "header:promo_code,promo_name,category,hero_product_id,discount_pct,starts_at_local,ends_at_local",
+   "rows": 74
+  }
+ ],
+ "skipped_hidden": [
+  "corrections/.ipynb_checkpoints/finance_corrections-checkpoint.csv",
+  "reference/.ipynb_checkpoints/promotions-checkpoint.csv"
+ ]
+}

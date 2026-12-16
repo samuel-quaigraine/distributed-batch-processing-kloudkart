@@ -1,0 +1,10 @@
+STOP s1: one line has corrections with different values (first 2 rows ['order_id', 'line_no', 'correct_discount_ghs', '
+STOP s2: line to correct already has a discount; replace or add is for Finance to say (A8) (first 1 rows ['order_id', '
+STOP s5: one line has corrections with different values (first 2 rows ['order_id', 'line_no', 'correct_discount_ghs', '
+FAIL row 11: expected INVALID_VALUE / 'not a plain amount', got ('applied', None)
+FAIL row 13: expected NO_CHANGE / 'nothing to change', got ('applied', None)
+FAIL s3: did not stop
+FAIL s4: did not stop
+4 FAILURES
+FAIL CorrectionsStopError: corrections verification failed ['lines_changed = applied_rows']: {'rows_only_one_side': 0, 'other_columns_changed': 0, 'lines_changed': 3, 'discount_added': '75.00', 'applied_rows': 4, 'applied_change_sum': '75.00', 'changed_not_in_applied': 0, 'promo_lines_zero_discount_after': 0}
+1 FAILURES (tables kept in lake.kk_test for inspection)

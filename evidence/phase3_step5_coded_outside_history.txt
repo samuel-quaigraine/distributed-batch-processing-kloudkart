@@ -1,0 +1,32 @@
+BY_SIDE_WINDOW
+   Row(window_minutes=120, side='before', n=1658, orders=981, mn=Decimal('0.016667'), mx=Decimal('0.983333'), med=0.366667)
+   Row(window_minutes=1440, side='before', n=7, orders=3, mn=Decimal('0.183333'), mx=Decimal('0.466667'), med=0.3)
+MINUTES_OUT_BUCKETS
+   Row(side='before', b='<1', n=1665)
+BY_CHANNEL_RULE
+   Row(channel='web', order_ts_rule='PURCHASE_EVENT', n=778)
+   Row(channel='app', order_ts_rule='ORDER_TS_APP_PLUS_1H', n=455)
+   Row(channel='app', order_ts_rule='PURCHASE_EVENT', n=288)
+   Row(channel='whatsapp', order_ts_rule='PURCHASE_EVENT', n=144)
+BY_STATUS
+   Row(status='delivered', n=1331)
+   Row(status='pending', n=171)
+   Row(status='cancelled', n=84)
+   Row(status='returned', n=79)
+RAW_TS_INSIDE_WINDOW
+   Row(raw_inside=1665, n=1665)
+PER_PROMO_TOP
+   Row(promo_code='FS2609B', side='before', n=45)
+   Row(promo_code='FS2512A', side='before', n=42)
+   Row(promo_code='FS2507A', side='before', n=40)
+   Row(promo_code='FS2607B', side='before', n=39)
+   Row(promo_code='FS2608A', side='before', n=38)
+   Row(promo_code='FS2510C', side='before', n=37)
+   Row(promo_code='FS2602A', side='before', n=36)
+   Row(promo_code='FS2609A', side='before', n=35)
+NET_GHS
+   Row(net=Decimal('3208539.52'), disc=Decimal('1346272.70'))
+SAMPLE
+   Row(promo_code='FS2512B', order_id='KK-2592445', line_no=3, channel='web', order_ts=datetime.datetime(2025, 12, 17, 11, 59, 1), order_ts_raw=datetime.datetime(2025, 12, 17, 12, 0), order_ts_rule='PURCHASE_EVENT', starts_at=datetime.datetime(2025, 12, 17, 12, 0), ends_at=datetime.datetime(2025, 12, 17, 14, 0), minutes_out=Decimal('0.983333'))
+   Row(promo_code='FS2603B', order_id='KK-3021724', line_no=1, channel='web', order_ts=datetime.datetime(2026, 3, 28, 19, 59, 2), order_ts_raw=datetime.datetime(2026, 3, 28, 20, 0, 1), order_ts_rule='PURCHASE_EVENT', starts_at=datetime.datetime(2026, 3, 28, 20, 0), ends_at=datetime.datetime(2026, 3, 28, 22, 0), minutes_out=Decimal('0.966667'))
+   Row(promo_code='FS2603B', order_id='KK-3021724', line_no=4, channel='web', order_ts=datetime.datetime(2026, 3, 28, 19, 59, 2), order_ts_raw=datetime.datetime(2026, 3, 28, 20, 0, 1), order_ts_rule='PURCHASE_EVENT', starts_at=datetime.datetime(2026, 3, 28, 20, 0), ends_at=datetime.datetime(2026, 3, 28, 22, 0), minutes_out=Decimal('0.966667'))

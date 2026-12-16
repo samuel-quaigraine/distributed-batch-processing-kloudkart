@@ -1,0 +1,8 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/16 03:15:25 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Traceback (most recent call last):
+  File "/home/jovyan/work/tests/check_promo_performance.py", line 46, in <module>
+    from steps.promo_performance import coded_measures, summarise, window_measures  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'steps.promo_performance'
+exit=1

@@ -1,0 +1,3 @@
+order_id,line_no,correct_discount_ghs,reason,raised_on
+T1,1,40.00,promo discount not recorded on app orders,2026-09-18
+T1,1,41.00,promo discount not recorded on app orders,2026-09-18

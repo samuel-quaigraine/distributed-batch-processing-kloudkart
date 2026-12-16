@@ -1,0 +1,12 @@
+2026-12-16 03:29:12,681 INFO build_promo_performance run 20261216T032912Z-2c984f81 dataset=dev namespace=lake.kk_dev
+2026-12-16 03:29:17,559 INFO build_promo_performance START promo performance
+2026-12-16 03:29:41,286 INFO build_promo_performance END promo performance ok in 23.7s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=5655 coded_lines_outside_window=38 snapshots={'events': 299858771367792379, 'order_lines': 7152261932041673556}
+2026-12-16 03:30:09,214 INFO build_promo_performance run 20261216T033009Z-dbb00489 dataset=history namespace=lake.kk
+2026-12-16 03:30:13,773 INFO build_promo_performance START promo performance
+2026-12-16 03:31:04,743 INFO build_promo_performance END promo performance ok in 51.0s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=288257 coded_lines_outside_window=1502 snapshots={'events': 1665176054662540038, 'order_lines': 1849824966093061331}
+2026-12-16 03:39:33,879 INFO build_promo_performance run 20261216T033933Z-3dbd3971 dataset=dev namespace=lake.kk_dev
+2026-12-16 03:39:38,334 INFO build_promo_performance START promo performance
+2026-12-16 03:40:01,559 INFO build_promo_performance END promo performance ok in 23.2s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=5655 coded_lines_outside_window=38 snapshots={'events': 299858771367792379, 'order_lines': 7152261932041673556}
+2026-12-16 03:40:07,528 INFO build_promo_performance run 20261216T034007Z-d18e7b79 dataset=history namespace=lake.kk
+2026-12-16 03:40:12,743 INFO build_promo_performance START promo performance
+2026-12-16 03:41:09,694 INFO build_promo_performance END promo performance ok in 57.0s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=288257 coded_lines_outside_window=1502 snapshots={'events': 1665176054662540038, 'order_lines': 1849824966093061331}

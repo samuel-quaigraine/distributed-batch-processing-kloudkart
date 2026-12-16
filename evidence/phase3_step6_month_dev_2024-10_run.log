@@ -1,0 +1,23 @@
+2026-12-16 04:21:02,845 INFO build_history run 20261216T042102Z-4f76f8eb dataset=dev namespace=lake.kk_dev month=2024-10
+2026-12-16 04:21:02,846 INFO build_history START schema gate
+2026-12-16 04:21:03,221 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev.json
+2026-12-16 04:21:03,222 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-16 04:21:03,223 INFO build_history END schema gate ok in 0.4s files=30 skipped_hidden=1 events_old=134082 corrections=35 order_lines=106023 products=1200 promotions=74
+26/12/16 04:21:03 INFO SparkContext: Submitted application: build_history_dev
+2026-12-16 04:21:12,311 INFO build_history month 2024-10 scope {'bounds': ['2024-10-01 00:00:00', '2024-11-01 00:00:00'], 'raw_range': ['2024-09-30 23:58:00', '2024-11-01 01:02:00'], 'purchase_range': ['2024-09-30 22:51:00', '2024-11-01 01:09:00']}
+2026-12-16 04:21:12,312 INFO build_history START events 2024-10
+2026-12-16 04:21:38,236 INFO build_history END events 2024-10 ok in 25.9s events_old.kept=65105
+2026-12-16 04:21:38,464 INFO build_history lineage {'from_step': None, 'full_rebuild': False, 'reused_snapshots': {'products': 3759590569155453732, 'promotions': 4067718839205940668}, 'order_lines_from_events_snapshot': 947999862890703825}
+2026-12-16 04:21:38,467 INFO build_history START order lines 2024-10
+2026-12-16 04:22:03,816 INFO build_history END order lines 2024-10 ok in 25.4s order_lines.kept=2890 rule.PURCHASE_EVENT=2890 orders=1662 product_not_in_catalogue=0
+2026-12-16 04:22:03,817 INFO build_history START corrections 2024-10
+2026-12-16 04:22:08,343 INFO build_history corrections verify no correction for this month: no MERGE
+2026-12-16 04:22:08,345 INFO build_history END corrections 2024-10 ok in 4.5s corrections.applied=0 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=0 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=0 corrections_applied.removed_for_month=0
+2026-12-16 04:22:08,346 INFO build_history START reconcile 2024-10
+2026-12-16 04:22:19,033 INFO build_history balance events_old 2024-10 raw=65105 curated=65105 rejected=0 {} OK
+2026-12-16 04:22:19,034 INFO build_history balance corrections None raw=35 curated=28 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-16 04:22:19,036 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}; order-line rows read 2892
+2026-12-16 04:22:19,454 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-16 04:22:19,455 INFO build_history END reconcile 2024-10 ok in 11.1s 
+2026-12-16 04:22:19,456 INFO build_history START promo performance
+2026-12-16 04:22:29,169 INFO build_history END promo performance ok in 9.7s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=5655 coded_lines_outside_window=38 snapshots={'events': 947999862890703825, 'order_lines': 2736986543623294850}

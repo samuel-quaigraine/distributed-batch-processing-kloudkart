@@ -1,0 +1,498 @@
+{
+ "dataset": "dev",
+ "dry_run": false,
+ "keep_snapshots": 5,
+ "orphan_age": "1 day, 0:00:00",
+ "tables": [
+  {
+   "table": "lake.kk_dev.corrections_applied",
+   "before": {
+    "snapshots": 10,
+    "current_data_files": 4,
+    "current_data_bytes": 23818,
+    "all_data_files": 24,
+    "all_data_bytes": 142819,
+    "manifests": 1,
+    "disk_files": 58,
+    "disk_bytes": 385728,
+    "unreferenced_files": 0
+   },
+   "operations": {
+    "rewrite_data_files": {
+     "rewritten_data_files_count": 4,
+     "added_data_files_count": 1,
+     "rewritten_bytes_count": 23818,
+     "failed_data_files_count": 0,
+     "removed_delete_files_count": 0
+    },
+    "rewrite_manifests": {
+     "rewritten_manifests_count": 2,
+     "added_manifests_count": 1
+    },
+    "expire_snapshots": {
+     "deleted_data_files_count": 16,
+     "deleted_position_delete_files_count": 0,
+     "deleted_equality_delete_files_count": 0,
+     "deleted_manifest_files_count": 8,
+     "deleted_manifest_lists_count": 7,
+     "deleted_statistics_files_count": 0
+    }
+   },
+   "orphans": [],
+   "after": {
+    "snapshots": 5,
+    "current_data_files": 1,
+    "current_data_bytes": 6197,
+    "all_data_files": 9,
+    "all_data_bytes": 53816,
+    "manifests": 1,
+    "disk_files": 36,
+    "disk_bytes": 268306,
+    "unreferenced_files": 0
+   },
+   "data_unchanged": true,
+   "fingerprints": {
+    "main": [
+     28,
+     "10272391748773644220"
+    ]
+   }
+  },
+  {
+   "table": "lake.kk_dev.events",
+   "before": {
+    "snapshots": 10,
+    "current_data_files": 24,
+    "current_data_bytes": 40588403,
+    "all_data_files": 102,
+    "all_data_bytes": 172473228,
+    "manifests": 7,
+    "disk_files": 143,
+    "disk_bytes": 172897423,
+    "unreferenced_files": 0
+   },
+   "operations": {
+    "rewrite_data_files": {
+     "rewritten_data_files_count": 0,
+     "added_data_files_count": 0,
+     "rewritten_bytes_count": 0,
+     "failed_data_files_count": 0,
+     "removed_delete_files_count": 0
+    },
+    "rewrite_manifests": {
+     "rewritten_manifests_count": 7,
+     "added_manifests_count": 1
+    },
+    "expire_snapshots": {
+     "deleted_data_files_count": 75,
+     "deleted_position_delete_files_count": 0,
+     "deleted_equality_delete_files_count": 0,
+     "deleted_manifest_files_count": 9,
+     "deleted_manifest_lists_count": 6,
+     "deleted_statistics_files_count": 0
+    }
+   },
+   "orphans": [],
+   "after": {
+    "snapshots": 5,
+    "current_data_files": 24,
+    "current_data_bytes": 40588403,
+    "all_data_files": 27,
+    "all_data_bytes": 46051086,
+    "manifests": 1,
+    "disk_files": 57,
+    "disk_bytes": 46357500,
+    "unreferenced_files": 0
+   },
+   "data_unchanged": true,
+   "fingerprints": {
+    "main": [
+     2156785,
+     "2485803217273234971325"
+    ]
+   }
+  },
+  {
+   "table": "lake.kk_dev.order_lines",
+   "before": {
+    "snapshots": 21,
+    "current_data_files": 24,
+    "current_data_bytes": 2452950,
+    "all_data_files": 228,
+    "all_data_bytes": 23312194,
+    "manifests": 7,
+    "disk_files": 323,
+    "disk_bytes": 24572516,
+    "unreferenced_files": 0
+   },
+   "operations": {
+    "rewrite_data_files": {
+     "rewritten_data_files_count": 0,
+     "added_data_files_count": 0,
+     "rewritten_bytes_count": 0,
+     "failed_data_files_count": 0,
+     "removed_delete_files_count": 0
+    },
+    "rewrite_manifests": {
+     "rewritten_manifests_count": 7,
+     "added_manifests_count": 1
+    },
+    "expire_snapshots": {
+     "deleted_data_files_count": 198,
+     "deleted_position_delete_files_count": 0,
+     "deleted_equality_delete_files_count": 0,
+     "deleted_manifest_files_count": 32,
+     "deleted_manifest_lists_count": 16,
+     "deleted_statistics_files_count": 0
+    }
+   },
+   "orphans": [],
+   "after": {
+    "snapshots": 6,
+    "current_data_files": 24,
+    "current_data_bytes": 2452950,
+    "all_data_files": 30,
+    "all_data_bytes": 3055980,
+    "manifests": 1,
+    "disk_files": 81,
+    "disk_bytes": 3842176,
+    "unreferenced_files": 0
+   },
+   "data_unchanged": true,
+   "fingerprints": {
+    "main": [
+     101727,
+     "-1304625033110642868317"
+    ],
+    "before_corrections": [
+     101727,
+     "514337644005041443838"
+    ]
+   }
+  },
+  {
+   "table": "lake.kk_dev.products",
+   "before": {
+    "snapshots": 5,
+    "current_data_files": 1,
+    "current_data_bytes": 21073,
+    "all_data_files": 5,
+    "all_data_bytes": 105365,
+    "manifests": 2,
+    "disk_files": 26,
+    "disk_bytes": 232654,
+    "unreferenced_files": 0
+   },
+   "operations": {
+    "rewrite_data_files": {
+     "rewritten_data_files_count": 0,
+     "added_data_files_count": 0,
+     "rewritten_bytes_count": 0,
+     "failed_data_files_count": 0,
+     "removed_delete_files_count": 0
+    },
+    "rewrite_manifests": {
+     "rewritten_manifests_count": 2,
+     "added_manifests_count": 1
+    },
+    "expire_snapshots": {
+     "deleted_data_files_count": 1,
+     "deleted_position_delete_files_count": 0,
+     "deleted_equality_delete_files_count": 0,
+     "deleted_manifest_files_count": 1,
+     "deleted_manifest_lists_count": 1,
+     "deleted_statistics_files_count": 0
+    }
+   },
+   "orphans": [],
+   "after": {
+    "snapshots": 5,
+    "current_data_files": 1,
+    "current_data_bytes": 21073,
+    "all_data_files": 4,
+    "all_data_bytes": 84292,
+    "manifests": 1,
+    "disk_files": 27,
+    "disk_bytes": 228240,
+    "unreferenced_files": 0
+   },
+   "data_unchanged": true,
+   "fingerprints": {
+    "main": [
+     1200,
+     "-140922575769597084319"
+    ]
+   }
+  },
+  {
+   "table": "lake.kk_dev.promo_performance",
+   "before": {
+    "snapshots": 10,
+    "current_data_files": 4,
+    "current_data_bytes": 59346,
+    "all_data_files": 40,
+    "all_data_bytes": 593456,
+    "manifests": 2,
+    "disk_files": 86,
+    "disk_bytes": 1562840,
+    "unreferenced_files": 0
+   },
+   "operations": {
+    "rewrite_data_files": {
+     "rewritten_data_files_count": 4,
+     "added_data_files_count": 1,
+     "rewritten_bytes_count": 59346,
+     "failed_data_files_count": 0,
+     "removed_delete_files_count": 0
+    },
+    "rewrite_manifests": {
+     "rewritten_manifests_count": 2,
+     "added_manifests_count": 1
+    },
+    "expire_snapshots": {
+     "deleted_data_files_count": 28,
+     "deleted_position_delete_files_count": 0,
+     "deleted_equality_delete_files_count": 0,
+     "deleted_manifest_files_count": 13,
+     "deleted_manifest_lists_count": 7,
+     "deleted_statistics_files_count": 0
+    }
+   },
+   "orphans": [],
+   "after": {
+    "snapshots": 5,
+    "current_data_files": 1,
+    "current_data_bytes": 24034,
+    "all_data_files": 13,
+    "all_data_bytes": 202072,
+    "manifests": 1,
+    "disk_files": 47,
+    "disk_bytes": 1157839,
+    "unreferenced_files": 0
+   },
+   "data_unchanged": true,
+   "fingerprints": {
+    "main": [
+     74,
+     "-17461860370540849356"
+    ]
+   }
+  },
+  {
+   "table": "lake.kk_dev.promo_windows",
+   "before": {
+    "snapshots": 10,
+    "current_data_files": 1,
+    "current_data_bytes": 24977,
+    "all_data_files": 10,
+    "all_data_bytes": 249769,
+    "manifests": 2,
+    "disk_files": 51,
+    "disk_bytes": 625159,
+    "unreferenced_files": 0
+   },
+   "operations": {
+    "rewrite_data_files": {
+     "rewritten_data_files_count": 0,
+     "added_data_files_count": 0,
+     "rewritten_bytes_count": 0,
+     "failed_data_files_count": 0,
+     "removed_delete_files_count": 0
+    },
+    "rewrite_manifests": {
+     "rewritten_manifests_count": 2,
+     "added_manifests_count": 1
+    },
+    "expire_snapshots": {
+     "deleted_data_files_count": 6,
+     "deleted_position_delete_files_count": 0,
+     "deleted_equality_delete_files_count": 0,
+     "deleted_manifest_files_count": 11,
+     "deleted_manifest_lists_count": 6,
+     "deleted_statistics_files_count": 0
+    }
+   },
+   "orphans": [],
+   "after": {
+    "snapshots": 5,
+    "current_data_files": 1,
+    "current_data_bytes": 24977,
+    "all_data_files": 4,
+    "all_data_bytes": 99908,
+    "manifests": 1,
+    "disk_files": 32,
+    "disk_bytes": 369100,
+    "unreferenced_files": 0
+   },
+   "data_unchanged": true,
+   "fingerprints": {
+    "main": [
+     666,
+     "103688766873727975895"
+    ]
+   }
+  },
+  {
+   "table": "lake.kk_dev.promotions",
+   "before": {
+    "snapshots": 5,
+    "current_data_files": 1,
+    "current_data_bytes": 5702,
+    "all_data_files": 5,
+    "all_data_bytes": 28510,
+    "manifests": 2,
+    "disk_files": 26,
+    "disk_bytes": 159604,
+    "unreferenced_files": 0
+   },
+   "operations": {
+    "rewrite_data_files": {
+     "rewritten_data_files_count": 0,
+     "added_data_files_count": 0,
+     "rewritten_bytes_count": 0,
+     "failed_data_files_count": 0,
+     "removed_delete_files_count": 0
+    },
+    "rewrite_manifests": {
+     "rewritten_manifests_count": 2,
+     "added_manifests_count": 1
+    },
+    "expire_snapshots": {
+     "deleted_data_files_count": 1,
+     "deleted_position_delete_files_count": 0,
+     "deleted_equality_delete_files_count": 0,
+     "deleted_manifest_files_count": 1,
+     "deleted_manifest_lists_count": 1,
+     "deleted_statistics_files_count": 0
+    }
+   },
+   "orphans": [],
+   "after": {
+    "snapshots": 5,
+    "current_data_files": 1,
+    "current_data_bytes": 5702,
+    "all_data_files": 4,
+    "all_data_bytes": 22808,
+    "manifests": 1,
+    "disk_files": 27,
+    "disk_bytes": 171028,
+    "unreferenced_files": 0
+   },
+   "data_unchanged": true,
+   "fingerprints": {
+    "main": [
+     74,
+     "-31943085578201630231"
+    ]
+   }
+  },
+  {
+   "table": "lake.kk_dev.reconciliation",
+   "before": {
+    "snapshots": 16,
+    "current_data_files": 53,
+    "current_data_bytes": 181686,
+    "all_data_files": 53,
+    "all_data_bytes": 181686,
+    "manifests": 16,
+    "disk_files": 106,
+    "disk_bytes": 657847,
+    "unreferenced_files": 0
+   },
+   "operations": {
+    "rewrite_data_files": {
+     "rewritten_data_files_count": 53,
+     "added_data_files_count": 1,
+     "rewritten_bytes_count": 181686,
+     "failed_data_files_count": 0,
+     "removed_delete_files_count": 0
+    },
+    "rewrite_manifests": {
+     "rewritten_manifests_count": 17,
+     "added_manifests_count": 1
+    },
+    "expire_snapshots": {
+     "deleted_data_files_count": 0,
+     "deleted_position_delete_files_count": 0,
+     "deleted_equality_delete_files_count": 0,
+     "deleted_manifest_files_count": 0,
+     "deleted_manifest_lists_count": 13,
+     "deleted_statistics_files_count": 0
+    }
+   },
+   "orphans": [],
+   "after": {
+    "snapshots": 5,
+    "current_data_files": 1,
+    "current_data_bytes": 7153,
+    "all_data_files": 54,
+    "all_data_bytes": 188839,
+    "manifests": 1,
+    "disk_files": 117,
+    "disk_bytes": 834420,
+    "unreferenced_files": 0
+   },
+   "data_unchanged": true,
+   "fingerprints": {
+    "main": [
+     498,
+     "-68351948291385505440"
+    ]
+   }
+  },
+  {
+   "table": "lake.kk_dev.rejects",
+   "before": {
+    "snapshots": 68,
+    "current_data_files": 4,
+    "current_data_bytes": 423781,
+    "all_data_files": 21,
+    "all_data_bytes": 2729809,
+    "manifests": 4,
+    "disk_files": 198,
+    "disk_bytes": 6067604,
+    "unreferenced_files": 0
+   },
+   "operations": {
+    "rewrite_data_files": {
+     "rewritten_data_files_count": 2,
+     "added_data_files_count": 1,
+     "rewritten_bytes_count": 293807,
+     "failed_data_files_count": 0,
+     "removed_delete_files_count": 0
+    },
+    "rewrite_manifests": {
+     "rewritten_manifests_count": 5,
+     "added_manifests_count": 1
+    },
+    "expire_snapshots": {
+     "deleted_data_files_count": 17,
+     "deleted_position_delete_files_count": 0,
+     "deleted_equality_delete_files_count": 0,
+     "deleted_manifest_files_count": 34,
+     "deleted_manifest_lists_count": 65,
+     "deleted_statistics_files_count": 0
+    }
+   },
+   "orphans": [],
+   "after": {
+    "snapshots": 5,
+    "current_data_files": 3,
+    "current_data_bytes": 419352,
+    "all_data_files": 5,
+    "all_data_bytes": 713159,
+    "manifests": 1,
+    "disk_files": 92,
+    "disk_bytes": 3668660,
+    "unreferenced_files": 0
+   },
+   "data_unchanged": true,
+   "fingerprints": {
+    "main": [
+     12591,
+     "497569873734283871955"
+    ]
+   }
+  }
+ ]
+}

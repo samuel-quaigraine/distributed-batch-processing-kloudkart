@@ -1,0 +1,12 @@
+ANSI true
+    '10.005' -> money    10.01 | int None
+    '10.004' -> money    10.00 | int None
+      '10.5' -> money    10.50 | int None
+       '1e2' -> money   100.00 | int None
+   ' 12.00 ' -> money    12.00 | int None
+       '1.0' -> money     1.00 | int None
+       '1.9' -> money     1.90 | int None
+         '2' -> money     2.00 | int 2
+      '0.00' -> money     0.00 | int None
+     '-0.00' -> money     0.00 | int None
+       'abc' -> money     None | int None

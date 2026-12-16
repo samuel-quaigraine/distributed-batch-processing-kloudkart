@@ -1,0 +1,9 @@
+DECIDABLE ok (no conflicting values, no line already discounted)
+TABLE_TAGS [('main', 'BRANCH', 7346797631725199156)]
+OUTCOMES [('NO_MATCHING_LINE', 5), ('REPEATED_CORRECTION', 2), ('applied', 28)]
+REJECT_DETAILS [('NO_MATCHING_LINE', 'no order line with this order_id and line_no', 5), ('REPEATED_CORRECTION', 'same line and value as row 19 (applied once)', 1), ('REPEATED_CORRECTION', 'same line and value as row 3 (applied once)', 1)]
+APPLIED Row(rows=28, lines=28, discount_added=Decimal('2209.00'), min(correct_discount_ghs)=Decimal('25.50'), max(correct_discount_ghs)=Decimal('230.00'))
+ORPHAN_SUM 1136.00
+PROMO_ZERO_DISCOUNT before 28 left after (not corrected) 0
+APPLIED_BY_CHANNEL_MONTH [('app', '2026-03', 28)]
+BEFORE_TOTALS {'lines': 101727, 'discount_ghs': '2575744.09', 'net_ghs': '117984455.60'}

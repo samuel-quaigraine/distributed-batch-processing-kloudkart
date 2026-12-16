@@ -1,0 +1,37 @@
+DECIDABLE ok (no export tie, no unexplained gap, no unknown promo code)
+COUNTS {"order_lines.kept": 101727, "order_lines.REEXPORT_DUPLICATE": 4296, "rule.ORDER_TS_APP_PLUS_1H": 25469, "rule.PURCHASE_EVENT": 76258, "orders": 57909, "product_not_in_catalogue": 0}
+REJECT_MONTHS [('REEXPORT_DUPLICATE', '2025-11', 4296)]
+STATUS_CHANGES [('cancelled->cancelled', 230), ('delivered->delivered', 3375), ('pending->cancelled', 33), ('pending->delivered', 511), ('pending->returned', 19), ('returned->returned', 128)]
+SAMPLE_REEXPORT Row(source_file='file:/home/jovyan/data/dev/orders/export_date=2025-12-02/part-00000.parquet', source_row=156, _detail='superseded by file:/home/jovyan/data/dev/orders/export_date=2026-01-05/part-00000.parquet:156; status delivered->delivered')
+PURCHASE_SPREAD Row(max_s=54, orders_over_60s=0, orders_without_event=0)
+EVENTS_PER_ORDER_VS_LINES [('equal', 57909)]
+PURCHASE_ORDERS_WITHOUT_LINES 0
+GAP_MINUTES [('app', 'ORDER_TS_APP_PLUS_1H', 60, 25469), ('app', 'PURCHASE_EVENT', 0, 18428), ('web', 'PURCHASE_EVENT', 0, 47669), ('whatsapp', 'PURCHASE_EVENT', 0, 10161)]
+MONTH_MOVED [('2025-06', '2025-05', 1), ('2025-07', '2025-06', 1), ('2025-08', '2025-07', 2), ('2025-09', '2025-08', 4), ('2025-10', '2025-09', 1), ('2025-11', '2025-10', 2), ('2025-12', '2025-11', 1), ('2026-01', '2025-12', 3), ('2026-02', '2026-01', 3), ('2026-03', '2026-02', 2), ('2026-04', '2026-03', 3)]
+KEPT_PER_MONTH [('2024-10', 2890), ('2024-11', 3228), ('2024-12', 4717), ('2025-01', 3114), ('2025-02', 3226), ('2025-03', 3534), ('2025-04', 3597), ('2025-05', 3920), ('2025-06', 3735), ('2025-07', 3668), ('2025-08', 3984), ('2025-09', 3937), ('2025-10', 4195), ('2025-11', 4296), ('2025-12', 6523), ('2026-01', 4198), ('2026-02', 4287), ('2026-03', 4520), ('2026-04', 4809), ('2026-05', 4931), ('2026-06', 4829), ('2026-07', 5073), ('2026-08', 5283), ('2026-09', 5233)]
+FILE export_date=2024-11-02/part-00000.parquet gate 2890 raw 2890 kept 2890 rejected {} OK
+FILE export_date=2024-12-02/part-00000.parquet gate 3228 raw 3228 kept 3228 rejected {} OK
+FILE export_date=2025-01-02/part-00000.parquet gate 4717 raw 4717 kept 4717 rejected {} OK
+FILE export_date=2025-02-02/part-00000.parquet gate 3114 raw 3114 kept 3114 rejected {} OK
+FILE export_date=2025-03-02/part-00000.parquet gate 3226 raw 3226 kept 3226 rejected {} OK
+FILE export_date=2025-04-02/part-00000.parquet gate 3534 raw 3534 kept 3534 rejected {} OK
+FILE export_date=2025-05-02/part-00000.parquet gate 3597 raw 3597 kept 3597 rejected {} OK
+FILE export_date=2025-06-02/part-00000.parquet gate 3920 raw 3920 kept 3920 rejected {} OK
+FILE export_date=2025-07-02/part-00000.parquet gate 3735 raw 3735 kept 3735 rejected {} OK
+FILE export_date=2025-08-02/part-00000.parquet gate 3668 raw 3668 kept 3668 rejected {} OK
+FILE export_date=2025-09-02/part-00000.parquet gate 3984 raw 3984 kept 3984 rejected {} OK
+FILE export_date=2025-10-02/part-00000.parquet gate 3937 raw 3937 kept 3937 rejected {} OK
+FILE export_date=2025-11-02/part-00000.parquet gate 4195 raw 4195 kept 4195 rejected {} OK
+FILE export_date=2025-12-02/part-00000.parquet gate 4296 raw 4296 kept 0 rejected {'REEXPORT_DUPLICATE': 4296} OK
+FILE export_date=2026-01-02/part-00000.parquet gate 6523 raw 6523 kept 6523 rejected {} OK
+FILE export_date=2026-01-05/part-00000.parquet gate 4296 raw 4296 kept 4296 rejected {} OK
+FILE export_date=2026-02-02/part-00000.parquet gate 4198 raw 4198 kept 4198 rejected {} OK
+FILE export_date=2026-03-02/part-00000.parquet gate 4287 raw 4287 kept 4287 rejected {} OK
+FILE export_date=2026-04-02/part-00000.parquet gate 4520 raw 4520 kept 4520 rejected {} OK
+FILE export_date=2026-05-02/part-00000.parquet gate 4809 raw 4809 kept 4809 rejected {} OK
+FILE export_date=2026-06-02/part-00000.parquet gate 4931 raw 4931 kept 4931 rejected {} OK
+FILE export_date=2026-07-02/part-00000.parquet gate 4829 raw 4829 kept 4829 rejected {} OK
+FILE export_date=2026-08-02/part-00000.parquet gate 5073 raw 5073 kept 5073 rejected {} OK
+FILE export_date=2026-09-02/part-00000.parquet gate 5283 raw 5283 kept 5283 rejected {} OK
+FILE export_date=2026-10-02/part-00000.parquet gate 5233 raw 5233 kept 5233 rejected {} OK
+FILES_UNBALANCED 0 of 25

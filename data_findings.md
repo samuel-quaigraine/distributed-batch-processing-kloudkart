@@ -14,7 +14,7 @@ The other findings are handled by pipeline rules and move the answer much less. 
 
 ## Reconciliation
 
-Raw rows from the export manifest (`evidence/raw_manifest_history.sha256`), and what the Phase 3 pipeline is planned to drop, with a reason code. Phase 3 checks these counts against the built tables (`reconcile-rows`).
+Raw rows from the export manifest (`evidence/raw_manifest_history.sha256`), and what the Phase 3 pipeline drops, with a reason code. The event and order-line rows are confirmed on the built tables: every count below equals the reconciliation of runs 20261215T133222Z-e459f297 (events) and 20261215T154523Z-29915dcb (order lines), in `lake.kk.reconciliation` and `work/reports/reconcile_history.json`. The correction rows are confirmed by run 20261216T024947Z-b00b6fc1, which also balanced events and order lines again: 1,891 = 1,884 applied + 5 + 2 rejected (`evidence/phase3_step4_state_history.txt`). The first complete rebuild from the exports, run 20261216T043530Z-523e3555 (no `--from-step`), gives every number below again: 55 balance units, 0 unbalanced, row ids missing / written twice / no raw ancestor 0 / 0 / 0 for events, order lines and corrections. The full page, with every month, every export file and every run recorded, is `reports/reconcile_report.html` (built by `work/jobs/reconcile_report.py`).
 
 | Stage | Rows | Delta | Reason |
 |---|---|---|---|
@@ -27,7 +27,8 @@ Raw rows from the export manifest (`evidence/raw_manifest_history.sha256`), and 
 | Finance corrections, raw | 1,891 | | |
 | Corrections that match an order line | 1,886 | −5 | `NO_MATCHING_LINE` (F-03) |
 | Distinct lines corrected | 1,884 | −2 | `REPEATED_CORRECTION` (F-03): same line, same value |
-| Check: app promo lines with discount 0 (not FREEGIFT) | 1,884 | 0 | every one is corrected, and nothing else is |
+| Corrections applied to `lake.kk.order_lines` | 1,884 | 0 | one MERGE; GHS 347,582.51 of discount added |
+| Check: app promo lines with discount 0 (not FREEGIFT) | 1,884 → 0 | 0 | every one is corrected, and nothing else is: after the MERGE, 0 remain, and only those 1,884 lines differ from the tagged snapshot |
 | Products / promotions | 1,200 / 74 | 0 | none dropped |
 
 ## Findings, ranked by risk
@@ -62,8 +63,9 @@ Raw rows from the export manifest (`evidence/raw_manifest_history.sha256`), and 
 - **What it is:** Finance's list (`/home/jovyan/data/history/corrections/finance_corrections.csv`, all raised on 2026-09-18) holds 1,891 rows keyed by (order_id, line_no). 1,886 carry the reason "promo discount not recorded on app orders". They hit app lines from the new-schema exports, all with discount 0. 5 carry "customer complaint refund" and point at order IDs that don't exist (KK-91950602, KK-92266425, KK-94277295, KK-97696443, KK-97820888).
 - **How I detected it:** a left anti join from corrections to order lines, counts per key, and the current discount on matched lines (`corrections` and `followup.unmatched_corrections` in `profile_history.json`). `[high]`
 - **Scale:** 1,884 distinct lines. Two lines appear twice with the same value, and no two rows conflict. No correction hits a line duplicated by F-01. The added discount per line runs from GHS 6.50 to GHS 22,769.50, GHS 347,582.51 in total over the 1,884 distinct lines (`evidence/phase1_corrections_distinct_total.txt`; summing all 1,886 rows double-counts the two repeats and gives 347,812.51).
-- **Effect on the client's number:** without the corrections, net revenue on app promotion lines is overstated by GHS 347,582.51. That makes sales look better than they were, which favours Marketing. These are the only coded lines with no discount apart from FREEGIFT, so after the corrections every promotion line carries its discount. How the total splits across promotions is computed in Phase 3.
+- **Effect on the client's number:** without the corrections, net revenue on app promotion lines is overstated by GHS 347,582.51. That makes sales look better than they were, which favours Marketing. These are the only coded lines with no discount apart from FREEGIFT, so after the corrections every promotion line carries its discount. All 1,884 corrected lines carry one promotion code, **FS2603A** (Fashion flash sale, 2026-03-17 18:00–20:00); 1,872 of them fall inside its window (`evidence/phase3_step5_findings_history.txt`). GHS 307,125.81 of the added discount sits on delivered or pending lines, which count as revenue (`decisions/ADR-001`); the rest is on cancelled or returned lines. Without the corrections, FS2603A's window net revenue (GHS 2,254,721.63 after) and its lift (GHS 2,175,218.03 after, +2,736.0%) would each be up to GHS 307,125.81 higher, about 14%. No other promotion moves.
 - **What I did about it:** apply each correction as a merge on (order_id, line_no), keeping the value before it and the reason. A repeat with the same value is applied once (`REPEATED_CORRECTION`). The 5 orphans are rejected (`NO_MATCHING_LINE`), kept in a rejects table, and reported to Finance.
+- **Applied (run 20261216T024947Z-b00b6fc1, 2026-12-16, `evidence/phase3_step4_state_history.txt`):** 1,884 lines corrected in one commit, 5 `NO_MATCHING_LINE` (GHS 1,136.00), 2 `REPEATED_CORRECTION` (GHS 230.00), 0 `INVALID_VALUE`, 0 `NO_CHANGE`. The snapshot before the corrections is kept as the tag `before_corrections`, so both versions can be queried. Before → after, over all 5,089,479 lines and all statuses: total discount GHS 113,329,123.69 → 113,676,706.20; net revenue GHS 6,359,239,344.68 → 6,358,891,762.17 (−347,582.51). Only March 2026 changes between the two versions. The line count, every other column, and the other 23 months are identical. `[high]`
 - **Residual risk:** the 5 refunds total GHS 1,136.00 and belong to orders we don't have. They change no promotion number in our data, but Finance may expect them to show somewhere.
 
 ### F-04: The platform move changed event names, price units and IDs — Severity: High
@@ -80,7 +82,7 @@ Raw rows from the export manifest (`evidence/raw_manifest_history.sha256`), and 
 - **What it is:** 429,495 events appear twice, every pair identical. All are in February 2026, each in exactly 2 daily files, never in the micro-batch files.
 - **How I detected it:** counts by `event_id` and by full row, then by source file and month (`click_new.duplicates`, `followup.new_platform_duplicates`). `[high]`
 - **Scale:** 0.59% of new-platform events, all within one month.
-- **Effect on the client's number:** inflates February 2026 views, cart adds and purchase events. That moves the February flash sales (FS2602A/B/C) and their baseline days. I haven't measured the inside-versus-outside-window split yet; Phase 3 reconciliation will.
+- **Effect on the client's number:** none of the 429,495 repeats falls inside a February flash window (0 of 429,495). They fall on 10, 11 and 12 February 2026, where every event of the day arrived twice (49.9–50.0% of each day's raw events), plus 124 on 9 February and 290 on 13 February (`evidence/phase3_f05_repeats_in_windows_history.txt`, from `lake.kk.rejects`). So the sales' own counts are untouched. The risk is in their baselines: FS2602A (Thursday 19 February) would compare against Thursday 12 February, and FS2602C (Wednesday 25 February) against Wednesday 11 February, both doubled. A doubled baseline day lowers the lift of those two sales. FS2602B (Sunday) is not affected. By type: 321,591 views, 44,021 cart adds, 20,411 purchase events, 26,808 searches, 16,664 wishlist adds. Orders and revenue come from the order exports, so they are not affected. Confirmed on the promotion table: FS2602C uses Wednesday 11 February and FS2602A Thursday 12 February as comparison days (`evidence/phase3_step5_findings_history.txt`), so without the repeat removal those two comparisons would have been doubled.
 - **What I did about it:** keep one row per `event_id` (`DUPLICATE_EVENT`).
 - **Residual risk:** low. The pairs are identical, so which copy is kept doesn't matter.
 
@@ -90,7 +92,7 @@ Raw rows from the export manifest (`evidence/raw_manifest_history.sha256`), and 
 - **How I detected it:** rows per day and hour per source (`daily_gaps` and `orders_per_day.gaps` in `profile_history.json`). `[high]`
 - **Scale:** 2 days of 730.
 - **Effect on the client's number:** if these days become baseline days for a sale on the same weekday, that baseline falls and the lift rises. FS2507A falls in July 2025.
-- **What I did about it:** 2025-07-12 and 2025-07-13 are marked as not ordinary, so they never enter a baseline. A day whose events are below a set share of its 15-day median is excluded the same way; that threshold goes in the lift ADR.
+- **What I did about it:** a day with fewer than 50% of the median events of the 15 days centred on it never serves as a comparison day (`decisions/ADR-002`, `LOW_TRAFFIC`). Only 2025-07-12 (ratio 0.002) and 2025-07-13 (0.001) fall under it. On the built table, 2025-07-12 came up once, as FS2508C's sixth-week candidate, and was skipped; 2025-07-13 was never a candidate.
 - **Residual risk:** sales lost during the outage can't be recovered. The memo says so.
 
 ### F-07: Events filed in a later folder than their date — Severity: Medium
@@ -120,6 +122,15 @@ Raw rows from the export manifest (`evidence/raw_manifest_history.sha256`), and 
 - **What I did about it:** stored as text, as delivered. Whether the two forms denote the same customer is unknown, so they are not merged.
 - **Residual risk:** listed under "Could not verify".
 
+### F-10: November 2025 statuses are final, other months are not — Severity: Low
+
+- **What it is:** each monthly export is taken about two days after the month ends. At that point 7.4% to 14.3% of a month's lines are still `pending` (23 of 24 months; about 11% over all lines). November 2025 is kept from the 2026-01-05 re-export (F-01), 35 days after the month, so under 0.05% of its lines are pending (shown as 0.0% at one decimal).
+- **How I detected it:** status share per order month and per export contract, after the F-01 rule (`work/scratch/orders_by_version.py`, `evidence/phase3_orders_by_version_history.txt`). `[high]`
+- **Scale:** about 11% of lines in each of the other 23 months.
+- **Effect on the client's number:** in the re-export, 31,012 pending lines became 28,123 delivered, 1,751 cancelled and 1,138 returned, so 9.3% of pending lines end up cancelled or returned (F-01). If net revenue counts `pending` lines, every month except November 2025 is overstated by about 11% × 9.3% ≈ 1.0% against November `[med]`. That flatters the other promotions slightly against Black Friday 2025 and FS2511A/B/C. Treating `pending` as not yet revenue would understate them by about 11% instead. It would also distort single promotions: pending sits in the last days before an export, so Black Friday 2024 (3 days before its export) has 71.8% of its window revenue pending, against 0.0% on each of its four comparison Fridays (`evidence/phase3_step5_state_history_run2.txt`). Counting delivered lines only turns its lift from +164.2% to negative.
+- **What I did about it:** statuses are stored as the newest export delivers them. The promotion table counts delivered and pending lines, and stores the pending part and the returns-included figure beside it (`decisions/ADR-001`).
+- **Residual risk:** the last months of the history will always carry more `pending` lines than older ones if exports are re-taken later.
+
 ## Looked wrong, is not wrong
 
 | Apparent problem | Why it looks wrong | Why it is actually fine |
@@ -133,6 +144,7 @@ Raw rows from the export manifest (`evidence/raw_manifest_history.sha256`), and 
 | No `app_version` on 32,835,744 new events | Missing values | That count equals the mobile_web plus desktop rows exactly. Browsers have no app version. |
 | Event and session IDs change length | Looks like a format change | Counters crossing a digit boundary. Each length switches once, in date order (`evidence/phase1_findings_details_history.txt`). |
 | Event prices at 60–90% of list | Prices that disagree with the catalogue | The discounted prices shown during promotions. Only the listed discount rates appear. |
+| Order export contract changed in mid-2025 (V1 to 2025-07-02, V2 from 2025-08-02) | A new export format could change what the fields mean | Checked per contract after the F-01 rule (`evidence/phase3_orders_by_version_history.txt`): channel 46.9/43.0/10.1% vs 47.0/43.0/10.0% (web/app/whatsapp), status and city shares within 0.7 points, 1.759 vs 1.758 lines per order, NULLs only in `promo_code` on both. Every discounted line equals its promotion's advertised rate (97,038 V1, 215,602 V2) and every unit price equals the list price except FREEGIFT. The only difference is the F-03 lines (1,884 V2 app). The contract boundary is the export month (orders from 2025-07-01 are in V2), not the platform switch on 2025-07-12. |
 | Order volume growth and large Decembers | Uneven monthly volume | 152,021 lines in Oct 2024 against 256,672 in Sep 2026 is the business growing. December peaks in both years (237,261 and 321,352). |
 
 ## Could not verify
@@ -142,5 +154,4 @@ Raw rows from the export manifest (`evidence/raw_manifest_history.sha256`), and 
 - **Whether `customer_id` values before and after the move denote the same people** (F-09).
 - **Whether cancelled (283,803) and returned (164,964) lines count as revenue.** These are raw lines, counted before the F-01 copy is removed. This is a definition, not a data fault. It is decided in an ADR, and the memo shows the effect.
 - **What the 49,388 zero-price events are** (17,953 old, 31,435 new). Probably FREEGIFT items `[guess]`; not checked.
-- **The February 2026 repeats' share of the February flash-sale windows** (F-05). It will be measured in Phase 3.
 - **From the lift definition:** pull-forward (shoppers waiting for a sale), attribution, and margin. Cost data doesn't exist, so net revenue isn't profit.

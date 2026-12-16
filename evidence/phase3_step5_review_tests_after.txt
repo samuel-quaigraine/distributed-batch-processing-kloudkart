@@ -1,0 +1,54 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/16 03:38:04 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/16 03:38:06 INFO SparkContext: Running Spark version 4.1.2
+26/12/16 03:38:06 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 03:38:06 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/16 03:38:06 INFO ResourceUtils: ==============================================================
+26/12/16 03:38:06 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/16 03:38:06 INFO ResourceUtils: ==============================================================
+26/12/16 03:38:06 INFO SparkContext: Submitted application: check_promo_performance
+26/12/16 03:38:06 INFO SecurityManager: Changing view acls to: jovyan
+26/12/16 03:38:06 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/16 03:38:06 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/16 03:38:06 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/16 03:38:06 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 03:38:06 INFO Utils: Successfully started service 'sparkDriver' on port 36219.
+26/12/16 03:38:06 INFO SparkEnv: Registering MapOutputTracker
+26/12/16 03:38:06 INFO SparkEnv: Registering BlockManagerMaster
+26/12/16 03:38:06 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/16 03:38:06 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/16 03:38:06 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/16 03:38:06 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-e6e363ef-0d40-4ea1-8f44-c6cc2809dca4
+26/12/16 03:38:06 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/16 03:38:06 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/16 03:38:06 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/16 03:38:06 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:36219/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797392286117
+26/12/16 03:38:07 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/16 03:38:07 INFO ResourceProfile: Limiting resource is cpu
+26/12/16 03:38:07 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/16 03:38:07 INFO SecurityManager: Changing view acls to: jovyan
+26/12/16 03:38:07 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/16 03:38:07 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/16 03:38:07 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/16 03:38:07 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 03:38:07 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/16 03:38:07 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 03:38:07 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/16 03:38:07 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/16 03:38:07 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@27d97b78 for default.
+26/12/16 03:38:07 INFO Executor: Fetching spark://65bd0999553a:36219/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797392286117
+26/12/16 03:38:07 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:36219 after 30 ms (0 ms spent in bootstraps)
+26/12/16 03:38:07 INFO Utils: Fetching spark://65bd0999553a:36219/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-737e415e-473a-4a49-a349-b64300256289/userFiles-91d8dcf8-41d7-46e0-ba8b-09c268392019/fetchFileTemp7323542212323758316.tmp
+26/12/16 03:38:07 INFO Executor: Adding file:/tmp/spark-737e415e-473a-4a49-a349-b64300256289/userFiles-91d8dcf8-41d7-46e0-ba8b-09c268392019/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/16 03:38:07 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 32887.
+26/12/16 03:38:07 INFO NettyBlockTransferService: Server created on 65bd0999553a:32887
+26/12/16 03:38:07 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/16 03:38:07 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 32887, None)
+26/12/16 03:38:07 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:32887 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 32887, None)
+26/12/16 03:38:07 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 32887, None)
+26/12/16 03:38:07 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 32887, None)
+26/12/16 03:38:07 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797392287092/events_1_local-1797392287092.zstd
+26/12/16 03:38:25 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+PASS: choose_windows 9 promotions + data starting late + 3 stops; measures, coded figures and lift on 4 crafted promotions (empty and shared windows); unknown products stop; DDL columns match
+exit=0

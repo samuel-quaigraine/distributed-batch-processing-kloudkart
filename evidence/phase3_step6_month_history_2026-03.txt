@@ -1,0 +1,18 @@
+# compare after history --month 2026-03 (wall 326 s, 4 CPU / 6 GB, sleep off), 2026-12-16T05:26:45Z
+COMPARE history month 2026-03 against full rebuild 20261216T043530Z-523e3555
+GROUPS events: 24 of 24 equal to the full rebuild
+OK   [1 month M equals rebuild] events 2026-03: rebuild [4951418, '3532168938361483870348'] now [4951418, '3532168938361483870348']
+GROUPS order_lines: 24 of 24 equal to the full rebuild
+OK   [1 month M equals rebuild] order_lines 2026-03: rebuild [233851, '-419287031993972805685'] now [233851, '-419287031993972805685']
+GROUPS rejects: 6 of 6 equal to the full rebuild
+GROUPS corrections_applied: 1 of 1 equal to the full rebuild
+OK   [1 month M equals rebuild] corrections_applied 2026-03: rebuild [1884, '50869293637513261350'] now [1884, '50869293637513261350']
+GROUPS promo_performance: 1 of 1 equal to the full rebuild
+GROUPS promo_windows: 1 of 1 equal to the full rebuild
+FILES events: 24 months compared, M 2026-03 1 -> 1 files
+FILES order_lines: 24 months compared, M 2026-03 1 -> 1 files
+MAIN events: 2111963832258000972 -> 7446794212218032535
+MAIN order_lines: 5385602111312234491 -> 2143176186462372963
+TAG before_corrections: 9126443742978131695 -> 9126443742978131695
+RECONCILE 20261216T052124Z-fa2f8c5d: rows 2, unbalanced 0, events rows for 2026-03 1
+PASS

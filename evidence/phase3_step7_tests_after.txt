@@ -1,0 +1,13 @@
+OK   dry run: snapshots unchanged
+OK   dry run: orphan_old still on disk
+OK   dry run: orphan candidates ['orphan_old.parquet']
+OK   unreferenced files counted 2 (both planted files, any age)
+OK   data unchanged (28, '9384327721965046490')
+OK   tag t1 readable and unchanged (4, '12753214831420581673')
+OK   tagged and current snapshots kept
+OK   snapshots left 6 = last 5 + tag
+OK   current data files 14 -> 2
+OK   orphan_old deleted
+OK   orphan_new (younger than ORPHAN_AGE) kept
+OK   effect recorded: snapshots 7 -> 6
+PASS

@@ -1,0 +1,15 @@
+CORRECTIONS_BY_PROMO (applied lines, discount added, status of the line, line inside its window by event time)
+   Row(promo_code='FS2603A', starts_at=datetime.datetime(2026, 3, 17, 18, 0), lines=1884, added=Decimal('347582.51'), added_counted=Decimal('307125.81'), in_window=1872)
+LOW_TRAFFIC_SKIPS
+   Row(promo_code='FS2508C', weeks_before=6, window_start=datetime.datetime(2025, 7, 12, 19, 0), day_events=258, day_median_15d=122287)
+FEB_2026_COMPARISONS (F-05 days 2026-02-09..13)
+   Row(promo_code='FS2602C', weeks_before=2, window_start=datetime.datetime(2026, 2, 11, 18, 0), used=True, skip_reason=None)
+   Row(promo_code='FS2603A', weeks_before=5, window_start=datetime.datetime(2026, 2, 10, 18, 0), used=False, skip_reason='NOT_NEEDED')
+   Row(promo_code='FS2602A', weeks_before=1, window_start=datetime.datetime(2026, 2, 12, 10, 0), used=True, skip_reason=None)
+   Row(promo_code='FS2603C', weeks_before=7, window_start=datetime.datetime(2026, 2, 9, 18, 0), used=False, skip_reason='NOT_NEEDED')
+   Row(promo_code='FS2604B', weeks_before=8, window_start=datetime.datetime(2026, 2, 13, 10, 0), used=False, skip_reason='NOT_NEEDED')
+   Row(promo_code='FS2604A', weeks_before=8, window_start=datetime.datetime(2026, 2, 12, 20, 0), used=False, skip_reason='NOT_NEEDED')
+PERF_MARCH_2026
+   Row(promo_code='FS2603A', discount_ghs=Decimal('610880.32'), coded_discount_ghs=Decimal('613486.30'), net_revenue_ghs=Decimal('2254721.63'), lift_net_revenue_ghs=Decimal('2175218.03'), lift_net_revenue_ghs_pct=Decimal('2736.0'))
+   Row(promo_code='FS2603B', discount_ghs=Decimal('134390.61'), coded_discount_ghs=Decimal('135035.95'), net_revenue_ghs=Decimal('414654.58'), lift_net_revenue_ghs=Decimal('393112.09'), lift_net_revenue_ghs_pct=Decimal('1824.8'))
+   Row(promo_code='FS2603C', discount_ghs=Decimal('1279534.03'), coded_discount_ghs=Decimal('1280965.82'), net_revenue_ghs=Decimal('5748244.97'), lift_net_revenue_ghs=Decimal('5151692.06'), lift_net_revenue_ghs_pct=Decimal('863.6'))

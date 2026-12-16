@@ -1,0 +1,1279 @@
+2026-12-15 11:58:49,971 INFO build_history run 20261215T115849Z-fd4640fa dataset=dev namespace=lake.kk_dev
+2026-12-15 11:58:49,972 INFO build_history START schema gate
+2026-12-15 11:58:53,353 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev.json
+2026-12-15 11:58:53,356 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-15 11:58:53,358 INFO build_history END schema gate ok in 3.4s files=9226 skipped_hidden=1 events_new=1451552 events_old=713521 corrections=35 order_lines=106023 products=1200 promotions=74
+2026-12-15 11:58:58,008 INFO build_history START reference
+2026-12-15 11:59:09,796 INFO build_history END reference ok in 11.8s products=1200 promotions=74
+2026-12-15 11:59:09,813 INFO build_history START balance
+2026-12-15 11:59:09,815 INFO build_history balance products raw_gate=1200 raw_read=1200 curated=1200 rejected=0 OK
+2026-12-15 11:59:09,820 INFO build_history balance promotions raw_gate=74 raw_read=74 curated=74 rejected=0 OK
+2026-12-15 11:59:09,823 INFO build_history END balance ok in 0.0s 
+2026-12-15 12:57:42,485 INFO build_history run 20261215T125742Z-e23c9500 dataset=dev namespace=lake.kk_dev
+2026-12-15 12:57:42,496 INFO build_history START schema gate
+2026-12-15 12:57:48,768 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev.json
+2026-12-15 12:57:48,774 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-15 12:57:48,776 INFO build_history END schema gate ok in 4.8s files=9226 skipped_hidden=1 events_new=1451552 events_old=713521 corrections=35 order_lines=106023 products=1200 promotions=74
+2026-12-15 12:58:00,417 INFO build_history START reference
+2026-12-15 12:58:18,002 INFO build_history END reference ok in 18.0s products=1200 promotions=74
+2026-12-15 12:58:18,007 INFO build_history START events
+2026-12-15 13:01:25,354 INFO build_history END events ok in 187.2s events_new.kept=1443264 events_old.kept=713521 events_new.DUPLICATE_EVENT=8242 events_new.OUT_OF_HISTORY=46
+2026-12-15 13:01:25,356 INFO build_history START reconcile
+2026-12-15 13:04:24,639 INFO build_history balance events_new 2025-07 raw=45343 curated=45343 rejected=0 {} OK
+2026-12-15 13:04:24,647 INFO build_history balance events_new 2025-08 raw=83750 curated=83750 rejected=0 {} OK
+2026-12-15 13:04:24,655 INFO build_history balance events_new 2025-09 raw=83265 curated=83265 rejected=0 {} OK
+2026-12-15 13:04:24,656 INFO build_history balance events_new 2025-10 raw=90342 curated=90342 rejected=0 {} OK
+2026-12-15 13:04:24,658 INFO build_history balance events_new 2025-11 raw=93531 curated=93531 rejected=0 {} OK
+2026-12-15 13:04:24,659 INFO build_history balance events_new 2025-12 raw=136291 curated=136291 rejected=0 {} OK
+2026-12-15 13:04:24,698 INFO build_history balance events_new 2026-01 raw=90302 curated=90302 rejected=0 {} OK
+2026-12-15 13:04:24,717 INFO build_history balance events_new 2026-02 raw=96603 curated=88361 rejected=8242 {"DUPLICATE_EVENT": 8242} OK
+2026-12-15 13:04:24,725 INFO build_history balance events_new 2026-03 raw=99302 curated=99302 rejected=0 {} OK
+2026-12-15 13:04:24,726 INFO build_history balance events_new 2026-04 raw=100495 curated=100495 rejected=0 {} OK
+2026-12-15 13:04:24,730 INFO build_history balance events_new 2026-05 raw=104270 curated=104270 rejected=0 {} OK
+2026-12-15 13:04:24,732 INFO build_history balance events_new 2026-06 raw=102320 curated=102320 rejected=0 {} OK
+2026-12-15 13:04:24,747 INFO build_history balance events_new 2026-07 raw=107420 curated=107420 rejected=0 {} OK
+2026-12-15 13:04:24,750 INFO build_history balance events_new 2026-08 raw=111326 curated=111326 rejected=0 {} OK
+2026-12-15 13:04:24,763 INFO build_history balance events_new 2026-09 raw=106946 curated=106946 rejected=0 {} OK
+2026-12-15 13:04:24,764 INFO build_history balance events_new 2026-10 raw=46 curated=0 rejected=46 {"OUT_OF_HISTORY": 46} OK
+2026-12-15 13:04:24,766 INFO build_history balance events_old 2024-10 raw=65105 curated=65105 rejected=0 {} OK
+2026-12-15 13:04:24,769 INFO build_history balance events_old 2024-11 raw=69379 curated=69379 rejected=0 {} OK
+2026-12-15 13:04:24,770 INFO build_history balance events_old 2024-12 raw=99500 curated=99500 rejected=0 {} OK
+2026-12-15 13:04:24,772 INFO build_history balance events_old 2025-01 raw=66927 curated=66927 rejected=0 {} OK
+2026-12-15 13:04:24,798 INFO build_history balance events_old 2025-02 raw=67682 curated=67682 rejected=0 {} OK
+2026-12-15 13:04:24,808 INFO build_history balance events_old 2025-03 raw=75008 curated=75008 rejected=0 {} OK
+2026-12-15 13:04:24,810 INFO build_history balance events_old 2025-04 raw=76400 curated=76400 rejected=0 {} OK
+2026-12-15 13:04:24,812 INFO build_history balance events_old 2025-05 raw=80625 curated=80625 rejected=0 {} OK
+2026-12-15 13:04:24,813 INFO build_history balance events_old 2025-06 raw=78220 curated=78220 rejected=0 {} OK
+2026-12-15 13:04:24,814 INFO build_history balance events_old 2025-07 raw=34675 curated=34675 rejected=0 {} OK
+2026-12-15 13:04:24,816 INFO build_history balance products None raw=1200 curated=1200 rejected=0 {} OK
+2026-12-15 13:04:24,817 INFO build_history balance promotions None raw=74 curated=74 rejected=0 {} OK
+2026-12-15 13:04:24,825 INFO build_history gate mismatches none; event row ids {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}
+2026-12-15 13:04:28,053 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-15 13:04:28,056 INFO build_history END reconcile ok in 182.7s 
+2026-12-15 13:22:02,869 INFO build_history run 20261215T132202Z-36094ed7 dataset=dev namespace=lake.kk_dev
+2026-12-15 13:22:02,870 INFO build_history START schema gate
+2026-12-15 13:22:07,312 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev.json
+2026-12-15 13:22:07,317 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-15 13:22:07,319 INFO build_history END schema gate ok in 4.4s files=9226 skipped_hidden=1 events_new=1451552 events_old=713521 corrections=35 order_lines=106023 products=1200 promotions=74
+2026-12-15 13:22:15,854 INFO build_history START reference
+2026-12-15 13:22:33,187 INFO build_history END reference ok in 17.3s products=1200 promotions=74
+2026-12-15 13:22:33,197 INFO build_history START events
+2026-12-15 13:25:50,563 INFO build_history END events ok in 197.4s events_new.kept=1443264 events_old.kept=713521 events_new.DUPLICATE_EVENT=8242 events_new.OUT_OF_HISTORY=46
+2026-12-15 13:25:50,571 INFO build_history START reconcile
+2026-12-15 13:28:09,900 INFO build_history balance events_new 2025-07 raw=45343 curated=45343 rejected=0 {} OK
+2026-12-15 13:28:09,908 INFO build_history balance events_new 2025-08 raw=83750 curated=83750 rejected=0 {} OK
+2026-12-15 13:28:09,922 INFO build_history balance events_new 2025-09 raw=83265 curated=83265 rejected=0 {} OK
+2026-12-15 13:28:09,934 INFO build_history balance events_new 2025-10 raw=90342 curated=90342 rejected=0 {} OK
+2026-12-15 13:28:09,962 INFO build_history balance events_new 2025-11 raw=93531 curated=93531 rejected=0 {} OK
+2026-12-15 13:28:09,968 INFO build_history balance events_new 2025-12 raw=136291 curated=136291 rejected=0 {} OK
+2026-12-15 13:28:09,979 INFO build_history balance events_new 2026-01 raw=90302 curated=90302 rejected=0 {} OK
+2026-12-15 13:28:09,983 INFO build_history balance events_new 2026-02 raw=96603 curated=88361 rejected=8242 {"DUPLICATE_EVENT": 8242} OK
+2026-12-15 13:28:09,985 INFO build_history balance events_new 2026-03 raw=99302 curated=99302 rejected=0 {} OK
+2026-12-15 13:28:09,994 INFO build_history balance events_new 2026-04 raw=100495 curated=100495 rejected=0 {} OK
+2026-12-15 13:28:09,995 INFO build_history balance events_new 2026-05 raw=104270 curated=104270 rejected=0 {} OK
+2026-12-15 13:28:09,997 INFO build_history balance events_new 2026-06 raw=102320 curated=102320 rejected=0 {} OK
+2026-12-15 13:28:09,998 INFO build_history balance events_new 2026-07 raw=107420 curated=107420 rejected=0 {} OK
+2026-12-15 13:28:09,999 INFO build_history balance events_new 2026-08 raw=111326 curated=111326 rejected=0 {} OK
+2026-12-15 13:28:10,001 INFO build_history balance events_new 2026-09 raw=106946 curated=106946 rejected=0 {} OK
+2026-12-15 13:28:10,002 INFO build_history balance events_new 2026-10 raw=46 curated=0 rejected=46 {"OUT_OF_HISTORY": 46} OK
+2026-12-15 13:28:10,003 INFO build_history balance events_old 2024-10 raw=65105 curated=65105 rejected=0 {} OK
+2026-12-15 13:28:10,007 INFO build_history balance events_old 2024-11 raw=69379 curated=69379 rejected=0 {} OK
+2026-12-15 13:28:10,008 INFO build_history balance events_old 2024-12 raw=99500 curated=99500 rejected=0 {} OK
+2026-12-15 13:28:10,011 INFO build_history balance events_old 2025-01 raw=66927 curated=66927 rejected=0 {} OK
+2026-12-15 13:28:10,013 INFO build_history balance events_old 2025-02 raw=67682 curated=67682 rejected=0 {} OK
+2026-12-15 13:28:10,015 INFO build_history balance events_old 2025-03 raw=75008 curated=75008 rejected=0 {} OK
+2026-12-15 13:28:10,017 INFO build_history balance events_old 2025-04 raw=76400 curated=76400 rejected=0 {} OK
+2026-12-15 13:28:10,019 INFO build_history balance events_old 2025-05 raw=80625 curated=80625 rejected=0 {} OK
+2026-12-15 13:28:10,021 INFO build_history balance events_old 2025-06 raw=78220 curated=78220 rejected=0 {} OK
+2026-12-15 13:28:10,023 INFO build_history balance events_old 2025-07 raw=34675 curated=34675 rejected=0 {} OK
+2026-12-15 13:28:10,026 INFO build_history balance products None raw=1200 curated=1200 rejected=0 {} OK
+2026-12-15 13:28:10,029 INFO build_history balance promotions None raw=74 curated=74 rejected=0 {} OK
+2026-12-15 13:28:10,031 INFO build_history gate mismatches none; event row ids {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}
+2026-12-15 13:28:13,368 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-15 13:28:13,376 INFO build_history END reconcile ok in 142.8s 
+2026-12-15 13:32:22,594 INFO build_history run 20261215T133222Z-e459f297 dataset=history namespace=lake.kk
+2026-12-15 13:32:22,596 INFO build_history START schema gate
+2026-12-15 13:32:34,201 INFO build_history gate report /home/jovyan/work/reports/schema_gate_history.json
+2026-12-15 13:32:34,208 WARNING build_history skipped hidden path (not an export): corrections/.ipynb_checkpoints/finance_corrections-checkpoint.csv
+2026-12-15 13:32:34,214 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-15 13:32:34,220 INFO build_history END schema gate ok in 11.6s files=9257 skipped_hidden=2 events_new=72585144 events_old=35338244 corrections=1891 order_lines=5310290 products=1200 promotions=74
+2026-12-15 13:32:48,069 INFO build_history START reference
+2026-12-15 13:33:13,267 INFO build_history END reference ok in 25.2s products=1200 promotions=74
+2026-12-15 13:33:13,280 INFO build_history START events
+2026-12-15 14:10:30,792 INFO build_history END events ok in 2237.8s events_new.kept=72155179 events_new.OUT_OF_HISTORY=470 events_old.kept=35338131 events_new.DUPLICATE_EVENT=429495 events_old.OUT_OF_HISTORY=113
+2026-12-15 14:10:30,801 INFO build_history START reconcile
+2026-12-15 14:37:16,353 INFO build_history balance events_new 2025-07 raw=2253511 curated=2253511 rejected=0 {} OK
+2026-12-15 14:37:16,355 INFO build_history balance events_new 2025-08 raw=4302035 curated=4302035 rejected=0 {} OK
+2026-12-15 14:37:16,358 INFO build_history balance events_new 2025-09 raw=4199033 curated=4199033 rejected=0 {} OK
+2026-12-15 14:37:16,360 INFO build_history balance events_new 2025-10 raw=4473788 curated=4473788 rejected=0 {} OK
+2026-12-15 14:37:16,362 INFO build_history balance events_new 2025-11 raw=4670547 curated=4670547 rejected=0 {} OK
+2026-12-15 14:37:16,364 INFO build_history balance events_new 2025-12 raw=6785351 curated=6785351 rejected=0 {} OK
+2026-12-15 14:37:16,366 INFO build_history balance events_new 2026-01 raw=4500584 curated=4500584 rejected=0 {} OK
+2026-12-15 14:37:16,368 INFO build_history balance events_new 2026-02 raw=4849196 curated=4419701 rejected=429495 {"DUPLICATE_EVENT": 429495} OK
+2026-12-15 14:37:16,369 INFO build_history balance events_new 2026-03 raw=4951418 curated=4951418 rejected=0 {} OK
+2026-12-15 14:37:16,371 INFO build_history balance events_new 2026-04 raw=4948750 curated=4948750 rejected=0 {} OK
+2026-12-15 14:37:16,373 INFO build_history balance events_new 2026-05 raw=5216165 curated=5216165 rejected=0 {} OK
+2026-12-15 14:37:16,375 INFO build_history balance events_new 2026-06 raw=5082715 curated=5082715 rejected=0 {} OK
+2026-12-15 14:37:16,376 INFO build_history balance events_new 2026-07 raw=5404456 curated=5404456 rejected=0 {} OK
+2026-12-15 14:37:16,378 INFO build_history balance events_new 2026-08 raw=5517841 curated=5517841 rejected=0 {} OK
+2026-12-15 14:37:16,379 INFO build_history balance events_new 2026-09 raw=5429284 curated=5429284 rejected=0 {} OK
+2026-12-15 14:37:16,381 INFO build_history balance events_new 2026-10 raw=470 curated=0 rejected=470 {"OUT_OF_HISTORY": 470} OK
+2026-12-15 14:37:16,383 INFO build_history balance events_old 2024-09 raw=113 curated=0 rejected=113 {"OUT_OF_HISTORY": 113} OK
+2026-12-15 14:37:16,385 INFO build_history balance events_old 2024-10 raw=3224330 curated=3224330 rejected=0 {} OK
+2026-12-15 14:37:16,387 INFO build_history balance events_old 2024-11 raw=3439383 curated=3439383 rejected=0 {} OK
+2026-12-15 14:37:16,389 INFO build_history balance events_old 2024-12 raw=5007523 curated=5007523 rejected=0 {} OK
+2026-12-15 14:37:16,391 INFO build_history balance events_old 2025-01 raw=3331274 curated=3331274 rejected=0 {} OK
+2026-12-15 14:37:16,393 INFO build_history balance events_old 2025-02 raw=3313561 curated=3313561 rejected=0 {} OK
+2026-12-15 14:37:16,395 INFO build_history balance events_old 2025-03 raw=3747659 curated=3747659 rejected=0 {} OK
+2026-12-15 14:37:16,397 INFO build_history balance events_old 2025-04 raw=3737189 curated=3737189 rejected=0 {} OK
+2026-12-15 14:37:16,399 INFO build_history balance events_old 2025-05 raw=3976915 curated=3976915 rejected=0 {} OK
+2026-12-15 14:37:16,401 INFO build_history balance events_old 2025-06 raw=3905278 curated=3905278 rejected=0 {} OK
+2026-12-15 14:37:16,402 INFO build_history balance events_old 2025-07 raw=1655019 curated=1655019 rejected=0 {} OK
+2026-12-15 14:37:16,403 INFO build_history balance products None raw=1200 curated=1200 rejected=0 {} OK
+2026-12-15 14:37:16,405 INFO build_history balance promotions None raw=74 curated=74 rejected=0 {} OK
+2026-12-15 14:37:16,408 INFO build_history gate mismatches none; event row ids {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}
+2026-12-15 14:37:19,148 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_history.json
+2026-12-15 14:37:19,150 INFO build_history END reconcile ok in 682.3s 
+2026-12-15 15:17:12,064 INFO build_history run 20261215T151712Z-64714718 dataset=dev namespace=lake.kk_dev
+2026-12-15 15:17:12,067 INFO build_history START schema gate
+2026-12-15 15:17:16,885 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev.json
+2026-12-15 15:17:16,891 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-15 15:17:16,895 INFO build_history END schema gate ok in 4.8s files=9226 skipped_hidden=1 events_new=1451552 events_old=713521 corrections=35 order_lines=106023 products=1200 promotions=74
+2026-12-15 15:17:26,989 INFO build_history START reference
+2026-12-15 15:17:47,201 INFO build_history END reference ok in 20.2s products=1200 promotions=74
+2026-12-15 15:17:47,214 INFO build_history START events
+2026-12-15 15:21:05,082 INFO build_history END events ok in 197.9s events_new.kept=1443264 events_old.kept=713521 events_new.DUPLICATE_EVENT=8242 events_new.OUT_OF_HISTORY=46
+2026-12-15 15:21:05,112 INFO build_history START order lines
+2026-12-15 15:21:42,307 INFO build_history END order lines ok in 37.2s order_lines.kept=101727 order_lines.REEXPORT_DUPLICATE=4296 rule.ORDER_TS_APP_PLUS_1H=25469 rule.PURCHASE_EVENT=76258 orders=57909 product_not_in_catalogue=0
+2026-12-15 15:21:42,317 INFO build_history START reconcile
+2026-12-15 15:23:50,943 INFO build_history balance events_new 2025-07 raw=45343 curated=45343 rejected=0 {} OK
+2026-12-15 15:23:50,944 INFO build_history balance events_new 2025-08 raw=83750 curated=83750 rejected=0 {} OK
+2026-12-15 15:23:50,946 INFO build_history balance events_new 2025-09 raw=83265 curated=83265 rejected=0 {} OK
+2026-12-15 15:23:50,948 INFO build_history balance events_new 2025-10 raw=90342 curated=90342 rejected=0 {} OK
+2026-12-15 15:23:50,949 INFO build_history balance events_new 2025-11 raw=93531 curated=93531 rejected=0 {} OK
+2026-12-15 15:23:50,951 INFO build_history balance events_new 2025-12 raw=136291 curated=136291 rejected=0 {} OK
+2026-12-15 15:23:50,952 INFO build_history balance events_new 2026-01 raw=90302 curated=90302 rejected=0 {} OK
+2026-12-15 15:23:50,953 INFO build_history balance events_new 2026-02 raw=96603 curated=88361 rejected=8242 {"DUPLICATE_EVENT": 8242} OK
+2026-12-15 15:23:50,954 INFO build_history balance events_new 2026-03 raw=99302 curated=99302 rejected=0 {} OK
+2026-12-15 15:23:50,955 INFO build_history balance events_new 2026-04 raw=100495 curated=100495 rejected=0 {} OK
+2026-12-15 15:23:50,957 INFO build_history balance events_new 2026-05 raw=104270 curated=104270 rejected=0 {} OK
+2026-12-15 15:23:50,958 INFO build_history balance events_new 2026-06 raw=102320 curated=102320 rejected=0 {} OK
+2026-12-15 15:23:50,959 INFO build_history balance events_new 2026-07 raw=107420 curated=107420 rejected=0 {} OK
+2026-12-15 15:23:50,961 INFO build_history balance events_new 2026-08 raw=111326 curated=111326 rejected=0 {} OK
+2026-12-15 15:23:50,962 INFO build_history balance events_new 2026-09 raw=106946 curated=106946 rejected=0 {} OK
+2026-12-15 15:23:50,964 INFO build_history balance events_new 2026-10 raw=46 curated=0 rejected=46 {"OUT_OF_HISTORY": 46} OK
+2026-12-15 15:23:50,965 INFO build_history balance events_old 2024-10 raw=65105 curated=65105 rejected=0 {} OK
+2026-12-15 15:23:50,967 INFO build_history balance events_old 2024-11 raw=69379 curated=69379 rejected=0 {} OK
+2026-12-15 15:23:50,969 INFO build_history balance events_old 2024-12 raw=99500 curated=99500 rejected=0 {} OK
+2026-12-15 15:23:50,972 INFO build_history balance events_old 2025-01 raw=66927 curated=66927 rejected=0 {} OK
+2026-12-15 15:23:50,977 INFO build_history balance events_old 2025-02 raw=67682 curated=67682 rejected=0 {} OK
+2026-12-15 15:23:50,981 INFO build_history balance events_old 2025-03 raw=75008 curated=75008 rejected=0 {} OK
+2026-12-15 15:23:50,983 INFO build_history balance events_old 2025-04 raw=76400 curated=76400 rejected=0 {} OK
+2026-12-15 15:23:50,985 INFO build_history balance events_old 2025-05 raw=80625 curated=80625 rejected=0 {} OK
+2026-12-15 15:23:50,986 INFO build_history balance events_old 2025-06 raw=78220 curated=78220 rejected=0 {} OK
+2026-12-15 15:23:50,987 INFO build_history balance events_old 2025-07 raw=34675 curated=34675 rejected=0 {} OK
+2026-12-15 15:23:50,988 INFO build_history balance products None raw=1200 curated=1200 rejected=0 {} OK
+2026-12-15 15:23:50,989 INFO build_history balance promotions None raw=74 curated=74 rejected=0 {} OK
+2026-12-15 15:23:50,991 INFO build_history balance order_lines export_date=2024-11-02 raw=2890 curated=2890 rejected=0 {} OK
+2026-12-15 15:23:50,992 INFO build_history balance order_lines export_date=2024-12-02 raw=3228 curated=3228 rejected=0 {} OK
+2026-12-15 15:23:50,993 INFO build_history balance order_lines export_date=2025-01-02 raw=4717 curated=4717 rejected=0 {} OK
+2026-12-15 15:23:50,994 INFO build_history balance order_lines export_date=2025-02-02 raw=3114 curated=3114 rejected=0 {} OK
+2026-12-15 15:23:50,998 INFO build_history balance order_lines export_date=2025-03-02 raw=3226 curated=3226 rejected=0 {} OK
+2026-12-15 15:23:50,999 INFO build_history balance order_lines export_date=2025-04-02 raw=3534 curated=3534 rejected=0 {} OK
+2026-12-15 15:23:51,000 INFO build_history balance order_lines export_date=2025-05-02 raw=3597 curated=3597 rejected=0 {} OK
+2026-12-15 15:23:51,002 INFO build_history balance order_lines export_date=2025-06-02 raw=3920 curated=3920 rejected=0 {} OK
+2026-12-15 15:23:51,003 INFO build_history balance order_lines export_date=2025-07-02 raw=3735 curated=3735 rejected=0 {} OK
+2026-12-15 15:23:51,004 INFO build_history balance order_lines export_date=2025-08-02 raw=3668 curated=3668 rejected=0 {} OK
+2026-12-15 15:23:51,006 INFO build_history balance order_lines export_date=2025-09-02 raw=3984 curated=3984 rejected=0 {} OK
+2026-12-15 15:23:51,007 INFO build_history balance order_lines export_date=2025-10-02 raw=3937 curated=3937 rejected=0 {} OK
+2026-12-15 15:23:51,008 INFO build_history balance order_lines export_date=2025-11-02 raw=4195 curated=4195 rejected=0 {} OK
+2026-12-15 15:23:51,009 INFO build_history balance order_lines export_date=2025-12-02 raw=4296 curated=0 rejected=4296 {"REEXPORT_DUPLICATE": 4296} OK
+2026-12-15 15:23:51,011 INFO build_history balance order_lines export_date=2026-01-02 raw=6523 curated=6523 rejected=0 {} OK
+2026-12-15 15:23:51,012 INFO build_history balance order_lines export_date=2026-01-05 raw=4296 curated=4296 rejected=0 {} OK
+2026-12-15 15:23:51,014 INFO build_history balance order_lines export_date=2026-02-02 raw=4198 curated=4198 rejected=0 {} OK
+2026-12-15 15:23:51,015 INFO build_history balance order_lines export_date=2026-03-02 raw=4287 curated=4287 rejected=0 {} OK
+2026-12-15 15:23:51,016 INFO build_history balance order_lines export_date=2026-04-02 raw=4520 curated=4520 rejected=0 {} OK
+2026-12-15 15:23:51,017 INFO build_history balance order_lines export_date=2026-05-02 raw=4809 curated=4809 rejected=0 {} OK
+2026-12-15 15:23:51,018 INFO build_history balance order_lines export_date=2026-06-02 raw=4931 curated=4931 rejected=0 {} OK
+2026-12-15 15:23:51,019 INFO build_history balance order_lines export_date=2026-07-02 raw=4829 curated=4829 rejected=0 {} OK
+2026-12-15 15:23:51,021 INFO build_history balance order_lines export_date=2026-08-02 raw=5073 curated=5073 rejected=0 {} OK
+2026-12-15 15:23:51,022 INFO build_history balance order_lines export_date=2026-09-02 raw=5283 curated=5283 rejected=0 {} OK
+2026-12-15 15:23:51,024 INFO build_history balance order_lines export_date=2026-10-02 raw=5233 curated=5233 rejected=0 {} OK
+2026-12-15 15:23:51,025 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}
+2026-12-15 15:23:51,027 INFO build_history order lines per corrected month {'2024-10': 2890, '2024-11': 3228, '2024-12': 4717, '2025-01': 3114, '2025-02': 3226, '2025-03': 3534, '2025-04': 3597, '2025-05': 3920, '2025-06': 3735, '2025-07': 3668, '2025-08': 3984, '2025-09': 3937, '2025-10': 4195, '2025-11': 4296, '2025-12': 6523, '2026-01': 4198, '2026-02': 4287, '2026-03': 4520, '2026-04': 4809, '2026-05': 4931, '2026-06': 4829, '2026-07': 5073, '2026-08': 5283, '2026-09': 5233}; lines moved month 23
+2026-12-15 15:23:53,464 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-15 15:23:53,467 INFO build_history END reconcile ok in 131.2s 
+2026-12-15 15:30:35,144 INFO build_history run 20261215T153035Z-170cec50 dataset=dev namespace=lake.kk_dev from_step=order_lines
+2026-12-15 15:30:35,145 INFO build_history START schema gate
+2026-12-15 15:30:37,585 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev.json
+2026-12-15 15:30:37,587 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-15 15:30:37,588 INFO build_history END schema gate ok in 2.4s files=9226 skipped_hidden=1 events_new=1451552 events_old=713521 corrections=35 order_lines=106023 products=1200 promotions=74
+2026-12-15 15:30:45,389 INFO build_history SKIP (--from-step order_lines): reusing lake.kk_dev.products at snapshot 9017802824984076669
+2026-12-15 15:30:45,584 INFO build_history SKIP (--from-step order_lines): reusing lake.kk_dev.promotions at snapshot 6859782732512584709
+2026-12-15 15:30:46,748 INFO build_history SKIP (--from-step order_lines): reusing lake.kk_dev.events at snapshot 299858771367792379
+2026-12-15 15:30:46,749 INFO build_history START order lines
+2026-12-15 15:31:25,694 INFO build_history END order lines ok in 39.0s order_lines.kept=101727 order_lines.REEXPORT_DUPLICATE=4296 rule.ORDER_TS_APP_PLUS_1H=25469 rule.PURCHASE_EVENT=76258 orders=57909 product_not_in_catalogue=0
+2026-12-15 15:31:25,697 INFO build_history START reconcile
+2026-12-15 15:33:11,917 INFO build_history balance events_new 2025-07 raw=45343 curated=45343 rejected=0 {} OK
+2026-12-15 15:33:11,918 INFO build_history balance events_new 2025-08 raw=83750 curated=83750 rejected=0 {} OK
+2026-12-15 15:33:11,919 INFO build_history balance events_new 2025-09 raw=83265 curated=83265 rejected=0 {} OK
+2026-12-15 15:33:11,920 INFO build_history balance events_new 2025-10 raw=90342 curated=90342 rejected=0 {} OK
+2026-12-15 15:33:11,921 INFO build_history balance events_new 2025-11 raw=93531 curated=93531 rejected=0 {} OK
+2026-12-15 15:33:11,922 INFO build_history balance events_new 2025-12 raw=136291 curated=136291 rejected=0 {} OK
+2026-12-15 15:33:11,923 INFO build_history balance events_new 2026-01 raw=90302 curated=90302 rejected=0 {} OK
+2026-12-15 15:33:11,924 INFO build_history balance events_new 2026-02 raw=96603 curated=88361 rejected=8242 {"DUPLICATE_EVENT": 8242} OK
+2026-12-15 15:33:11,925 INFO build_history balance events_new 2026-03 raw=99302 curated=99302 rejected=0 {} OK
+2026-12-15 15:33:11,926 INFO build_history balance events_new 2026-04 raw=100495 curated=100495 rejected=0 {} OK
+2026-12-15 15:33:11,927 INFO build_history balance events_new 2026-05 raw=104270 curated=104270 rejected=0 {} OK
+2026-12-15 15:33:11,928 INFO build_history balance events_new 2026-06 raw=102320 curated=102320 rejected=0 {} OK
+2026-12-15 15:33:11,929 INFO build_history balance events_new 2026-07 raw=107420 curated=107420 rejected=0 {} OK
+2026-12-15 15:33:11,931 INFO build_history balance events_new 2026-08 raw=111326 curated=111326 rejected=0 {} OK
+2026-12-15 15:33:11,932 INFO build_history balance events_new 2026-09 raw=106946 curated=106946 rejected=0 {} OK
+2026-12-15 15:33:11,933 INFO build_history balance events_new 2026-10 raw=46 curated=0 rejected=46 {"OUT_OF_HISTORY": 46} OK
+2026-12-15 15:33:11,934 INFO build_history balance events_old 2024-10 raw=65105 curated=65105 rejected=0 {} OK
+2026-12-15 15:33:11,935 INFO build_history balance events_old 2024-11 raw=69379 curated=69379 rejected=0 {} OK
+2026-12-15 15:33:11,936 INFO build_history balance events_old 2024-12 raw=99500 curated=99500 rejected=0 {} OK
+2026-12-15 15:33:11,937 INFO build_history balance events_old 2025-01 raw=66927 curated=66927 rejected=0 {} OK
+2026-12-15 15:33:11,938 INFO build_history balance events_old 2025-02 raw=67682 curated=67682 rejected=0 {} OK
+2026-12-15 15:33:11,939 INFO build_history balance events_old 2025-03 raw=75008 curated=75008 rejected=0 {} OK
+2026-12-15 15:33:11,940 INFO build_history balance events_old 2025-04 raw=76400 curated=76400 rejected=0 {} OK
+2026-12-15 15:33:11,941 INFO build_history balance events_old 2025-05 raw=80625 curated=80625 rejected=0 {} OK
+2026-12-15 15:33:11,942 INFO build_history balance events_old 2025-06 raw=78220 curated=78220 rejected=0 {} OK
+2026-12-15 15:33:11,943 INFO build_history balance events_old 2025-07 raw=34675 curated=34675 rejected=0 {} OK
+2026-12-15 15:33:11,945 INFO build_history balance products None raw=1200 curated=1200 rejected=0 {} OK
+2026-12-15 15:33:11,947 INFO build_history balance promotions None raw=74 curated=74 rejected=0 {} OK
+2026-12-15 15:33:11,948 INFO build_history balance order_lines export_date=2024-11-02 raw=2890 curated=2890 rejected=0 {} OK
+2026-12-15 15:33:11,949 INFO build_history balance order_lines export_date=2024-12-02 raw=3228 curated=3228 rejected=0 {} OK
+2026-12-15 15:33:11,950 INFO build_history balance order_lines export_date=2025-01-02 raw=4717 curated=4717 rejected=0 {} OK
+2026-12-15 15:33:11,951 INFO build_history balance order_lines export_date=2025-02-02 raw=3114 curated=3114 rejected=0 {} OK
+2026-12-15 15:33:11,952 INFO build_history balance order_lines export_date=2025-03-02 raw=3226 curated=3226 rejected=0 {} OK
+2026-12-15 15:33:11,954 INFO build_history balance order_lines export_date=2025-04-02 raw=3534 curated=3534 rejected=0 {} OK
+2026-12-15 15:33:11,955 INFO build_history balance order_lines export_date=2025-05-02 raw=3597 curated=3597 rejected=0 {} OK
+2026-12-15 15:33:11,956 INFO build_history balance order_lines export_date=2025-06-02 raw=3920 curated=3920 rejected=0 {} OK
+2026-12-15 15:33:11,957 INFO build_history balance order_lines export_date=2025-07-02 raw=3735 curated=3735 rejected=0 {} OK
+2026-12-15 15:33:11,958 INFO build_history balance order_lines export_date=2025-08-02 raw=3668 curated=3668 rejected=0 {} OK
+2026-12-15 15:33:11,959 INFO build_history balance order_lines export_date=2025-09-02 raw=3984 curated=3984 rejected=0 {} OK
+2026-12-15 15:33:11,960 INFO build_history balance order_lines export_date=2025-10-02 raw=3937 curated=3937 rejected=0 {} OK
+2026-12-15 15:33:11,962 INFO build_history balance order_lines export_date=2025-11-02 raw=4195 curated=4195 rejected=0 {} OK
+2026-12-15 15:33:11,963 INFO build_history balance order_lines export_date=2025-12-02 raw=4296 curated=0 rejected=4296 {"REEXPORT_DUPLICATE": 4296} OK
+2026-12-15 15:33:11,965 INFO build_history balance order_lines export_date=2026-01-02 raw=6523 curated=6523 rejected=0 {} OK
+2026-12-15 15:33:11,966 INFO build_history balance order_lines export_date=2026-01-05 raw=4296 curated=4296 rejected=0 {} OK
+2026-12-15 15:33:11,967 INFO build_history balance order_lines export_date=2026-02-02 raw=4198 curated=4198 rejected=0 {} OK
+2026-12-15 15:33:11,968 INFO build_history balance order_lines export_date=2026-03-02 raw=4287 curated=4287 rejected=0 {} OK
+2026-12-15 15:33:11,969 INFO build_history balance order_lines export_date=2026-04-02 raw=4520 curated=4520 rejected=0 {} OK
+2026-12-15 15:33:11,970 INFO build_history balance order_lines export_date=2026-05-02 raw=4809 curated=4809 rejected=0 {} OK
+2026-12-15 15:33:11,971 INFO build_history balance order_lines export_date=2026-06-02 raw=4931 curated=4931 rejected=0 {} OK
+2026-12-15 15:33:11,972 INFO build_history balance order_lines export_date=2026-07-02 raw=4829 curated=4829 rejected=0 {} OK
+2026-12-15 15:33:11,973 INFO build_history balance order_lines export_date=2026-08-02 raw=5073 curated=5073 rejected=0 {} OK
+2026-12-15 15:33:11,974 INFO build_history balance order_lines export_date=2026-09-02 raw=5283 curated=5283 rejected=0 {} OK
+2026-12-15 15:33:11,977 INFO build_history balance order_lines export_date=2026-10-02 raw=5233 curated=5233 rejected=0 {} OK
+2026-12-15 15:33:11,978 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}
+2026-12-15 15:33:11,979 INFO build_history order lines per corrected month {'2024-10': 2890, '2024-11': 3228, '2024-12': 4717, '2025-01': 3114, '2025-02': 3226, '2025-03': 3534, '2025-04': 3597, '2025-05': 3920, '2025-06': 3735, '2025-07': 3668, '2025-08': 3984, '2025-09': 3937, '2025-10': 4195, '2025-11': 4296, '2025-12': 6523, '2026-01': 4198, '2026-02': 4287, '2026-03': 4520, '2026-04': 4809, '2026-05': 4931, '2026-06': 4829, '2026-07': 5073, '2026-08': 5283, '2026-09': 5233}; lines moved month 23
+2026-12-15 15:33:13,672 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-15 15:33:13,674 INFO build_history END reconcile ok in 108.0s 
+2026-12-15 15:40:07,675 INFO build_history run 20261215T154007Z-7a4a4bc5 dataset=dev namespace=lake.kk_dev from_step=order_lines
+2026-12-15 15:40:07,676 INFO build_history START schema gate
+2026-12-15 15:40:10,057 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev.json
+2026-12-15 15:40:10,059 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-15 15:40:10,060 INFO build_history END schema gate ok in 2.4s files=9226 skipped_hidden=1 events_new=1451552 events_old=713521 corrections=35 order_lines=106023 products=1200 promotions=74
+2026-12-15 15:40:18,323 INFO build_history SKIP (--from-step order_lines): reusing lake.kk_dev.products at snapshot 9017802824984076669
+2026-12-15 15:40:18,529 INFO build_history SKIP (--from-step order_lines): reusing lake.kk_dev.promotions at snapshot 6859782732512584709
+2026-12-15 15:40:19,786 INFO build_history SKIP (--from-step order_lines): reusing lake.kk_dev.events at snapshot 299858771367792379
+2026-12-15 15:40:20,070 INFO build_history lineage {'from_step': 'order_lines', 'full_rebuild': False, 'reused_snapshots': {'products': 9017802824984076669, 'promotions': 6859782732512584709, 'events': 299858771367792379}, 'order_lines_from_events_snapshot': 299858771367792379}
+2026-12-15 15:40:20,074 INFO build_history START order lines
+2026-12-15 15:41:00,739 INFO build_history END order lines ok in 40.7s order_lines.kept=101727 order_lines.REEXPORT_DUPLICATE=4296 rule.ORDER_TS_APP_PLUS_1H=25469 rule.PURCHASE_EVENT=76258 orders=57909 product_not_in_catalogue=0
+2026-12-15 15:41:00,742 INFO build_history START reconcile
+2026-12-15 15:42:38,549 INFO build_history balance events_new 2025-07 raw=45343 curated=45343 rejected=0 {} OK
+2026-12-15 15:42:38,550 INFO build_history balance events_new 2025-08 raw=83750 curated=83750 rejected=0 {} OK
+2026-12-15 15:42:38,551 INFO build_history balance events_new 2025-09 raw=83265 curated=83265 rejected=0 {} OK
+2026-12-15 15:42:38,552 INFO build_history balance events_new 2025-10 raw=90342 curated=90342 rejected=0 {} OK
+2026-12-15 15:42:38,554 INFO build_history balance events_new 2025-11 raw=93531 curated=93531 rejected=0 {} OK
+2026-12-15 15:42:38,555 INFO build_history balance events_new 2025-12 raw=136291 curated=136291 rejected=0 {} OK
+2026-12-15 15:42:38,557 INFO build_history balance events_new 2026-01 raw=90302 curated=90302 rejected=0 {} OK
+2026-12-15 15:42:38,558 INFO build_history balance events_new 2026-02 raw=96603 curated=88361 rejected=8242 {"DUPLICATE_EVENT": 8242} OK
+2026-12-15 15:42:38,560 INFO build_history balance events_new 2026-03 raw=99302 curated=99302 rejected=0 {} OK
+2026-12-15 15:42:38,562 INFO build_history balance events_new 2026-04 raw=100495 curated=100495 rejected=0 {} OK
+2026-12-15 15:42:38,564 INFO build_history balance events_new 2026-05 raw=104270 curated=104270 rejected=0 {} OK
+2026-12-15 15:42:38,565 INFO build_history balance events_new 2026-06 raw=102320 curated=102320 rejected=0 {} OK
+2026-12-15 15:42:38,567 INFO build_history balance events_new 2026-07 raw=107420 curated=107420 rejected=0 {} OK
+2026-12-15 15:42:38,569 INFO build_history balance events_new 2026-08 raw=111326 curated=111326 rejected=0 {} OK
+2026-12-15 15:42:38,571 INFO build_history balance events_new 2026-09 raw=106946 curated=106946 rejected=0 {} OK
+2026-12-15 15:42:38,573 INFO build_history balance events_new 2026-10 raw=46 curated=0 rejected=46 {"OUT_OF_HISTORY": 46} OK
+2026-12-15 15:42:38,575 INFO build_history balance events_old 2024-10 raw=65105 curated=65105 rejected=0 {} OK
+2026-12-15 15:42:38,585 INFO build_history balance events_old 2024-11 raw=69379 curated=69379 rejected=0 {} OK
+2026-12-15 15:42:38,587 INFO build_history balance events_old 2024-12 raw=99500 curated=99500 rejected=0 {} OK
+2026-12-15 15:42:38,589 INFO build_history balance events_old 2025-01 raw=66927 curated=66927 rejected=0 {} OK
+2026-12-15 15:42:38,591 INFO build_history balance events_old 2025-02 raw=67682 curated=67682 rejected=0 {} OK
+2026-12-15 15:42:38,597 INFO build_history balance events_old 2025-03 raw=75008 curated=75008 rejected=0 {} OK
+2026-12-15 15:42:38,599 INFO build_history balance events_old 2025-04 raw=76400 curated=76400 rejected=0 {} OK
+2026-12-15 15:42:38,601 INFO build_history balance events_old 2025-05 raw=80625 curated=80625 rejected=0 {} OK
+2026-12-15 15:42:38,602 INFO build_history balance events_old 2025-06 raw=78220 curated=78220 rejected=0 {} OK
+2026-12-15 15:42:38,604 INFO build_history balance events_old 2025-07 raw=34675 curated=34675 rejected=0 {} OK
+2026-12-15 15:42:38,605 INFO build_history balance products None raw=1200 curated=1200 rejected=0 {} OK
+2026-12-15 15:42:38,606 INFO build_history balance promotions None raw=74 curated=74 rejected=0 {} OK
+2026-12-15 15:42:38,608 INFO build_history balance order_lines export_date=2024-11-02 raw=2890 curated=2890 rejected=0 {} OK
+2026-12-15 15:42:38,610 INFO build_history balance order_lines export_date=2024-12-02 raw=3228 curated=3228 rejected=0 {} OK
+2026-12-15 15:42:38,613 INFO build_history balance order_lines export_date=2025-01-02 raw=4717 curated=4717 rejected=0 {} OK
+2026-12-15 15:42:38,614 INFO build_history balance order_lines export_date=2025-02-02 raw=3114 curated=3114 rejected=0 {} OK
+2026-12-15 15:42:38,615 INFO build_history balance order_lines export_date=2025-03-02 raw=3226 curated=3226 rejected=0 {} OK
+2026-12-15 15:42:38,616 INFO build_history balance order_lines export_date=2025-04-02 raw=3534 curated=3534 rejected=0 {} OK
+2026-12-15 15:42:38,617 INFO build_history balance order_lines export_date=2025-05-02 raw=3597 curated=3597 rejected=0 {} OK
+2026-12-15 15:42:38,619 INFO build_history balance order_lines export_date=2025-06-02 raw=3920 curated=3920 rejected=0 {} OK
+2026-12-15 15:42:38,620 INFO build_history balance order_lines export_date=2025-07-02 raw=3735 curated=3735 rejected=0 {} OK
+2026-12-15 15:42:38,621 INFO build_history balance order_lines export_date=2025-08-02 raw=3668 curated=3668 rejected=0 {} OK
+2026-12-15 15:42:38,622 INFO build_history balance order_lines export_date=2025-09-02 raw=3984 curated=3984 rejected=0 {} OK
+2026-12-15 15:42:38,623 INFO build_history balance order_lines export_date=2025-10-02 raw=3937 curated=3937 rejected=0 {} OK
+2026-12-15 15:42:38,624 INFO build_history balance order_lines export_date=2025-11-02 raw=4195 curated=4195 rejected=0 {} OK
+2026-12-15 15:42:38,628 INFO build_history balance order_lines export_date=2025-12-02 raw=4296 curated=0 rejected=4296 {"REEXPORT_DUPLICATE": 4296} OK
+2026-12-15 15:42:38,630 INFO build_history balance order_lines export_date=2026-01-02 raw=6523 curated=6523 rejected=0 {} OK
+2026-12-15 15:42:38,631 INFO build_history balance order_lines export_date=2026-01-05 raw=4296 curated=4296 rejected=0 {} OK
+2026-12-15 15:42:38,632 INFO build_history balance order_lines export_date=2026-02-02 raw=4198 curated=4198 rejected=0 {} OK
+2026-12-15 15:42:38,633 INFO build_history balance order_lines export_date=2026-03-02 raw=4287 curated=4287 rejected=0 {} OK
+2026-12-15 15:42:38,634 INFO build_history balance order_lines export_date=2026-04-02 raw=4520 curated=4520 rejected=0 {} OK
+2026-12-15 15:42:38,636 INFO build_history balance order_lines export_date=2026-05-02 raw=4809 curated=4809 rejected=0 {} OK
+2026-12-15 15:42:38,636 INFO build_history balance order_lines export_date=2026-06-02 raw=4931 curated=4931 rejected=0 {} OK
+2026-12-15 15:42:38,637 INFO build_history balance order_lines export_date=2026-07-02 raw=4829 curated=4829 rejected=0 {} OK
+2026-12-15 15:42:38,638 INFO build_history balance order_lines export_date=2026-08-02 raw=5073 curated=5073 rejected=0 {} OK
+2026-12-15 15:42:38,639 INFO build_history balance order_lines export_date=2026-09-02 raw=5283 curated=5283 rejected=0 {} OK
+2026-12-15 15:42:38,640 INFO build_history balance order_lines export_date=2026-10-02 raw=5233 curated=5233 rejected=0 {} OK
+2026-12-15 15:42:38,643 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}
+2026-12-15 15:42:38,645 INFO build_history order lines per corrected month {'2024-10': 2890, '2024-11': 3228, '2024-12': 4717, '2025-01': 3114, '2025-02': 3226, '2025-03': 3534, '2025-04': 3597, '2025-05': 3920, '2025-06': 3735, '2025-07': 3668, '2025-08': 3984, '2025-09': 3937, '2025-10': 4195, '2025-11': 4296, '2025-12': 6523, '2026-01': 4198, '2026-02': 4287, '2026-03': 4520, '2026-04': 4809, '2026-05': 4931, '2026-06': 4829, '2026-07': 5073, '2026-08': 5283, '2026-09': 5233}; lines moved month 23
+2026-12-15 15:42:40,620 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-15 15:42:40,621 INFO build_history END reconcile ok in 99.9s 
+2026-12-15 15:45:23,391 INFO build_history run 20261215T154523Z-29915dcb dataset=history namespace=lake.kk from_step=order_lines
+2026-12-15 15:45:23,392 INFO build_history START schema gate
+2026-12-15 15:45:28,527 INFO build_history gate report /home/jovyan/work/reports/schema_gate_history.json
+2026-12-15 15:45:28,530 WARNING build_history skipped hidden path (not an export): corrections/.ipynb_checkpoints/finance_corrections-checkpoint.csv
+2026-12-15 15:45:28,531 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-15 15:45:28,532 INFO build_history END schema gate ok in 5.1s files=9257 skipped_hidden=2 events_new=72585144 events_old=35338244 corrections=1891 order_lines=5310290 products=1200 promotions=74
+2026-12-15 15:45:36,102 INFO build_history SKIP (--from-step order_lines): reusing lake.kk.products at snapshot 1977762577570958775
+2026-12-15 15:45:36,294 INFO build_history SKIP (--from-step order_lines): reusing lake.kk.promotions at snapshot 3339374102205144440
+2026-12-15 15:45:37,908 INFO build_history SKIP (--from-step order_lines): reusing lake.kk.events at snapshot 1665176054662540038
+2026-12-15 15:45:38,080 INFO build_history lineage {'from_step': 'order_lines', 'full_rebuild': False, 'reused_snapshots': {'products': 1977762577570958775, 'promotions': 3339374102205144440, 'events': 1665176054662540038}, 'order_lines_from_events_snapshot': 1665176054662540038}
+2026-12-15 15:45:38,082 INFO build_history START order lines
+2026-12-15 15:47:43,126 INFO build_history END order lines ok in 125.1s order_lines.kept=5089479 order_lines.REEXPORT_DUPLICATE=220811 rule.ORDER_TS_APP_PLUS_1H=1274179 rule.PURCHASE_EVENT=3815300 orders=2894210 product_not_in_catalogue=0
+2026-12-15 15:47:43,127 INFO build_history START reconcile
+2026-12-15 15:54:14,576 INFO build_history balance events_new 2025-07 raw=2253511 curated=2253511 rejected=0 {} OK
+2026-12-15 15:54:14,577 INFO build_history balance events_new 2025-08 raw=4302035 curated=4302035 rejected=0 {} OK
+2026-12-15 15:54:14,579 INFO build_history balance events_new 2025-09 raw=4199033 curated=4199033 rejected=0 {} OK
+2026-12-15 15:54:14,580 INFO build_history balance events_new 2025-10 raw=4473788 curated=4473788 rejected=0 {} OK
+2026-12-15 15:54:14,581 INFO build_history balance events_new 2025-11 raw=4670547 curated=4670547 rejected=0 {} OK
+2026-12-15 15:54:14,582 INFO build_history balance events_new 2025-12 raw=6785351 curated=6785351 rejected=0 {} OK
+2026-12-15 15:54:14,583 INFO build_history balance events_new 2026-01 raw=4500584 curated=4500584 rejected=0 {} OK
+2026-12-15 15:54:14,584 INFO build_history balance events_new 2026-02 raw=4849196 curated=4419701 rejected=429495 {"DUPLICATE_EVENT": 429495} OK
+2026-12-15 15:54:14,585 INFO build_history balance events_new 2026-03 raw=4951418 curated=4951418 rejected=0 {} OK
+2026-12-15 15:54:14,586 INFO build_history balance events_new 2026-04 raw=4948750 curated=4948750 rejected=0 {} OK
+2026-12-15 15:54:14,587 INFO build_history balance events_new 2026-05 raw=5216165 curated=5216165 rejected=0 {} OK
+2026-12-15 15:54:14,588 INFO build_history balance events_new 2026-06 raw=5082715 curated=5082715 rejected=0 {} OK
+2026-12-15 15:54:14,590 INFO build_history balance events_new 2026-07 raw=5404456 curated=5404456 rejected=0 {} OK
+2026-12-15 15:54:14,591 INFO build_history balance events_new 2026-08 raw=5517841 curated=5517841 rejected=0 {} OK
+2026-12-15 15:54:14,592 INFO build_history balance events_new 2026-09 raw=5429284 curated=5429284 rejected=0 {} OK
+2026-12-15 15:54:14,593 INFO build_history balance events_new 2026-10 raw=470 curated=0 rejected=470 {"OUT_OF_HISTORY": 470} OK
+2026-12-15 15:54:14,594 INFO build_history balance events_old 2024-09 raw=113 curated=0 rejected=113 {"OUT_OF_HISTORY": 113} OK
+2026-12-15 15:54:14,594 INFO build_history balance events_old 2024-10 raw=3224330 curated=3224330 rejected=0 {} OK
+2026-12-15 15:54:14,595 INFO build_history balance events_old 2024-11 raw=3439383 curated=3439383 rejected=0 {} OK
+2026-12-15 15:54:14,596 INFO build_history balance events_old 2024-12 raw=5007523 curated=5007523 rejected=0 {} OK
+2026-12-15 15:54:14,597 INFO build_history balance events_old 2025-01 raw=3331274 curated=3331274 rejected=0 {} OK
+2026-12-15 15:54:14,598 INFO build_history balance events_old 2025-02 raw=3313561 curated=3313561 rejected=0 {} OK
+2026-12-15 15:54:14,599 INFO build_history balance events_old 2025-03 raw=3747659 curated=3747659 rejected=0 {} OK
+2026-12-15 15:54:14,600 INFO build_history balance events_old 2025-04 raw=3737189 curated=3737189 rejected=0 {} OK
+2026-12-15 15:54:14,601 INFO build_history balance events_old 2025-05 raw=3976915 curated=3976915 rejected=0 {} OK
+2026-12-15 15:54:14,602 INFO build_history balance events_old 2025-06 raw=3905278 curated=3905278 rejected=0 {} OK
+2026-12-15 15:54:14,603 INFO build_history balance events_old 2025-07 raw=1655019 curated=1655019 rejected=0 {} OK
+2026-12-15 15:54:14,605 INFO build_history balance products None raw=1200 curated=1200 rejected=0 {} OK
+2026-12-15 15:54:14,606 INFO build_history balance promotions None raw=74 curated=74 rejected=0 {} OK
+2026-12-15 15:54:14,607 INFO build_history balance order_lines export_date=2024-11-02 raw=152021 curated=152021 rejected=0 {} OK
+2026-12-15 15:54:14,609 INFO build_history balance order_lines export_date=2024-12-02 raw=162997 curated=162997 rejected=0 {} OK
+2026-12-15 15:54:14,610 INFO build_history balance order_lines export_date=2025-01-02 raw=237261 curated=237261 rejected=0 {} OK
+2026-12-15 15:54:14,611 INFO build_history balance order_lines export_date=2025-02-02 raw=156542 curated=156542 rejected=0 {} OK
+2026-12-15 15:54:14,612 INFO build_history balance order_lines export_date=2025-03-02 raw=156374 curated=156374 rejected=0 {} OK
+2026-12-15 15:54:14,613 INFO build_history balance order_lines export_date=2025-04-02 raw=178108 curated=178108 rejected=0 {} OK
+2026-12-15 15:54:14,614 INFO build_history balance order_lines export_date=2025-05-02 raw=177483 curated=177483 rejected=0 {} OK
+2026-12-15 15:54:14,615 INFO build_history balance order_lines export_date=2025-06-02 raw=188637 curated=188637 rejected=0 {} OK
+2026-12-15 15:54:14,616 INFO build_history balance order_lines export_date=2025-07-02 raw=185349 curated=185349 rejected=0 {} OK
+2026-12-15 15:54:14,618 INFO build_history balance order_lines export_date=2025-08-02 raw=184916 curated=184916 rejected=0 {} OK
+2026-12-15 15:54:14,619 INFO build_history balance order_lines export_date=2025-09-02 raw=203609 curated=203609 rejected=0 {} OK
+2026-12-15 15:54:14,620 INFO build_history balance order_lines export_date=2025-10-02 raw=198930 curated=198930 rejected=0 {} OK
+2026-12-15 15:54:14,621 INFO build_history balance order_lines export_date=2025-11-02 raw=211854 curated=211854 rejected=0 {} OK
+2026-12-15 15:54:14,622 INFO build_history balance order_lines export_date=2025-12-02 raw=220811 curated=0 rejected=220811 {"REEXPORT_DUPLICATE": 220811} OK
+2026-12-15 15:54:14,623 INFO build_history balance order_lines export_date=2026-01-02 raw=321352 curated=321352 rejected=0 {} OK
+2026-12-15 15:54:14,625 INFO build_history balance order_lines export_date=2026-01-05 raw=220811 curated=220811 rejected=0 {} OK
+2026-12-15 15:54:14,626 INFO build_history balance order_lines export_date=2026-02-02 raw=212315 curated=212315 rejected=0 {} OK
+2026-12-15 15:54:14,627 INFO build_history balance order_lines export_date=2026-03-02 raw=209168 curated=209168 rejected=0 {} OK
+2026-12-15 15:54:14,628 INFO build_history balance order_lines export_date=2026-04-02 raw=233853 curated=233853 rejected=0 {} OK
+2026-12-15 15:54:14,629 INFO build_history balance order_lines export_date=2026-05-02 raw=234760 curated=234760 rejected=0 {} OK
+2026-12-15 15:54:14,631 INFO build_history balance order_lines export_date=2026-06-02 raw=247538 curated=247538 rejected=0 {} OK
+2026-12-15 15:54:14,632 INFO build_history balance order_lines export_date=2026-07-02 raw=240917 curated=240917 rejected=0 {} OK
+2026-12-15 15:54:14,633 INFO build_history balance order_lines export_date=2026-08-02 raw=256796 curated=256796 rejected=0 {} OK
+2026-12-15 15:54:14,634 INFO build_history balance order_lines export_date=2026-09-02 raw=261216 curated=261216 rejected=0 {} OK
+2026-12-15 15:54:14,635 INFO build_history balance order_lines export_date=2026-10-02 raw=256672 curated=256672 rejected=0 {} OK
+2026-12-15 15:54:14,637 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}
+2026-12-15 15:54:14,638 INFO build_history order lines per corrected month {'2024-10': 152022, '2024-11': 162996, '2024-12': 237264, '2025-01': 156543, '2025-02': 156370, '2025-03': 178108, '2025-04': 177483, '2025-05': 188637, '2025-06': 185349, '2025-07': 184920, '2025-08': 203607, '2025-09': 198931, '2025-10': 211853, '2025-11': 220809, '2025-12': 321352, '2026-01': 212318, '2026-02': 209167, '2026-03': 233851, '2026-04': 234763, '2026-05': 247535, '2026-06': 240917, '2026-07': 256796, '2026-08': 261216, '2026-09': 256672}; lines moved month 1127
+2026-12-15 15:54:16,315 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_history.json
+2026-12-15 15:54:16,317 INFO build_history END reconcile ok in 393.2s 
+2026-12-15 16:11:44,483 INFO build_history run 20261215T161144Z-34b1ac33 dataset=dev namespace=lake.kk_dev from_step=order_lines
+2026-12-15 16:11:44,484 INFO build_history START schema gate
+2026-12-15 16:11:49,031 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev.json
+2026-12-15 16:11:49,035 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-15 16:11:49,037 INFO build_history END schema gate ok in 4.6s files=9226 skipped_hidden=1 events_new=1451552 events_old=713521 corrections=35 order_lines=106023 products=1200 promotions=74
+2026-12-15 16:11:59,796 INFO build_history SKIP (--from-step order_lines): reusing lake.kk_dev.products at snapshot 9017802824984076669
+2026-12-15 16:11:59,996 INFO build_history SKIP (--from-step order_lines): reusing lake.kk_dev.promotions at snapshot 6859782732512584709
+2026-12-15 16:12:01,519 INFO build_history SKIP (--from-step order_lines): reusing lake.kk_dev.events at snapshot 299858771367792379
+2026-12-15 16:12:01,741 INFO build_history lineage {'from_step': 'order_lines', 'full_rebuild': False, 'reused_snapshots': {'products': 9017802824984076669, 'promotions': 6859782732512584709, 'events': 299858771367792379}, 'order_lines_from_events_snapshot': 299858771367792379}
+2026-12-15 16:12:01,743 INFO build_history START order lines
+2026-12-15 16:12:43,504 INFO build_history END order lines ok in 41.8s order_lines.kept=101727 order_lines.REEXPORT_DUPLICATE=4296 rule.ORDER_TS_APP_PLUS_1H=25469 rule.PURCHASE_EVENT=76258 orders=57909 product_not_in_catalogue=0
+2026-12-15 16:12:43,505 INFO build_history START corrections
+2026-12-15 16:12:50,696 ERROR build_history FAIL corrections after 7.2s
+Traceback (most recent call last):
+  File "/home/jovyan/work/jobs/common/logs.py", line 40, in step
+    yield info
+  File "/home/jovyan/work/jobs/build_history.py", line 170, in orders_and_corrections
+    summary = apply_corrections.apply_corrections(
+        spark, path, ns, run_id, current_snapshot(spark, f"{ns}.order_lines"))
+  File "/home/jovyan/work/jobs/steps/apply_corrections.py", line 137, in apply_corrections
+    _merge(spark, table, applied)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jovyan/work/jobs/steps/apply_corrections.py", line 110, in _merge
+    spark.sql(f"""
+    ~~~~~~~~~^^^^^
+        MERGE INTO {table} t USING corrections_to_apply c
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        ON t.order_id = c.order_id AND t.line_no = c.line_no
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        WHEN MATCHED THEN UPDATE SET t.discount_ghs = c.correct_discount_ghs""")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/spark/python/lib/pyspark.zip/pyspark/sql/session.py", line 1816, in sql
+    return DataFrame(self._jsparkSession.sql(sqlQuery, litArgs), self)
+                     ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/spark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py", line 1362, in __call__
+    return_value = get_return_value(
+        answer, self.gateway_client, self.target_id, self.name)
+  File "/usr/local/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 269, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: [INVALID_NON_DETERMINISTIC_EXPRESSIONS] The operator expects a deterministic expression, but the actual expression is "((order_id = order_id) AND (line_no = line_no))", "exists(order_id, line_no)". SQLSTATE: 42K0E; line 2 pos 8;
+ReplaceData RelationV2[order_id#9663, line_no#9664, customer_id#9665, product_id#9666, quantity#9667, unit_price_ghs#9668, discount_ghs#9669, promo_code#9670, order_ts#9671, order_ts_raw#9672, order_ts_rule#9673, channel#9674, city#9675, status#9676, exported_at#9677, schema_version#9678, source_file#9679, source_row#9680L, loaded_run_id#9681] lake.kk_dev.order_lines
+:  +- Filter ((outer(order_id#9663) = order_id#9759) AND (outer(line_no#9664) = line_no#9767))
+:     +- SubqueryAlias c
+:        +- SubqueryAlias corrections_to_apply
+:           +- View (`corrections_to_apply`, [order_id#9759, line_no#9767, correct_discount_ghs#9768])
+:              +- Project [order_id#9759, line_no#9767, correct_discount_ghs#9768]
+:                 +- Filter isnull(_reason#9780)
+:                    +- Project [order_id#9759, line_no#9767, correct_discount_ghs#9768, reason#9762, raised_on#9769, _payload#9770, source_file#9765, source_row#9766L, _failed#9771, discount_before#9772, _line_value#9773, _matched#9774, _eligible#9775, _copy#9776, _first_row#9777L, _values#9779, _reason#9780, CASE WHEN NOT (_failed#9771 = ) THEN _failed#9771 WHEN NOT coalesce(_matched#9774, false) THEN no order line with this order_id and line_no WHEN (((_failed#9771 = ) AND coalesce(_matched#9774, false)) AND (cast(correct_discount_ghs#9768 as decimal(23,2)) > _line_value#9773)) THEN concat(correct_discount_ghs , cast(correct_discount_ghs#9768 as string),  above the line value , cast(_line_value#9773 as string)) WHEN (_copy#9776 > 1) THEN concat(same line and value as row , cast(_first_row#9777L as string),  (applied once)) END AS _detail#9781]
+:                       +- Project [order_id#9759, line_no#9767, correct_discount_ghs#9768, reason#9762, raised_on#9769, _payload#9770, source_file#9765, source_row#9766L, _failed#9771, discount_before#9772, _line_value#9773, _matched#9774, _eligible#9775, _copy#9776, _first_row#9777L, _values#9779, CASE WHEN NOT (_failed#9771 = ) THEN INVALID_VALUE WHEN NOT coalesce(_matched#9774, false) THEN NO_MATCHING_LINE WHEN (((_failed#9771 = ) AND coalesce(_matched#9774, false)) AND (cast(correct_discount_ghs#9768 as decimal(23,2)) > _line_value#9773)) THEN INVALID_VALUE WHEN (_copy#9776 > 1) THEN REPEATED_CORRECTION END AS _reason#9780]
+:                          +- Project [order_id#9759, line_no#9767, correct_discount_ghs#9768, reason#9762, raised_on#9769, _payload#9770, source_file#9765, source_row#9766L, _failed#9771, discount_before#9772, _line_value#9773, _matched#9774, _eligible#9775, _copy#9776, _first_row#9777L, _values#9779]
+:                             +- Project [order_id#9759, line_no#9767, correct_discount_ghs#9768, reason#9762, raised_on#9769, _payload#9770, source_file#9765, source_row#9766L, _failed#9771, discount_before#9772, _line_value#9773, _matched#9774, _eligible#9775, _copy#9776, _first_row#9777L, _we0#9778, size(_we0#9778, false) AS _values#9779]
+:                                +- Window [collect_set(correct_discount_ghs#9768, 0, 0) windowspecdefinition(order_id#9759, line_no#9767, _eligible#9775, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we0#9778], [order_id#9759, line_no#9767, _eligible#9775]
+:                                   +- Project [order_id#9759, line_no#9767, correct_discount_ghs#9768, reason#9762, raised_on#9769, _payload#9770, source_file#9765, source_row#9766L, _failed#9771, discount_before#9772, _line_value#9773, _matched#9774, _eligible#9775, _copy#9776, _first_row#9777L]
+:                                      +- Project [order_id#9759, line_no#9767, correct_discount_ghs#9768, reason#9762, raised_on#9769, _payload#9770, source_file#9765, source_row#9766L, _failed#9771, discount_before#9772, _line_value#9773, _matched#9774, _eligible#9775, _copy#9776, _first_row#9777L]
+:                                         +- Project [order_id#9759, line_no#9767, correct_discount_ghs#9768, reason#9762, raised_on#9769, _payload#9770, source_file#9765, source_row#9766L, _failed#9771, discount_before#9772, _line_value#9773, _matched#9774, _eligible#9775, _copy#9776, _first_row#9777L, _first_row#9777L]
+:                                            +- Window [first(source_row#9766L, false) windowspecdefinition(order_id#9759, line_no#9767, _eligible#9775, source_row#9766L ASC NULLS FIRST, specifiedwindowframe(RangeFrame, unboundedpreceding$(), currentrow$())) AS _first_row#9777L], [order_id#9759, line_no#9767, _eligible#9775], [source_row#9766L ASC NULLS FIRST]
+:                                               +- Project [order_id#9759, line_no#9767, correct_discount_ghs#9768, reason#9762, raised_on#9769, _payload#9770, source_file#9765, source_row#9766L, _failed#9771, discount_before#9772, _line_value#9773, _matched#9774, _eligible#9775, _copy#9776]
+:                                                  +- Project [order_id#9759, line_no#9767, correct_discount_ghs#9768, reason#9762, raised_on#9769, _payload#9770, source_file#9765, source_row#9766L, _failed#9771, discount_before#9772, _line_value#9773, _matched#9774, _eligible#9775, _copy#9776]
+:                                                     +- Project [order_id#9759, line_no#9767, correct_discount_ghs#9768, reason#9762, raised_on#9769, _payload#9770, source_file#9765, source_row#9766L, _failed#9771, discount_before#9772, _line_value#9773, _matched#9774, _eligible#9775, _copy#9776, _copy#9776]
+:                                                        +- Window [row_number() windowspecdefinition(order_id#9759, line_no#9767, _eligible#9775, source_row#9766L ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS _copy#9776], [order_id#9759, line_no#9767, _eligible#9775], [source_row#9766L ASC NULLS FIRST]
+:                                                           +- Project [order_id#9759, line_no#9767, correct_discount_ghs#9768, reason#9762, raised_on#9769, _payload#9770, source_file#9765, source_row#9766L, _failed#9771, discount_before#9772, _line_value#9773, _matched#9774, _eligible#9775]
+:                                                              +- Project [order_id#9759, line_no#9767, correct_discount_ghs#9768, reason#9762, raised_on#9769, _payload#9770, source_file#9765, source_row#9766L, _failed#9771, discount_before#9772, _line_value#9773, _matched#9774, (((_failed#9771 = ) AND coalesce(_matched#9774, false)) AND NOT ((((_failed#9771 = ) AND coalesce(_matched#9774, false)) AND (cast(correct_discount_ghs#9768 as decimal(23,2)) > _line_value#9773)) <=> true)) AS _eligible#9775]
+:                                                                 +- Project [order_id#9759, line_no#9767, correct_discount_ghs#9768, reason#9762, raised_on#9769, _payload#9770, source_file#9765, source_row#9766L, _failed#9771, discount_before#9772, _line_value#9773, _matched#9774]
+:                                                                    +- Join LeftOuter, ((order_id#9759 = order_id#8198) AND (line_no#9767 = line_no#8199))
+:                                                                       :- Project [order_id#9759, line_no#9767, correct_discount_ghs#9768, reason#9762, raised_on#9769, _payload#9770, source_file#9765, source_row#9766L, concat_ws(; , CASE WHEN isnull(order_id#9759) THEN order_id missing END, CASE WHEN isnull(line_no#9767) THEN line_no not an integer END, CASE WHEN isnull(correct_discount_ghs#9768) THEN correct_discount_ghs not a decimal END, CASE WHEN (correct_discount_ghs#9768 < cast(cast(0 as decimal(1,0)) as decimal(12,2))) THEN correct_discount_ghs negative END, CASE WHEN isnull(raised_on#9769) THEN raised_on not a date END) AS _failed#9771]
+:                                                                       :  +- Project [order_id#9759, try_cast(line_no#9760 as int) AS line_no#9767, try_cast(correct_discount_ghs#9761 as decimal(12,2)) AS correct_discount_ghs#9768, reason#9762, try_cast(raised_on#9763 as date) AS raised_on#9769, to_json(struct(order_id, order_id#9759, line_no, line_no#9760, correct_discount_ghs, correct_discount_ghs#9761, reason, reason#9762, raised_on, raised_on#9763), Some(UTC)) AS _payload#9770, source_file#9765, source_row#9766L]
+:                                                                       :     +- Project [order_id#9759, line_no#9760, correct_discount_ghs#9761, reason#9762, raised_on#9763, source_file#9765, monotonically_increasing_id() AS source_row#9766L]
+:                                                                       :        +- Project [order_id#9759, line_no#9760, correct_discount_ghs#9761, reason#9762, raised_on#9763, _metadata#9764.file_path AS source_file#9765]
+:                                                                       :           +- Relation [order_id#9759,line_no#9760,correct_discount_ghs#9761,reason#9762,raised_on#9763,_metadata#9764] csv
+:                                                                       +- Project [order_id#8198, line_no#8199, discount_ghs#8204 AS discount_before#9772, (cast(quantity#8202 as decimal(10,0)) * unit_price_ghs#8203) AS _line_value#9773, true AS _matched#9774]
+:                                                                          +- SubqueryAlias lake.kk_dev.order_lines
+:                                                                             +- TableReference[order_id#8198, line_no#8199, customer_id#8200, product_id#8201, quantity#8202, unit_price_ghs#8203, discount_ghs#8204, promo_code#8205, order_ts#8206, order_ts_raw#8207, order_ts_rule#8208, channel#8209, city#8210, status#8211, exported_at#8212, schema_version#8213, source_file#8214, source_row#8215L, loaded_run_id#8216] lake.kk_dev.order_lines
++- MergeRows[__row_operation#9692, order_id#9693, line_no#9694, customer_id#9695, product_id#9696, quantity#9697, unit_price_ghs#9698, discount_ghs#9699, promo_code#9700, order_ts#9701, order_ts_raw#9702, order_ts_rule#9703, channel#9704, city#9705, status#9706, exported_at#9707, schema_version#9708, source_file#9709, source_row#9710L, loaded_run_id#9711, _file#9712]
+   +- Join LeftOuter, ((order_id#9663 = order_id#8178) AND (line_no#9664 = line_no#8193)), leftHint=(strategy=no_broadcast_and_replication)
+      :- Project [order_id#9663, line_no#9664, customer_id#9665, product_id#9666, quantity#9667, unit_price_ghs#9668, discount_ghs#9669, promo_code#9670, order_ts#9671, order_ts_raw#9672, order_ts_rule#9673, channel#9674, city#9675, status#9676, exported_at#9677, schema_version#9678, source_file#9679, source_row#9680L, loaded_run_id#9681, _file#9685, true AS __row_from_target#9688, monotonically_increasing_id() AS __row_id#9689L]
+      :  +- RelationV2[order_id#9663, line_no#9664, customer_id#9665, product_id#9666, quantity#9667, unit_price_ghs#9668, discount_ghs#9669, promo_code#9670, order_ts#9671, order_ts_raw#9672, order_ts_rule#9673, channel#9674, city#9675, status#9676, exported_at#9677, schema_version#9678, source_file#9679, source_row#9680L, loaded_run_id#9681, _file#9685] lake.kk_dev.order_lines
+      +- Project [order_id#8178, line_no#8193, correct_discount_ghs#8194, true AS __row_from_source#9690]
+         +- SubqueryAlias c
+            +- SubqueryAlias corrections_to_apply
+               +- View (`corrections_to_apply`, [order_id#8178, line_no#8193, correct_discount_ghs#8194])
+                  +- Project [order_id#8178, line_no#8193, correct_discount_ghs#8194]
+                     +- Filter isnull(_reason#8233)
+                        +- Project [order_id#8178, line_no#8193, correct_discount_ghs#8194, reason#8181, raised_on#8195, _payload#8196, source_file#8189, source_row#8192L, _failed#8197, discount_before#8217, _line_value#8218, _matched#8219, _eligible#8225, _copy#8226, _first_row#8228L, _values#8230, _reason#8233, CASE WHEN NOT (_failed#8197 = ) THEN _failed#8197 WHEN NOT coalesce(_matched#8219, false) THEN no order line with this order_id and line_no WHEN (((_failed#8197 = ) AND coalesce(_matched#8219, false)) AND (cast(correct_discount_ghs#8194 as decimal(23,2)) > _line_value#8218)) THEN concat(correct_discount_ghs , cast(correct_discount_ghs#8194 as string),  above the line value , cast(_line_value#8218 as string)) WHEN (_copy#8226 > 1) THEN concat(same line and value as row , cast(_first_row#8228L as string),  (applied once)) END AS _detail#8234]
+                           +- Project [order_id#8178, line_no#8193, correct_discount_ghs#8194, reason#8181, raised_on#8195, _payload#8196, source_file#8189, source_row#8192L, _failed#8197, discount_before#8217, _line_value#8218, _matched#8219, _eligible#8225, _copy#8226, _first_row#8228L, _values#8230, CASE WHEN NOT (_failed#8197 = ) THEN INVALID_VALUE WHEN NOT coalesce(_matched#8219, false) THEN NO_MATCHING_LINE WHEN (((_failed#8197 = ) AND coalesce(_matched#8219, false)) AND (cast(correct_discount_ghs#8194 as decimal(23,2)) > _line_value#8218)) THEN INVALID_VALUE WHEN (_copy#8226 > 1) THEN REPEATED_CORRECTION END AS _reason#8233]
+                              +- Project [order_id#8178, line_no#8193, correct_discount_ghs#8194, reason#8181, raised_on#8195, _payload#8196, source_file#8189, source_row#8192L, _failed#8197, discount_before#8217, _line_value#8218, _matched#8219, _eligible#8225, _copy#8226, _first_row#8228L, _values#8230]
+                                 +- Project [order_id#8178, line_no#8193, correct_discount_ghs#8194, reason#8181, raised_on#8195, _payload#8196, source_file#8189, source_row#8192L, _failed#8197, discount_before#8217, _line_value#8218, _matched#8219, _eligible#8225, _copy#8226, _first_row#8228L, _we0#8232, size(_we0#8232, false) AS _values#8230]
+                                    +- Window [collect_set(correct_discount_ghs#8194, 0, 0) windowspecdefinition(order_id#8178, line_no#8193, _eligible#8225, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we0#8232], [order_id#8178, line_no#8193, _eligible#8225]
+                                       +- Project [order_id#8178, line_no#8193, correct_discount_ghs#8194, reason#8181, raised_on#8195, _payload#8196, source_file#8189, source_row#8192L, _failed#8197, discount_before#8217, _line_value#8218, _matched#8219, _eligible#8225, _copy#8226, _first_row#8228L]
+                                          +- Project [order_id#8178, line_no#8193, correct_discount_ghs#8194, reason#8181, raised_on#8195, _payload#8196, source_file#8189, source_row#8192L, _failed#8197, discount_before#8217, _line_value#8218, _matched#8219, _eligible#8225, _copy#8226, _first_row#8228L]
+                                             +- Project [order_id#8178, line_no#8193, correct_discount_ghs#8194, reason#8181, raised_on#8195, _payload#8196, source_file#8189, source_row#8192L, _failed#8197, discount_before#8217, _line_value#8218, _matched#8219, _eligible#8225, _copy#8226, _first_row#8228L, _first_row#8228L]
+                                                +- Window [first(source_row#8192L, false) windowspecdefinition(order_id#8178, line_no#8193, _eligible#8225, source_row#8192L ASC NULLS FIRST, specifiedwindowframe(RangeFrame, unboundedpreceding$(), currentrow$())) AS _first_row#8228L], [order_id#8178, line_no#8193, _eligible#8225], [source_row#8192L ASC NULLS FIRST]
+                                                   +- Project [order_id#8178, line_no#8193, correct_discount_ghs#8194, reason#8181, raised_on#8195, _payload#8196, source_file#8189, source_row#8192L, _failed#8197, discount_before#8217, _line_value#8218, _matched#8219, _eligible#8225, _copy#8226]
+                                                      +- Project [order_id#8178, line_no#8193, correct_discount_ghs#8194, reason#8181, raised_on#8195, _payload#8196, source_file#8189, source_row#8192L, _failed#8197, discount_before#8217, _line_value#8218, _matched#8219, _eligible#8225, _copy#8226]
+                                                         +- Project [order_id#8178, line_no#8193, correct_discount_ghs#8194, reason#8181, raised_on#8195, _payload#8196, source_file#8189, source_row#8192L, _failed#8197, discount_before#8217, _line_value#8218, _matched#8219, _eligible#8225, _copy#8226, _copy#8226]
+                                                            +- Window [row_number() windowspecdefinition(order_id#8178, line_no#8193, _eligible#8225, source_row#8192L ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS _copy#8226], [order_id#8178, line_no#8193, _eligible#8225], [source_row#8192L ASC NULLS FIRST]
+                                                               +- Project [order_id#8178, line_no#8193, correct_discount_ghs#8194, reason#8181, raised_on#8195, _payload#8196, source_file#8189, source_row#8192L, _failed#8197, discount_before#8217, _line_value#8218, _matched#8219, _eligible#8225]
+                                                                  +- Project [order_id#8178, line_no#8193, correct_discount_ghs#8194, reason#8181, raised_on#8195, _payload#8196, source_file#8189, source_row#8192L, _failed#8197, discount_before#8217, _line_value#8218, _matched#8219, (((_failed#8197 = ) AND coalesce(_matched#8219, false)) AND NOT ((((_failed#8197 = ) AND coalesce(_matched#8219, false)) AND (cast(correct_discount_ghs#8194 as decimal(23,2)) > _line_value#8218)) <=> true)) AS _eligible#8225]
+                                                                     +- Project [order_id#8178, line_no#8193, correct_discount_ghs#8194, reason#8181, raised_on#8195, _payload#8196, source_file#8189, source_row#8192L, _failed#8197, discount_before#8217, _line_value#8218, _matched#8219]
+                                                                        +- Join LeftOuter, ((order_id#8178 = order_id#8198) AND (line_no#8193 = line_no#8199))
+                                                                           :- Project [order_id#8178, line_no#8193, correct_discount_ghs#8194, reason#8181, raised_on#8195, _payload#8196, source_file#8189, source_row#8192L, concat_ws(; , CASE WHEN isnull(order_id#8178) THEN order_id missing END, CASE WHEN isnull(line_no#8193) THEN line_no not an integer END, CASE WHEN isnull(correct_discount_ghs#8194) THEN correct_discount_ghs not a decimal END, CASE WHEN (correct_discount_ghs#8194 < cast(cast(0 as decimal(1,0)) as decimal(12,2))) THEN correct_discount_ghs negative END, CASE WHEN isnull(raised_on#8195) THEN raised_on not a date END) AS _failed#8197]
+                                                                           :  +- Project [order_id#8178, try_cast(line_no#8179 as int) AS line_no#8193, try_cast(correct_discount_ghs#8180 as decimal(12,2)) AS correct_discount_ghs#8194, reason#8181, try_cast(raised_on#8182 as date) AS raised_on#8195, to_json(struct(order_id, order_id#8178, line_no, line_no#8179, correct_discount_ghs, correct_discount_ghs#8180, reason, reason#8181, raised_on, raised_on#8182), Some(UTC)) AS _payload#8196, source_file#8189, source_row#8192L]
+                                                                           :     +- Project [order_id#8178, line_no#8179, correct_discount_ghs#8180, reason#8181, raised_on#8182, source_file#8189, monotonically_increasing_id() AS source_row#8192L]
+                                                                           :        +- Project [order_id#8178, line_no#8179, correct_discount_ghs#8180, reason#8181, raised_on#8182, _metadata#8188.file_path AS source_file#8189]
+                                                                           :           +- Relation [order_id#8178,line_no#8179,correct_discount_ghs#8180,reason#8181,raised_on#8182,_metadata#8188] csv
+                                                                           +- Project [order_id#8198, line_no#8199, discount_ghs#8204 AS discount_before#8217, (cast(quantity#8202 as decimal(10,0)) * unit_price_ghs#8203) AS _line_value#8218, true AS _matched#8219]
+                                                                              +- SubqueryAlias lake.kk_dev.order_lines
+                                                                                 +- SubqueryAlias lake.kk_dev.order_lines
+                                                                                    +- RelationV2[order_id#8198, line_no#8199, customer_id#8200, product_id#8201, quantity#8202, unit_price_ghs#8203, discount_ghs#8204, promo_code#8205, order_ts#8206, order_ts_raw#8207, order_ts_rule#8208, channel#8209, city#8210, status#8211, exported_at#8212, schema_version#8213, source_file#8214, source_row#8215L, loaded_run_id#8216] lake.kk_dev.order_lines
+
+2026-12-16 02:19:11,419 INFO build_history run 20261216T021911Z-e5d04f28 dataset=dev namespace=lake.kk_dev from_step=order_lines
+2026-12-16 02:19:11,420 INFO build_history START schema gate
+2026-12-16 02:19:16,512 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev.json
+2026-12-16 02:19:16,517 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-16 02:19:16,519 INFO build_history END schema gate ok in 5.1s files=9226 skipped_hidden=1 events_new=1451552 events_old=713521 corrections=35 order_lines=106023 products=1200 promotions=74
+2026-12-16 02:19:28,253 INFO build_history SKIP (--from-step order_lines): reusing lake.kk_dev.products at snapshot 9017802824984076669
+2026-12-16 02:19:28,484 INFO build_history SKIP (--from-step order_lines): reusing lake.kk_dev.promotions at snapshot 6859782732512584709
+2026-12-16 02:19:30,599 INFO build_history SKIP (--from-step order_lines): reusing lake.kk_dev.events at snapshot 299858771367792379
+2026-12-16 02:19:30,847 INFO build_history lineage {'from_step': 'order_lines', 'full_rebuild': False, 'reused_snapshots': {'products': 9017802824984076669, 'promotions': 6859782732512584709, 'events': 299858771367792379}, 'order_lines_from_events_snapshot': 299858771367792379}
+2026-12-16 02:19:30,850 INFO build_history START order lines
+2026-12-16 02:20:12,823 INFO build_history END order lines ok in 42.0s order_lines.kept=101727 order_lines.REEXPORT_DUPLICATE=4296 rule.ORDER_TS_APP_PLUS_1H=25469 rule.PURCHASE_EVENT=76258 orders=57909 product_not_in_catalogue=0
+2026-12-16 02:20:12,824 INFO build_history START corrections
+2026-12-16 02:20:24,990 INFO build_history corrections verify {'rows_only_one_side': 0, 'other_columns_changed': 0, 'lines_changed': 28, 'discount_added': '2209.00', 'applied_rows': 28, 'applied_change_sum': '2209.00', 'changed_not_in_applied': 0, 'promo_lines_zero_discount_after': 0}
+2026-12-16 02:20:24,991 INFO build_history corrections before {'lines': 101727, 'discount_ghs': '2575744.09', 'net_ghs': '117984455.60'} after {'lines': 101727, 'discount_ghs': '2577953.09', 'net_ghs': '117982246.60'}
+2026-12-16 02:20:25,009 INFO build_history END corrections ok in 12.2s corrections.applied=28 corrections.REPEATED_CORRECTION=2 corrections.NO_MATCHING_LINE=5
+2026-12-16 02:20:25,010 INFO build_history START reconcile
+2026-12-16 02:22:53,435 INFO build_history balance events_new 2025-07 raw=45343 curated=45343 rejected=0 {} OK
+2026-12-16 02:22:53,437 INFO build_history balance events_new 2025-08 raw=83750 curated=83750 rejected=0 {} OK
+2026-12-16 02:22:53,440 INFO build_history balance events_new 2025-09 raw=83265 curated=83265 rejected=0 {} OK
+2026-12-16 02:22:53,442 INFO build_history balance events_new 2025-10 raw=90342 curated=90342 rejected=0 {} OK
+2026-12-16 02:22:53,447 INFO build_history balance events_new 2025-11 raw=93531 curated=93531 rejected=0 {} OK
+2026-12-16 02:22:53,448 INFO build_history balance events_new 2025-12 raw=136291 curated=136291 rejected=0 {} OK
+2026-12-16 02:22:53,450 INFO build_history balance events_new 2026-01 raw=90302 curated=90302 rejected=0 {} OK
+2026-12-16 02:22:53,451 INFO build_history balance events_new 2026-02 raw=96603 curated=88361 rejected=8242 {"DUPLICATE_EVENT": 8242} OK
+2026-12-16 02:22:53,454 INFO build_history balance events_new 2026-03 raw=99302 curated=99302 rejected=0 {} OK
+2026-12-16 02:22:53,459 INFO build_history balance events_new 2026-04 raw=100495 curated=100495 rejected=0 {} OK
+2026-12-16 02:22:53,462 INFO build_history balance events_new 2026-05 raw=104270 curated=104270 rejected=0 {} OK
+2026-12-16 02:22:53,466 INFO build_history balance events_new 2026-06 raw=102320 curated=102320 rejected=0 {} OK
+2026-12-16 02:22:53,468 INFO build_history balance events_new 2026-07 raw=107420 curated=107420 rejected=0 {} OK
+2026-12-16 02:22:53,471 INFO build_history balance events_new 2026-08 raw=111326 curated=111326 rejected=0 {} OK
+2026-12-16 02:22:53,478 INFO build_history balance events_new 2026-09 raw=106946 curated=106946 rejected=0 {} OK
+2026-12-16 02:22:53,480 INFO build_history balance events_new 2026-10 raw=46 curated=0 rejected=46 {"OUT_OF_HISTORY": 46} OK
+2026-12-16 02:22:53,484 INFO build_history balance events_old 2024-10 raw=65105 curated=65105 rejected=0 {} OK
+2026-12-16 02:22:53,486 INFO build_history balance events_old 2024-11 raw=69379 curated=69379 rejected=0 {} OK
+2026-12-16 02:22:53,495 INFO build_history balance events_old 2024-12 raw=99500 curated=99500 rejected=0 {} OK
+2026-12-16 02:22:53,498 INFO build_history balance events_old 2025-01 raw=66927 curated=66927 rejected=0 {} OK
+2026-12-16 02:22:53,502 INFO build_history balance events_old 2025-02 raw=67682 curated=67682 rejected=0 {} OK
+2026-12-16 02:22:53,504 INFO build_history balance events_old 2025-03 raw=75008 curated=75008 rejected=0 {} OK
+2026-12-16 02:22:53,506 INFO build_history balance events_old 2025-04 raw=76400 curated=76400 rejected=0 {} OK
+2026-12-16 02:22:53,508 INFO build_history balance events_old 2025-05 raw=80625 curated=80625 rejected=0 {} OK
+2026-12-16 02:22:53,511 INFO build_history balance events_old 2025-06 raw=78220 curated=78220 rejected=0 {} OK
+2026-12-16 02:22:53,514 INFO build_history balance events_old 2025-07 raw=34675 curated=34675 rejected=0 {} OK
+2026-12-16 02:22:53,521 INFO build_history balance products None raw=1200 curated=1200 rejected=0 {} OK
+2026-12-16 02:22:53,522 INFO build_history balance promotions None raw=74 curated=74 rejected=0 {} OK
+2026-12-16 02:22:53,525 INFO build_history balance order_lines export_date=2024-11-02 raw=2890 curated=2890 rejected=0 {} OK
+2026-12-16 02:22:53,527 INFO build_history balance order_lines export_date=2024-12-02 raw=3228 curated=3228 rejected=0 {} OK
+2026-12-16 02:22:53,539 INFO build_history balance order_lines export_date=2025-01-02 raw=4717 curated=4717 rejected=0 {} OK
+2026-12-16 02:22:53,543 INFO build_history balance order_lines export_date=2025-02-02 raw=3114 curated=3114 rejected=0 {} OK
+2026-12-16 02:22:53,548 INFO build_history balance order_lines export_date=2025-03-02 raw=3226 curated=3226 rejected=0 {} OK
+2026-12-16 02:22:53,556 INFO build_history balance order_lines export_date=2025-04-02 raw=3534 curated=3534 rejected=0 {} OK
+2026-12-16 02:22:53,559 INFO build_history balance order_lines export_date=2025-05-02 raw=3597 curated=3597 rejected=0 {} OK
+2026-12-16 02:22:53,565 INFO build_history balance order_lines export_date=2025-06-02 raw=3920 curated=3920 rejected=0 {} OK
+2026-12-16 02:22:53,568 INFO build_history balance order_lines export_date=2025-07-02 raw=3735 curated=3735 rejected=0 {} OK
+2026-12-16 02:22:53,570 INFO build_history balance order_lines export_date=2025-08-02 raw=3668 curated=3668 rejected=0 {} OK
+2026-12-16 02:22:53,571 INFO build_history balance order_lines export_date=2025-09-02 raw=3984 curated=3984 rejected=0 {} OK
+2026-12-16 02:22:53,576 INFO build_history balance order_lines export_date=2025-10-02 raw=3937 curated=3937 rejected=0 {} OK
+2026-12-16 02:22:53,583 INFO build_history balance order_lines export_date=2025-11-02 raw=4195 curated=4195 rejected=0 {} OK
+2026-12-16 02:22:53,586 INFO build_history balance order_lines export_date=2025-12-02 raw=4296 curated=0 rejected=4296 {"REEXPORT_DUPLICATE": 4296} OK
+2026-12-16 02:22:53,595 INFO build_history balance order_lines export_date=2026-01-02 raw=6523 curated=6523 rejected=0 {} OK
+2026-12-16 02:22:53,599 INFO build_history balance order_lines export_date=2026-01-05 raw=4296 curated=4296 rejected=0 {} OK
+2026-12-16 02:22:53,602 INFO build_history balance order_lines export_date=2026-02-02 raw=4198 curated=4198 rejected=0 {} OK
+2026-12-16 02:22:53,604 INFO build_history balance order_lines export_date=2026-03-02 raw=4287 curated=4287 rejected=0 {} OK
+2026-12-16 02:22:53,606 INFO build_history balance order_lines export_date=2026-04-02 raw=4520 curated=4520 rejected=0 {} OK
+2026-12-16 02:22:53,611 INFO build_history balance order_lines export_date=2026-05-02 raw=4809 curated=4809 rejected=0 {} OK
+2026-12-16 02:22:53,616 INFO build_history balance order_lines export_date=2026-06-02 raw=4931 curated=4931 rejected=0 {} OK
+2026-12-16 02:22:53,620 INFO build_history balance order_lines export_date=2026-07-02 raw=4829 curated=4829 rejected=0 {} OK
+2026-12-16 02:22:53,623 INFO build_history balance order_lines export_date=2026-08-02 raw=5073 curated=5073 rejected=0 {} OK
+2026-12-16 02:22:53,625 INFO build_history balance order_lines export_date=2026-09-02 raw=5283 curated=5283 rejected=0 {} OK
+2026-12-16 02:22:53,626 INFO build_history balance order_lines export_date=2026-10-02 raw=5233 curated=5233 rejected=0 {} OK
+2026-12-16 02:22:53,628 INFO build_history balance corrections None raw=35 curated=28 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-16 02:22:53,632 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}
+2026-12-16 02:22:53,634 INFO build_history order lines per corrected month {'2024-10': 2890, '2024-11': 3228, '2024-12': 4717, '2025-01': 3114, '2025-02': 3226, '2025-03': 3534, '2025-04': 3597, '2025-05': 3920, '2025-06': 3735, '2025-07': 3668, '2025-08': 3984, '2025-09': 3937, '2025-10': 4195, '2025-11': 4296, '2025-12': 6523, '2026-01': 4198, '2026-02': 4287, '2026-03': 4520, '2026-04': 4809, '2026-05': 4931, '2026-06': 4829, '2026-07': 5073, '2026-08': 5283, '2026-09': 5233}; lines moved month 23
+2026-12-16 02:22:54,691 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-16 02:22:54,695 INFO build_history END reconcile ok in 149.7s 
+2026-12-16 02:27:04,771 INFO build_history run 20261216T022704Z-2c309bec dataset=dev namespace=lake.kk_dev from_step=order_lines
+2026-12-16 02:27:04,771 INFO build_history START schema gate
+2026-12-16 02:27:07,280 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev.json
+2026-12-16 02:27:07,283 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-16 02:27:07,284 INFO build_history END schema gate ok in 2.5s files=9226 skipped_hidden=1 events_new=1451552 events_old=713521 corrections=35 order_lines=106023 products=1200 promotions=74
+2026-12-16 02:27:15,707 INFO build_history SKIP (--from-step order_lines): reusing lake.kk_dev.products at snapshot 9017802824984076669
+2026-12-16 02:27:15,893 INFO build_history SKIP (--from-step order_lines): reusing lake.kk_dev.promotions at snapshot 6859782732512584709
+2026-12-16 02:27:17,509 INFO build_history SKIP (--from-step order_lines): reusing lake.kk_dev.events at snapshot 299858771367792379
+2026-12-16 02:27:17,706 INFO build_history lineage {'from_step': 'order_lines', 'full_rebuild': False, 'reused_snapshots': {'products': 9017802824984076669, 'promotions': 6859782732512584709, 'events': 299858771367792379}, 'order_lines_from_events_snapshot': 299858771367792379}
+2026-12-16 02:27:17,709 INFO build_history START order lines
+2026-12-16 02:28:08,119 INFO build_history END order lines ok in 50.4s order_lines.kept=101727 order_lines.REEXPORT_DUPLICATE=4296 rule.ORDER_TS_APP_PLUS_1H=25469 rule.PURCHASE_EVENT=76258 orders=57909 product_not_in_catalogue=0
+2026-12-16 02:28:08,125 INFO build_history START corrections
+2026-12-16 02:28:21,682 INFO build_history corrections verify {'rows_only_one_side': 0, 'other_columns_changed': 0, 'lines_changed': 28, 'discount_added': '2209.00', 'applied_rows': 28, 'applied_change_sum': '2209.00', 'changed_not_in_applied': 0, 'promo_lines_zero_discount_after': 0}
+2026-12-16 02:28:21,684 INFO build_history corrections before {'lines': 101727, 'discount_ghs': '2575744.09', 'net_ghs': '117984455.60'} after {'lines': 101727, 'discount_ghs': '2577953.09', 'net_ghs': '117982246.60'}
+2026-12-16 02:28:21,685 INFO build_history END corrections ok in 13.6s corrections.applied=28 corrections.REPEATED_CORRECTION=2 corrections.NO_MATCHING_LINE=5
+2026-12-16 02:28:21,686 INFO build_history START reconcile
+2026-12-16 02:30:04,259 INFO build_history balance events_new 2025-07 raw=45343 curated=45343 rejected=0 {} OK
+2026-12-16 02:30:04,260 INFO build_history balance events_new 2025-08 raw=83750 curated=83750 rejected=0 {} OK
+2026-12-16 02:30:04,262 INFO build_history balance events_new 2025-09 raw=83265 curated=83265 rejected=0 {} OK
+2026-12-16 02:30:04,263 INFO build_history balance events_new 2025-10 raw=90342 curated=90342 rejected=0 {} OK
+2026-12-16 02:30:04,264 INFO build_history balance events_new 2025-11 raw=93531 curated=93531 rejected=0 {} OK
+2026-12-16 02:30:04,266 INFO build_history balance events_new 2025-12 raw=136291 curated=136291 rejected=0 {} OK
+2026-12-16 02:30:04,268 INFO build_history balance events_new 2026-01 raw=90302 curated=90302 rejected=0 {} OK
+2026-12-16 02:30:04,269 INFO build_history balance events_new 2026-02 raw=96603 curated=88361 rejected=8242 {"DUPLICATE_EVENT": 8242} OK
+2026-12-16 02:30:04,271 INFO build_history balance events_new 2026-03 raw=99302 curated=99302 rejected=0 {} OK
+2026-12-16 02:30:04,272 INFO build_history balance events_new 2026-04 raw=100495 curated=100495 rejected=0 {} OK
+2026-12-16 02:30:04,275 INFO build_history balance events_new 2026-05 raw=104270 curated=104270 rejected=0 {} OK
+2026-12-16 02:30:04,276 INFO build_history balance events_new 2026-06 raw=102320 curated=102320 rejected=0 {} OK
+2026-12-16 02:30:04,278 INFO build_history balance events_new 2026-07 raw=107420 curated=107420 rejected=0 {} OK
+2026-12-16 02:30:04,279 INFO build_history balance events_new 2026-08 raw=111326 curated=111326 rejected=0 {} OK
+2026-12-16 02:30:04,281 INFO build_history balance events_new 2026-09 raw=106946 curated=106946 rejected=0 {} OK
+2026-12-16 02:30:04,282 INFO build_history balance events_new 2026-10 raw=46 curated=0 rejected=46 {"OUT_OF_HISTORY": 46} OK
+2026-12-16 02:30:04,284 INFO build_history balance events_old 2024-10 raw=65105 curated=65105 rejected=0 {} OK
+2026-12-16 02:30:04,285 INFO build_history balance events_old 2024-11 raw=69379 curated=69379 rejected=0 {} OK
+2026-12-16 02:30:04,287 INFO build_history balance events_old 2024-12 raw=99500 curated=99500 rejected=0 {} OK
+2026-12-16 02:30:04,288 INFO build_history balance events_old 2025-01 raw=66927 curated=66927 rejected=0 {} OK
+2026-12-16 02:30:04,290 INFO build_history balance events_old 2025-02 raw=67682 curated=67682 rejected=0 {} OK
+2026-12-16 02:30:04,291 INFO build_history balance events_old 2025-03 raw=75008 curated=75008 rejected=0 {} OK
+2026-12-16 02:30:04,292 INFO build_history balance events_old 2025-04 raw=76400 curated=76400 rejected=0 {} OK
+2026-12-16 02:30:04,294 INFO build_history balance events_old 2025-05 raw=80625 curated=80625 rejected=0 {} OK
+2026-12-16 02:30:04,295 INFO build_history balance events_old 2025-06 raw=78220 curated=78220 rejected=0 {} OK
+2026-12-16 02:30:04,297 INFO build_history balance events_old 2025-07 raw=34675 curated=34675 rejected=0 {} OK
+2026-12-16 02:30:04,298 INFO build_history balance products None raw=1200 curated=1200 rejected=0 {} OK
+2026-12-16 02:30:04,299 INFO build_history balance promotions None raw=74 curated=74 rejected=0 {} OK
+2026-12-16 02:30:04,300 INFO build_history balance order_lines export_date=2024-11-02 raw=2890 curated=2890 rejected=0 {} OK
+2026-12-16 02:30:04,301 INFO build_history balance order_lines export_date=2024-12-02 raw=3228 curated=3228 rejected=0 {} OK
+2026-12-16 02:30:04,302 INFO build_history balance order_lines export_date=2025-01-02 raw=4717 curated=4717 rejected=0 {} OK
+2026-12-16 02:30:04,304 INFO build_history balance order_lines export_date=2025-02-02 raw=3114 curated=3114 rejected=0 {} OK
+2026-12-16 02:30:04,305 INFO build_history balance order_lines export_date=2025-03-02 raw=3226 curated=3226 rejected=0 {} OK
+2026-12-16 02:30:04,306 INFO build_history balance order_lines export_date=2025-04-02 raw=3534 curated=3534 rejected=0 {} OK
+2026-12-16 02:30:04,308 INFO build_history balance order_lines export_date=2025-05-02 raw=3597 curated=3597 rejected=0 {} OK
+2026-12-16 02:30:04,310 INFO build_history balance order_lines export_date=2025-06-02 raw=3920 curated=3920 rejected=0 {} OK
+2026-12-16 02:30:04,312 INFO build_history balance order_lines export_date=2025-07-02 raw=3735 curated=3735 rejected=0 {} OK
+2026-12-16 02:30:04,313 INFO build_history balance order_lines export_date=2025-08-02 raw=3668 curated=3668 rejected=0 {} OK
+2026-12-16 02:30:04,315 INFO build_history balance order_lines export_date=2025-09-02 raw=3984 curated=3984 rejected=0 {} OK
+2026-12-16 02:30:04,316 INFO build_history balance order_lines export_date=2025-10-02 raw=3937 curated=3937 rejected=0 {} OK
+2026-12-16 02:30:04,317 INFO build_history balance order_lines export_date=2025-11-02 raw=4195 curated=4195 rejected=0 {} OK
+2026-12-16 02:30:04,318 INFO build_history balance order_lines export_date=2025-12-02 raw=4296 curated=0 rejected=4296 {"REEXPORT_DUPLICATE": 4296} OK
+2026-12-16 02:30:04,319 INFO build_history balance order_lines export_date=2026-01-02 raw=6523 curated=6523 rejected=0 {} OK
+2026-12-16 02:30:04,321 INFO build_history balance order_lines export_date=2026-01-05 raw=4296 curated=4296 rejected=0 {} OK
+2026-12-16 02:30:04,322 INFO build_history balance order_lines export_date=2026-02-02 raw=4198 curated=4198 rejected=0 {} OK
+2026-12-16 02:30:04,324 INFO build_history balance order_lines export_date=2026-03-02 raw=4287 curated=4287 rejected=0 {} OK
+2026-12-16 02:30:04,326 INFO build_history balance order_lines export_date=2026-04-02 raw=4520 curated=4520 rejected=0 {} OK
+2026-12-16 02:30:04,329 INFO build_history balance order_lines export_date=2026-05-02 raw=4809 curated=4809 rejected=0 {} OK
+2026-12-16 02:30:04,330 INFO build_history balance order_lines export_date=2026-06-02 raw=4931 curated=4931 rejected=0 {} OK
+2026-12-16 02:30:04,331 INFO build_history balance order_lines export_date=2026-07-02 raw=4829 curated=4829 rejected=0 {} OK
+2026-12-16 02:30:04,333 INFO build_history balance order_lines export_date=2026-08-02 raw=5073 curated=5073 rejected=0 {} OK
+2026-12-16 02:30:04,334 INFO build_history balance order_lines export_date=2026-09-02 raw=5283 curated=5283 rejected=0 {} OK
+2026-12-16 02:30:04,335 INFO build_history balance order_lines export_date=2026-10-02 raw=5233 curated=5233 rejected=0 {} OK
+2026-12-16 02:30:04,337 INFO build_history balance corrections None raw=35 curated=28 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-16 02:30:04,338 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}
+2026-12-16 02:30:04,340 INFO build_history order lines per corrected month {'2024-10': 2890, '2024-11': 3228, '2024-12': 4717, '2025-01': 3114, '2025-02': 3226, '2025-03': 3534, '2025-04': 3597, '2025-05': 3920, '2025-06': 3735, '2025-07': 3668, '2025-08': 3984, '2025-09': 3937, '2025-10': 4195, '2025-11': 4296, '2025-12': 6523, '2026-01': 4198, '2026-02': 4287, '2026-03': 4520, '2026-04': 4809, '2026-05': 4931, '2026-06': 4829, '2026-07': 5073, '2026-08': 5283, '2026-09': 5233}; lines moved month 23
+2026-12-16 02:30:04,854 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-16 02:30:04,856 INFO build_history END reconcile ok in 103.2s 
+2026-12-16 02:43:45,113 INFO build_history run 20261216T024345Z-d317eee7 dataset=dev namespace=lake.kk_dev from_step=order_lines
+2026-12-16 02:43:45,113 INFO build_history START schema gate
+2026-12-16 02:43:47,635 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev.json
+2026-12-16 02:43:47,637 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-16 02:43:47,638 INFO build_history END schema gate ok in 2.5s files=9226 skipped_hidden=1 events_new=1451552 events_old=713521 corrections=35 order_lines=106023 products=1200 promotions=74
+2026-12-16 02:43:55,231 INFO build_history SKIP (--from-step order_lines): reusing lake.kk_dev.products at snapshot 9017802824984076669
+2026-12-16 02:43:55,396 INFO build_history SKIP (--from-step order_lines): reusing lake.kk_dev.promotions at snapshot 6859782732512584709
+2026-12-16 02:43:56,615 INFO build_history SKIP (--from-step order_lines): reusing lake.kk_dev.events at snapshot 299858771367792379
+2026-12-16 02:43:56,712 INFO build_history lineage {'from_step': 'order_lines', 'full_rebuild': False, 'reused_snapshots': {'products': 9017802824984076669, 'promotions': 6859782732512584709, 'events': 299858771367792379}, 'order_lines_from_events_snapshot': 299858771367792379}
+2026-12-16 02:43:56,715 INFO build_history START order lines
+2026-12-16 02:44:38,549 INFO build_history END order lines ok in 41.8s order_lines.kept=101727 order_lines.REEXPORT_DUPLICATE=4296 rule.ORDER_TS_APP_PLUS_1H=25469 rule.PURCHASE_EVENT=76258 orders=57909 product_not_in_catalogue=0
+2026-12-16 02:44:38,550 INFO build_history START corrections
+2026-12-16 02:44:52,218 INFO build_history corrections verify {'rows_only_one_side': 0, 'other_columns_changed': 0, 'lines_changed': 28, 'discount_added': '2209.00', 'applied_rows': 28, 'applied_change_sum': '2209.00', 'changed_not_in_applied': 0, 'per_line_mismatches': 0, 'duplicate_keys': 0, 'promo_lines_zero_discount_after': 0}
+2026-12-16 02:44:52,219 INFO build_history corrections before {'lines': 101727, 'discount_ghs': '2575744.09', 'net_ghs': '117984455.60'} after {'lines': 101727, 'discount_ghs': '2577953.09', 'net_ghs': '117982246.60'}
+2026-12-16 02:44:52,222 INFO build_history END corrections ok in 13.7s corrections.applied=28 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=5 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=2
+2026-12-16 02:44:52,224 INFO build_history START reconcile
+2026-12-16 02:46:40,341 INFO build_history balance events_new 2025-07 raw=45343 curated=45343 rejected=0 {} OK
+2026-12-16 02:46:40,342 INFO build_history balance events_new 2025-08 raw=83750 curated=83750 rejected=0 {} OK
+2026-12-16 02:46:40,344 INFO build_history balance events_new 2025-09 raw=83265 curated=83265 rejected=0 {} OK
+2026-12-16 02:46:40,345 INFO build_history balance events_new 2025-10 raw=90342 curated=90342 rejected=0 {} OK
+2026-12-16 02:46:40,346 INFO build_history balance events_new 2025-11 raw=93531 curated=93531 rejected=0 {} OK
+2026-12-16 02:46:40,348 INFO build_history balance events_new 2025-12 raw=136291 curated=136291 rejected=0 {} OK
+2026-12-16 02:46:40,350 INFO build_history balance events_new 2026-01 raw=90302 curated=90302 rejected=0 {} OK
+2026-12-16 02:46:40,352 INFO build_history balance events_new 2026-02 raw=96603 curated=88361 rejected=8242 {"DUPLICATE_EVENT": 8242} OK
+2026-12-16 02:46:40,354 INFO build_history balance events_new 2026-03 raw=99302 curated=99302 rejected=0 {} OK
+2026-12-16 02:46:40,356 INFO build_history balance events_new 2026-04 raw=100495 curated=100495 rejected=0 {} OK
+2026-12-16 02:46:40,357 INFO build_history balance events_new 2026-05 raw=104270 curated=104270 rejected=0 {} OK
+2026-12-16 02:46:40,358 INFO build_history balance events_new 2026-06 raw=102320 curated=102320 rejected=0 {} OK
+2026-12-16 02:46:40,360 INFO build_history balance events_new 2026-07 raw=107420 curated=107420 rejected=0 {} OK
+2026-12-16 02:46:40,361 INFO build_history balance events_new 2026-08 raw=111326 curated=111326 rejected=0 {} OK
+2026-12-16 02:46:40,362 INFO build_history balance events_new 2026-09 raw=106946 curated=106946 rejected=0 {} OK
+2026-12-16 02:46:40,363 INFO build_history balance events_new 2026-10 raw=46 curated=0 rejected=46 {"OUT_OF_HISTORY": 46} OK
+2026-12-16 02:46:40,365 INFO build_history balance events_old 2024-10 raw=65105 curated=65105 rejected=0 {} OK
+2026-12-16 02:46:40,366 INFO build_history balance events_old 2024-11 raw=69379 curated=69379 rejected=0 {} OK
+2026-12-16 02:46:40,367 INFO build_history balance events_old 2024-12 raw=99500 curated=99500 rejected=0 {} OK
+2026-12-16 02:46:40,368 INFO build_history balance events_old 2025-01 raw=66927 curated=66927 rejected=0 {} OK
+2026-12-16 02:46:40,369 INFO build_history balance events_old 2025-02 raw=67682 curated=67682 rejected=0 {} OK
+2026-12-16 02:46:40,371 INFO build_history balance events_old 2025-03 raw=75008 curated=75008 rejected=0 {} OK
+2026-12-16 02:46:40,373 INFO build_history balance events_old 2025-04 raw=76400 curated=76400 rejected=0 {} OK
+2026-12-16 02:46:40,374 INFO build_history balance events_old 2025-05 raw=80625 curated=80625 rejected=0 {} OK
+2026-12-16 02:46:40,375 INFO build_history balance events_old 2025-06 raw=78220 curated=78220 rejected=0 {} OK
+2026-12-16 02:46:40,376 INFO build_history balance events_old 2025-07 raw=34675 curated=34675 rejected=0 {} OK
+2026-12-16 02:46:40,378 INFO build_history balance products None raw=1200 curated=1200 rejected=0 {} OK
+2026-12-16 02:46:40,378 INFO build_history balance promotions None raw=74 curated=74 rejected=0 {} OK
+2026-12-16 02:46:40,379 INFO build_history balance order_lines export_date=2024-11-02 raw=2890 curated=2890 rejected=0 {} OK
+2026-12-16 02:46:40,380 INFO build_history balance order_lines export_date=2024-12-02 raw=3228 curated=3228 rejected=0 {} OK
+2026-12-16 02:46:40,382 INFO build_history balance order_lines export_date=2025-01-02 raw=4717 curated=4717 rejected=0 {} OK
+2026-12-16 02:46:40,383 INFO build_history balance order_lines export_date=2025-02-02 raw=3114 curated=3114 rejected=0 {} OK
+2026-12-16 02:46:40,384 INFO build_history balance order_lines export_date=2025-03-02 raw=3226 curated=3226 rejected=0 {} OK
+2026-12-16 02:46:40,385 INFO build_history balance order_lines export_date=2025-04-02 raw=3534 curated=3534 rejected=0 {} OK
+2026-12-16 02:46:40,387 INFO build_history balance order_lines export_date=2025-05-02 raw=3597 curated=3597 rejected=0 {} OK
+2026-12-16 02:46:40,389 INFO build_history balance order_lines export_date=2025-06-02 raw=3920 curated=3920 rejected=0 {} OK
+2026-12-16 02:46:40,391 INFO build_history balance order_lines export_date=2025-07-02 raw=3735 curated=3735 rejected=0 {} OK
+2026-12-16 02:46:40,392 INFO build_history balance order_lines export_date=2025-08-02 raw=3668 curated=3668 rejected=0 {} OK
+2026-12-16 02:46:40,393 INFO build_history balance order_lines export_date=2025-09-02 raw=3984 curated=3984 rejected=0 {} OK
+2026-12-16 02:46:40,394 INFO build_history balance order_lines export_date=2025-10-02 raw=3937 curated=3937 rejected=0 {} OK
+2026-12-16 02:46:40,396 INFO build_history balance order_lines export_date=2025-11-02 raw=4195 curated=4195 rejected=0 {} OK
+2026-12-16 02:46:40,398 INFO build_history balance order_lines export_date=2025-12-02 raw=4296 curated=0 rejected=4296 {"REEXPORT_DUPLICATE": 4296} OK
+2026-12-16 02:46:40,399 INFO build_history balance order_lines export_date=2026-01-02 raw=6523 curated=6523 rejected=0 {} OK
+2026-12-16 02:46:40,401 INFO build_history balance order_lines export_date=2026-01-05 raw=4296 curated=4296 rejected=0 {} OK
+2026-12-16 02:46:40,402 INFO build_history balance order_lines export_date=2026-02-02 raw=4198 curated=4198 rejected=0 {} OK
+2026-12-16 02:46:40,404 INFO build_history balance order_lines export_date=2026-03-02 raw=4287 curated=4287 rejected=0 {} OK
+2026-12-16 02:46:40,407 INFO build_history balance order_lines export_date=2026-04-02 raw=4520 curated=4520 rejected=0 {} OK
+2026-12-16 02:46:40,408 INFO build_history balance order_lines export_date=2026-05-02 raw=4809 curated=4809 rejected=0 {} OK
+2026-12-16 02:46:40,409 INFO build_history balance order_lines export_date=2026-06-02 raw=4931 curated=4931 rejected=0 {} OK
+2026-12-16 02:46:40,410 INFO build_history balance order_lines export_date=2026-07-02 raw=4829 curated=4829 rejected=0 {} OK
+2026-12-16 02:46:40,411 INFO build_history balance order_lines export_date=2026-08-02 raw=5073 curated=5073 rejected=0 {} OK
+2026-12-16 02:46:40,413 INFO build_history balance order_lines export_date=2026-09-02 raw=5283 curated=5283 rejected=0 {} OK
+2026-12-16 02:46:40,414 INFO build_history balance order_lines export_date=2026-10-02 raw=5233 curated=5233 rejected=0 {} OK
+2026-12-16 02:46:40,416 INFO build_history balance corrections None raw=35 curated=28 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-16 02:46:40,417 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}
+2026-12-16 02:46:40,418 INFO build_history order lines per corrected month {'2024-10': 2890, '2024-11': 3228, '2024-12': 4717, '2025-01': 3114, '2025-02': 3226, '2025-03': 3534, '2025-04': 3597, '2025-05': 3920, '2025-06': 3735, '2025-07': 3668, '2025-08': 3984, '2025-09': 3937, '2025-10': 4195, '2025-11': 4296, '2025-12': 6523, '2026-01': 4198, '2026-02': 4287, '2026-03': 4520, '2026-04': 4809, '2026-05': 4931, '2026-06': 4829, '2026-07': 5073, '2026-08': 5283, '2026-09': 5233}; lines moved month 23
+2026-12-16 02:46:41,094 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-16 02:46:41,095 INFO build_history END reconcile ok in 108.9s 
+2026-12-16 02:49:47,209 INFO build_history run 20261216T024947Z-b00b6fc1 dataset=history namespace=lake.kk from_step=order_lines
+2026-12-16 02:49:47,209 INFO build_history START schema gate
+2026-12-16 02:49:52,676 INFO build_history gate report /home/jovyan/work/reports/schema_gate_history.json
+2026-12-16 02:49:52,679 WARNING build_history skipped hidden path (not an export): corrections/.ipynb_checkpoints/finance_corrections-checkpoint.csv
+2026-12-16 02:49:52,680 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-16 02:49:52,681 INFO build_history END schema gate ok in 5.5s files=9257 skipped_hidden=2 events_new=72585144 events_old=35338244 corrections=1891 order_lines=5310290 products=1200 promotions=74
+2026-12-16 02:50:00,535 INFO build_history SKIP (--from-step order_lines): reusing lake.kk.products at snapshot 1977762577570958775
+2026-12-16 02:50:00,676 INFO build_history SKIP (--from-step order_lines): reusing lake.kk.promotions at snapshot 3339374102205144440
+2026-12-16 02:50:01,997 INFO build_history SKIP (--from-step order_lines): reusing lake.kk.events at snapshot 1665176054662540038
+2026-12-16 02:50:02,229 INFO build_history lineage {'from_step': 'order_lines', 'full_rebuild': False, 'reused_snapshots': {'products': 1977762577570958775, 'promotions': 3339374102205144440, 'events': 1665176054662540038}, 'order_lines_from_events_snapshot': 1665176054662540038}
+2026-12-16 02:50:02,241 INFO build_history START order lines
+2026-12-16 02:52:07,351 INFO build_history END order lines ok in 125.1s order_lines.kept=5089479 order_lines.REEXPORT_DUPLICATE=220811 rule.ORDER_TS_APP_PLUS_1H=1274179 rule.PURCHASE_EVENT=3815300 orders=2894210 product_not_in_catalogue=0
+2026-12-16 02:52:07,352 INFO build_history START corrections
+2026-12-16 02:53:19,163 INFO build_history corrections verify {'rows_only_one_side': 0, 'other_columns_changed': 0, 'lines_changed': 1884, 'discount_added': '347582.51', 'applied_rows': 1884, 'applied_change_sum': '347582.51', 'changed_not_in_applied': 0, 'per_line_mismatches': 0, 'duplicate_keys': 0, 'promo_lines_zero_discount_after': 0}
+2026-12-16 02:53:19,164 INFO build_history corrections before {'lines': 5089479, 'discount_ghs': '113329123.69', 'net_ghs': '6359239344.68'} after {'lines': 5089479, 'discount_ghs': '113676706.20', 'net_ghs': '6358891762.17'}
+2026-12-16 02:53:19,165 INFO build_history END corrections ok in 71.8s corrections.applied=1884 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=5 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=2
+2026-12-16 02:53:19,166 INFO build_history START reconcile
+2026-12-16 02:59:53,798 INFO build_history balance events_new 2025-07 raw=2253511 curated=2253511 rejected=0 {} OK
+2026-12-16 02:59:53,800 INFO build_history balance events_new 2025-08 raw=4302035 curated=4302035 rejected=0 {} OK
+2026-12-16 02:59:53,802 INFO build_history balance events_new 2025-09 raw=4199033 curated=4199033 rejected=0 {} OK
+2026-12-16 02:59:53,808 INFO build_history balance events_new 2025-10 raw=4473788 curated=4473788 rejected=0 {} OK
+2026-12-16 02:59:53,809 INFO build_history balance events_new 2025-11 raw=4670547 curated=4670547 rejected=0 {} OK
+2026-12-16 02:59:53,811 INFO build_history balance events_new 2025-12 raw=6785351 curated=6785351 rejected=0 {} OK
+2026-12-16 02:59:53,812 INFO build_history balance events_new 2026-01 raw=4500584 curated=4500584 rejected=0 {} OK
+2026-12-16 02:59:53,814 INFO build_history balance events_new 2026-02 raw=4849196 curated=4419701 rejected=429495 {"DUPLICATE_EVENT": 429495} OK
+2026-12-16 02:59:53,816 INFO build_history balance events_new 2026-03 raw=4951418 curated=4951418 rejected=0 {} OK
+2026-12-16 02:59:53,818 INFO build_history balance events_new 2026-04 raw=4948750 curated=4948750 rejected=0 {} OK
+2026-12-16 02:59:53,822 INFO build_history balance events_new 2026-05 raw=5216165 curated=5216165 rejected=0 {} OK
+2026-12-16 02:59:53,823 INFO build_history balance events_new 2026-06 raw=5082715 curated=5082715 rejected=0 {} OK
+2026-12-16 02:59:53,825 INFO build_history balance events_new 2026-07 raw=5404456 curated=5404456 rejected=0 {} OK
+2026-12-16 02:59:53,826 INFO build_history balance events_new 2026-08 raw=5517841 curated=5517841 rejected=0 {} OK
+2026-12-16 02:59:53,828 INFO build_history balance events_new 2026-09 raw=5429284 curated=5429284 rejected=0 {} OK
+2026-12-16 02:59:53,830 INFO build_history balance events_new 2026-10 raw=470 curated=0 rejected=470 {"OUT_OF_HISTORY": 470} OK
+2026-12-16 02:59:53,832 INFO build_history balance events_old 2024-09 raw=113 curated=0 rejected=113 {"OUT_OF_HISTORY": 113} OK
+2026-12-16 02:59:53,834 INFO build_history balance events_old 2024-10 raw=3224330 curated=3224330 rejected=0 {} OK
+2026-12-16 02:59:53,835 INFO build_history balance events_old 2024-11 raw=3439383 curated=3439383 rejected=0 {} OK
+2026-12-16 02:59:53,841 INFO build_history balance events_old 2024-12 raw=5007523 curated=5007523 rejected=0 {} OK
+2026-12-16 02:59:53,843 INFO build_history balance events_old 2025-01 raw=3331274 curated=3331274 rejected=0 {} OK
+2026-12-16 02:59:53,844 INFO build_history balance events_old 2025-02 raw=3313561 curated=3313561 rejected=0 {} OK
+2026-12-16 02:59:53,846 INFO build_history balance events_old 2025-03 raw=3747659 curated=3747659 rejected=0 {} OK
+2026-12-16 02:59:53,848 INFO build_history balance events_old 2025-04 raw=3737189 curated=3737189 rejected=0 {} OK
+2026-12-16 02:59:53,850 INFO build_history balance events_old 2025-05 raw=3976915 curated=3976915 rejected=0 {} OK
+2026-12-16 02:59:53,852 INFO build_history balance events_old 2025-06 raw=3905278 curated=3905278 rejected=0 {} OK
+2026-12-16 02:59:53,854 INFO build_history balance events_old 2025-07 raw=1655019 curated=1655019 rejected=0 {} OK
+2026-12-16 02:59:53,857 INFO build_history balance products None raw=1200 curated=1200 rejected=0 {} OK
+2026-12-16 02:59:53,859 INFO build_history balance promotions None raw=74 curated=74 rejected=0 {} OK
+2026-12-16 02:59:53,860 INFO build_history balance order_lines export_date=2024-11-02 raw=152021 curated=152021 rejected=0 {} OK
+2026-12-16 02:59:53,861 INFO build_history balance order_lines export_date=2024-12-02 raw=162997 curated=162997 rejected=0 {} OK
+2026-12-16 02:59:53,862 INFO build_history balance order_lines export_date=2025-01-02 raw=237261 curated=237261 rejected=0 {} OK
+2026-12-16 02:59:53,864 INFO build_history balance order_lines export_date=2025-02-02 raw=156542 curated=156542 rejected=0 {} OK
+2026-12-16 02:59:53,865 INFO build_history balance order_lines export_date=2025-03-02 raw=156374 curated=156374 rejected=0 {} OK
+2026-12-16 02:59:53,867 INFO build_history balance order_lines export_date=2025-04-02 raw=178108 curated=178108 rejected=0 {} OK
+2026-12-16 02:59:53,868 INFO build_history balance order_lines export_date=2025-05-02 raw=177483 curated=177483 rejected=0 {} OK
+2026-12-16 02:59:53,870 INFO build_history balance order_lines export_date=2025-06-02 raw=188637 curated=188637 rejected=0 {} OK
+2026-12-16 02:59:53,873 INFO build_history balance order_lines export_date=2025-07-02 raw=185349 curated=185349 rejected=0 {} OK
+2026-12-16 02:59:53,874 INFO build_history balance order_lines export_date=2025-08-02 raw=184916 curated=184916 rejected=0 {} OK
+2026-12-16 02:59:53,876 INFO build_history balance order_lines export_date=2025-09-02 raw=203609 curated=203609 rejected=0 {} OK
+2026-12-16 02:59:53,878 INFO build_history balance order_lines export_date=2025-10-02 raw=198930 curated=198930 rejected=0 {} OK
+2026-12-16 02:59:53,879 INFO build_history balance order_lines export_date=2025-11-02 raw=211854 curated=211854 rejected=0 {} OK
+2026-12-16 02:59:53,883 INFO build_history balance order_lines export_date=2025-12-02 raw=220811 curated=0 rejected=220811 {"REEXPORT_DUPLICATE": 220811} OK
+2026-12-16 02:59:53,886 INFO build_history balance order_lines export_date=2026-01-02 raw=321352 curated=321352 rejected=0 {} OK
+2026-12-16 02:59:53,887 INFO build_history balance order_lines export_date=2026-01-05 raw=220811 curated=220811 rejected=0 {} OK
+2026-12-16 02:59:53,889 INFO build_history balance order_lines export_date=2026-02-02 raw=212315 curated=212315 rejected=0 {} OK
+2026-12-16 02:59:53,891 INFO build_history balance order_lines export_date=2026-03-02 raw=209168 curated=209168 rejected=0 {} OK
+2026-12-16 02:59:53,892 INFO build_history balance order_lines export_date=2026-04-02 raw=233853 curated=233853 rejected=0 {} OK
+2026-12-16 02:59:53,894 INFO build_history balance order_lines export_date=2026-05-02 raw=234760 curated=234760 rejected=0 {} OK
+2026-12-16 02:59:53,896 INFO build_history balance order_lines export_date=2026-06-02 raw=247538 curated=247538 rejected=0 {} OK
+2026-12-16 02:59:53,898 INFO build_history balance order_lines export_date=2026-07-02 raw=240917 curated=240917 rejected=0 {} OK
+2026-12-16 02:59:53,900 INFO build_history balance order_lines export_date=2026-08-02 raw=256796 curated=256796 rejected=0 {} OK
+2026-12-16 02:59:53,901 INFO build_history balance order_lines export_date=2026-09-02 raw=261216 curated=261216 rejected=0 {} OK
+2026-12-16 02:59:53,902 INFO build_history balance order_lines export_date=2026-10-02 raw=256672 curated=256672 rejected=0 {} OK
+2026-12-16 02:59:53,904 INFO build_history balance corrections None raw=1891 curated=1884 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-16 02:59:53,905 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}
+2026-12-16 02:59:53,906 INFO build_history order lines per corrected month {'2024-10': 152022, '2024-11': 162996, '2024-12': 237264, '2025-01': 156543, '2025-02': 156370, '2025-03': 178108, '2025-04': 177483, '2025-05': 188637, '2025-06': 185349, '2025-07': 184920, '2025-08': 203607, '2025-09': 198931, '2025-10': 211853, '2025-11': 220809, '2025-12': 321352, '2026-01': 212318, '2026-02': 209167, '2026-03': 233851, '2026-04': 234763, '2026-05': 247535, '2026-06': 240917, '2026-07': 256796, '2026-08': 261216, '2026-09': 256672}; lines moved month 1127
+2026-12-16 02:59:54,505 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_history.json
+2026-12-16 02:59:54,506 INFO build_history END reconcile ok in 395.4s 
+2026-12-16 03:25:21,555 INFO build_history run 20261216T032521Z-6bf08f9e dataset=dev namespace=lake.kk_dev from_step=order_lines
+2026-12-16 03:25:21,555 INFO build_history START schema gate
+2026-12-16 03:25:25,045 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev.json
+2026-12-16 03:25:25,048 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-16 03:25:25,050 INFO build_history END schema gate ok in 3.5s files=9226 skipped_hidden=1 events_new=1451552 events_old=713521 corrections=35 order_lines=106023 products=1200 promotions=74
+2026-12-16 03:25:33,006 INFO build_history SKIP (--from-step order_lines): reusing lake.kk_dev.products at snapshot 9017802824984076669
+2026-12-16 03:25:33,159 INFO build_history SKIP (--from-step order_lines): reusing lake.kk_dev.promotions at snapshot 6859782732512584709
+2026-12-16 03:25:34,473 INFO build_history SKIP (--from-step order_lines): reusing lake.kk_dev.events at snapshot 299858771367792379
+2026-12-16 03:25:34,614 INFO build_history lineage {'from_step': 'order_lines', 'full_rebuild': False, 'reused_snapshots': {'products': 9017802824984076669, 'promotions': 6859782732512584709, 'events': 299858771367792379}, 'order_lines_from_events_snapshot': 299858771367792379}
+2026-12-16 03:25:34,616 INFO build_history START order lines
+2026-12-16 03:26:17,832 INFO build_history END order lines ok in 43.2s order_lines.kept=101727 order_lines.REEXPORT_DUPLICATE=4296 rule.ORDER_TS_APP_PLUS_1H=25469 rule.PURCHASE_EVENT=76258 orders=57909 product_not_in_catalogue=0
+2026-12-16 03:26:17,833 INFO build_history START corrections
+2026-12-16 03:26:39,037 INFO build_history corrections verify {'rows_only_one_side': 0, 'other_columns_changed': 0, 'lines_changed': 28, 'discount_added': '2209.00', 'applied_rows': 28, 'applied_change_sum': '2209.00', 'changed_not_in_applied': 0, 'per_line_mismatches': 0, 'duplicate_keys': 0, 'promo_lines_zero_discount_after': 0}
+2026-12-16 03:26:39,038 INFO build_history corrections before {'lines': 101727, 'discount_ghs': '2575744.09', 'net_ghs': '117984455.60'} after {'lines': 101727, 'discount_ghs': '2577953.09', 'net_ghs': '117982246.60'}
+2026-12-16 03:26:39,041 INFO build_history END corrections ok in 21.2s corrections.applied=28 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=5 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=2
+2026-12-16 03:26:39,048 INFO build_history START reconcile
+2026-12-16 03:28:33,598 INFO build_history balance events_new 2025-07 raw=45343 curated=45343 rejected=0 {} OK
+2026-12-16 03:28:33,600 INFO build_history balance events_new 2025-08 raw=83750 curated=83750 rejected=0 {} OK
+2026-12-16 03:28:33,601 INFO build_history balance events_new 2025-09 raw=83265 curated=83265 rejected=0 {} OK
+2026-12-16 03:28:33,602 INFO build_history balance events_new 2025-10 raw=90342 curated=90342 rejected=0 {} OK
+2026-12-16 03:28:33,606 INFO build_history balance events_new 2025-11 raw=93531 curated=93531 rejected=0 {} OK
+2026-12-16 03:28:33,608 INFO build_history balance events_new 2025-12 raw=136291 curated=136291 rejected=0 {} OK
+2026-12-16 03:28:33,610 INFO build_history balance events_new 2026-01 raw=90302 curated=90302 rejected=0 {} OK
+2026-12-16 03:28:33,611 INFO build_history balance events_new 2026-02 raw=96603 curated=88361 rejected=8242 {"DUPLICATE_EVENT": 8242} OK
+2026-12-16 03:28:33,612 INFO build_history balance events_new 2026-03 raw=99302 curated=99302 rejected=0 {} OK
+2026-12-16 03:28:33,614 INFO build_history balance events_new 2026-04 raw=100495 curated=100495 rejected=0 {} OK
+2026-12-16 03:28:33,615 INFO build_history balance events_new 2026-05 raw=104270 curated=104270 rejected=0 {} OK
+2026-12-16 03:28:33,617 INFO build_history balance events_new 2026-06 raw=102320 curated=102320 rejected=0 {} OK
+2026-12-16 03:28:33,619 INFO build_history balance events_new 2026-07 raw=107420 curated=107420 rejected=0 {} OK
+2026-12-16 03:28:33,690 INFO build_history balance events_new 2026-08 raw=111326 curated=111326 rejected=0 {} OK
+2026-12-16 03:28:33,763 INFO build_history balance events_new 2026-09 raw=106946 curated=106946 rejected=0 {} OK
+2026-12-16 03:28:33,772 INFO build_history balance events_new 2026-10 raw=46 curated=0 rejected=46 {"OUT_OF_HISTORY": 46} OK
+2026-12-16 03:28:33,776 INFO build_history balance events_old 2024-10 raw=65105 curated=65105 rejected=0 {} OK
+2026-12-16 03:28:33,784 INFO build_history balance events_old 2024-11 raw=69379 curated=69379 rejected=0 {} OK
+2026-12-16 03:28:33,788 INFO build_history balance events_old 2024-12 raw=99500 curated=99500 rejected=0 {} OK
+2026-12-16 03:28:33,790 INFO build_history balance events_old 2025-01 raw=66927 curated=66927 rejected=0 {} OK
+2026-12-16 03:28:33,814 INFO build_history balance events_old 2025-02 raw=67682 curated=67682 rejected=0 {} OK
+2026-12-16 03:28:33,825 INFO build_history balance events_old 2025-03 raw=75008 curated=75008 rejected=0 {} OK
+2026-12-16 03:28:33,831 INFO build_history balance events_old 2025-04 raw=76400 curated=76400 rejected=0 {} OK
+2026-12-16 03:28:33,833 INFO build_history balance events_old 2025-05 raw=80625 curated=80625 rejected=0 {} OK
+2026-12-16 03:28:33,834 INFO build_history balance events_old 2025-06 raw=78220 curated=78220 rejected=0 {} OK
+2026-12-16 03:28:33,838 INFO build_history balance events_old 2025-07 raw=34675 curated=34675 rejected=0 {} OK
+2026-12-16 03:28:33,847 INFO build_history balance products None raw=1200 curated=1200 rejected=0 {} OK
+2026-12-16 03:28:33,851 INFO build_history balance promotions None raw=74 curated=74 rejected=0 {} OK
+2026-12-16 03:28:33,856 INFO build_history balance order_lines export_date=2024-11-02 raw=2890 curated=2890 rejected=0 {} OK
+2026-12-16 03:28:33,858 INFO build_history balance order_lines export_date=2024-12-02 raw=3228 curated=3228 rejected=0 {} OK
+2026-12-16 03:28:33,861 INFO build_history balance order_lines export_date=2025-01-02 raw=4717 curated=4717 rejected=0 {} OK
+2026-12-16 03:28:33,865 INFO build_history balance order_lines export_date=2025-02-02 raw=3114 curated=3114 rejected=0 {} OK
+2026-12-16 03:28:33,867 INFO build_history balance order_lines export_date=2025-03-02 raw=3226 curated=3226 rejected=0 {} OK
+2026-12-16 03:28:33,873 INFO build_history balance order_lines export_date=2025-04-02 raw=3534 curated=3534 rejected=0 {} OK
+2026-12-16 03:28:33,875 INFO build_history balance order_lines export_date=2025-05-02 raw=3597 curated=3597 rejected=0 {} OK
+2026-12-16 03:28:33,876 INFO build_history balance order_lines export_date=2025-06-02 raw=3920 curated=3920 rejected=0 {} OK
+2026-12-16 03:28:33,878 INFO build_history balance order_lines export_date=2025-07-02 raw=3735 curated=3735 rejected=0 {} OK
+2026-12-16 03:28:33,883 INFO build_history balance order_lines export_date=2025-08-02 raw=3668 curated=3668 rejected=0 {} OK
+2026-12-16 03:28:33,885 INFO build_history balance order_lines export_date=2025-09-02 raw=3984 curated=3984 rejected=0 {} OK
+2026-12-16 03:28:33,891 INFO build_history balance order_lines export_date=2025-10-02 raw=3937 curated=3937 rejected=0 {} OK
+2026-12-16 03:28:33,893 INFO build_history balance order_lines export_date=2025-11-02 raw=4195 curated=4195 rejected=0 {} OK
+2026-12-16 03:28:33,897 INFO build_history balance order_lines export_date=2025-12-02 raw=4296 curated=0 rejected=4296 {"REEXPORT_DUPLICATE": 4296} OK
+2026-12-16 03:28:33,900 INFO build_history balance order_lines export_date=2026-01-02 raw=6523 curated=6523 rejected=0 {} OK
+2026-12-16 03:28:33,907 INFO build_history balance order_lines export_date=2026-01-05 raw=4296 curated=4296 rejected=0 {} OK
+2026-12-16 03:28:33,908 INFO build_history balance order_lines export_date=2026-02-02 raw=4198 curated=4198 rejected=0 {} OK
+2026-12-16 03:28:33,912 INFO build_history balance order_lines export_date=2026-03-02 raw=4287 curated=4287 rejected=0 {} OK
+2026-12-16 03:28:33,917 INFO build_history balance order_lines export_date=2026-04-02 raw=4520 curated=4520 rejected=0 {} OK
+2026-12-16 03:28:33,919 INFO build_history balance order_lines export_date=2026-05-02 raw=4809 curated=4809 rejected=0 {} OK
+2026-12-16 03:28:33,923 INFO build_history balance order_lines export_date=2026-06-02 raw=4931 curated=4931 rejected=0 {} OK
+2026-12-16 03:28:33,925 INFO build_history balance order_lines export_date=2026-07-02 raw=4829 curated=4829 rejected=0 {} OK
+2026-12-16 03:28:33,928 INFO build_history balance order_lines export_date=2026-08-02 raw=5073 curated=5073 rejected=0 {} OK
+2026-12-16 03:28:33,931 INFO build_history balance order_lines export_date=2026-09-02 raw=5283 curated=5283 rejected=0 {} OK
+2026-12-16 03:28:33,932 INFO build_history balance order_lines export_date=2026-10-02 raw=5233 curated=5233 rejected=0 {} OK
+2026-12-16 03:28:33,935 INFO build_history balance corrections None raw=35 curated=28 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-16 03:28:33,937 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}
+2026-12-16 03:28:33,938 INFO build_history order lines per corrected month {'2024-10': 2890, '2024-11': 3228, '2024-12': 4717, '2025-01': 3114, '2025-02': 3226, '2025-03': 3534, '2025-04': 3597, '2025-05': 3920, '2025-06': 3735, '2025-07': 3668, '2025-08': 3984, '2025-09': 3937, '2025-10': 4195, '2025-11': 4296, '2025-12': 6523, '2026-01': 4198, '2026-02': 4287, '2026-03': 4520, '2026-04': 4809, '2026-05': 4931, '2026-06': 4829, '2026-07': 5073, '2026-08': 5283, '2026-09': 5233}; lines moved month 23
+2026-12-16 03:28:34,792 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-16 03:28:34,793 INFO build_history END reconcile ok in 115.8s 
+2026-12-16 03:28:34,795 INFO build_history START promo performance
+2026-12-16 03:28:42,997 INFO build_history END promo performance ok in 8.2s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=5655 coded_lines_outside_window=38 snapshots={'events': 299858771367792379, 'order_lines': 7152261932041673556}
+2026-12-16 03:56:51,316 INFO build_history run 20261216T035651Z-de95e8e7 dataset=dev namespace=lake.kk_dev from_step=reference
+2026-12-16 03:56:51,317 INFO build_history START schema gate
+2026-12-16 03:56:53,764 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev.json
+2026-12-16 03:56:53,767 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-16 03:56:53,768 INFO build_history END schema gate ok in 2.5s files=9226 skipped_hidden=1 events_new=1451552 events_old=713521 corrections=35 order_lines=106023 products=1200 promotions=74
+2026-12-16 03:56:58,256 INFO build_history START reference
+2026-12-16 03:57:10,736 INFO build_history END reference ok in 12.5s products=1200 promotions=74
+2026-12-16 03:57:10,740 INFO build_history START events
+2026-12-16 03:59:20,090 INFO build_history END events ok in 129.4s events_new.kept=1443264 events_old.kept=713521 events_new.DUPLICATE_EVENT=8242 events_new.OUT_OF_HISTORY=46
+2026-12-16 03:59:20,364 INFO build_history lineage {'from_step': 'reference', 'full_rebuild': True, 'reused_snapshots': {}, 'order_lines_from_events_snapshot': 1192360569800417628}
+2026-12-16 03:59:20,367 INFO build_history START order lines
+2026-12-16 03:59:47,868 INFO build_history END order lines ok in 27.5s order_lines.kept=101727 order_lines.REEXPORT_DUPLICATE=4296 rule.ORDER_TS_APP_PLUS_1H=25469 rule.PURCHASE_EVENT=76258 orders=57909 product_not_in_catalogue=0
+2026-12-16 03:59:47,870 INFO build_history START corrections
+2026-12-16 04:00:00,335 INFO build_history corrections verify {'rows_only_one_side': 0, 'other_columns_changed': 0, 'lines_changed': 28, 'discount_added': '2209.00', 'applied_rows': 28, 'applied_change_sum': '2209.00', 'changed_not_in_applied': 0, 'per_line_mismatches': 0, 'duplicate_keys': 0, 'promo_lines_zero_discount_after': 0}
+2026-12-16 04:00:00,336 INFO build_history corrections before {'lines': 101727, 'discount_ghs': '2575744.09', 'net_ghs': '117984455.60'} after {'lines': 101727, 'discount_ghs': '2577953.09', 'net_ghs': '117982246.60'}
+2026-12-16 04:00:00,338 INFO build_history END corrections ok in 12.5s corrections.applied=28 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=5 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=2
+2026-12-16 04:00:00,341 INFO build_history START reconcile
+2026-12-16 04:01:37,536 INFO build_history balance events_new 2025-07 raw=45343 curated=45343 rejected=0 {} OK
+2026-12-16 04:01:37,540 INFO build_history balance events_new 2025-08 raw=83750 curated=83750 rejected=0 {} OK
+2026-12-16 04:01:37,542 INFO build_history balance events_new 2025-09 raw=83265 curated=83265 rejected=0 {} OK
+2026-12-16 04:01:37,543 INFO build_history balance events_new 2025-10 raw=90342 curated=90342 rejected=0 {} OK
+2026-12-16 04:01:37,545 INFO build_history balance events_new 2025-11 raw=93531 curated=93531 rejected=0 {} OK
+2026-12-16 04:01:37,546 INFO build_history balance events_new 2025-12 raw=136291 curated=136291 rejected=0 {} OK
+2026-12-16 04:01:37,550 INFO build_history balance events_new 2026-01 raw=90302 curated=90302 rejected=0 {} OK
+2026-12-16 04:01:37,551 INFO build_history balance events_new 2026-02 raw=96603 curated=88361 rejected=8242 {"DUPLICATE_EVENT": 8242} OK
+2026-12-16 04:01:37,553 INFO build_history balance events_new 2026-03 raw=99302 curated=99302 rejected=0 {} OK
+2026-12-16 04:01:37,554 INFO build_history balance events_new 2026-04 raw=100495 curated=100495 rejected=0 {} OK
+2026-12-16 04:01:37,556 INFO build_history balance events_new 2026-05 raw=104270 curated=104270 rejected=0 {} OK
+2026-12-16 04:01:37,559 INFO build_history balance events_new 2026-06 raw=102320 curated=102320 rejected=0 {} OK
+2026-12-16 04:01:37,560 INFO build_history balance events_new 2026-07 raw=107420 curated=107420 rejected=0 {} OK
+2026-12-16 04:01:37,562 INFO build_history balance events_new 2026-08 raw=111326 curated=111326 rejected=0 {} OK
+2026-12-16 04:01:37,563 INFO build_history balance events_new 2026-09 raw=106946 curated=106946 rejected=0 {} OK
+2026-12-16 04:01:37,565 INFO build_history balance events_new 2026-10 raw=46 curated=0 rejected=46 {"OUT_OF_HISTORY": 46} OK
+2026-12-16 04:01:37,566 INFO build_history balance events_old 2024-10 raw=65105 curated=65105 rejected=0 {} OK
+2026-12-16 04:01:37,567 INFO build_history balance events_old 2024-11 raw=69379 curated=69379 rejected=0 {} OK
+2026-12-16 04:01:37,569 INFO build_history balance events_old 2024-12 raw=99500 curated=99500 rejected=0 {} OK
+2026-12-16 04:01:37,570 INFO build_history balance events_old 2025-01 raw=66927 curated=66927 rejected=0 {} OK
+2026-12-16 04:01:37,571 INFO build_history balance events_old 2025-02 raw=67682 curated=67682 rejected=0 {} OK
+2026-12-16 04:01:37,573 INFO build_history balance events_old 2025-03 raw=75008 curated=75008 rejected=0 {} OK
+2026-12-16 04:01:37,575 INFO build_history balance events_old 2025-04 raw=76400 curated=76400 rejected=0 {} OK
+2026-12-16 04:01:37,577 INFO build_history balance events_old 2025-05 raw=80625 curated=80625 rejected=0 {} OK
+2026-12-16 04:01:37,578 INFO build_history balance events_old 2025-06 raw=78220 curated=78220 rejected=0 {} OK
+2026-12-16 04:01:37,579 INFO build_history balance events_old 2025-07 raw=34675 curated=34675 rejected=0 {} OK
+2026-12-16 04:01:37,581 INFO build_history balance products None raw=1200 curated=1200 rejected=0 {} OK
+2026-12-16 04:01:37,583 INFO build_history balance promotions None raw=74 curated=74 rejected=0 {} OK
+2026-12-16 04:01:37,584 INFO build_history balance order_lines export_date=2024-11-02 raw=2890 curated=2890 rejected=0 {} OK
+2026-12-16 04:01:37,586 INFO build_history balance order_lines export_date=2024-12-02 raw=3228 curated=3228 rejected=0 {} OK
+2026-12-16 04:01:37,587 INFO build_history balance order_lines export_date=2025-01-02 raw=4717 curated=4717 rejected=0 {} OK
+2026-12-16 04:01:37,588 INFO build_history balance order_lines export_date=2025-02-02 raw=3114 curated=3114 rejected=0 {} OK
+2026-12-16 04:01:37,590 INFO build_history balance order_lines export_date=2025-03-02 raw=3226 curated=3226 rejected=0 {} OK
+2026-12-16 04:01:37,592 INFO build_history balance order_lines export_date=2025-04-02 raw=3534 curated=3534 rejected=0 {} OK
+2026-12-16 04:01:37,594 INFO build_history balance order_lines export_date=2025-05-02 raw=3597 curated=3597 rejected=0 {} OK
+2026-12-16 04:01:37,595 INFO build_history balance order_lines export_date=2025-06-02 raw=3920 curated=3920 rejected=0 {} OK
+2026-12-16 04:01:37,597 INFO build_history balance order_lines export_date=2025-07-02 raw=3735 curated=3735 rejected=0 {} OK
+2026-12-16 04:01:37,598 INFO build_history balance order_lines export_date=2025-08-02 raw=3668 curated=3668 rejected=0 {} OK
+2026-12-16 04:01:37,600 INFO build_history balance order_lines export_date=2025-09-02 raw=3984 curated=3984 rejected=0 {} OK
+2026-12-16 04:01:37,601 INFO build_history balance order_lines export_date=2025-10-02 raw=3937 curated=3937 rejected=0 {} OK
+2026-12-16 04:01:37,603 INFO build_history balance order_lines export_date=2025-11-02 raw=4195 curated=4195 rejected=0 {} OK
+2026-12-16 04:01:37,604 INFO build_history balance order_lines export_date=2025-12-02 raw=4296 curated=0 rejected=4296 {"REEXPORT_DUPLICATE": 4296} OK
+2026-12-16 04:01:37,605 INFO build_history balance order_lines export_date=2026-01-02 raw=6523 curated=6523 rejected=0 {} OK
+2026-12-16 04:01:37,607 INFO build_history balance order_lines export_date=2026-01-05 raw=4296 curated=4296 rejected=0 {} OK
+2026-12-16 04:01:37,609 INFO build_history balance order_lines export_date=2026-02-02 raw=4198 curated=4198 rejected=0 {} OK
+2026-12-16 04:01:37,612 INFO build_history balance order_lines export_date=2026-03-02 raw=4287 curated=4287 rejected=0 {} OK
+2026-12-16 04:01:37,613 INFO build_history balance order_lines export_date=2026-04-02 raw=4520 curated=4520 rejected=0 {} OK
+2026-12-16 04:01:37,614 INFO build_history balance order_lines export_date=2026-05-02 raw=4809 curated=4809 rejected=0 {} OK
+2026-12-16 04:01:37,616 INFO build_history balance order_lines export_date=2026-06-02 raw=4931 curated=4931 rejected=0 {} OK
+2026-12-16 04:01:37,617 INFO build_history balance order_lines export_date=2026-07-02 raw=4829 curated=4829 rejected=0 {} OK
+2026-12-16 04:01:37,618 INFO build_history balance order_lines export_date=2026-08-02 raw=5073 curated=5073 rejected=0 {} OK
+2026-12-16 04:01:37,620 INFO build_history balance order_lines export_date=2026-09-02 raw=5283 curated=5283 rejected=0 {} OK
+2026-12-16 04:01:37,621 INFO build_history balance order_lines export_date=2026-10-02 raw=5233 curated=5233 rejected=0 {} OK
+2026-12-16 04:01:37,624 INFO build_history balance corrections None raw=35 curated=28 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-16 04:01:37,627 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}
+2026-12-16 04:01:37,629 INFO build_history order lines per corrected month {'2024-10': 2890, '2024-11': 3228, '2024-12': 4717, '2025-01': 3114, '2025-02': 3226, '2025-03': 3534, '2025-04': 3597, '2025-05': 3920, '2025-06': 3735, '2025-07': 3668, '2025-08': 3984, '2025-09': 3937, '2025-10': 4195, '2025-11': 4296, '2025-12': 6523, '2026-01': 4198, '2026-02': 4287, '2026-03': 4520, '2026-04': 4809, '2026-05': 4931, '2026-06': 4829, '2026-07': 5073, '2026-08': 5283, '2026-09': 5233}; lines moved month 23
+2026-12-16 04:01:38,326 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-16 04:01:38,327 INFO build_history END reconcile ok in 98.0s 
+2026-12-16 04:01:38,329 INFO build_history START promo performance
+2026-12-16 04:01:48,358 INFO build_history END promo performance ok in 10.0s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=5655 coded_lines_outside_window=38 snapshots={'events': 1192360569800417628, 'order_lines': 3099696511054686173}
+2026-12-16 04:17:12,453 INFO build_history run 20261216T041712Z-59089aad dataset=dev namespace=lake.kk_dev month=2026-03
+2026-12-16 04:17:12,454 INFO build_history START schema gate
+2026-12-16 04:17:12,841 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev.json
+2026-12-16 04:17:12,841 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-16 04:17:12,843 INFO build_history END schema gate ok in 0.4s files=66 skipped_hidden=1 events_new=121604 corrections=35 order_lines=106023 products=1200 promotions=74
+2026-12-16 04:17:21,547 INFO build_history month 2026-03 scope {'bounds': ['2026-03-01 00:00:00', '2026-04-01 00:00:00'], 'raw_range': ['2026-02-28 23:58:00', '2026-04-01 01:02:00'], 'purchase_range': ['2026-02-28 22:51:00', '2026-04-01 01:09:00']}
+2026-12-16 04:17:21,549 INFO build_history START events 2026-03
+2026-12-16 04:17:49,573 INFO build_history END events 2026-03 ok in 28.0s events_new.kept=99302
+2026-12-16 04:17:49,670 INFO build_history lineage {'from_step': None, 'full_rebuild': False, 'reused_snapshots': {'products': 3759590569155453732, 'promotions': 4067718839205940668}, 'order_lines_from_events_snapshot': 574484850570727971}
+2026-12-16 04:17:49,671 INFO build_history START order lines 2026-03
+2026-12-16 04:18:12,413 INFO build_history END order lines 2026-03 ok in 22.7s order_lines.kept=4520 rule.ORDER_TS_APP_PLUS_1H=2035 rule.PURCHASE_EVENT=2485 orders=2587 product_not_in_catalogue=0
+2026-12-16 04:18:12,415 INFO build_history START corrections 2026-03
+2026-12-16 04:18:25,232 INFO build_history corrections verify {'rows_only_one_side': 0, 'other_columns_changed': 0, 'lines_changed': 28, 'discount_added': '2209.00', 'applied_rows': 28, 'applied_change_sum': '2209.00', 'changed_not_in_applied': 0, 'per_line_mismatches': 0, 'duplicate_keys': 0, 'promo_lines_zero_discount_after': 0}
+2026-12-16 04:18:25,233 INFO build_history corrections before {'lines': 101727, 'discount_ghs': '2575744.09', 'net_ghs': '117984455.60'} after {'lines': 101727, 'discount_ghs': '2577953.09', 'net_ghs': '117982246.60'}
+2026-12-16 04:18:25,235 INFO build_history END corrections 2026-03 ok in 12.8s corrections.applied=28 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=0 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=2 corrections_applied.removed_for_month=28
+2026-12-16 04:18:25,236 INFO build_history START reconcile 2026-03
+2026-12-16 04:18:38,732 INFO build_history balance events_new 2026-03 raw=99302 curated=99302 rejected=0 {} OK
+2026-12-16 04:18:38,733 INFO build_history balance corrections None raw=35 curated=28 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-16 04:18:38,735 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}; order-line rows read 4522
+2026-12-16 04:18:39,141 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-16 04:18:39,142 INFO build_history END reconcile 2026-03 ok in 13.9s 
+2026-12-16 04:18:39,143 INFO build_history START promo performance
+2026-12-16 04:18:48,002 INFO build_history END promo performance ok in 8.9s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=5655 coded_lines_outside_window=38 snapshots={'events': 574484850570727971, 'order_lines': 3913964890990984618}
+2026-12-16 04:21:02,845 INFO build_history run 20261216T042102Z-4f76f8eb dataset=dev namespace=lake.kk_dev month=2024-10
+2026-12-16 04:21:02,846 INFO build_history START schema gate
+2026-12-16 04:21:03,221 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev.json
+2026-12-16 04:21:03,222 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-16 04:21:03,223 INFO build_history END schema gate ok in 0.4s files=30 skipped_hidden=1 events_old=134082 corrections=35 order_lines=106023 products=1200 promotions=74
+2026-12-16 04:21:12,311 INFO build_history month 2024-10 scope {'bounds': ['2024-10-01 00:00:00', '2024-11-01 00:00:00'], 'raw_range': ['2024-09-30 23:58:00', '2024-11-01 01:02:00'], 'purchase_range': ['2024-09-30 22:51:00', '2024-11-01 01:09:00']}
+2026-12-16 04:21:12,312 INFO build_history START events 2024-10
+2026-12-16 04:21:38,236 INFO build_history END events 2024-10 ok in 25.9s events_old.kept=65105
+2026-12-16 04:21:38,464 INFO build_history lineage {'from_step': None, 'full_rebuild': False, 'reused_snapshots': {'products': 3759590569155453732, 'promotions': 4067718839205940668}, 'order_lines_from_events_snapshot': 947999862890703825}
+2026-12-16 04:21:38,467 INFO build_history START order lines 2024-10
+2026-12-16 04:22:03,816 INFO build_history END order lines 2024-10 ok in 25.4s order_lines.kept=2890 rule.PURCHASE_EVENT=2890 orders=1662 product_not_in_catalogue=0
+2026-12-16 04:22:03,817 INFO build_history START corrections 2024-10
+2026-12-16 04:22:08,343 INFO build_history corrections verify no correction for this month: no MERGE
+2026-12-16 04:22:08,345 INFO build_history END corrections 2024-10 ok in 4.5s corrections.applied=0 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=0 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=0 corrections_applied.removed_for_month=0
+2026-12-16 04:22:08,346 INFO build_history START reconcile 2024-10
+2026-12-16 04:22:19,033 INFO build_history balance events_old 2024-10 raw=65105 curated=65105 rejected=0 {} OK
+2026-12-16 04:22:19,034 INFO build_history balance corrections None raw=35 curated=28 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-16 04:22:19,036 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}; order-line rows read 2892
+2026-12-16 04:22:19,454 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-16 04:22:19,455 INFO build_history END reconcile 2024-10 ok in 11.1s 
+2026-12-16 04:22:19,456 INFO build_history START promo performance
+2026-12-16 04:22:29,169 INFO build_history END promo performance ok in 9.7s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=5655 coded_lines_outside_window=38 snapshots={'events': 947999862890703825, 'order_lines': 2736986543623294850}
+2026-12-16 04:23:17,568 INFO build_history run 20261216T042317Z-9e0ac932 dataset=dev namespace=lake.kk_dev month=2025-07
+2026-12-16 04:23:17,569 INFO build_history START schema gate
+2026-12-16 04:23:18,649 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev.json
+2026-12-16 04:23:18,650 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-16 04:23:18,651 INFO build_history END schema gate ok in 1.1s files=2429 skipped_hidden=1 events_new=64166 events_old=35086 corrections=35 order_lines=106023 products=1200 promotions=74
+2026-12-16 04:23:28,817 INFO build_history month 2025-07 scope {'bounds': ['2025-07-01 00:00:00', '2025-08-01 00:00:00'], 'raw_range': ['2025-06-30 23:58:00', '2025-08-01 01:02:00'], 'purchase_range': ['2025-06-30 22:51:00', '2025-08-01 01:09:00']}
+2026-12-16 04:23:28,819 INFO build_history START events 2025-07
+2026-12-16 04:24:26,237 INFO build_history END events 2025-07 ok in 57.4s events_new.kept=45343 events_old.kept=34675
+2026-12-16 04:24:26,341 INFO build_history lineage {'from_step': None, 'full_rebuild': False, 'reused_snapshots': {'products': 3759590569155453732, 'promotions': 4067718839205940668}, 'order_lines_from_events_snapshot': 6587872658565840947}
+2026-12-16 04:24:26,342 INFO build_history START order lines 2025-07
+2026-12-16 04:24:51,650 INFO build_history END order lines 2025-07 ok in 25.3s order_lines.kept=3668 rule.ORDER_TS_APP_PLUS_1H=1592 rule.PURCHASE_EVENT=2076 orders=2093 product_not_in_catalogue=0
+2026-12-16 04:24:51,652 INFO build_history START corrections 2025-07
+2026-12-16 04:24:56,189 INFO build_history corrections verify no correction for this month: no MERGE
+2026-12-16 04:24:56,190 INFO build_history END corrections 2025-07 ok in 4.5s corrections.applied=0 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=0 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=0 corrections_applied.removed_for_month=0
+2026-12-16 04:24:56,191 INFO build_history START reconcile 2025-07
+2026-12-16 04:25:35,910 INFO build_history balance events_new 2025-07 raw=45343 curated=45343 rejected=0 {} OK
+2026-12-16 04:25:35,911 INFO build_history balance events_old 2025-07 raw=34675 curated=34675 rejected=0 {} OK
+2026-12-16 04:25:35,913 INFO build_history balance corrections None raw=35 curated=28 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-16 04:25:35,914 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}; order-line rows read 3672
+2026-12-16 04:25:36,465 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-16 04:25:36,468 INFO build_history END reconcile 2025-07 ok in 40.3s 
+2026-12-16 04:25:36,472 INFO build_history START promo performance
+2026-12-16 04:25:46,065 INFO build_history END promo performance ok in 9.6s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=5655 coded_lines_outside_window=38 snapshots={'events': 6587872658565840947, 'order_lines': 2154041138461564119}
+2026-12-16 04:26:36,500 INFO build_history run 20261216T042636Z-dac2251c dataset=dev namespace=lake.kk_dev month=2025-11
+2026-12-16 04:26:36,501 INFO build_history START schema gate
+2026-12-16 04:26:36,867 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev.json
+2026-12-16 04:26:36,868 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-16 04:26:36,869 INFO build_history END schema gate ok in 0.4s files=65 skipped_hidden=1 events_new=127450 corrections=35 order_lines=106023 products=1200 promotions=74
+2026-12-16 04:26:46,062 INFO build_history month 2025-11 scope {'bounds': ['2025-11-01 00:00:00', '2025-12-01 00:00:00'], 'raw_range': ['2025-10-31 23:58:00', '2025-12-01 01:02:00'], 'purchase_range': ['2025-10-31 22:51:00', '2025-12-01 01:09:00']}
+2026-12-16 04:26:46,063 INFO build_history START events 2025-11
+2026-12-16 04:27:15,905 INFO build_history END events 2025-11 ok in 29.8s events_new.kept=93531
+2026-12-16 04:27:16,004 INFO build_history lineage {'from_step': None, 'full_rebuild': False, 'reused_snapshots': {'products': 3759590569155453732, 'promotions': 4067718839205940668}, 'order_lines_from_events_snapshot': 235060133108494144}
+2026-12-16 04:27:16,009 INFO build_history START order lines 2025-11
+2026-12-16 04:27:41,389 INFO build_history END order lines 2025-11 ok in 25.4s order_lines.kept=4296 order_lines.REEXPORT_DUPLICATE=4296 rule.ORDER_TS_APP_PLUS_1H=1817 rule.PURCHASE_EVENT=2479 orders=2480 product_not_in_catalogue=0
+2026-12-16 04:27:41,391 INFO build_history START corrections 2025-11
+2026-12-16 04:27:45,807 INFO build_history corrections verify no correction for this month: no MERGE
+2026-12-16 04:27:45,809 INFO build_history END corrections 2025-11 ok in 4.4s corrections.applied=0 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=0 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=0 corrections_applied.removed_for_month=0
+2026-12-16 04:27:45,810 INFO build_history START reconcile 2025-11
+2026-12-16 04:27:56,976 INFO build_history balance events_new 2025-11 raw=93531 curated=93531 rejected=0 {} OK
+2026-12-16 04:27:56,977 INFO build_history balance corrections None raw=35 curated=28 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-16 04:27:56,979 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}; order-line rows read 8594
+2026-12-16 04:27:57,520 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-16 04:27:57,521 INFO build_history END reconcile 2025-11 ok in 11.7s 
+2026-12-16 04:27:57,522 INFO build_history START promo performance
+2026-12-16 04:28:06,830 INFO build_history END promo performance ok in 9.3s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=5655 coded_lines_outside_window=38 snapshots={'events': 235060133108494144, 'order_lines': 6417110831426223967}
+2026-12-16 04:28:55,804 INFO build_history run 20261216T042855Z-614d9a64 dataset=dev namespace=lake.kk_dev month=2026-02
+2026-12-16 04:28:55,805 INFO build_history START schema gate
+2026-12-16 04:28:56,160 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev.json
+2026-12-16 04:28:56,161 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-16 04:28:56,162 INFO build_history END schema gate ok in 0.4s files=64 skipped_hidden=1 events_new=117671 corrections=35 order_lines=106023 products=1200 promotions=74
+2026-12-16 04:29:05,624 INFO build_history month 2026-02 scope {'bounds': ['2026-02-01 00:00:00', '2026-03-01 00:00:00'], 'raw_range': ['2026-01-31 23:58:00', '2026-03-01 01:02:00'], 'purchase_range': ['2026-01-31 22:51:00', '2026-03-01 01:09:00']}
+2026-12-16 04:29:05,625 INFO build_history START events 2026-02
+2026-12-16 04:29:35,801 INFO build_history END events 2026-02 ok in 30.2s events_new.kept=88361 events_new.DUPLICATE_EVENT=8242
+2026-12-16 04:29:35,875 INFO build_history lineage {'from_step': None, 'full_rebuild': False, 'reused_snapshots': {'products': 3759590569155453732, 'promotions': 4067718839205940668}, 'order_lines_from_events_snapshot': 3244677508894024736}
+2026-12-16 04:29:35,876 INFO build_history START order lines 2026-02
+2026-12-16 04:29:58,510 INFO build_history END order lines 2026-02 ok in 22.6s order_lines.kept=4287 rule.ORDER_TS_APP_PLUS_1H=1907 rule.PURCHASE_EVENT=2380 orders=2418 product_not_in_catalogue=0
+2026-12-16 04:29:58,514 INFO build_history START corrections 2026-02
+2026-12-16 04:30:02,864 INFO build_history corrections verify no correction for this month: no MERGE
+2026-12-16 04:30:02,865 INFO build_history END corrections 2026-02 ok in 4.4s corrections.applied=0 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=0 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=0 corrections_applied.removed_for_month=0
+2026-12-16 04:30:02,868 INFO build_history START reconcile 2026-02
+2026-12-16 04:30:13,527 INFO build_history balance events_new 2026-02 raw=96603 curated=88361 rejected=8242 {"DUPLICATE_EVENT": 8242} OK
+2026-12-16 04:30:13,528 INFO build_history balance corrections None raw=35 curated=28 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-16 04:30:13,529 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}; order-line rows read 4290
+2026-12-16 04:30:13,918 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-16 04:30:13,919 INFO build_history END reconcile 2026-02 ok in 11.1s 
+2026-12-16 04:30:13,920 INFO build_history START promo performance
+2026-12-16 04:30:23,289 INFO build_history END promo performance ok in 9.4s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=5655 coded_lines_outside_window=38 snapshots={'events': 3244677508894024736, 'order_lines': 2286822612267169058}
+2026-12-16 04:31:15,343 INFO build_history run 20261216T043115Z-63a427a9 dataset=dev namespace=lake.kk_dev month=2026-09
+2026-12-16 04:31:15,345 INFO build_history START schema gate
+2026-12-16 04:31:15,947 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev.json
+2026-12-16 04:31:15,949 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-16 04:31:15,950 INFO build_history END schema gate ok in 0.6s files=61 skipped_hidden=1 events_new=107550 corrections=35 order_lines=106023 products=1200 promotions=74
+2026-12-16 04:31:25,700 INFO build_history month 2026-09 scope {'bounds': ['2026-09-01 00:00:00', '2026-10-01 00:00:00'], 'raw_range': ['2026-08-31 23:58:00', '2026-10-01 01:02:00'], 'purchase_range': ['2026-08-31 22:51:00', '2026-10-01 01:09:00']}
+2026-12-16 04:31:25,701 INFO build_history START events 2026-09
+2026-12-16 04:31:53,860 INFO build_history END events 2026-09 ok in 28.2s events_new.kept=106946
+2026-12-16 04:31:53,925 INFO build_history lineage {'from_step': None, 'full_rebuild': False, 'reused_snapshots': {'products': 3759590569155453732, 'promotions': 4067718839205940668}, 'order_lines_from_events_snapshot': 3922658178396106496}
+2026-12-16 04:31:53,926 INFO build_history START order lines 2026-09
+2026-12-16 04:32:18,650 INFO build_history END order lines 2026-09 ok in 24.7s order_lines.kept=5233 rule.PURCHASE_EVENT=5233 orders=2936 product_not_in_catalogue=0
+2026-12-16 04:32:18,652 INFO build_history START corrections 2026-09
+2026-12-16 04:32:23,282 INFO build_history corrections verify no correction for this month: no MERGE
+2026-12-16 04:32:23,283 INFO build_history END corrections 2026-09 ok in 4.6s corrections.applied=0 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=0 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=0 corrections_applied.removed_for_month=0
+2026-12-16 04:32:23,285 INFO build_history START reconcile 2026-09
+2026-12-16 04:32:33,706 INFO build_history balance events_new 2026-09 raw=106946 curated=106946 rejected=0 {} OK
+2026-12-16 04:32:33,708 INFO build_history balance corrections None raw=35 curated=28 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-16 04:32:33,710 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}; order-line rows read 5233
+2026-12-16 04:32:34,114 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-16 04:32:34,116 INFO build_history END reconcile 2026-09 ok in 10.8s 
+2026-12-16 04:32:34,117 INFO build_history START promo performance
+2026-12-16 04:32:43,211 INFO build_history END promo performance ok in 9.1s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=5655 coded_lines_outside_window=38 snapshots={'events': 3922658178396106496, 'order_lines': 4464025256130638093}
+2026-12-16 04:35:30,944 INFO build_history run 20261216T043530Z-523e3555 dataset=history namespace=lake.kk from_step=reference
+2026-12-16 04:35:30,945 INFO build_history START schema gate
+2026-12-16 04:35:35,881 INFO build_history gate report /home/jovyan/work/reports/schema_gate_history.json
+2026-12-16 04:35:35,884 WARNING build_history skipped hidden path (not an export): corrections/.ipynb_checkpoints/finance_corrections-checkpoint.csv
+2026-12-16 04:35:35,885 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-16 04:35:35,886 INFO build_history END schema gate ok in 4.9s files=9257 skipped_hidden=2 events_new=72585144 events_old=35338244 corrections=1891 order_lines=5310290 products=1200 promotions=74
+2026-12-16 04:35:40,367 INFO build_history START reference
+2026-12-16 04:35:51,958 INFO build_history END reference ok in 11.6s products=1200 promotions=74
+2026-12-16 04:35:52,017 INFO build_history START events
+2026-12-16 04:59:25,454 INFO build_history END events ok in 1413.6s events_new.kept=72155179 events_new.OUT_OF_HISTORY=470 events_old.kept=35338131 events_new.DUPLICATE_EVENT=429495 events_old.OUT_OF_HISTORY=113
+2026-12-16 04:59:25,711 INFO build_history lineage {'from_step': 'reference', 'full_rebuild': True, 'reused_snapshots': {}, 'order_lines_from_events_snapshot': 2111963832258000972}
+2026-12-16 04:59:25,714 INFO build_history START order lines
+2026-12-16 05:01:12,459 INFO build_history END order lines ok in 106.8s order_lines.kept=5089479 order_lines.REEXPORT_DUPLICATE=220811 rule.ORDER_TS_APP_PLUS_1H=1274179 rule.PURCHASE_EVENT=3815300 orders=2894210 product_not_in_catalogue=0
+2026-12-16 05:01:12,461 INFO build_history START corrections
+2026-12-16 05:02:18,017 INFO build_history corrections verify {'rows_only_one_side': 0, 'other_columns_changed': 0, 'lines_changed': 1884, 'discount_added': '347582.51', 'applied_rows': 1884, 'applied_change_sum': '347582.51', 'changed_not_in_applied': 0, 'per_line_mismatches': 0, 'duplicate_keys': 0, 'promo_lines_zero_discount_after': 0}
+2026-12-16 05:02:18,018 INFO build_history corrections before {'lines': 5089479, 'discount_ghs': '113329123.69', 'net_ghs': '6359239344.68'} after {'lines': 5089479, 'discount_ghs': '113676706.20', 'net_ghs': '6358891762.17'}
+2026-12-16 05:02:18,019 INFO build_history END corrections ok in 65.6s corrections.applied=1884 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=5 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=2
+2026-12-16 05:02:18,020 INFO build_history START reconcile
+2026-12-16 05:08:54,415 INFO build_history balance events_new 2025-07 raw=2253511 curated=2253511 rejected=0 {} OK
+2026-12-16 05:08:54,416 INFO build_history balance events_new 2025-08 raw=4302035 curated=4302035 rejected=0 {} OK
+2026-12-16 05:08:54,417 INFO build_history balance events_new 2025-09 raw=4199033 curated=4199033 rejected=0 {} OK
+2026-12-16 05:08:54,418 INFO build_history balance events_new 2025-10 raw=4473788 curated=4473788 rejected=0 {} OK
+2026-12-16 05:08:54,419 INFO build_history balance events_new 2025-11 raw=4670547 curated=4670547 rejected=0 {} OK
+2026-12-16 05:08:54,420 INFO build_history balance events_new 2025-12 raw=6785351 curated=6785351 rejected=0 {} OK
+2026-12-16 05:08:54,421 INFO build_history balance events_new 2026-01 raw=4500584 curated=4500584 rejected=0 {} OK
+2026-12-16 05:08:54,422 INFO build_history balance events_new 2026-02 raw=4849196 curated=4419701 rejected=429495 {"DUPLICATE_EVENT": 429495} OK
+2026-12-16 05:08:54,423 INFO build_history balance events_new 2026-03 raw=4951418 curated=4951418 rejected=0 {} OK
+2026-12-16 05:08:54,425 INFO build_history balance events_new 2026-04 raw=4948750 curated=4948750 rejected=0 {} OK
+2026-12-16 05:08:54,426 INFO build_history balance events_new 2026-05 raw=5216165 curated=5216165 rejected=0 {} OK
+2026-12-16 05:08:54,427 INFO build_history balance events_new 2026-06 raw=5082715 curated=5082715 rejected=0 {} OK
+2026-12-16 05:08:54,427 INFO build_history balance events_new 2026-07 raw=5404456 curated=5404456 rejected=0 {} OK
+2026-12-16 05:08:54,428 INFO build_history balance events_new 2026-08 raw=5517841 curated=5517841 rejected=0 {} OK
+2026-12-16 05:08:54,430 INFO build_history balance events_new 2026-09 raw=5429284 curated=5429284 rejected=0 {} OK
+2026-12-16 05:08:54,431 INFO build_history balance events_new 2026-10 raw=470 curated=0 rejected=470 {"OUT_OF_HISTORY": 470} OK
+2026-12-16 05:08:54,432 INFO build_history balance events_old 2024-09 raw=113 curated=0 rejected=113 {"OUT_OF_HISTORY": 113} OK
+2026-12-16 05:08:54,433 INFO build_history balance events_old 2024-10 raw=3224330 curated=3224330 rejected=0 {} OK
+2026-12-16 05:08:54,433 INFO build_history balance events_old 2024-11 raw=3439383 curated=3439383 rejected=0 {} OK
+2026-12-16 05:08:54,434 INFO build_history balance events_old 2024-12 raw=5007523 curated=5007523 rejected=0 {} OK
+2026-12-16 05:08:54,435 INFO build_history balance events_old 2025-01 raw=3331274 curated=3331274 rejected=0 {} OK
+2026-12-16 05:08:54,436 INFO build_history balance events_old 2025-02 raw=3313561 curated=3313561 rejected=0 {} OK
+2026-12-16 05:08:54,437 INFO build_history balance events_old 2025-03 raw=3747659 curated=3747659 rejected=0 {} OK
+2026-12-16 05:08:54,438 INFO build_history balance events_old 2025-04 raw=3737189 curated=3737189 rejected=0 {} OK
+2026-12-16 05:08:54,439 INFO build_history balance events_old 2025-05 raw=3976915 curated=3976915 rejected=0 {} OK
+2026-12-16 05:08:54,440 INFO build_history balance events_old 2025-06 raw=3905278 curated=3905278 rejected=0 {} OK
+2026-12-16 05:08:54,441 INFO build_history balance events_old 2025-07 raw=1655019 curated=1655019 rejected=0 {} OK
+2026-12-16 05:08:54,442 INFO build_history balance products None raw=1200 curated=1200 rejected=0 {} OK
+2026-12-16 05:08:54,443 INFO build_history balance promotions None raw=74 curated=74 rejected=0 {} OK
+2026-12-16 05:08:54,444 INFO build_history balance order_lines export_date=2024-11-02 raw=152021 curated=152021 rejected=0 {} OK
+2026-12-16 05:08:54,445 INFO build_history balance order_lines export_date=2024-12-02 raw=162997 curated=162997 rejected=0 {} OK
+2026-12-16 05:08:54,446 INFO build_history balance order_lines export_date=2025-01-02 raw=237261 curated=237261 rejected=0 {} OK
+2026-12-16 05:08:54,447 INFO build_history balance order_lines export_date=2025-02-02 raw=156542 curated=156542 rejected=0 {} OK
+2026-12-16 05:08:54,447 INFO build_history balance order_lines export_date=2025-03-02 raw=156374 curated=156374 rejected=0 {} OK
+2026-12-16 05:08:54,448 INFO build_history balance order_lines export_date=2025-04-02 raw=178108 curated=178108 rejected=0 {} OK
+2026-12-16 05:08:54,449 INFO build_history balance order_lines export_date=2025-05-02 raw=177483 curated=177483 rejected=0 {} OK
+2026-12-16 05:08:54,450 INFO build_history balance order_lines export_date=2025-06-02 raw=188637 curated=188637 rejected=0 {} OK
+2026-12-16 05:08:54,451 INFO build_history balance order_lines export_date=2025-07-02 raw=185349 curated=185349 rejected=0 {} OK
+2026-12-16 05:08:54,452 INFO build_history balance order_lines export_date=2025-08-02 raw=184916 curated=184916 rejected=0 {} OK
+2026-12-16 05:08:54,453 INFO build_history balance order_lines export_date=2025-09-02 raw=203609 curated=203609 rejected=0 {} OK
+2026-12-16 05:08:54,454 INFO build_history balance order_lines export_date=2025-10-02 raw=198930 curated=198930 rejected=0 {} OK
+2026-12-16 05:08:54,455 INFO build_history balance order_lines export_date=2025-11-02 raw=211854 curated=211854 rejected=0 {} OK
+2026-12-16 05:08:54,455 INFO build_history balance order_lines export_date=2025-12-02 raw=220811 curated=0 rejected=220811 {"REEXPORT_DUPLICATE": 220811} OK
+2026-12-16 05:08:54,456 INFO build_history balance order_lines export_date=2026-01-02 raw=321352 curated=321352 rejected=0 {} OK
+2026-12-16 05:08:54,457 INFO build_history balance order_lines export_date=2026-01-05 raw=220811 curated=220811 rejected=0 {} OK
+2026-12-16 05:08:54,458 INFO build_history balance order_lines export_date=2026-02-02 raw=212315 curated=212315 rejected=0 {} OK
+2026-12-16 05:08:54,459 INFO build_history balance order_lines export_date=2026-03-02 raw=209168 curated=209168 rejected=0 {} OK
+2026-12-16 05:08:54,460 INFO build_history balance order_lines export_date=2026-04-02 raw=233853 curated=233853 rejected=0 {} OK
+2026-12-16 05:08:54,460 INFO build_history balance order_lines export_date=2026-05-02 raw=234760 curated=234760 rejected=0 {} OK
+2026-12-16 05:08:54,461 INFO build_history balance order_lines export_date=2026-06-02 raw=247538 curated=247538 rejected=0 {} OK
+2026-12-16 05:08:54,463 INFO build_history balance order_lines export_date=2026-07-02 raw=240917 curated=240917 rejected=0 {} OK
+2026-12-16 05:08:54,464 INFO build_history balance order_lines export_date=2026-08-02 raw=256796 curated=256796 rejected=0 {} OK
+2026-12-16 05:08:54,464 INFO build_history balance order_lines export_date=2026-09-02 raw=261216 curated=261216 rejected=0 {} OK
+2026-12-16 05:08:54,465 INFO build_history balance order_lines export_date=2026-10-02 raw=256672 curated=256672 rejected=0 {} OK
+2026-12-16 05:08:54,466 INFO build_history balance corrections None raw=1891 curated=1884 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-16 05:08:54,467 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}
+2026-12-16 05:08:54,468 INFO build_history order lines per corrected month {'2024-10': 152022, '2024-11': 162996, '2024-12': 237264, '2025-01': 156543, '2025-02': 156370, '2025-03': 178108, '2025-04': 177483, '2025-05': 188637, '2025-06': 185349, '2025-07': 184920, '2025-08': 203607, '2025-09': 198931, '2025-10': 211853, '2025-11': 220809, '2025-12': 321352, '2026-01': 212318, '2026-02': 209167, '2026-03': 233851, '2026-04': 234763, '2026-05': 247535, '2026-06': 240917, '2026-07': 256796, '2026-08': 261216, '2026-09': 256672}; lines moved month 1127
+2026-12-16 05:08:55,191 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_history.json
+2026-12-16 05:08:55,193 INFO build_history END reconcile ok in 397.2s 
+2026-12-16 05:08:55,196 INFO build_history START promo performance
+2026-12-16 05:09:29,972 INFO build_history END promo performance ok in 34.8s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=288257 coded_lines_outside_window=1502 snapshots={'events': 2111963832258000972, 'order_lines': 5385602111312234491}
+2026-12-16 05:21:24,050 INFO build_history run 20261216T052124Z-fa2f8c5d dataset=history namespace=lake.kk month=2026-03
+2026-12-16 05:21:24,051 INFO build_history START schema gate
+2026-12-16 05:21:24,449 INFO build_history gate report /home/jovyan/work/reports/schema_gate_history.json
+2026-12-16 05:21:24,450 WARNING build_history skipped hidden path (not an export): corrections/.ipynb_checkpoints/finance_corrections-checkpoint.csv
+2026-12-16 05:21:24,451 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-16 05:21:24,452 INFO build_history END schema gate ok in 0.4s files=66 skipped_hidden=2 events_new=6020527 corrections=1891 order_lines=5310290 products=1200 promotions=74
+2026-12-16 05:21:33,168 INFO build_history month 2026-03 scope {'bounds': ['2026-03-01 00:00:00', '2026-04-01 00:00:00'], 'raw_range': ['2026-02-28 23:58:00', '2026-04-01 01:02:00'], 'purchase_range': ['2026-02-28 22:51:00', '2026-04-01 01:09:00']}
+2026-12-16 05:21:33,169 INFO build_history START events 2026-03
+2026-12-16 05:23:18,630 INFO build_history END events 2026-03 ok in 105.5s events_new.kept=4951418
+2026-12-16 05:23:18,709 INFO build_history lineage {'from_step': None, 'full_rebuild': False, 'reused_snapshots': {'products': 5909412646907252681, 'promotions': 6716651796040967901}, 'order_lines_from_events_snapshot': 7446794212218032535}
+2026-12-16 05:23:18,710 INFO build_history START order lines 2026-03
+2026-12-16 05:23:54,806 INFO build_history END order lines 2026-03 ok in 36.1s order_lines.kept=233851 rule.ORDER_TS_APP_PLUS_1H=100932 rule.PURCHASE_EVENT=132919 orders=133064 product_not_in_catalogue=0
+2026-12-16 05:23:54,807 INFO build_history START corrections 2026-03
+2026-12-16 05:25:00,432 INFO build_history corrections verify {'rows_only_one_side': 0, 'other_columns_changed': 0, 'lines_changed': 1884, 'discount_added': '347582.51', 'applied_rows': 1884, 'applied_change_sum': '347582.51', 'changed_not_in_applied': 0, 'per_line_mismatches': 0, 'duplicate_keys': 0, 'promo_lines_zero_discount_after': 0}
+2026-12-16 05:25:00,433 INFO build_history corrections before {'lines': 5089479, 'discount_ghs': '113329123.69', 'net_ghs': '6359239344.68'} after {'lines': 5089479, 'discount_ghs': '113676706.20', 'net_ghs': '6358891762.17'}
+2026-12-16 05:25:00,435 INFO build_history END corrections 2026-03 ok in 65.6s corrections.applied=1884 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=0 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=2 corrections_applied.removed_for_month=1884
+2026-12-16 05:25:00,436 INFO build_history START reconcile 2026-03
+2026-12-16 05:26:08,638 INFO build_history balance events_new 2026-03 raw=4951418 curated=4951418 rejected=0 {} OK
+2026-12-16 05:26:08,640 INFO build_history balance corrections None raw=1891 curated=1884 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-16 05:26:08,641 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}; order-line rows read 234013
+2026-12-16 05:26:09,082 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_history.json
+2026-12-16 05:26:09,083 INFO build_history END reconcile 2026-03 ok in 68.7s 
+2026-12-16 05:26:09,084 INFO build_history START promo performance
+2026-12-16 05:26:44,326 INFO build_history END promo performance ok in 35.3s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=288257 coded_lines_outside_window=1502 snapshots={'events': 7446794212218032535, 'order_lines': 2143176186462372963}
+2026-12-16 05:29:15,156 INFO build_history run 20261216T052915Z-9bbcbb1d dataset=history namespace=lake.kk month=2025-11
+2026-12-16 05:29:15,157 INFO build_history START schema gate
+2026-12-16 05:29:15,606 INFO build_history gate report /home/jovyan/work/reports/schema_gate_history.json
+2026-12-16 05:29:15,607 WARNING build_history skipped hidden path (not an export): corrections/.ipynb_checkpoints/finance_corrections-checkpoint.csv
+2026-12-16 05:29:15,608 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-16 05:29:15,609 INFO build_history END schema gate ok in 0.5s files=65 skipped_hidden=2 events_new=6397503 corrections=1891 order_lines=5310290 products=1200 promotions=74
+2026-12-16 05:29:24,785 INFO build_history month 2025-11 scope {'bounds': ['2025-11-01 00:00:00', '2025-12-01 00:00:00'], 'raw_range': ['2025-10-31 23:58:00', '2025-12-01 01:02:00'], 'purchase_range': ['2025-10-31 22:51:00', '2025-12-01 01:09:00']}
+2026-12-16 05:29:24,786 INFO build_history START events 2025-11
+2026-12-16 05:31:17,902 INFO build_history END events 2025-11 ok in 113.1s events_new.kept=4670547
+2026-12-16 05:31:17,976 INFO build_history lineage {'from_step': None, 'full_rebuild': False, 'reused_snapshots': {'products': 5909412646907252681, 'promotions': 6716651796040967901}, 'order_lines_from_events_snapshot': 2275467071491981469}
+2026-12-16 05:31:17,977 INFO build_history START order lines 2025-11
+2026-12-16 05:31:57,954 INFO build_history END order lines 2025-11 ok in 40.0s order_lines.kept=220809 order_lines.REEXPORT_DUPLICATE=220809 rule.ORDER_TS_APP_PLUS_1H=95108 rule.PURCHASE_EVENT=125701 orders=125186 product_not_in_catalogue=0
+2026-12-16 05:31:57,956 INFO build_history START corrections 2025-11
+2026-12-16 05:32:10,821 INFO build_history corrections verify no correction for this month: no MERGE
+2026-12-16 05:32:10,822 INFO build_history END corrections 2025-11 ok in 12.9s corrections.applied=0 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=0 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=0 corrections_applied.removed_for_month=0
+2026-12-16 05:32:10,823 INFO build_history START reconcile 2025-11
+2026-12-16 05:33:21,146 INFO build_history balance events_new 2025-11 raw=4670547 curated=4670547 rejected=0 {} OK
+2026-12-16 05:33:21,148 INFO build_history balance corrections None raw=1891 curated=1884 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-16 05:33:21,149 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}; order-line rows read 441800
+2026-12-16 05:33:21,768 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_history.json
+2026-12-16 05:33:21,770 INFO build_history END reconcile 2025-11 ok in 71.0s 
+2026-12-16 05:33:21,771 INFO build_history START promo performance
+2026-12-16 05:34:00,901 INFO build_history END promo performance ok in 39.1s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=288257 coded_lines_outside_window=1502 snapshots={'events': 2275467071491981469, 'order_lines': 4888940910214242788}
+2026-12-16 07:22:23,347 INFO build_history run 20261216T072223Z-5a97398a dataset=dev namespace=lake.kk_dev month=2025-07
+2026-12-16 07:22:23,348 INFO build_history START schema gate
+2026-12-16 07:22:24,998 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev_2025-07.json
+2026-12-16 07:22:25,000 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-16 07:22:25,001 INFO build_history END schema gate ok in 1.7s files=2429 skipped_hidden=1 events_new=64166 events_old=35086 corrections=35 order_lines=106023 products=1200 promotions=74
+2026-12-16 07:22:33,864 INFO build_history month 2025-07 allow_shrink=False scope {'bounds': ['2025-07-01 00:00:00', '2025-08-01 00:00:00'], 'raw_range': ['2025-06-30 23:58:00', '2025-08-01 01:02:00'], 'purchase_range': ['2025-06-30 22:51:00', '2025-08-01 01:09:00']}
+2026-12-16 07:22:33,866 INFO build_history START events 2025-07
+2026-12-16 07:23:29,598 INFO build_history END events 2025-07 ok in 55.7s events_new.kept=45343 events_old.kept=34675
+2026-12-16 07:23:29,705 INFO build_history lineage {'from_step': None, 'full_rebuild': False, 'reused_snapshots': {'products': 8255045325596747723, 'promotions': 9038362405003611800}, 'order_lines_from_events_snapshot': 6915279077127362327}
+2026-12-16 07:23:29,707 INFO build_history START order lines 2025-07
+2026-12-16 07:23:56,928 INFO build_history END order lines 2025-07 ok in 27.2s order_lines.kept=3668 rule.ORDER_TS_APP_PLUS_1H=1592 rule.PURCHASE_EVENT=2076 orders=2093 product_not_in_catalogue=0
+2026-12-16 07:23:56,929 INFO build_history START corrections 2025-07
+2026-12-16 07:24:01,139 INFO build_history corrections verify no correction for this month: no MERGE
+2026-12-16 07:24:01,140 INFO build_history END corrections 2025-07 ok in 4.2s corrections.applied=0 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=0 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=0 corrections_applied.removed_for_month=0
+2026-12-16 07:24:01,145 INFO build_history START reconcile 2025-07
+2026-12-16 07:24:33,734 INFO build_history balance events_new 2025-07 raw=45343 curated=45343 rejected=0 {} OK
+2026-12-16 07:24:33,735 INFO build_history balance events_old 2025-07 raw=34675 curated=34675 rejected=0 {} OK
+2026-12-16 07:24:33,736 INFO build_history balance corrections None raw=35 curated=28 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-16 07:24:33,738 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}; order-line rows read 3672
+2026-12-16 07:24:34,136 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-16 07:24:34,137 INFO build_history END reconcile 2025-07 ok in 33.0s 
+2026-12-16 07:24:34,138 INFO build_history START promo performance
+2026-12-16 07:24:42,860 INFO build_history END promo performance ok in 8.7s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=5655 coded_lines_outside_window=38 snapshots={'events': 6915279077127362327, 'order_lines': 1905947035448340620}
+2026-12-16 07:25:28,382 INFO build_history run 20261216T072528Z-fcde5417 dataset=dev namespace=lake.kk_dev month=2026-03
+2026-12-16 07:25:28,383 INFO build_history START schema gate
+2026-12-16 07:25:28,755 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev_2026-03.json
+2026-12-16 07:25:28,756 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-16 07:25:28,758 INFO build_history END schema gate ok in 0.4s files=66 skipped_hidden=1 events_new=121604 corrections=35 order_lines=106023 products=1200 promotions=74
+2026-12-16 07:25:39,071 INFO build_history month 2026-03 allow_shrink=False scope {'bounds': ['2026-03-01 00:00:00', '2026-04-01 00:00:00'], 'raw_range': ['2026-02-28 23:58:00', '2026-04-01 01:02:00'], 'purchase_range': ['2026-02-28 22:51:00', '2026-04-01 01:09:00']}
+2026-12-16 07:25:39,072 INFO build_history START events 2026-03
+2026-12-16 07:26:08,403 INFO build_history END events 2026-03 ok in 29.3s events_new.kept=99302
+2026-12-16 07:26:08,541 INFO build_history lineage {'from_step': None, 'full_rebuild': False, 'reused_snapshots': {'products': 8255045325596747723, 'promotions': 9038362405003611800}, 'order_lines_from_events_snapshot': 4898177218267245247}
+2026-12-16 07:26:08,542 INFO build_history START order lines 2026-03
+2026-12-16 07:26:31,171 INFO build_history END order lines 2026-03 ok in 22.6s order_lines.kept=4520 rule.ORDER_TS_APP_PLUS_1H=2035 rule.PURCHASE_EVENT=2485 orders=2587 product_not_in_catalogue=0
+2026-12-16 07:26:31,172 INFO build_history START corrections 2026-03
+2026-12-16 07:26:42,620 INFO build_history corrections verify {'rows_only_one_side': 0, 'other_columns_changed': 0, 'lines_changed': 28, 'discount_added': '2209.00', 'applied_rows': 28, 'applied_change_sum': '2209.00', 'changed_not_in_applied': 0, 'per_line_mismatches': 0, 'duplicate_keys': 0, 'promo_lines_zero_discount_after': 0}
+2026-12-16 07:26:42,621 INFO build_history corrections before {'lines': 101727, 'discount_ghs': '2575744.09', 'net_ghs': '117984455.60'} after {'lines': 101727, 'discount_ghs': '2577953.09', 'net_ghs': '117982246.60'}
+2026-12-16 07:26:42,623 INFO build_history END corrections 2026-03 ok in 11.5s corrections.applied=28 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=0 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=2 corrections_applied.removed_for_month=28
+2026-12-16 07:26:42,624 INFO build_history START reconcile 2026-03
+2026-12-16 07:26:52,262 INFO build_history balance events_new 2026-03 raw=99302 curated=99302 rejected=0 {} OK
+2026-12-16 07:26:52,263 INFO build_history balance corrections None raw=35 curated=28 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-16 07:26:52,265 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}; order-line rows read 4522
+2026-12-16 07:26:52,671 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-16 07:26:52,672 INFO build_history END reconcile 2026-03 ok in 10.1s 
+2026-12-16 07:26:52,673 INFO build_history START promo performance
+2026-12-16 07:27:00,780 INFO build_history END promo performance ok in 8.1s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=5655 coded_lines_outside_window=38 snapshots={'events': 4898177218267245247, 'order_lines': 6008461187926180795}
