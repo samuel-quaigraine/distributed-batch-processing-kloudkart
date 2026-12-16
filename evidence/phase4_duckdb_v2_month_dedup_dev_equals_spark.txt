@@ -1,0 +1,8 @@
+2026-12-16 11:38:08,948 INFO baseline_duckdb END events ok in 4.9s days=728 events=2156785
+2026-12-16 11:38:12,031 INFO baseline_duckdb END order lines ok in 3.1s lines=101727
+2026-12-16 11:38:12,080 INFO baseline_duckdb END corrections ok in 0.0s applied=28
+2026-12-16 11:38:14,698 INFO baseline_duckdb END windows and lift ok in 2.6s promotions=74 comparison_windows_used=286
+2026-12-16 11:38:14,781 INFO baseline_duckdb END promo report (duckdb) ok in 11.0s promotions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv
+promotions equal in every column: 74 of 74 (34 columns)
+PASS
+exit=0

@@ -1,0 +1,26 @@
+2026-12-16T10:24:46Z start engine=duckdb dataset=dev scale=0.02 run_type=first run_n=1
+ Container kk-laptop-duckdb-dev-r1 Creating 
+ Container kk-laptop-duckdb-dev-r1 Created 
+limits cpu.max=200000 100000 memory.max=2147483648 swap.max=0
+script_sha256_before=ec5eda64f26c8c2f49b556e99e52c345ed035629f06abd63b487da40f30248a7
+python=Python 3.13.14 pandas=2.2.3 pyarrow=24.0.0
+duckdb=2.0.1
+2026-12-16 10:24:52,271 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_duckdb.py --data /home/jovyan/data/dev --out /home/jovyan/work/reports/promo_baseline_duckdb_dev.csv --memory-limit 1500MB --threads 2
+2026-12-16 10:24:55,004 INFO baseline_duckdb start /home/jovyan/data/dev duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T10:24:55
+2026-12-16 10:24:55,006 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 10:24:55,711 INFO baseline_duckdb START events
+2026-12-16 10:25:04,034 INFO baseline_duckdb END events ok in 8.3s days=728 events=2156785
+2026-12-16 10:25:04,035 INFO baseline_duckdb START order lines
+2026-12-16 10:25:09,673 INFO baseline_duckdb END order lines ok in 5.6s lines=101727
+2026-12-16 10:25:09,674 INFO baseline_duckdb START corrections
+2026-12-16 10:25:09,733 INFO baseline_duckdb END corrections ok in 0.1s applied=28
+2026-12-16 10:25:09,734 INFO baseline_duckdb START windows and lift
+2026-12-16 10:25:19,368 INFO baseline_duckdb END windows and lift ok in 9.6s promotions=74 comparison_windows_used=286
+2026-12-16 10:25:19,429 INFO baseline_duckdb END promo report (duckdb) ok in 24.4s promotions=74 out=/home/jovyan/work/reports/promo_baseline_duckdb_dev.csv
+2026-12-16 10:25:19,491 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=309 LAUNCHER_RSS_MIB=12
+script_sha256_after=ec5eda64f26c8c2f49b556e99e52c345ed035629f06abd63b487da40f30248a7
+EXIT_CODE=0
+SECONDS_WALL=27.5
+PEAK_MIB=287
+OOM_KILLS=0
+2026-12-16T10:25:20Z end exit_code=0 seconds=27.5 cgroup_peak_mib=287 max_rss_mib=309 oom_kills=0

@@ -1,0 +1,26 @@
+2026-12-16T12:25:39Z start engine=duckdb dataset=scale_3.0x scale=3.0 run_type=repeat run_n=4
+ Container kk-laptop-duckdb-scale_3.0x-r4 Creating 
+ Container kk-laptop-duckdb-scale_3.0x-r4 Created 
+limits cpu.max=200000 100000 memory.max=2147483648 swap.max=0
+script_sha256_before=88c2c9ed91a965f26c641e9de4cfd089378069b6894ae7586fdb4b08614240c5
+python=Python 3.13.14 pandas=2.2.3 pyarrow=24.0.0
+duckdb=2.0.1
+2026-12-16 12:25:45,779 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_duckdb.py --data /home/jovyan/data/scale_3.0x --out /home/jovyan/work/reports/promo_baseline_duckdb_scale_3.0x.csv --memory-limit 1500MB --threads 2
+2026-12-16 12:25:47,093 INFO baseline_duckdb start /home/jovyan/data/scale_3.0x duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T12:25:47
+2026-12-16 12:25:47,094 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 12:25:47,401 INFO baseline_duckdb START events
+2026-12-16 12:32:42,618 INFO baseline_duckdb END events ok in 415.3s days=730 events=322479930
+2026-12-16 12:32:42,619 INFO baseline_duckdb START order lines
+2026-12-16 12:35:34,774 INFO baseline_duckdb END order lines ok in 172.2s lines=15268437
+2026-12-16 12:35:34,776 INFO baseline_duckdb START corrections
+2026-12-16 12:35:38,291 INFO baseline_duckdb END corrections ok in 3.5s applied=5652
+2026-12-16 12:35:38,293 INFO baseline_duckdb START windows and lift
+2026-12-16 12:38:01,206 INFO baseline_duckdb END windows and lift ok in 142.9s promotions=74 comparison_windows_used=286
+2026-12-16 12:38:02,125 INFO baseline_duckdb END promo report (duckdb) ok in 735.1s promotions=74 out=/home/jovyan/work/reports/promo_baseline_duckdb_scale_3.0x.csv
+2026-12-16 12:38:02,244 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=1785 LAUNCHER_RSS_MIB=12
+script_sha256_after=88c2c9ed91a965f26c641e9de4cfd089378069b6894ae7586fdb4b08614240c5
+EXIT_CODE=0
+SECONDS_WALL=736.7
+PEAK_MIB=2048
+OOM_KILLS=0
+2026-12-16T12:38:03Z end exit_code=0 seconds=736.7 cgroup_peak_mib=2048 max_rss_mib=1785 oom_kills=0

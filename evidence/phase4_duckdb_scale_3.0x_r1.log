@@ -1,0 +1,76 @@
+2026-12-16T11:28:10Z start engine=duckdb dataset=scale_3.0x scale=3.0 run_type=first run_n=1
+ Container kk-laptop-duckdb-scale_3.0x-r1 Creating 
+ Container kk-laptop-duckdb-scale_3.0x-r1 Created 
+limits cpu.max=200000 100000 memory.max=2147483648 swap.max=0
+script_sha256_before=ec5eda64f26c8c2f49b556e99e52c345ed035629f06abd63b487da40f30248a7
+python=Python 3.13.14 pandas=2.2.3 pyarrow=24.0.0
+duckdb=2.0.1
+2026-12-16 11:28:14,502 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_duckdb.py --data /home/jovyan/data/scale_3.0x --out /home/jovyan/work/reports/promo_baseline_duckdb_scale_3.0x.csv --memory-limit 1500MB --threads 2
+2026-12-16 11:28:15,366 INFO baseline_duckdb start /home/jovyan/data/scale_3.0x duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T11:28:15
+2026-12-16 11:28:15,367 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 11:28:15,561 INFO baseline_duckdb START events
+2026-12-16 11:30:15,507 ERROR baseline_duckdb FAIL events after 120.0s
+Traceback (most recent call last):
+  File "/home/jovyan/work/jobs/common/logs.py", line 40, in step
+    yield info
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 250, in run
+    daily = daily_counts(con)
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 159, in daily_counts
+    rows = con.execute("SELECT d, count(*) FROM (SELECT DISTINCT CAST(ts AS DATE) AS d, event_id FROM ev) GROUP BY d").fetchall()
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.OutOfMemoryException: Out of Memory Error: could not allocate block of size 256.0 KiB (1.3 GiB/1.3 GiB used)
+
+Possible solutions:
+* Reducing the number of threads (SET threads=X)
+* Disabling insertion-order preservation (SET preserve_insertion_order=false)
+* Increasing the memory limit (SET memory_limit='...GB')
+
+See also https://duckdb.org/docs/current/guides/performance/how_to_tune_workloads
+2026-12-16 11:30:15,518 ERROR baseline_duckdb FAIL promo report (duckdb) after 120.2s
+Traceback (most recent call last):
+  File "/home/jovyan/work/jobs/common/logs.py", line 40, in step
+    yield info
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 282, in main
+    s.update(run(args.data, args.out, args.memory_limit, args.threads, args.temp_dir))
+             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 250, in run
+    daily = daily_counts(con)
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 159, in daily_counts
+    rows = con.execute("SELECT d, count(*) FROM (SELECT DISTINCT CAST(ts AS DATE) AS d, event_id FROM ev) GROUP BY d").fetchall()
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.OutOfMemoryException: Out of Memory Error: could not allocate block of size 256.0 KiB (1.3 GiB/1.3 GiB used)
+
+Possible solutions:
+* Reducing the number of threads (SET threads=X)
+* Disabling insertion-order preservation (SET preserve_insertion_order=false)
+* Increasing the memory limit (SET memory_limit='...GB')
+
+See also https://duckdb.org/docs/current/guides/performance/how_to_tune_workloads
+Traceback (most recent call last):
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 287, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 282, in main
+    s.update(run(args.data, args.out, args.memory_limit, args.threads, args.temp_dir))
+             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 250, in run
+    daily = daily_counts(con)
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 159, in daily_counts
+    rows = con.execute("SELECT d, count(*) FROM (SELECT DISTINCT CAST(ts AS DATE) AS d, event_id FROM ev) GROUP BY d").fetchall()
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.OutOfMemoryException: Out of Memory Error: could not allocate block of size 256.0 KiB (1.3 GiB/1.3 GiB used)
+
+Possible solutions:
+* Reducing the number of threads (SET threads=X)
+* Disabling insertion-order preservation (SET preserve_insertion_order=false)
+* Increasing the memory limit (SET memory_limit='...GB')
+
+See also https://duckdb.org/docs/current/guides/performance/how_to_tune_workloads
+2026-12-16 11:30:15,896 INFO peak_rss_launcher END child rc=1 MAX_RSS_MIB=1652 LAUNCHER_RSS_MIB=12
+script_sha256_after=ec5eda64f26c8c2f49b556e99e52c345ed035629f06abd63b487da40f30248a7
+EXIT_CODE=1
+SECONDS_WALL=121.5
+PEAK_MIB=2048
+OOM_KILLS=0
+
+2026-12-16T11:30:17Z end exit_code=1 seconds=121.5 cgroup_peak_mib=2048 max_rss_mib=1652 oom_kills=0

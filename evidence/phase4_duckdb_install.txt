@@ -1,0 +1,4 @@
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 24.9/24.9 MB 471.0 kB/s  0:00:47
+Installing collected packages: duckdb
+Successfully installed duckdb-2.0.1
+duckdb 2.0.1

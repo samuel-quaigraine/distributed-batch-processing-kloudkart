@@ -1,0 +1,56 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/16 10:18:05 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/16 10:18:07 INFO SparkContext: Running Spark version 4.1.2
+26/12/16 10:18:07 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 10:18:07 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/16 10:18:07 INFO ResourceUtils: ==============================================================
+26/12/16 10:18:07 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/16 10:18:07 INFO ResourceUtils: ==============================================================
+26/12/16 10:18:07 INFO SparkContext: Submitted application: check_duckdb_equals_spark
+26/12/16 10:18:07 INFO SecurityManager: Changing view acls to: jovyan
+26/12/16 10:18:07 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/16 10:18:07 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/16 10:18:07 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/16 10:18:07 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 10:18:07 INFO Utils: Successfully started service 'sparkDriver' on port 34937.
+26/12/16 10:18:07 INFO SparkEnv: Registering MapOutputTracker
+26/12/16 10:18:07 INFO SparkEnv: Registering BlockManagerMaster
+26/12/16 10:18:07 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/16 10:18:07 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/16 10:18:07 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/16 10:18:07 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-e91942a6-d847-4442-852e-b08eb28b14a6
+26/12/16 10:18:07 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/16 10:18:08 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/16 10:18:08 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/16 10:18:08 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:34937/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797416287372
+26/12/16 10:18:08 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/16 10:18:08 INFO ResourceProfile: Limiting resource is cpu
+26/12/16 10:18:08 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/16 10:18:08 INFO SecurityManager: Changing view acls to: jovyan
+26/12/16 10:18:08 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/16 10:18:08 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/16 10:18:08 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/16 10:18:08 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 10:18:08 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/16 10:18:08 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 10:18:08 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/16 10:18:08 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/16 10:18:08 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@27d97b78 for default.
+26/12/16 10:18:08 INFO Executor: Fetching spark://65bd0999553a:34937/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797416287372
+26/12/16 10:18:08 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:34937 after 26 ms (0 ms spent in bootstraps)
+26/12/16 10:18:08 INFO Utils: Fetching spark://65bd0999553a:34937/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-ec559c19-47f3-43ed-888b-3ca160135f96/userFiles-df3b0f57-c231-4aea-9b28-fec8c5f6ba94/fetchFileTemp12817945836139211225.tmp
+26/12/16 10:18:08 INFO Executor: Adding file:/tmp/spark-ec559c19-47f3-43ed-888b-3ca160135f96/userFiles-df3b0f57-c231-4aea-9b28-fec8c5f6ba94/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/16 10:18:08 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 35019.
+26/12/16 10:18:08 INFO NettyBlockTransferService: Server created on 65bd0999553a:35019
+26/12/16 10:18:08 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/16 10:18:08 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 35019, None)
+26/12/16 10:18:08 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:35019 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 35019, None)
+26/12/16 10:18:08 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 35019, None)
+26/12/16 10:18:08 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 35019, None)
+26/12/16 10:18:09 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797416288244/events_1_local-1797416288244.zstd
+26/12/16 10:18:14 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+promotions equal in every column: 72 of 74 (34 columns)
+FAIL FS2505B: ['base_net_revenue_ghs: spark 2622.98 csv 2622.99', 'lift_net_revenue_ghs: spark 53092.11 csv 53092.10']
+FAIL FS2606B: ['base_net_revenue_ghs: spark 751.94 csv 751.95', 'lift_net_revenue_ghs: spark 18593.72 csv 18593.71', 'lift_net_revenue_ghs_pct: spark 2472.8 csv 2472.7']
+FAIL 2 problem(s)

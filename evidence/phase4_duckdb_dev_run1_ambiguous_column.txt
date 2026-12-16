@@ -1,0 +1,78 @@
+2026-12-16 10:15:31,250 INFO baseline_duckdb start /home/jovyan/data/dev duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T10:15:31
+2026-12-16 10:15:31,251 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 10:15:31,561 INFO baseline_duckdb START events
+2026-12-16 10:15:37,075 INFO baseline_duckdb END events ok in 5.5s days=728 events=2156785
+2026-12-16 10:15:37,076 INFO baseline_duckdb START order lines
+2026-12-16 10:15:39,837 INFO baseline_duckdb END order lines ok in 2.8s lines=101727
+2026-12-16 10:15:39,838 INFO baseline_duckdb START corrections
+2026-12-16 10:15:39,888 INFO baseline_duckdb END corrections ok in 0.0s applied=28
+2026-12-16 10:15:39,889 INFO baseline_duckdb START windows and lift
+2026-12-16 10:15:44,908 ERROR baseline_duckdb FAIL windows and lift after 5.0s
+Traceback (most recent call last):
+  File "/home/jovyan/work/jobs/common/logs.py", line 40, in step
+    yield info
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 256, in run
+    measure_windows(con, rows)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 194, in measure_windows
+    con.execute(f"""
+    ~~~~~~~~~~~^^^^^
+        CREATE TABLE ln_m AS
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        FROM lines l JOIN products pr USING (product_id) JOIN wc ON {in_window.format(t='l.order_ts')}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        GROUP BY ALL""")
+        ^^^^^^^^^^^^^^^^
+_duckdb.BinderException: Binder Error: Ambiguous reference to column name "promo_code" (use: 'l.promo_code' or 'wc.promo_code')
+
+LINE 3:         SELECT promo_code, weeks_before, count(DISTINCT order_id) FILTER...
+                       ^^^^^^^^^^
+2026-12-16 10:15:44,920 ERROR baseline_duckdb FAIL promo report (duckdb) after 13.7s
+Traceback (most recent call last):
+  File "/home/jovyan/work/jobs/common/logs.py", line 40, in step
+    yield info
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 278, in main
+    s.update(run(args.data, args.out, args.memory_limit, args.threads, args.temp_dir))
+             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 256, in run
+    measure_windows(con, rows)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 194, in measure_windows
+    con.execute(f"""
+    ~~~~~~~~~~~^^^^^
+        CREATE TABLE ln_m AS
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        FROM lines l JOIN products pr USING (product_id) JOIN wc ON {in_window.format(t='l.order_ts')}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        GROUP BY ALL""")
+        ^^^^^^^^^^^^^^^^
+_duckdb.BinderException: Binder Error: Ambiguous reference to column name "promo_code" (use: 'l.promo_code' or 'wc.promo_code')
+
+LINE 3:         SELECT promo_code, weeks_before, count(DISTINCT order_id) FILTER...
+                       ^^^^^^^^^^
+Traceback (most recent call last):
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 283, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 278, in main
+    s.update(run(args.data, args.out, args.memory_limit, args.threads, args.temp_dir))
+             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 256, in run
+    measure_windows(con, rows)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 194, in measure_windows
+    con.execute(f"""
+    ~~~~~~~~~~~^^^^^
+        CREATE TABLE ln_m AS
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        FROM lines l JOIN products pr USING (product_id) JOIN wc ON {in_window.format(t='l.order_ts')}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        GROUP BY ALL""")
+        ^^^^^^^^^^^^^^^^
+_duckdb.BinderException: Binder Error: Ambiguous reference to column name "promo_code" (use: 'l.promo_code' or 'wc.promo_code')
+
+LINE 3:         SELECT promo_code, weeks_before, count(DISTINCT order_id) FILTER...
+                       ^^^^^^^^^^

@@ -23,3 +23,17 @@ utc,phase,scenario,engine,dataset,scale,cpus,mem_gb,run_type,run_n,seconds,cgrou
 2026-12-15T11:21:30Z,2,promo_report,alternative,history,1.0,2,2,repeat,3,46.4,1139,1201,0,0,evidence/phase2_alternative_history_r3.log,launcher_rss_mib=12
 2026-12-15T11:22:22Z,2,promo_report,alternative,history,1.0,2,2,repeat,4,46.2,1242,1303,0,0,evidence/phase2_alternative_history_r4.log,launcher_rss_mib=12
 2026-12-15T11:31:40Z,2,promo_report,alternative,scale_2.0,2.0,2,2,first,1,54.4,2048,2108,137,1,evidence/phase2_alternative_scale_2.0_r1.log,launcher_rss_mib=12; killed after the window filter kept 16722022 of 216001964 events (events category join)
+2026-12-16T10:25:20Z,4,promo_report,duckdb,dev,0.02,2,2,first,1,27.5,287,309,0,0,evidence/phase4_duckdb_dev_r1.log,launcher_rss_mib=12
+2026-12-16T11:03:53Z,4,promo_report,duckdb,history,1.0,2,2,first,1,438.1,2048,1654,0,0,evidence/phase4_duckdb_history_r1.log,launcher_rss_mib=12
+2026-12-16T11:16:53Z,4,promo_report,duckdb,history,1.0,2,2,repeat,2,351.5,2048,1625,0,0,evidence/phase4_duckdb_history_r2.log,launcher_rss_mib=12
+2026-12-16T11:20:41Z,4,promo_report,duckdb,history,1.0,2,2,repeat,3,221.3,2048,1638,0,0,evidence/phase4_duckdb_history_r3.log,launcher_rss_mib=12
+2026-12-16T11:24:34Z,4,promo_report,duckdb,history,1.0,2,2,repeat,4,227.5,2048,1629,0,0,evidence/phase4_duckdb_history_r4.log,launcher_rss_mib=12
+2026-12-16T11:30:17Z,4,promo_report,duckdb,scale_3.0x,3.0,2,2,first,1,121.5,2048,1652,1,0,evidence/phase4_duckdb_scale_3.0x_r1.log,launcher_rss_mib=12
+2026-12-16T11:43:42Z,4,promo_report,duckdb,history,1.0,2,2,first,5,208.4,2048,1644,0,0,evidence/phase4_duckdb_history_r5.log,launcher_rss_mib=12
+2026-12-16T11:47:42Z,4,promo_report,duckdb,history,1.0,2,2,repeat,6,232.2,2048,1640,0,0,evidence/phase4_duckdb_history_r6.log,launcher_rss_mib=12
+2026-12-16T11:51:30Z,4,promo_report,duckdb,history,1.0,2,2,repeat,7,221.6,2048,1625,0,0,evidence/phase4_duckdb_history_r7.log,launcher_rss_mib=12
+2026-12-16T11:55:14Z,4,promo_report,duckdb,history,1.0,2,2,repeat,8,218.2,2048,1626,0,0,evidence/phase4_duckdb_history_r8.log,launcher_rss_mib=12
+2026-12-16T12:06:09Z,4,promo_report,duckdb,scale_3.0x,3.0,2,2,first,2,648.6,2048,1765,0,0,evidence/phase4_duckdb_scale_3.0x_r2.log,launcher_rss_mib=12
+2026-12-16T12:25:39Z,4,promo_report,duckdb,scale_3.0x,3.0,2,2,repeat,3,818.3,2048,1768,0,0,evidence/phase4_duckdb_scale_3.0x_r3.log,launcher_rss_mib=12
+2026-12-16T12:38:03Z,4,promo_report,duckdb,scale_3.0x,3.0,2,2,repeat,4,736.7,2048,1785,0,0,evidence/phase4_duckdb_scale_3.0x_r4.log,launcher_rss_mib=12
+2026-12-16T12:54:10Z,4,promo_report,duckdb,scale_3.0x,3.0,2,2,repeat,5,958.5,2048,1791,0,0,evidence/phase4_duckdb_scale_3.0x_r5.log,launcher_rss_mib=12

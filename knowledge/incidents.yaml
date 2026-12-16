@@ -44,10 +44,36 @@ incidents:
     reconciled: true
     status: "closed 2026-12-16"
     closed_detail: "The fix held on the full history: run 20261216T024947Z-b00b6fc1 (--from-step order_lines, run by the student, 4 CPU / 6 GB, wall 10 min 12.6 s, sleep off) exit 0. 1,891 = 1,884 applied + 5 NO_MATCHING_LINE + 2 REPEATED_CORRECTION; verify per_line_mismatches 0, duplicate_keys 0, other_columns_changed 0; +GHS 347,582.51. lake.kk.order_lines: tag before_corrections 874195001694858532 is the parent of MERGE snapshot 1849824966093061331; only 2026-03 differs; 55 reconciliation rows, 0 unbalanced (evidence/phase3_step4_state_history.txt). Dev was rerun twice more after the fix and a code review, all OK (runs 20261216T022704Z-2c309bec, 20261216T024345Z-d317eee7)."
-    runbook_gaps: "OPEN until runbooks/recovery.md is written (Phase 6). It must say: a corrections failure leaves order_lines uncorrected but tagged; rerun from order_lines."
+    runbook_gaps: "Closed in the draft of 2026-12-16: runbooks/recovery.md sections 2 and 3 say a corrections failure leaves order_lines uncorrected but tagged; rerun --from-step order_lines. To be rehearsed in Phase 6."
     follow_ups:
       - "DONE 2026-12-15: apply_corrections.freeze() collects the classified corrections and rebuilds them with createDataFrame (stop above MAX_CORRECTIONS_IN_MEMORY = 100,000), so the MERGE source has no non-deterministic expression and no lineage to order_lines. Chosen over localCheckpoint (rows on executors, lost if one fails) and over deterministic row ids alone (repro variant B still fails planning)."
       - "DONE 2026-12-15: the freeze also removes a second risk [med, not observed]: Spark may recompute a cached frame that reads order_lines after the MERGE writes it, which would record corrected values as discount_before."
       - "DONE 2026-12-15: work/tests/check_merge_corrections.py runs the real tag, MERGE, writes and verify on crafted rows in lake.kk_test. Before the fix it failed with the INC-001 error (evidence/inc001_merge_check_before_fix.txt, exit 1); after, PASS (evidence/inc001_merge_check_after_fix.txt), including discount_before 0.00 and a second run stopping with no commit."
       - "Tag timing kept: the tag is created after require_decidable, just before the MERGE; a later failure leaves the tag on the uncorrected step-3 snapshot, which a rerun from order_lines moves (runbook item)."
+    postmortem: null
+  - id: INC-002
+    date: 2026-12-16
+    type: performance
+    drill: false
+    job: work/jobs/run_before_series.sh (build_history.py --dataset history, full rebuild run 2)
+    table: lake.kk (all curated tables)
+    month: null
+    symptom: "The before-tuning series stopped at 13:41:55 UTC (console and run-2 logs end there, no HOST exit line, no 'series done'); run 3 and the six month runs never started. Separately, rebuild run 2 (20261216T125417Z-247ffff0) took 84.3 min wall against 34 min for run 1, every step 2.1-2.5x slower."
+    root_cause: "[high] (1) The series ran in VS Code's integrated terminal; the student closed VS Code at about 13:41, which killed the series script and the docker compose exec client. The spark-submit inside the container kept running and finished run 2 normally at 14:18:34 (work/logs/build_history.log, written by the job itself). (2) The slowness: run 2 used 2.1-2.5x more task CPU seconds than run 1 for identical work (same tasks, same counts; events 11,361 vs 4,465 s), so the processor delivered less work per second, not Spark doing more (evidence/inc002_cpu_run1_vs_run2.txt). Contributing, observed: Windows CPU at 100% at 13:38, the history server using a full CPU replaying the live event log, desktop apps open. Cause of the per-unit slowdown [guess]: heat throttling after hours of load, or the WSL virtual machine sharing cores; on mains power, Balanced plan, no Kernel-Power events since 12:00. (3) My error: at 13:45 I reported the series still running; the bash processes I took for it matched my own probe's command line."
+    half_written_visible: false
+    snapshots:
+      before: "the state left by run 1 and the 3x / month work (not re-read)"
+      failed: "none: run 2 finished every step and committed normally"
+      recovered: "not needed: run 2 is a complete rebuild"
+    state_verified: "[high, from the job log] run 2: gate mismatches none; row ids 0/0/0 for events, order_lines, corrections; 0 balance FAIL lines; events kept 72,155,179 + 35,338,131 = 107,493,310, order lines 5,089,479, corrections 1,884 applied + 5 NO_MATCHING_LINE + 2 REPEATED_CORRECTION: equal to run 1 (evidence/phase4_full_rebuild_history_run2_joblog.log)."
+    recovery: "None needed for the lake. The series' remaining runs (rebuild 3 and 4, months 2026-03 and 2025-11 x3) are to be rerun under checked conditions, from a standalone Git Bash window."
+    cleanup: "none: no failed commit."
+    reconciled: true
+    status: "open: the remaining before-tuning runs are pending"
+    runbook_gaps: "runbooks/recovery.md section 1 relies on the console exit status, which a killed terminal never prints; the job's own log (work/logs/build_history.log) is the reliable record and should be named first. No guidance on where to start long runs (not in an editor's terminal)."
+    follow_ups:
+      - "Run 2's time is kept in the report, marked 'laptop slowed, not a baseline'; it is not used for before/after."
+      - "Every timed Spark run gets a conditions check: task CPU seconds per step compared with run 1's; a run more than 20% above is flagged, not used as a baseline (method to be added to runtime_report.md)."
+      - "Long runs start from a standalone Git Bash window, never VS Code's terminal; history server stopped; desktop apps closed."
+      - "Status checks read the job's own log and the container's process list, never a process-name match that can match the check itself."
     postmortem: null

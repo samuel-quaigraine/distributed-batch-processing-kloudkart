@@ -1,0 +1,3 @@
+ModuleNotFoundError: No module named 'duckdb'
+ModuleNotFoundError: No module named 'polars'
+pandas 2.2.3 pyarrow 24.0.0

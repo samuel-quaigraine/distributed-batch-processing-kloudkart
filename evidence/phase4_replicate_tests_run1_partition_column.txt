@@ -1,0 +1,54 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/16 08:07:52 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+OK   1 shift_ids crafted values: ['E2000071102', 'ev2047560136', 'KK-2001000000', 's-2010424882', None]
+OK   1 shift_ids refuses ['E7x']
+OK   1 shift_ids refuses ['E007']
+OK   1 shift_ids refuses ['E1000000000']
+OK   1 shift_ids refuses ['12345']
+OK   2 non-empty destination refused
+OK   2 destination inside source refused
+OK   2 nothing written inside the source
+2026-12-16 08:08:01,543 INFO replicate_history 1000 of 9226 files
+2026-12-16 08:08:07,895 INFO replicate_history 2000 of 9226 files
+2026-12-16 08:08:14,627 INFO replicate_history 3000 of 9226 files
+2026-12-16 08:08:21,242 INFO replicate_history 4000 of 9226 files
+2026-12-16 08:08:28,383 INFO replicate_history 5000 of 9226 files
+2026-12-16 08:08:35,009 INFO replicate_history 6000 of 9226 files
+2026-12-16 08:08:42,848 INFO replicate_history 7000 of 9226 files
+2026-12-16 08:08:49,754 INFO replicate_history 8000 of 9226 files
+2026-12-16 08:08:59,779 INFO replicate_history 9000 of 9226 files
+replicated: {'files': 9226, 'source_rows': {'clickstream': 2165073, 'corrections': 35, 'orders': 106023}, 'written_rows': {'clickstream': 6495219, 'corrections': 105, 'orders': 318069}, 'dry_run': False}
+Traceback (most recent call last):
+  File "/home/jovyan/work/tests/check_replicate_history.py", line 158, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/jovyan/work/tests/check_replicate_history.py", line 145, in main
+    check_gate(src, dst)
+    ~~~~~~~~~~^^^^^^^^^^
+  File "/home/jovyan/work/tests/check_replicate_history.py", line 81, in check_gate
+    dst_checked, dst_skipped = schema_gate.run_gate(dst)
+                               ~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/home/jovyan/work/jobs/schema_gate.py", line 135, in run_gate
+    raise SchemaGateError(f"{len(problems)} raw file(s) failed the schema gate; nothing was "
+                          f"written. First {min(len(problems), 20)}:\n  {shown}")
+schema_gate.SchemaGateError: 18446 raw file(s) failed the schema gate; nothing was written. First 20:
+  clickstream/ingest_date=2025-07-14/mb-00000-x1.parquet: does not match CLICKSTREAM_NEW; missing [], unexpected ['ingest_date:dictionary<values=string, indices=int32, ordered=0>']
+  clickstream/ingest_date=2025-07-14/mb-00000-x2.parquet: does not match CLICKSTREAM_NEW; missing [], unexpected ['ingest_date:dictionary<values=string, indices=int32, ordered=0>']
+  clickstream/ingest_date=2025-07-14/mb-00001-x1.parquet: does not match CLICKSTREAM_NEW; missing [], unexpected ['ingest_date:dictionary<values=string, indices=int32, ordered=0>']
+  clickstream/ingest_date=2025-07-14/mb-00001-x2.parquet: does not match CLICKSTREAM_NEW; missing [], unexpected ['ingest_date:dictionary<values=string, indices=int32, ordered=0>']
+  clickstream/ingest_date=2025-07-14/mb-00002-x1.parquet: does not match CLICKSTREAM_NEW; missing [], unexpected ['ingest_date:dictionary<values=string, indices=int32, ordered=0>']
+  clickstream/ingest_date=2025-07-14/mb-00002-x2.parquet: does not match CLICKSTREAM_NEW; missing [], unexpected ['ingest_date:dictionary<values=string, indices=int32, ordered=0>']
+  clickstream/ingest_date=2025-07-14/mb-00003-x1.parquet: does not match CLICKSTREAM_NEW; missing [], unexpected ['ingest_date:dictionary<values=string, indices=int32, ordered=0>']
+  clickstream/ingest_date=2025-07-14/mb-00003-x2.parquet: does not match CLICKSTREAM_NEW; missing [], unexpected ['ingest_date:dictionary<values=string, indices=int32, ordered=0>']
+  clickstream/ingest_date=2025-07-14/mb-00004-x1.parquet: does not match CLICKSTREAM_NEW; missing [], unexpected ['ingest_date:dictionary<values=string, indices=int32, ordered=0>']
+  clickstream/ingest_date=2025-07-14/mb-00004-x2.parquet: does not match CLICKSTREAM_NEW; missing [], unexpected ['ingest_date:dictionary<values=string, indices=int32, ordered=0>']
+  clickstream/ingest_date=2025-07-14/mb-00005-x1.parquet: does not match CLICKSTREAM_NEW; missing [], unexpected ['ingest_date:dictionary<values=string, indices=int32, ordered=0>']
+  clickstream/ingest_date=2025-07-14/mb-00005-x2.parquet: does not match CLICKSTREAM_NEW; missing [], unexpected ['ingest_date:dictionary<values=string, indices=int32, ordered=0>']
+  clickstream/ingest_date=2025-07-14/mb-00006-x1.parquet: does not match CLICKSTREAM_NEW; missing [], unexpected ['ingest_date:dictionary<values=string, indices=int32, ordered=0>']
+  clickstream/ingest_date=2025-07-14/mb-00006-x2.parquet: does not match CLICKSTREAM_NEW; missing [], unexpected ['ingest_date:dictionary<values=string, indices=int32, ordered=0>']
+  clickstream/ingest_date=2025-07-14/mb-00007-x1.parquet: does not match CLICKSTREAM_NEW; missing [], unexpected ['ingest_date:dictionary<values=string, indices=int32, ordered=0>']
+  clickstream/ingest_date=2025-07-14/mb-00007-x2.parquet: does not match CLICKSTREAM_NEW; missing [], unexpected ['ingest_date:dictionary<values=string, indices=int32, ordered=0>']
+  clickstream/ingest_date=2025-07-14/mb-00008-x1.parquet: does not match CLICKSTREAM_NEW; missing [], unexpected ['ingest_date:dictionary<values=string, indices=int32, ordered=0>']
+  clickstream/ingest_date=2025-07-14/mb-00008-x2.parquet: does not match CLICKSTREAM_NEW; missing [], unexpected ['ingest_date:dictionary<values=string, indices=int32, ordered=0>']
+  clickstream/ingest_date=2025-07-14/mb-00009-x1.parquet: does not match CLICKSTREAM_NEW; missing [], unexpected ['ingest_date:dictionary<values=string, indices=int32, ordered=0>']
+  clickstream/ingest_date=2025-07-14/mb-00009-x2.parquet: does not match CLICKSTREAM_NEW; missing [], unexpected ['ingest_date:dictionary<values=string, indices=int32, ordered=0>']

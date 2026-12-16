@@ -1,0 +1,17 @@
+# Task CPU vs run time per step, rebuild run 1 vs run 2 (same code, data, tasks). work/scratch/cpu_vs_run.py on the event logs, read only, 2026-12-16 ~14:30 UTC
+## run 1, 20261216T043530Z-523e3555, eventlog_v2_local-1797395737176, started 04:35 UTC
+step | tasks | task run s | task cpu s | cpu/run | gc s | spill disk MB
+reference | 19 | 3 | 3 | 0.96 | 0 | 0
+events | 10531 | 5,328 | 4,465 | 0.84 | 228 | 0
+order lines | 1972 | 373 | 281 | 0.75 | 17 | 0
+corrections | 285 | 220 | 177 | 0.80 | 7 | 0
+reconcile | 10673 | 1,341 | 1,192 | 0.89 | 24 | 818
+promo performance | 192 | 121 | 94 | 0.78 | 4 | 0
+## run 2, 20261216T125417Z-247ffff0, eventlog_v2_local-1797425670823, started 12:54 UTC
+step | tasks | task run s | task cpu s | cpu/run | gc s | spill disk MB
+reference | 17 | 4 | 4 | 0.97 | 0 | 0
+events | 10536 | 13,934 | 11,361 | 0.82 | 549 | 0
+order lines | 2026 | 921 | 653 | 0.71 | 45 | 0
+corrections | 228 | 613 | 489 | 0.80 | 17 | 0
+reconcile | 10673 | 2,900 | 2,518 | 0.87 | 46 | 790
+promo performance | 192 | 250 | 193 | 0.77 | 8 | 0
