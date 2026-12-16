@@ -1,0 +1,623 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/16 12:54:15 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-12-16 12:54:17,922 INFO build_history run 20261216T125417Z-247ffff0 dataset=history namespace=lake.kk from_step=reference
+2026-12-16 12:54:17,923 INFO build_history START schema gate
+2026-12-16 12:54:28,509 INFO build_history gate report /home/jovyan/work/reports/schema_gate_history.json
+2026-12-16 12:54:28,512 WARNING build_history skipped hidden path (not an export): corrections/.ipynb_checkpoints/finance_corrections-checkpoint.csv
+2026-12-16 12:54:28,513 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-16 12:54:28,518 INFO build_history END schema gate ok in 10.6s files=9257 skipped_hidden=2 events_new=72585144 events_old=35338244 corrections=1891 order_lines=5310290 products=1200 promotions=74
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/16 12:54:29 INFO SparkContext: Running Spark version 4.1.2
+26/12/16 12:54:29 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 12:54:29 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/16 12:54:29 INFO ResourceUtils: ==============================================================
+26/12/16 12:54:29 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/16 12:54:29 INFO ResourceUtils: ==============================================================
+26/12/16 12:54:29 INFO SparkContext: Submitted application: build_history_history
+26/12/16 12:54:29 INFO SecurityManager: Changing view acls to: jovyan
+26/12/16 12:54:29 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/16 12:54:29 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/16 12:54:29 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/16 12:54:29 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 12:54:29 INFO Utils: Successfully started service 'sparkDriver' on port 39709.
+26/12/16 12:54:29 INFO SparkEnv: Registering MapOutputTracker
+26/12/16 12:54:29 INFO SparkEnv: Registering BlockManagerMaster
+26/12/16 12:54:29 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/16 12:54:29 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/16 12:54:30 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/16 12:54:30 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-3de6f827-2c93-41e4-9143-eff640f60d4f
+26/12/16 12:54:30 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/16 12:54:30 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/16 12:54:30 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/16 12:54:30 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:39709/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797425669184
+26/12/16 12:54:30 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/16 12:54:30 INFO ResourceProfile: Limiting resource is cpu
+26/12/16 12:54:30 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/16 12:54:30 INFO SecurityManager: Changing view acls to: jovyan
+26/12/16 12:54:30 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/16 12:54:30 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/16 12:54:30 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/16 12:54:30 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 12:54:31 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/16 12:54:31 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 12:54:31 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/16 12:54:31 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/16 12:54:31 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@4e65c85e for default.
+26/12/16 12:54:31 INFO Executor: Fetching spark://65bd0999553a:39709/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797425669184
+26/12/16 12:54:31 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:39709 after 37 ms (0 ms spent in bootstraps)
+26/12/16 12:54:31 INFO Utils: Fetching spark://65bd0999553a:39709/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-34f44afe-e108-4917-8f4e-18bb48656bc5/userFiles-3d30149c-8eeb-45de-b048-5d8c224fb29b/fetchFileTemp4208648329101003837.tmp
+26/12/16 12:54:32 INFO Executor: Adding file:/tmp/spark-34f44afe-e108-4917-8f4e-18bb48656bc5/userFiles-3d30149c-8eeb-45de-b048-5d8c224fb29b/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/16 12:54:32 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 33793.
+26/12/16 12:54:32 INFO NettyBlockTransferService: Server created on 65bd0999553a:33793
+26/12/16 12:54:32 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/16 12:54:32 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 33793, None)
+26/12/16 12:54:32 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:33793 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 33793, None)
+26/12/16 12:54:32 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 33793, None)
+26/12/16 12:54:32 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 33793, None)
+26/12/16 12:54:32 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797425670823/events_1_local-1797425670823.zstd
+2026-12-16 12:54:36,928 INFO build_history START reference
+2026-12-16 12:54:54,239 INFO build_history END reference ok in 17.3s products=1200 promotions=74
+2026-12-16 12:54:54,245 INFO build_history START events
+26/12/16 13:03:13 WARN MemoryStore: Not enough space to cache rdd_93_28 in memory! (computed 28.1 MiB so far)
+26/12/16 13:03:13 WARN BlockManager: Persisting block rdd_93_28 to disk instead.
+26/12/16 13:03:26 WARN MemoryStore: Not enough space to cache rdd_93_34 in memory! (computed 14.2 MiB so far)
+26/12/16 13:03:26 WARN BlockManager: Persisting block rdd_93_34 to disk instead.
+26/12/16 13:03:26 WARN MemoryStore: Not enough space to cache rdd_93_32 in memory! (computed 14.2 MiB so far)
+26/12/16 13:03:26 WARN BlockManager: Persisting block rdd_93_32 to disk instead.
+26/12/16 13:03:26 WARN MemoryStore: Not enough space to cache rdd_93_33 in memory! (computed 14.2 MiB so far)
+26/12/16 13:03:26 WARN BlockManager: Persisting block rdd_93_33 to disk instead.
+26/12/16 13:03:33 WARN MemoryStore: Not enough space to cache rdd_93_35 in memory! (computed 28.1 MiB so far)
+26/12/16 13:03:33 WARN BlockManager: Persisting block rdd_93_35 to disk instead.
+26/12/16 13:03:46 WARN MemoryStore: Not enough space to cache rdd_93_36 in memory! (computed 14.2 MiB so far)
+26/12/16 13:03:46 WARN BlockManager: Persisting block rdd_93_36 to disk instead.
+26/12/16 13:03:46 WARN MemoryStore: Not enough space to cache rdd_93_37 in memory! (computed 14.2 MiB so far)
+26/12/16 13:03:46 WARN BlockManager: Persisting block rdd_93_37 to disk instead.
+26/12/16 13:03:47 WARN MemoryStore: Not enough space to cache rdd_93_38 in memory! (computed 14.2 MiB so far)
+26/12/16 13:03:47 WARN BlockManager: Persisting block rdd_93_38 to disk instead.
+26/12/16 13:03:53 WARN MemoryStore: Not enough space to cache rdd_93_39 in memory! (computed 28.1 MiB so far)
+26/12/16 13:03:53 WARN BlockManager: Persisting block rdd_93_39 to disk instead.
+26/12/16 13:04:04 WARN MemoryStore: Not enough space to cache rdd_93_41 in memory! (computed 14.2 MiB so far)
+26/12/16 13:04:04 WARN BlockManager: Persisting block rdd_93_41 to disk instead.
+26/12/16 13:04:04 WARN MemoryStore: Not enough space to cache rdd_93_40 in memory! (computed 14.2 MiB so far)
+26/12/16 13:04:04 WARN BlockManager: Persisting block rdd_93_40 to disk instead.
+26/12/16 13:04:05 WARN MemoryStore: Not enough space to cache rdd_93_42 in memory! (computed 14.2 MiB so far)
+26/12/16 13:04:05 WARN BlockManager: Persisting block rdd_93_42 to disk instead.
+26/12/16 13:04:11 WARN MemoryStore: Not enough space to cache rdd_93_43 in memory! (computed 28.1 MiB so far)
+26/12/16 13:04:11 WARN BlockManager: Persisting block rdd_93_43 to disk instead.
+26/12/16 13:04:22 WARN MemoryStore: Not enough space to cache rdd_93_44 in memory! (computed 14.2 MiB so far)
+26/12/16 13:04:22 WARN BlockManager: Persisting block rdd_93_44 to disk instead.
+26/12/16 13:04:22 WARN MemoryStore: Not enough space to cache rdd_93_45 in memory! (computed 14.2 MiB so far)
+26/12/16 13:04:22 WARN BlockManager: Persisting block rdd_93_45 to disk instead.
+26/12/16 13:04:23 WARN MemoryStore: Not enough space to cache rdd_93_46 in memory! (computed 14.2 MiB so far)
+26/12/16 13:04:23 WARN BlockManager: Persisting block rdd_93_46 to disk instead.
+26/12/16 13:04:29 WARN MemoryStore: Not enough space to cache rdd_93_47 in memory! (computed 28.1 MiB so far)
+26/12/16 13:04:29 WARN BlockManager: Persisting block rdd_93_47 to disk instead.
+26/12/16 13:04:37 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_93_49 in memory.
+26/12/16 13:04:37 WARN MemoryStore: Not enough space to cache rdd_93_49 in memory! (computed 504.0 B so far)
+26/12/16 13:04:37 WARN BlockManager: Persisting block rdd_93_49 to disk instead.
+26/12/16 13:04:42 WARN MemoryStore: Not enough space to cache rdd_93_48 in memory! (computed 14.2 MiB so far)
+26/12/16 13:04:42 WARN BlockManager: Persisting block rdd_93_48 to disk instead.
+26/12/16 13:04:44 WARN MemoryStore: Not enough space to cache rdd_93_50 in memory! (computed 14.2 MiB so far)
+26/12/16 13:04:44 WARN BlockManager: Persisting block rdd_93_50 to disk instead.
+26/12/16 13:04:45 WARN MemoryStore: Not enough space to cache rdd_93_51 in memory! (computed 14.2 MiB so far)
+26/12/16 13:04:45 WARN BlockManager: Persisting block rdd_93_51 to disk instead.
+26/12/16 13:05:04 WARN MemoryStore: Not enough space to cache rdd_93_52 in memory! (computed 14.2 MiB so far)
+26/12/16 13:05:04 WARN BlockManager: Persisting block rdd_93_52 to disk instead.
+26/12/16 13:05:05 WARN MemoryStore: Not enough space to cache rdd_93_53 in memory! (computed 14.2 MiB so far)
+26/12/16 13:05:05 WARN BlockManager: Persisting block rdd_93_53 to disk instead.
+26/12/16 13:05:08 WARN MemoryStore: Not enough space to cache rdd_93_54 in memory! (computed 14.2 MiB so far)
+26/12/16 13:05:08 WARN BlockManager: Persisting block rdd_93_54 to disk instead.
+26/12/16 13:05:18 WARN MemoryStore: Not enough space to cache rdd_93_55 in memory! (computed 28.1 MiB so far)
+26/12/16 13:05:18 WARN BlockManager: Persisting block rdd_93_55 to disk instead.
+26/12/16 13:05:38 WARN MemoryStore: Not enough space to cache rdd_93_56 in memory! (computed 14.2 MiB so far)
+26/12/16 13:05:38 WARN BlockManager: Persisting block rdd_93_56 to disk instead.
+26/12/16 13:05:38 WARN MemoryStore: Not enough space to cache rdd_93_57 in memory! (computed 14.2 MiB so far)
+26/12/16 13:05:38 WARN BlockManager: Persisting block rdd_93_57 to disk instead.
+26/12/16 13:05:42 WARN MemoryStore: Not enough space to cache rdd_93_58 in memory! (computed 14.2 MiB so far)
+26/12/16 13:05:42 WARN BlockManager: Persisting block rdd_93_58 to disk instead.
+26/12/16 13:05:55 WARN MemoryStore: Not enough space to cache rdd_93_59 in memory! (computed 28.1 MiB so far)
+26/12/16 13:05:55 WARN BlockManager: Persisting block rdd_93_59 to disk instead.
+26/12/16 13:06:14 WARN MemoryStore: Not enough space to cache rdd_93_60 in memory! (computed 14.2 MiB so far)
+26/12/16 13:06:14 WARN BlockManager: Persisting block rdd_93_60 to disk instead.
+26/12/16 13:06:19 WARN MemoryStore: Not enough space to cache rdd_93_62 in memory! (computed 14.2 MiB so far)
+26/12/16 13:06:19 WARN BlockManager: Persisting block rdd_93_62 to disk instead.
+26/12/16 13:06:19 WARN MemoryStore: Not enough space to cache rdd_93_61 in memory! (computed 14.2 MiB so far)
+26/12/16 13:06:19 WARN BlockManager: Persisting block rdd_93_61 to disk instead.
+26/12/16 13:06:35 WARN MemoryStore: Not enough space to cache rdd_93_63 in memory! (computed 28.1 MiB so far)
+26/12/16 13:06:35 WARN BlockManager: Persisting block rdd_93_63 to disk instead.
+26/12/16 13:06:44 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_93_65 in memory.
+26/12/16 13:06:44 WARN MemoryStore: Not enough space to cache rdd_93_65 in memory! (computed 504.0 B so far)
+26/12/16 13:06:44 WARN BlockManager: Persisting block rdd_93_65 to disk instead.
+26/12/16 13:06:53 WARN MemoryStore: Not enough space to cache rdd_93_64 in memory! (computed 14.2 MiB so far)
+26/12/16 13:06:53 WARN BlockManager: Persisting block rdd_93_64 to disk instead.
+26/12/16 13:06:56 WARN MemoryStore: Not enough space to cache rdd_93_66 in memory! (computed 14.2 MiB so far)
+26/12/16 13:06:56 WARN BlockManager: Persisting block rdd_93_66 to disk instead.
+26/12/16 13:07:08 WARN MemoryStore: Not enough space to cache rdd_93_67 in memory! (computed 28.1 MiB so far)
+26/12/16 13:07:08 WARN BlockManager: Persisting block rdd_93_67 to disk instead.
+26/12/16 13:07:24 WARN MemoryStore: Not enough space to cache rdd_93_69 in memory! (computed 14.2 MiB so far)
+26/12/16 13:07:24 WARN BlockManager: Persisting block rdd_93_69 to disk instead.
+26/12/16 13:07:24 WARN MemoryStore: Not enough space to cache rdd_93_68 in memory! (computed 14.2 MiB so far)
+26/12/16 13:07:24 WARN BlockManager: Persisting block rdd_93_68 to disk instead.
+26/12/16 13:07:27 WARN MemoryStore: Not enough space to cache rdd_93_70 in memory! (computed 14.2 MiB so far)
+26/12/16 13:07:27 WARN BlockManager: Persisting block rdd_93_70 to disk instead.
+26/12/16 13:07:40 WARN MemoryStore: Not enough space to cache rdd_93_71 in memory! (computed 28.1 MiB so far)
+26/12/16 13:07:40 WARN BlockManager: Persisting block rdd_93_71 to disk instead.
+26/12/16 13:07:54 WARN MemoryStore: Not enough space to cache rdd_93_72 in memory! (computed 14.2 MiB so far)
+26/12/16 13:07:54 WARN BlockManager: Persisting block rdd_93_72 to disk instead.
+26/12/16 13:07:56 WARN MemoryStore: Not enough space to cache rdd_93_73 in memory! (computed 14.2 MiB so far)
+26/12/16 13:07:56 WARN BlockManager: Persisting block rdd_93_73 to disk instead.
+26/12/16 13:07:58 WARN MemoryStore: Not enough space to cache rdd_93_74 in memory! (computed 14.2 MiB so far)
+26/12/16 13:07:58 WARN BlockManager: Persisting block rdd_93_74 to disk instead.
+26/12/16 13:08:04 WARN MemoryStore: Not enough space to cache rdd_93_75 in memory! (computed 14.2 MiB so far)
+26/12/16 13:08:04 WARN BlockManager: Persisting block rdd_93_75 to disk instead.
+26/12/16 13:08:29 WARN MemoryStore: Not enough space to cache rdd_93_76 in memory! (computed 14.2 MiB so far)
+26/12/16 13:08:29 WARN BlockManager: Persisting block rdd_93_76 to disk instead.
+26/12/16 13:08:32 WARN MemoryStore: Not enough space to cache rdd_93_77 in memory! (computed 14.2 MiB so far)
+26/12/16 13:08:32 WARN BlockManager: Persisting block rdd_93_77 to disk instead.
+26/12/16 13:08:32 WARN MemoryStore: Not enough space to cache rdd_93_78 in memory! (computed 14.2 MiB so far)
+26/12/16 13:08:32 WARN BlockManager: Persisting block rdd_93_78 to disk instead.
+26/12/16 13:08:40 WARN MemoryStore: Not enough space to cache rdd_93_79 in memory! (computed 14.2 MiB so far)
+26/12/16 13:08:40 WARN BlockManager: Persisting block rdd_93_79 to disk instead.
+26/12/16 13:09:10 WARN MemoryStore: Not enough space to cache rdd_93_80 in memory! (computed 14.2 MiB so far)
+26/12/16 13:09:10 WARN BlockManager: Persisting block rdd_93_80 to disk instead.
+26/12/16 13:09:15 WARN MemoryStore: Not enough space to cache rdd_93_82 in memory! (computed 14.2 MiB so far)
+26/12/16 13:09:15 WARN BlockManager: Persisting block rdd_93_82 to disk instead.
+26/12/16 13:09:16 WARN MemoryStore: Not enough space to cache rdd_93_81 in memory! (computed 14.2 MiB so far)
+26/12/16 13:09:16 WARN BlockManager: Persisting block rdd_93_81 to disk instead.
+26/12/16 13:09:36 WARN MemoryStore: Not enough space to cache rdd_93_83 in memory! (computed 28.1 MiB so far)
+26/12/16 13:09:36 WARN BlockManager: Persisting block rdd_93_83 to disk instead.
+26/12/16 13:09:57 WARN MemoryStore: Not enough space to cache rdd_93_84 in memory! (computed 14.2 MiB so far)
+26/12/16 13:09:57 WARN BlockManager: Persisting block rdd_93_84 to disk instead.
+26/12/16 13:10:01 WARN MemoryStore: Not enough space to cache rdd_93_86 in memory! (computed 14.2 MiB so far)
+26/12/16 13:10:01 WARN BlockManager: Persisting block rdd_93_86 to disk instead.
+26/12/16 13:10:03 WARN MemoryStore: Not enough space to cache rdd_93_85 in memory! (computed 14.2 MiB so far)
+26/12/16 13:10:03 WARN BlockManager: Persisting block rdd_93_85 to disk instead.
+26/12/16 13:10:10 WARN MemoryStore: Not enough space to cache rdd_93_87 in memory! (computed 14.2 MiB so far)
+26/12/16 13:10:10 WARN BlockManager: Persisting block rdd_93_87 to disk instead.
+26/12/16 13:10:41 WARN MemoryStore: Not enough space to cache rdd_93_88 in memory! (computed 14.2 MiB so far)
+26/12/16 13:10:41 WARN BlockManager: Persisting block rdd_93_88 to disk instead.
+26/12/16 13:10:44 WARN MemoryStore: Not enough space to cache rdd_93_89 in memory! (computed 14.2 MiB so far)
+26/12/16 13:10:44 WARN BlockManager: Persisting block rdd_93_89 to disk instead.
+26/12/16 13:10:48 WARN MemoryStore: Not enough space to cache rdd_93_90 in memory! (computed 14.2 MiB so far)
+26/12/16 13:10:48 WARN BlockManager: Persisting block rdd_93_90 to disk instead.
+26/12/16 13:10:51 WARN MemoryStore: Not enough space to cache rdd_93_91 in memory! (computed 14.2 MiB so far)
+26/12/16 13:10:51 WARN BlockManager: Persisting block rdd_93_91 to disk instead.
+26/12/16 13:11:31 WARN MemoryStore: Not enough space to cache rdd_93_92 in memory! (computed 14.2 MiB so far)
+26/12/16 13:11:31 WARN BlockManager: Persisting block rdd_93_92 to disk instead.
+26/12/16 13:11:36 WARN MemoryStore: Not enough space to cache rdd_93_94 in memory! (computed 14.2 MiB so far)
+26/12/16 13:11:36 WARN BlockManager: Persisting block rdd_93_94 to disk instead.
+26/12/16 13:11:39 WARN MemoryStore: Not enough space to cache rdd_93_93 in memory! (computed 14.2 MiB so far)
+26/12/16 13:11:39 WARN BlockManager: Persisting block rdd_93_93 to disk instead.
+26/12/16 13:11:51 WARN MemoryStore: Not enough space to cache rdd_93_95 in memory! (computed 14.2 MiB so far)
+26/12/16 13:11:51 WARN BlockManager: Persisting block rdd_93_95 to disk instead.
+26/12/16 13:12:24 WARN MemoryStore: Not enough space to cache rdd_93_96 in memory! (computed 14.2 MiB so far)
+26/12/16 13:12:24 WARN BlockManager: Persisting block rdd_93_96 to disk instead.
+26/12/16 13:12:49 WARN MemoryStore: Not enough space to cache rdd_93_99 in memory! (computed 14.2 MiB so far)
+26/12/16 13:12:49 WARN BlockManager: Persisting block rdd_93_99 to disk instead.
+26/12/16 13:12:53 WARN MemoryStore: Not enough space to cache rdd_93_98 in memory! (computed 28.1 MiB so far)
+26/12/16 13:12:53 WARN BlockManager: Persisting block rdd_93_98 to disk instead.
+26/12/16 13:13:18 WARN MemoryStore: Not enough space to cache rdd_93_100 in memory! (computed 14.2 MiB so far)
+26/12/16 13:13:18 WARN BlockManager: Persisting block rdd_93_100 to disk instead.
+26/12/16 13:13:23 WARN MemoryStore: Not enough space to cache rdd_93_101 in memory! (computed 14.2 MiB so far)
+26/12/16 13:13:23 WARN BlockManager: Persisting block rdd_93_101 to disk instead.
+26/12/16 13:13:31 WARN MemoryStore: Not enough space to cache rdd_93_102 in memory! (computed 14.2 MiB so far)
+26/12/16 13:13:31 WARN BlockManager: Persisting block rdd_93_102 to disk instead.
+26/12/16 13:13:56 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_93_104 in memory.
+26/12/16 13:13:56 WARN MemoryStore: Not enough space to cache rdd_93_104 in memory! (computed 504.0 B so far)
+26/12/16 13:13:56 WARN BlockManager: Persisting block rdd_93_104 to disk instead.
+26/12/16 13:13:59 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_93_105 in memory.
+26/12/16 13:13:59 WARN MemoryStore: Not enough space to cache rdd_93_105 in memory! (computed 504.0 B so far)
+26/12/16 13:13:59 WARN BlockManager: Persisting block rdd_93_105 to disk instead.
+26/12/16 13:14:01 WARN MemoryStore: Not enough space to cache rdd_93_103 in memory! (computed 28.1 MiB so far)
+26/12/16 13:14:01 WARN BlockManager: Persisting block rdd_93_103 to disk instead.
+26/12/16 13:14:28 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_93_107 in memory.
+26/12/16 13:14:28 WARN MemoryStore: Not enough space to cache rdd_93_107 in memory! (computed 504.0 B so far)
+26/12/16 13:14:28 WARN BlockManager: Persisting block rdd_93_107 to disk instead.
+26/12/16 13:14:35 WARN MemoryStore: Not enough space to cache rdd_93_106 in memory! (computed 28.1 MiB so far)
+26/12/16 13:14:35 WARN BlockManager: Persisting block rdd_93_106 to disk instead.
+26/12/16 13:15:03 WARN MemoryStore: Not enough space to cache rdd_93_108 in memory! (computed 14.2 MiB so far)
+26/12/16 13:15:03 WARN BlockManager: Persisting block rdd_93_108 to disk instead.
+26/12/16 13:15:10 WARN MemoryStore: Not enough space to cache rdd_93_109 in memory! (computed 14.2 MiB so far)
+26/12/16 13:15:10 WARN BlockManager: Persisting block rdd_93_109 to disk instead.
+26/12/16 13:15:22 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_93_111 in memory.
+26/12/16 13:15:22 WARN MemoryStore: Not enough space to cache rdd_93_111 in memory! (computed 504.0 B so far)
+26/12/16 13:15:22 WARN BlockManager: Persisting block rdd_93_111 to disk instead.
+26/12/16 13:15:27 WARN MemoryStore: Not enough space to cache rdd_93_110 in memory! (computed 28.1 MiB so far)
+26/12/16 13:15:27 WARN BlockManager: Persisting block rdd_93_110 to disk instead.
+26/12/16 13:15:55 WARN MemoryStore: Not enough space to cache rdd_93_112 in memory! (computed 14.2 MiB so far)
+26/12/16 13:15:55 WARN BlockManager: Persisting block rdd_93_112 to disk instead.
+26/12/16 13:16:01 WARN MemoryStore: Not enough space to cache rdd_93_113 in memory! (computed 14.2 MiB so far)
+26/12/16 13:16:01 WARN BlockManager: Persisting block rdd_93_113 to disk instead.
+26/12/16 13:16:13 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_93_115 in memory.
+26/12/16 13:16:13 WARN MemoryStore: Not enough space to cache rdd_93_115 in memory! (computed 504.0 B so far)
+26/12/16 13:16:13 WARN BlockManager: Persisting block rdd_93_115 to disk instead.
+26/12/16 13:16:16 WARN MemoryStore: Not enough space to cache rdd_93_114 in memory! (computed 28.1 MiB so far)
+26/12/16 13:16:16 WARN BlockManager: Persisting block rdd_93_114 to disk instead.
+26/12/16 13:16:41 WARN MemoryStore: Not enough space to cache rdd_93_116 in memory! (computed 14.2 MiB so far)
+26/12/16 13:16:41 WARN BlockManager: Persisting block rdd_93_116 to disk instead.
+26/12/16 13:16:51 WARN MemoryStore: Not enough space to cache rdd_93_117 in memory! (computed 14.2 MiB so far)
+26/12/16 13:16:51 WARN BlockManager: Persisting block rdd_93_117 to disk instead.
+26/12/16 13:17:06 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_93_119 in memory.
+26/12/16 13:17:06 WARN MemoryStore: Not enough space to cache rdd_93_119 in memory! (computed 504.0 B so far)
+26/12/16 13:17:06 WARN BlockManager: Persisting block rdd_93_119 to disk instead.
+26/12/16 13:17:06 WARN MemoryStore: Not enough space to cache rdd_93_118 in memory! (computed 28.1 MiB so far)
+26/12/16 13:17:06 WARN BlockManager: Persisting block rdd_93_118 to disk instead.
+26/12/16 13:17:36 WARN MemoryStore: Not enough space to cache rdd_93_120 in memory! (computed 14.2 MiB so far)
+26/12/16 13:17:36 WARN BlockManager: Persisting block rdd_93_120 to disk instead.
+26/12/16 13:17:42 WARN MemoryStore: Not enough space to cache rdd_93_121 in memory! (computed 14.2 MiB so far)
+26/12/16 13:17:42 WARN BlockManager: Persisting block rdd_93_121 to disk instead.
+26/12/16 13:17:56 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_93_123 in memory.
+26/12/16 13:17:56 WARN MemoryStore: Not enough space to cache rdd_93_123 in memory! (computed 504.0 B so far)
+26/12/16 13:17:56 WARN BlockManager: Persisting block rdd_93_123 to disk instead.
+26/12/16 13:18:00 WARN MemoryStore: Not enough space to cache rdd_93_122 in memory! (computed 28.1 MiB so far)
+26/12/16 13:18:00 WARN BlockManager: Persisting block rdd_93_122 to disk instead.
+26/12/16 13:18:26 WARN MemoryStore: Not enough space to cache rdd_93_124 in memory! (computed 14.2 MiB so far)
+26/12/16 13:18:26 WARN BlockManager: Persisting block rdd_93_124 to disk instead.
+26/12/16 13:18:32 WARN MemoryStore: Not enough space to cache rdd_93_125 in memory! (computed 14.2 MiB so far)
+26/12/16 13:18:32 WARN BlockManager: Persisting block rdd_93_125 to disk instead.
+26/12/16 13:18:42 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_93_127 in memory.
+26/12/16 13:18:42 WARN MemoryStore: Not enough space to cache rdd_93_127 in memory! (computed 504.0 B so far)
+26/12/16 13:18:42 WARN BlockManager: Persisting block rdd_93_127 to disk instead.
+26/12/16 13:18:49 WARN MemoryStore: Not enough space to cache rdd_93_126 in memory! (computed 28.1 MiB so far)
+26/12/16 13:18:49 WARN BlockManager: Persisting block rdd_93_126 to disk instead.
+26/12/16 13:19:19 WARN MemoryStore: Not enough space to cache rdd_93_128 in memory! (computed 14.2 MiB so far)
+26/12/16 13:19:19 WARN BlockManager: Persisting block rdd_93_128 to disk instead.
+26/12/16 13:19:29 WARN MemoryStore: Not enough space to cache rdd_93_130 in memory! (computed 14.2 MiB so far)
+26/12/16 13:19:29 WARN BlockManager: Persisting block rdd_93_130 to disk instead.
+26/12/16 13:19:41 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_93_131 in memory.
+26/12/16 13:19:41 WARN MemoryStore: Not enough space to cache rdd_93_131 in memory! (computed 504.0 B so far)
+26/12/16 13:19:41 WARN BlockManager: Persisting block rdd_93_131 to disk instead.
+26/12/16 13:19:48 WARN MemoryStore: Not enough space to cache rdd_93_129 in memory! (computed 28.1 MiB so far)
+26/12/16 13:19:48 WARN BlockManager: Persisting block rdd_93_129 to disk instead.
+26/12/16 13:20:12 WARN MemoryStore: Not enough space to cache rdd_93_132 in memory! (computed 14.2 MiB so far)
+26/12/16 13:20:12 WARN BlockManager: Persisting block rdd_93_132 to disk instead.
+26/12/16 13:20:26 WARN MemoryStore: Not enough space to cache rdd_93_133 in memory! (computed 14.2 MiB so far)
+26/12/16 13:20:26 WARN BlockManager: Persisting block rdd_93_133 to disk instead.
+26/12/16 13:20:34 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_93_135 in memory.
+26/12/16 13:20:34 WARN MemoryStore: Not enough space to cache rdd_93_135 in memory! (computed 504.0 B so far)
+26/12/16 13:20:34 WARN BlockManager: Persisting block rdd_93_135 to disk instead.
+26/12/16 13:20:40 WARN MemoryStore: Not enough space to cache rdd_93_134 in memory! (computed 28.1 MiB so far)
+26/12/16 13:20:40 WARN BlockManager: Persisting block rdd_93_134 to disk instead.
+26/12/16 13:21:08 WARN MemoryStore: Not enough space to cache rdd_93_136 in memory! (computed 14.2 MiB so far)
+26/12/16 13:21:08 WARN BlockManager: Persisting block rdd_93_136 to disk instead.
+26/12/16 13:21:13 WARN MemoryStore: Not enough space to cache rdd_93_138 in memory! (computed 14.2 MiB so far)
+26/12/16 13:21:13 WARN BlockManager: Persisting block rdd_93_138 to disk instead.
+26/12/16 13:21:24 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_93_139 in memory.
+26/12/16 13:21:24 WARN MemoryStore: Not enough space to cache rdd_93_139 in memory! (computed 504.0 B so far)
+26/12/16 13:21:24 WARN BlockManager: Persisting block rdd_93_139 to disk instead.
+26/12/16 13:21:26 WARN MemoryStore: Not enough space to cache rdd_93_137 in memory! (computed 28.1 MiB so far)
+26/12/16 13:21:26 WARN BlockManager: Persisting block rdd_93_137 to disk instead.
+26/12/16 13:21:58 WARN MemoryStore: Not enough space to cache rdd_93_140 in memory! (computed 14.2 MiB so far)
+26/12/16 13:21:58 WARN BlockManager: Persisting block rdd_93_140 to disk instead.
+26/12/16 13:22:04 WARN MemoryStore: Not enough space to cache rdd_93_141 in memory! (computed 14.2 MiB so far)
+26/12/16 13:22:04 WARN BlockManager: Persisting block rdd_93_141 to disk instead.
+26/12/16 13:22:19 WARN MemoryStore: Not enough space to cache rdd_93_142 in memory! (computed 28.1 MiB so far)
+26/12/16 13:22:19 WARN BlockManager: Persisting block rdd_93_142 to disk instead.
+26/12/16 13:22:20 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_93_143 in memory.
+26/12/16 13:22:20 WARN MemoryStore: Not enough space to cache rdd_93_143 in memory! (computed 504.0 B so far)
+26/12/16 13:22:20 WARN BlockManager: Persisting block rdd_93_143 to disk instead.
+26/12/16 13:22:48 WARN MemoryStore: Not enough space to cache rdd_93_145 in memory! (computed 14.2 MiB so far)
+26/12/16 13:22:48 WARN BlockManager: Persisting block rdd_93_145 to disk instead.
+26/12/16 13:22:50 WARN MemoryStore: Not enough space to cache rdd_93_144 in memory! (computed 14.2 MiB so far)
+26/12/16 13:22:50 WARN BlockManager: Persisting block rdd_93_144 to disk instead.
+26/12/16 13:23:05 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_93_147 in memory.
+26/12/16 13:23:05 WARN MemoryStore: Not enough space to cache rdd_93_147 in memory! (computed 504.0 B so far)
+26/12/16 13:23:05 WARN BlockManager: Persisting block rdd_93_147 to disk instead.
+26/12/16 13:23:05 WARN MemoryStore: Not enough space to cache rdd_93_146 in memory! (computed 28.1 MiB so far)
+26/12/16 13:23:05 WARN BlockManager: Persisting block rdd_93_146 to disk instead.
+26/12/16 13:23:29 WARN MemoryStore: Not enough space to cache rdd_93_148 in memory! (computed 14.2 MiB so far)
+26/12/16 13:23:29 WARN BlockManager: Persisting block rdd_93_148 to disk instead.
+26/12/16 13:23:34 WARN MemoryStore: Not enough space to cache rdd_93_149 in memory! (computed 14.2 MiB so far)
+26/12/16 13:23:34 WARN BlockManager: Persisting block rdd_93_149 to disk instead.
+26/12/16 13:23:46 WARN MemoryStore: Not enough space to cache rdd_93_150 in memory! (computed 28.1 MiB so far)
+26/12/16 13:23:46 WARN BlockManager: Persisting block rdd_93_150 to disk instead.
+26/12/16 13:24:22 WARN MemoryStore: Not enough space to cache rdd_93_153 in memory! (computed 14.2 MiB so far)
+26/12/16 13:24:22 WARN BlockManager: Persisting block rdd_93_153 to disk instead.
+26/12/16 13:24:23 WARN MemoryStore: Not enough space to cache rdd_93_154 in memory! (computed 14.2 MiB so far)
+26/12/16 13:24:23 WARN BlockManager: Persisting block rdd_93_154 to disk instead.
+26/12/16 13:25:10 WARN MemoryStore: Not enough space to cache rdd_93_157 in memory! (computed 14.2 MiB so far)
+26/12/16 13:25:10 WARN BlockManager: Persisting block rdd_93_157 to disk instead.
+26/12/16 13:25:13 WARN MemoryStore: Not enough space to cache rdd_93_158 in memory! (computed 14.2 MiB so far)
+26/12/16 13:25:13 WARN BlockManager: Persisting block rdd_93_158 to disk instead.
+26/12/16 13:25:21 WARN MemoryStore: Not enough space to cache rdd_93_156 in memory! (computed 28.1 MiB so far)
+26/12/16 13:25:21 WARN BlockManager: Persisting block rdd_93_156 to disk instead.
+26/12/16 13:25:40 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_93_160 in memory.
+26/12/16 13:25:40 WARN MemoryStore: Not enough space to cache rdd_93_160 in memory! (computed 504.0 B so far)
+26/12/16 13:25:40 WARN BlockManager: Persisting block rdd_93_160 to disk instead.
+26/12/16 13:25:44 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_93_161 in memory.
+26/12/16 13:25:44 WARN MemoryStore: Not enough space to cache rdd_93_161 in memory! (computed 504.0 B so far)
+26/12/16 13:25:44 WARN BlockManager: Persisting block rdd_93_161 to disk instead.
+26/12/16 13:26:03 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_93_163 in memory.
+26/12/16 13:26:03 WARN MemoryStore: Not enough space to cache rdd_93_163 in memory! (computed 504.0 B so far)
+26/12/16 13:26:03 WARN BlockManager: Persisting block rdd_93_163 to disk instead.
+26/12/16 13:26:11 WARN MemoryStore: Not enough space to cache rdd_93_162 in memory! (computed 28.1 MiB so far)
+26/12/16 13:26:11 WARN BlockManager: Persisting block rdd_93_162 to disk instead.
+26/12/16 13:26:37 WARN MemoryStore: Not enough space to cache rdd_93_164 in memory! (computed 14.2 MiB so far)
+26/12/16 13:26:37 WARN BlockManager: Persisting block rdd_93_164 to disk instead.
+26/12/16 13:26:40 WARN MemoryStore: Not enough space to cache rdd_93_165 in memory! (computed 14.2 MiB so far)
+26/12/16 13:26:40 WARN BlockManager: Persisting block rdd_93_165 to disk instead.
+26/12/16 13:26:45 WARN MemoryStore: Not enough space to cache rdd_93_166 in memory! (computed 14.2 MiB so far)
+26/12/16 13:26:45 WARN BlockManager: Persisting block rdd_93_166 to disk instead.
+26/12/16 13:27:08 WARN MemoryStore: Not enough space to cache rdd_93_167 in memory! (computed 28.1 MiB so far)
+26/12/16 13:27:08 WARN BlockManager: Persisting block rdd_93_167 to disk instead.
+26/12/16 13:27:24 WARN MemoryStore: Not enough space to cache rdd_93_168 in memory! (computed 14.2 MiB so far)
+26/12/16 13:27:24 WARN BlockManager: Persisting block rdd_93_168 to disk instead.
+26/12/16 13:27:24 WARN MemoryStore: Not enough space to cache rdd_93_169 in memory! (computed 14.2 MiB so far)
+26/12/16 13:27:24 WARN BlockManager: Persisting block rdd_93_169 to disk instead.
+26/12/16 13:27:32 WARN MemoryStore: Not enough space to cache rdd_93_170 in memory! (computed 14.2 MiB so far)
+26/12/16 13:27:32 WARN BlockManager: Persisting block rdd_93_170 to disk instead.
+26/12/16 13:27:55 WARN MemoryStore: Not enough space to cache rdd_93_171 in memory! (computed 28.1 MiB so far)
+26/12/16 13:27:55 WARN BlockManager: Persisting block rdd_93_171 to disk instead.
+26/12/16 13:28:11 WARN MemoryStore: Not enough space to cache rdd_93_172 in memory! (computed 14.2 MiB so far)
+26/12/16 13:28:11 WARN BlockManager: Persisting block rdd_93_172 to disk instead.
+26/12/16 13:28:26 WARN MemoryStore: Not enough space to cache rdd_93_173 in memory! (computed 28.1 MiB so far)
+26/12/16 13:28:26 WARN BlockManager: Persisting block rdd_93_173 to disk instead.
+26/12/16 13:29:05 WARN MemoryStore: Not enough space to cache rdd_93_176 in memory! (computed 28.1 MiB so far)
+26/12/16 13:29:05 WARN BlockManager: Persisting block rdd_93_176 to disk instead.
+26/12/16 13:29:11 WARN MemoryStore: Not enough space to cache rdd_93_177 in memory! (computed 28.1 MiB so far)
+26/12/16 13:29:11 WARN BlockManager: Persisting block rdd_93_177 to disk instead.
+26/12/16 13:29:24 WARN MemoryStore: Not enough space to cache rdd_93_179 in memory! (computed 28.1 MiB so far)
+26/12/16 13:29:24 WARN BlockManager: Persisting block rdd_93_179 to disk instead.
+26/12/16 13:30:01 WARN MemoryStore: Not enough space to cache rdd_93_180 in memory! (computed 28.1 MiB so far)
+26/12/16 13:30:01 WARN BlockManager: Persisting block rdd_93_180 to disk instead.
+26/12/16 13:30:01 WARN MemoryStore: Not enough space to cache rdd_93_181 in memory! (computed 28.1 MiB so far)
+26/12/16 13:30:01 WARN BlockManager: Persisting block rdd_93_181 to disk instead.
+26/12/16 13:30:02 WARN MemoryStore: Not enough space to cache rdd_93_182 in memory! (computed 28.1 MiB so far)
+26/12/16 13:30:02 WARN BlockManager: Persisting block rdd_93_182 to disk instead.
+26/12/16 13:30:42 WARN MemoryStore: Not enough space to cache rdd_93_186 in memory! (computed 14.2 MiB so far)
+26/12/16 13:30:42 WARN BlockManager: Persisting block rdd_93_186 to disk instead.
+26/12/16 13:30:43 WARN MemoryStore: Not enough space to cache rdd_93_185 in memory! (computed 14.2 MiB so far)
+26/12/16 13:30:43 WARN BlockManager: Persisting block rdd_93_185 to disk instead.
+26/12/16 13:30:44 WARN MemoryStore: Not enough space to cache rdd_93_184 in memory! (computed 14.2 MiB so far)
+26/12/16 13:30:44 WARN BlockManager: Persisting block rdd_93_184 to disk instead.
+26/12/16 13:31:09 WARN MemoryStore: Not enough space to cache rdd_93_187 in memory! (computed 28.1 MiB so far)
+26/12/16 13:31:09 WARN BlockManager: Persisting block rdd_93_187 to disk instead.
+26/12/16 13:31:26 WARN MemoryStore: Not enough space to cache rdd_93_189 in memory! (computed 14.2 MiB so far)
+26/12/16 13:31:26 WARN BlockManager: Persisting block rdd_93_189 to disk instead.
+26/12/16 13:31:45 WARN MemoryStore: Not enough space to cache rdd_93_191 in memory! (computed 14.2 MiB so far)
+26/12/16 13:31:45 WARN BlockManager: Persisting block rdd_93_191 to disk instead.
+26/12/16 13:31:48 WARN MemoryStore: Not enough space to cache rdd_93_190 in memory! (computed 28.1 MiB so far)
+26/12/16 13:31:48 WARN BlockManager: Persisting block rdd_93_190 to disk instead.
+26/12/16 13:32:12 WARN MemoryStore: Not enough space to cache rdd_93_192 in memory! (computed 14.2 MiB so far)
+26/12/16 13:32:12 WARN BlockManager: Persisting block rdd_93_192 to disk instead.
+26/12/16 13:32:19 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_93_195 in memory.
+26/12/16 13:32:19 WARN MemoryStore: Not enough space to cache rdd_93_195 in memory! (computed 504.0 B so far)
+26/12/16 13:32:19 WARN BlockManager: Persisting block rdd_93_195 to disk instead.
+26/12/16 13:32:24 WARN MemoryStore: Not enough space to cache rdd_93_194 in memory! (computed 14.2 MiB so far)
+26/12/16 13:32:24 WARN BlockManager: Persisting block rdd_93_194 to disk instead.
+26/12/16 13:32:29 WARN MemoryStore: Not enough space to cache rdd_93_193 in memory! (computed 28.1 MiB so far)
+26/12/16 13:32:29 WARN BlockManager: Persisting block rdd_93_193 to disk instead.
+26/12/16 13:33:04 WARN MemoryStore: Not enough space to cache rdd_93_196 in memory! (computed 14.2 MiB so far)
+26/12/16 13:33:04 WARN BlockManager: Persisting block rdd_93_196 to disk instead.
+26/12/16 13:33:09 WARN MemoryStore: Not enough space to cache rdd_93_197 in memory! (computed 14.2 MiB so far)
+26/12/16 13:33:09 WARN BlockManager: Persisting block rdd_93_197 to disk instead.
+26/12/16 13:33:15 WARN MemoryStore: Not enough space to cache rdd_93_198 in memory! (computed 14.2 MiB so far)
+26/12/16 13:33:15 WARN BlockManager: Persisting block rdd_93_198 to disk instead.
+26/12/16 13:33:34 WARN MemoryStore: Not enough space to cache rdd_93_199 in memory! (computed 28.1 MiB so far)
+26/12/16 13:33:34 WARN BlockManager: Persisting block rdd_93_199 to disk instead.
+26/12/16 13:33:49 WARN MemoryStore: Not enough space to cache rdd_93_13 in memory! (computed 28.1 MiB so far)
+26/12/16 13:33:50 WARN MemoryStore: Not enough space to cache rdd_93_20 in memory! (computed 28.1 MiB so far)
+26/12/16 13:33:51 WARN MemoryStore: Not enough space to cache rdd_93_24 in memory! (computed 28.1 MiB so far)
+26/12/16 13:33:51 WARN MemoryStore: Not enough space to cache rdd_93_25 in memory! (computed 14.2 MiB so far)
+26/12/16 13:33:52 WARN MemoryStore: Not enough space to cache rdd_93_28 in memory! (computed 28.1 MiB so far)
+26/12/16 13:33:53 WARN MemoryStore: Not enough space to cache rdd_93_31 in memory! (computed 28.1 MiB so far)
+26/12/16 13:33:53 WARN MemoryStore: Not enough space to cache rdd_93_32 in memory! (computed 28.1 MiB so far)
+26/12/16 13:33:53 WARN MemoryStore: Not enough space to cache rdd_93_33 in memory! (computed 14.2 MiB so far)
+26/12/16 13:33:54 WARN MemoryStore: Not enough space to cache rdd_93_37 in memory! (computed 14.2 MiB so far)
+26/12/16 13:33:54 WARN MemoryStore: Not enough space to cache rdd_93_34 in memory! (computed 45.9 MiB so far)
+26/12/16 13:33:55 WARN MemoryStore: Not enough space to cache rdd_93_43 in memory! (computed 14.2 MiB so far)
+26/12/16 13:33:55 WARN MemoryStore: Not enough space to cache rdd_93_42 in memory! (computed 28.1 MiB so far)
+26/12/16 13:33:56 WARN MemoryStore: Not enough space to cache rdd_93_49 in memory! (computed 14.2 MiB so far)
+26/12/16 13:33:56 WARN MemoryStore: Not enough space to cache rdd_93_48 in memory! (computed 28.1 MiB so far)
+26/12/16 13:33:57 WARN MemoryStore: Not enough space to cache rdd_93_50 in memory! (computed 14.2 MiB so far)
+26/12/16 13:33:57 WARN MemoryStore: Not enough space to cache rdd_93_56 in memory! (computed 14.2 MiB so far)
+26/12/16 13:33:58 WARN MemoryStore: Not enough space to cache rdd_93_55 in memory! (computed 28.1 MiB so far)
+26/12/16 13:33:58 WARN MemoryStore: Not enough space to cache rdd_93_61 in memory! (computed 14.2 MiB so far)
+26/12/16 13:33:58 WARN MemoryStore: Not enough space to cache rdd_93_58 in memory! (computed 28.1 MiB so far)
+26/12/16 13:33:59 WARN MemoryStore: Not enough space to cache rdd_93_63 in memory! (computed 14.2 MiB so far)
+26/12/16 13:33:59 WARN MemoryStore: Not enough space to cache rdd_93_62 in memory! (computed 46.0 MiB so far)
+26/12/16 13:33:59 WARN MemoryStore: Not enough space to cache rdd_93_64 in memory! (computed 28.1 MiB so far)
+26/12/16 13:33:59 WARN MemoryStore: Not enough space to cache rdd_93_65 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:00 WARN MemoryStore: Not enough space to cache rdd_93_70 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:00 WARN MemoryStore: Not enough space to cache rdd_93_73 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:01 WARN MemoryStore: Not enough space to cache rdd_93_74 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:01 WARN MemoryStore: Not enough space to cache rdd_93_79 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:01 WARN MemoryStore: Not enough space to cache rdd_93_78 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:02 WARN MemoryStore: Not enough space to cache rdd_93_88 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:03 WARN MemoryStore: Not enough space to cache rdd_93_91 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:03 WARN MemoryStore: Not enough space to cache rdd_93_93 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:04 WARN MemoryStore: Not enough space to cache rdd_93_96 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:05 WARN MemoryStore: Not enough space to cache rdd_93_99 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:05 WARN MemoryStore: Not enough space to cache rdd_93_101 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:05 WARN MemoryStore: Not enough space to cache rdd_93_97 in memory! (computed 46.0 MiB so far)
+26/12/16 13:34:06 WARN MemoryStore: Not enough space to cache rdd_93_105 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:06 WARN MemoryStore: Not enough space to cache rdd_93_102 in memory! (computed 45.9 MiB so far)
+26/12/16 13:34:06 WARN MemoryStore: Not enough space to cache rdd_93_109 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:07 WARN MemoryStore: Not enough space to cache rdd_93_113 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:07 WARN MemoryStore: Not enough space to cache rdd_93_116 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:08 WARN MemoryStore: Not enough space to cache rdd_93_121 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:08 WARN MemoryStore: Not enough space to cache rdd_93_124 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:08 WARN MemoryStore: Not enough space to cache rdd_93_123 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:10 WARN MemoryStore: Not enough space to cache rdd_93_131 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:10 WARN MemoryStore: Not enough space to cache rdd_93_130 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:10 WARN MemoryStore: Not enough space to cache rdd_93_134 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:11 WARN MemoryStore: Not enough space to cache rdd_93_135 in memory! (computed 45.9 MiB so far)
+26/12/16 13:34:11 WARN MemoryStore: Not enough space to cache rdd_93_138 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:11 WARN MemoryStore: Not enough space to cache rdd_93_137 in memory! (computed 46.0 MiB so far)
+26/12/16 13:34:12 WARN MemoryStore: Not enough space to cache rdd_93_142 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:12 WARN MemoryStore: Not enough space to cache rdd_93_144 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:12 WARN MemoryStore: Not enough space to cache rdd_93_145 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:13 WARN MemoryStore: Not enough space to cache rdd_93_149 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:13 WARN MemoryStore: Not enough space to cache rdd_93_153 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:14 WARN MemoryStore: Not enough space to cache rdd_93_156 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:14 WARN MemoryStore: Not enough space to cache rdd_93_155 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:14 WARN MemoryStore: Not enough space to cache rdd_93_154 in memory! (computed 45.9 MiB so far)
+26/12/16 13:34:15 WARN MemoryStore: Not enough space to cache rdd_93_161 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:15 WARN MemoryStore: Not enough space to cache rdd_93_165 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:15 WARN MemoryStore: Not enough space to cache rdd_93_163 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:16 WARN MemoryStore: Not enough space to cache rdd_93_167 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:16 WARN MemoryStore: Not enough space to cache rdd_93_172 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:16 WARN MemoryStore: Not enough space to cache rdd_93_176 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:16 WARN MemoryStore: Not enough space to cache rdd_93_173 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:17 WARN MemoryStore: Not enough space to cache rdd_93_178 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:17 WARN MemoryStore: Not enough space to cache rdd_93_179 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:18 WARN MemoryStore: Not enough space to cache rdd_93_183 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:18 WARN MemoryStore: Not enough space to cache rdd_93_182 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:20 WARN MemoryStore: Not enough space to cache rdd_93_188 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:20 WARN MemoryStore: Not enough space to cache rdd_93_186 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:21 WARN MemoryStore: Not enough space to cache rdd_93_190 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:21 WARN MemoryStore: Not enough space to cache rdd_93_192 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:21 WARN MemoryStore: Not enough space to cache rdd_93_195 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:21 WARN MemoryStore: Not enough space to cache rdd_93_197 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:24 WARN MemoryStore: Not enough space to cache rdd_93_0 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:24 WARN MemoryStore: Not enough space to cache rdd_93_3 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:25 WARN MemoryStore: Not enough space to cache rdd_93_2 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:38 WARN MemoryStore: Not enough space to cache rdd_93_4 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:38 WARN MemoryStore: Not enough space to cache rdd_93_5 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:38 WARN MemoryStore: Not enough space to cache rdd_93_6 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:38 WARN MemoryStore: Not enough space to cache rdd_93_7 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:46 WARN MemoryStore: Not enough space to cache rdd_93_8 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:47 WARN MemoryStore: Not enough space to cache rdd_93_9 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:47 WARN MemoryStore: Not enough space to cache rdd_93_10 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:49 WARN MemoryStore: Not enough space to cache rdd_93_11 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:56 WARN MemoryStore: Not enough space to cache rdd_93_12 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:56 WARN MemoryStore: Not enough space to cache rdd_93_13 in memory! (computed 14.2 MiB so far)
+26/12/16 13:34:56 WARN MemoryStore: Not enough space to cache rdd_93_14 in memory! (computed 28.1 MiB so far)
+26/12/16 13:34:58 WARN MemoryStore: Not enough space to cache rdd_93_15 in memory! (computed 14.2 MiB so far)
+26/12/16 13:35:04 WARN MemoryStore: Not enough space to cache rdd_93_16 in memory! (computed 14.2 MiB so far)
+26/12/16 13:35:04 WARN MemoryStore: Not enough space to cache rdd_93_17 in memory! (computed 28.1 MiB so far)
+26/12/16 13:35:06 WARN MemoryStore: Not enough space to cache rdd_93_18 in memory! (computed 14.2 MiB so far)
+26/12/16 13:35:07 WARN MemoryStore: Not enough space to cache rdd_93_19 in memory! (computed 14.2 MiB so far)
+26/12/16 13:35:11 WARN MemoryStore: Not enough space to cache rdd_93_20 in memory! (computed 28.1 MiB so far)
+26/12/16 13:35:12 WARN MemoryStore: Not enough space to cache rdd_93_21 in memory! (computed 14.2 MiB so far)
+26/12/16 13:35:14 WARN MemoryStore: Not enough space to cache rdd_93_22 in memory! (computed 14.2 MiB so far)
+26/12/16 13:35:15 WARN MemoryStore: Not enough space to cache rdd_93_23 in memory! (computed 14.2 MiB so far)
+26/12/16 13:35:19 WARN MemoryStore: Not enough space to cache rdd_93_24 in memory! (computed 28.1 MiB so far)
+26/12/16 13:35:21 WARN MemoryStore: Not enough space to cache rdd_93_25 in memory! (computed 14.2 MiB so far)
+26/12/16 13:35:21 WARN MemoryStore: Not enough space to cache rdd_93_26 in memory! (computed 14.2 MiB so far)
+26/12/16 13:35:23 WARN MemoryStore: Not enough space to cache rdd_93_27 in memory! (computed 14.2 MiB so far)
+26/12/16 13:35:28 WARN MemoryStore: Not enough space to cache rdd_93_28 in memory! (computed 28.1 MiB so far)
+26/12/16 13:35:28 WARN MemoryStore: Not enough space to cache rdd_93_29 in memory! (computed 14.2 MiB so far)
+26/12/16 13:35:29 WARN MemoryStore: Not enough space to cache rdd_93_30 in memory! (computed 14.2 MiB so far)
+26/12/16 13:35:32 WARN MemoryStore: Not enough space to cache rdd_93_31 in memory! (computed 14.2 MiB so far)
+26/12/16 13:35:35 WARN MemoryStore: Not enough space to cache rdd_93_32 in memory! (computed 28.1 MiB so far)
+26/12/16 13:35:36 WARN MemoryStore: Not enough space to cache rdd_93_33 in memory! (computed 14.2 MiB so far)
+26/12/16 13:35:38 WARN MemoryStore: Not enough space to cache rdd_93_34 in memory! (computed 14.2 MiB so far)
+26/12/16 13:35:41 WARN MemoryStore: Not enough space to cache rdd_93_35 in memory! (computed 28.1 MiB so far)
+26/12/16 13:35:42 WARN MemoryStore: Not enough space to cache rdd_93_36 in memory! (computed 14.2 MiB so far)
+26/12/16 13:35:44 WARN MemoryStore: Not enough space to cache rdd_93_37 in memory! (computed 14.2 MiB so far)
+26/12/16 13:35:46 WARN MemoryStore: Not enough space to cache rdd_93_38 in memory! (computed 28.1 MiB so far)
+26/12/16 13:35:48 WARN MemoryStore: Not enough space to cache rdd_93_39 in memory! (computed 14.2 MiB so far)
+26/12/16 13:35:50 WARN MemoryStore: Not enough space to cache rdd_93_40 in memory! (computed 14.2 MiB so far)
+26/12/16 13:35:52 WARN MemoryStore: Not enough space to cache rdd_93_41 in memory! (computed 28.1 MiB so far)
+26/12/16 13:35:52 WARN MemoryStore: Not enough space to cache rdd_93_42 in memory! (computed 14.2 MiB so far)
+26/12/16 13:35:54 WARN MemoryStore: Not enough space to cache rdd_93_43 in memory! (computed 14.2 MiB so far)
+26/12/16 13:35:57 WARN MemoryStore: Not enough space to cache rdd_93_44 in memory! (computed 14.2 MiB so far)
+26/12/16 13:35:59 WARN MemoryStore: Not enough space to cache rdd_93_45 in memory! (computed 28.1 MiB so far)
+26/12/16 13:36:00 WARN MemoryStore: Not enough space to cache rdd_93_46 in memory! (computed 14.2 MiB so far)
+26/12/16 13:36:03 WARN MemoryStore: Not enough space to cache rdd_93_47 in memory! (computed 28.1 MiB so far)
+26/12/16 13:36:04 WARN MemoryStore: Not enough space to cache rdd_93_48 in memory! (computed 14.2 MiB so far)
+26/12/16 13:36:05 WARN MemoryStore: Not enough space to cache rdd_93_49 in memory! (computed 14.2 MiB so far)
+26/12/16 13:36:08 WARN MemoryStore: Not enough space to cache rdd_93_50 in memory! (computed 28.1 MiB so far)
+26/12/16 13:36:11 WARN MemoryStore: Not enough space to cache rdd_93_51 in memory! (computed 14.2 MiB so far)
+26/12/16 13:36:13 WARN MemoryStore: Not enough space to cache rdd_93_52 in memory! (computed 28.1 MiB so far)
+26/12/16 13:36:13 WARN MemoryStore: Not enough space to cache rdd_93_53 in memory! (computed 14.2 MiB so far)
+26/12/16 13:36:14 WARN MemoryStore: Not enough space to cache rdd_93_54 in memory! (computed 14.2 MiB so far)
+26/12/16 13:36:19 WARN MemoryStore: Not enough space to cache rdd_93_55 in memory! (computed 28.1 MiB so far)
+26/12/16 13:36:20 WARN MemoryStore: Not enough space to cache rdd_93_56 in memory! (computed 14.2 MiB so far)
+26/12/16 13:36:20 WARN MemoryStore: Not enough space to cache rdd_93_57 in memory! (computed 14.2 MiB so far)
+26/12/16 13:36:22 WARN MemoryStore: Not enough space to cache rdd_93_58 in memory! (computed 14.2 MiB so far)
+26/12/16 13:36:27 WARN MemoryStore: Not enough space to cache rdd_93_59 in memory! (computed 28.1 MiB so far)
+26/12/16 13:36:27 WARN MemoryStore: Not enough space to cache rdd_93_60 in memory! (computed 14.2 MiB so far)
+26/12/16 13:36:27 WARN MemoryStore: Not enough space to cache rdd_93_61 in memory! (computed 14.2 MiB so far)
+26/12/16 13:36:29 WARN MemoryStore: Not enough space to cache rdd_93_62 in memory! (computed 14.2 MiB so far)
+26/12/16 13:36:34 WARN MemoryStore: Not enough space to cache rdd_93_63 in memory! (computed 28.1 MiB so far)
+26/12/16 13:36:36 WARN MemoryStore: Not enough space to cache rdd_93_64 in memory! (computed 14.2 MiB so far)
+26/12/16 13:36:36 WARN MemoryStore: Not enough space to cache rdd_93_65 in memory! (computed 14.2 MiB so far)
+26/12/16 13:36:38 WARN MemoryStore: Not enough space to cache rdd_93_66 in memory! (computed 28.1 MiB so far)
+26/12/16 13:36:42 WARN MemoryStore: Not enough space to cache rdd_93_67 in memory! (computed 14.2 MiB so far)
+26/12/16 13:36:44 WARN MemoryStore: Not enough space to cache rdd_93_68 in memory! (computed 28.1 MiB so far)
+26/12/16 13:36:44 WARN MemoryStore: Not enough space to cache rdd_93_69 in memory! (computed 14.2 MiB so far)
+26/12/16 13:36:46 WARN MemoryStore: Not enough space to cache rdd_93_70 in memory! (computed 14.2 MiB so far)
+26/12/16 13:36:50 WARN MemoryStore: Not enough space to cache rdd_93_71 in memory! (computed 28.1 MiB so far)
+26/12/16 13:36:50 WARN MemoryStore: Not enough space to cache rdd_93_72 in memory! (computed 14.2 MiB so far)
+26/12/16 13:36:53 WARN MemoryStore: Not enough space to cache rdd_93_73 in memory! (computed 14.2 MiB so far)
+26/12/16 13:36:53 WARN MemoryStore: Not enough space to cache rdd_93_74 in memory! (computed 14.2 MiB so far)
+26/12/16 13:36:57 WARN MemoryStore: Not enough space to cache rdd_93_75 in memory! (computed 28.1 MiB so far)
+26/12/16 13:36:58 WARN MemoryStore: Not enough space to cache rdd_93_76 in memory! (computed 14.2 MiB so far)
+26/12/16 13:37:01 WARN MemoryStore: Not enough space to cache rdd_93_77 in memory! (computed 14.2 MiB so far)
+26/12/16 13:37:02 WARN MemoryStore: Not enough space to cache rdd_93_78 in memory! (computed 28.1 MiB so far)
+26/12/16 13:37:05 WARN MemoryStore: Not enough space to cache rdd_93_79 in memory! (computed 14.2 MiB so far)
+26/12/16 13:37:06 WARN MemoryStore: Not enough space to cache rdd_93_80 in memory! (computed 14.2 MiB so far)
+26/12/16 13:37:09 WARN MemoryStore: Not enough space to cache rdd_93_81 in memory! (computed 28.1 MiB so far)
+26/12/16 13:37:12 WARN MemoryStore: Not enough space to cache rdd_93_82 in memory! (computed 14.2 MiB so far)
+26/12/16 13:37:13 WARN MemoryStore: Not enough space to cache rdd_93_83 in memory! (computed 14.2 MiB so far)
+26/12/16 13:37:15 WARN MemoryStore: Not enough space to cache rdd_93_84 in memory! (computed 28.1 MiB so far)
+26/12/16 13:37:16 WARN MemoryStore: Not enough space to cache rdd_93_85 in memory! (computed 14.2 MiB so far)
+26/12/16 13:37:22 WARN MemoryStore: Not enough space to cache rdd_93_86 in memory! (computed 14.2 MiB so far)
+26/12/16 13:37:23 WARN MemoryStore: Not enough space to cache rdd_93_87 in memory! (computed 28.1 MiB so far)
+26/12/16 13:37:25 WARN MemoryStore: Not enough space to cache rdd_93_88 in memory! (computed 14.2 MiB so far)
+26/12/16 13:37:29 WARN MemoryStore: Not enough space to cache rdd_93_89 in memory! (computed 14.2 MiB so far)
+26/12/16 13:37:29 WARN MemoryStore: Not enough space to cache rdd_93_90 in memory! (computed 28.1 MiB so far)
+26/12/16 13:37:31 WARN MemoryStore: Not enough space to cache rdd_93_91 in memory! (computed 14.2 MiB so far)
+26/12/16 13:37:33 WARN MemoryStore: Not enough space to cache rdd_93_92 in memory! (computed 28.1 MiB so far)
+26/12/16 13:37:34 WARN MemoryStore: Not enough space to cache rdd_93_93 in memory! (computed 14.2 MiB so far)
+26/12/16 13:37:37 WARN MemoryStore: Not enough space to cache rdd_93_94 in memory! (computed 14.2 MiB so far)
+26/12/16 13:37:38 WARN MemoryStore: Not enough space to cache rdd_93_95 in memory! (computed 28.1 MiB so far)
+26/12/16 13:37:41 WARN MemoryStore: Not enough space to cache rdd_93_96 in memory! (computed 14.2 MiB so far)
+26/12/16 13:37:42 WARN MemoryStore: Not enough space to cache rdd_93_97 in memory! (computed 28.1 MiB so far)
+26/12/16 13:37:44 WARN MemoryStore: Not enough space to cache rdd_93_98 in memory! (computed 14.2 MiB so far)
+26/12/16 13:37:45 WARN MemoryStore: Not enough space to cache rdd_93_99 in memory! (computed 14.2 MiB so far)
+26/12/16 13:37:50 WARN MemoryStore: Not enough space to cache rdd_93_101 in memory! (computed 14.2 MiB so far)
+26/12/16 13:37:50 WARN MemoryStore: Not enough space to cache rdd_93_100 in memory! (computed 28.1 MiB so far)
+26/12/16 13:37:52 WARN MemoryStore: Not enough space to cache rdd_93_102 in memory! (computed 14.2 MiB so far)
+26/12/16 13:37:53 WARN MemoryStore: Not enough space to cache rdd_93_103 in memory! (computed 14.2 MiB so far)
+26/12/16 13:37:59 WARN MemoryStore: Not enough space to cache rdd_93_104 in memory! (computed 28.1 MiB so far)
+26/12/16 13:37:59 WARN MemoryStore: Not enough space to cache rdd_93_105 in memory! (computed 14.2 MiB so far)
+26/12/16 13:37:59 WARN MemoryStore: Not enough space to cache rdd_93_106 in memory! (computed 14.2 MiB so far)
+26/12/16 13:38:00 WARN MemoryStore: Not enough space to cache rdd_93_107 in memory! (computed 14.2 MiB so far)
+26/12/16 13:38:05 WARN MemoryStore: Not enough space to cache rdd_93_108 in memory! (computed 28.1 MiB so far)
+26/12/16 13:38:08 WARN MemoryStore: Not enough space to cache rdd_93_109 in memory! (computed 14.2 MiB so far)
+26/12/16 13:38:08 WARN MemoryStore: Not enough space to cache rdd_93_110 in memory! (computed 14.2 MiB so far)
+26/12/16 13:38:08 WARN MemoryStore: Not enough space to cache rdd_93_111 in memory! (computed 14.2 MiB so far)
+26/12/16 13:38:13 WARN MemoryStore: Not enough space to cache rdd_93_112 in memory! (computed 28.1 MiB so far)
+26/12/16 13:38:14 WARN MemoryStore: Not enough space to cache rdd_93_113 in memory! (computed 14.2 MiB so far)
+26/12/16 13:38:16 WARN MemoryStore: Not enough space to cache rdd_93_114 in memory! (computed 14.2 MiB so far)
+26/12/16 13:38:16 WARN MemoryStore: Not enough space to cache rdd_93_115 in memory! (computed 14.2 MiB so far)
+26/12/16 13:38:20 WARN MemoryStore: Not enough space to cache rdd_93_116 in memory! (computed 28.1 MiB so far)
+26/12/16 13:38:22 WARN MemoryStore: Not enough space to cache rdd_93_117 in memory! (computed 14.2 MiB so far)
+26/12/16 13:38:33 WARN MemoryStore: Not enough space to cache rdd_93_121 in memory! (computed 28.1 MiB so far)
+26/12/16 13:38:37 WARN MemoryStore: Not enough space to cache rdd_93_123 in memory! (computed 28.1 MiB so far)
+26/12/16 13:38:38 WARN MemoryStore: Not enough space to cache rdd_93_124 in memory! (computed 14.2 MiB so far)
+26/12/16 13:38:53 WARN MemoryStore: Not enough space to cache rdd_93_130 in memory! (computed 14.2 MiB so far)
+26/12/16 13:38:55 WARN MemoryStore: Not enough space to cache rdd_93_131 in memory! (computed 28.1 MiB so far)
+26/12/16 13:39:03 WARN MemoryStore: Not enough space to cache rdd_93_134 in memory! (computed 28.1 MiB so far)
+26/12/16 13:39:05 WARN MemoryStore: Not enough space to cache rdd_93_135 in memory! (computed 14.2 MiB so far)
+26/12/16 13:39:11 WARN MemoryStore: Not enough space to cache rdd_93_137 in memory! (computed 28.1 MiB so far)
+26/12/16 13:39:11 WARN MemoryStore: Not enough space to cache rdd_93_138 in memory! (computed 14.2 MiB so far)
+26/12/16 13:39:20 WARN MemoryStore: Not enough space to cache rdd_93_142 in memory! (computed 28.1 MiB so far)
+26/12/16 13:39:23 WARN MemoryStore: Not enough space to cache rdd_93_144 in memory! (computed 14.2 MiB so far)
+26/12/16 13:39:26 WARN MemoryStore: Not enough space to cache rdd_93_145 in memory! (computed 28.1 MiB so far)
+26/12/16 13:39:34 WARN MemoryStore: Not enough space to cache rdd_93_149 in memory! (computed 28.1 MiB so far)
+26/12/16 13:39:42 WARN MemoryStore: Not enough space to cache rdd_93_153 in memory! (computed 28.1 MiB so far)
+26/12/16 13:39:43 WARN MemoryStore: Not enough space to cache rdd_93_154 in memory! (computed 14.2 MiB so far)
+26/12/16 13:39:44 WARN MemoryStore: Not enough space to cache rdd_93_155 in memory! (computed 14.2 MiB so far)
+26/12/16 13:39:49 WARN MemoryStore: Not enough space to cache rdd_93_156 in memory! (computed 28.1 MiB so far)
+26/12/16 13:39:56 WARN MemoryStore: Not enough space to cache rdd_93_161 in memory! (computed 28.1 MiB so far)
+26/12/16 13:39:57 WARN MemoryStore: Not enough space to cache rdd_93_163 in memory! (computed 14.2 MiB so far)
+26/12/16 13:40:05 WARN MemoryStore: Not enough space to cache rdd_93_165 in memory! (computed 28.1 MiB so far)
+26/12/16 13:40:09 WARN MemoryStore: Not enough space to cache rdd_93_167 in memory! (computed 14.2 MiB so far)
+26/12/16 13:40:22 WARN MemoryStore: Not enough space to cache rdd_93_172 in memory! (computed 28.1 MiB so far)
+26/12/16 13:40:24 WARN MemoryStore: Not enough space to cache rdd_93_173 in memory! (computed 14.2 MiB so far)
+26/12/16 13:40:30 WARN MemoryStore: Not enough space to cache rdd_93_176 in memory! (computed 28.1 MiB so far)
+26/12/16 13:40:33 WARN MemoryStore: Not enough space to cache rdd_93_178 in memory! (computed 14.2 MiB so far)
+26/12/16 13:40:40 WARN MemoryStore: Not enough space to cache rdd_93_179 in memory! (computed 28.1 MiB so far)
+26/12/16 13:40:43 WARN MemoryStore: Not enough space to cache rdd_93_182 in memory! (computed 14.2 MiB so far)
+26/12/16 13:40:49 WARN MemoryStore: Not enough space to cache rdd_93_183 in memory! (computed 28.1 MiB so far)
+26/12/16 13:40:50 WARN MemoryStore: Not enough space to cache rdd_93_186 in memory! (computed 14.2 MiB so far)
+26/12/16 13:40:59 WARN MemoryStore: Not enough space to cache rdd_93_188 in memory! (computed 28.1 MiB so far)
+26/12/16 13:41:01 WARN MemoryStore: Not enough space to cache rdd_93_190 in memory! (computed 14.2 MiB so far)
+26/12/16 13:41:07 WARN MemoryStore: Not enough space to cache rdd_93_192 in memory! (computed 28.1 MiB so far)
+26/12/16 13:41:15 WARN MemoryStore: Not enough space to cache rdd_93_195 in memory! (computed 28.1 MiB so far)
+26/12/16 13:41:24 WARN MemoryStore: Not enough space to cache rdd_93_197 in memory! (computed 28.1 MiB so far)
+

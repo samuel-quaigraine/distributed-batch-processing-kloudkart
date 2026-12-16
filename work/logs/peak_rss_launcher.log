@@ -39,3 +39,31 @@
 2026-12-15 11:30:44,692 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_alternative.py --data /home/jovyan/data/scale_2.0 --out /home/jovyan/work/reports/promo_baseline_alternative_scale_2.0.csv
 2026-12-15 11:31:38,877 WARNING peak_rss_launcher child killed by signal 9
 2026-12-15 11:31:38,879 INFO peak_rss_launcher END child rc=-9 MAX_RSS_MIB=2108 LAUNCHER_RSS_MIB=12
+2026-12-16 10:24:52,271 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_duckdb.py --data /home/jovyan/data/dev --out /home/jovyan/work/reports/promo_baseline_duckdb_dev.csv --memory-limit 1500MB --threads 2
+2026-12-16 10:25:19,491 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=309 LAUNCHER_RSS_MIB=12
+2026-12-16 10:56:34,349 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_duckdb.py --data /home/jovyan/data/history --out /home/jovyan/work/reports/promo_baseline_duckdb_history.csv --memory-limit 1500MB --threads 2
+2026-12-16 11:03:51,470 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=1654 LAUNCHER_RSS_MIB=12
+2026-12-16 11:11:01,469 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_duckdb.py --data /home/jovyan/data/history --out /home/jovyan/work/reports/promo_baseline_duckdb_history.csv --memory-limit 1500MB --threads 2
+2026-12-16 11:16:52,592 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=1625 LAUNCHER_RSS_MIB=12
+2026-12-16 11:16:58,636 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_duckdb.py --data /home/jovyan/data/history --out /home/jovyan/work/reports/promo_baseline_duckdb_history.csv --memory-limit 1500MB --threads 2
+2026-12-16 11:20:39,679 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=1638 LAUNCHER_RSS_MIB=12
+2026-12-16 11:20:46,170 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_duckdb.py --data /home/jovyan/data/history --out /home/jovyan/work/reports/promo_baseline_duckdb_history.csv --memory-limit 1500MB --threads 2
+2026-12-16 11:24:33,451 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=1629 LAUNCHER_RSS_MIB=12
+2026-12-16 11:28:14,502 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_duckdb.py --data /home/jovyan/data/scale_3.0x --out /home/jovyan/work/reports/promo_baseline_duckdb_scale_3.0x.csv --memory-limit 1500MB --threads 2
+2026-12-16 11:30:15,896 INFO peak_rss_launcher END child rc=1 MAX_RSS_MIB=1652 LAUNCHER_RSS_MIB=12
+2026-12-16 11:40:13,117 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_duckdb.py --data /home/jovyan/data/history --out /home/jovyan/work/reports/promo_baseline_duckdb_history.csv --memory-limit 1500MB --threads 2
+2026-12-16 11:43:41,393 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=1644 LAUNCHER_RSS_MIB=12
+2026-12-16 11:43:48,780 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_duckdb.py --data /home/jovyan/data/history --out /home/jovyan/work/reports/promo_baseline_duckdb_history.csv --memory-limit 1500MB --threads 2
+2026-12-16 11:47:40,763 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=1640 LAUNCHER_RSS_MIB=12
+2026-12-16 11:47:47,174 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_duckdb.py --data /home/jovyan/data/history --out /home/jovyan/work/reports/promo_baseline_duckdb_history.csv --memory-limit 1500MB --threads 2
+2026-12-16 11:51:28,637 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=1625 LAUNCHER_RSS_MIB=12
+2026-12-16 11:51:35,528 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_duckdb.py --data /home/jovyan/data/history --out /home/jovyan/work/reports/promo_baseline_duckdb_history.csv --memory-limit 1500MB --threads 2
+2026-12-16 11:55:13,491 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=1626 LAUNCHER_RSS_MIB=12
+2026-12-16 11:55:19,672 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_duckdb.py --data /home/jovyan/data/scale_3.0x --out /home/jovyan/work/reports/promo_baseline_duckdb_scale_3.0x.csv --memory-limit 1500MB --threads 2
+2026-12-16 12:06:08,010 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=1765 LAUNCHER_RSS_MIB=12
+2026-12-16 12:11:59,560 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_duckdb.py --data /home/jovyan/data/scale_3.0x --out /home/jovyan/work/reports/promo_baseline_duckdb_scale_3.0x.csv --memory-limit 1500MB --threads 2
+2026-12-16 12:25:37,674 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=1768 LAUNCHER_RSS_MIB=12
+2026-12-16 12:25:45,779 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_duckdb.py --data /home/jovyan/data/scale_3.0x --out /home/jovyan/work/reports/promo_baseline_duckdb_scale_3.0x.csv --memory-limit 1500MB --threads 2
+2026-12-16 12:38:02,244 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=1785 LAUNCHER_RSS_MIB=12
+2026-12-16 12:38:09,961 INFO peak_rss_launcher START child /home/jovyan/work/jobs/baseline_duckdb.py --data /home/jovyan/data/scale_3.0x --out /home/jovyan/work/reports/promo_baseline_duckdb_scale_3.0x.csv --memory-limit 1500MB --threads 2
+2026-12-16 12:54:08,114 INFO peak_rss_launcher END child rc=0 MAX_RSS_MIB=1791 LAUNCHER_RSS_MIB=12

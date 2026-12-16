@@ -56,3 +56,6 @@ CLAUDE.md
 
 # Throwaway work (context/conventions.md): never committed
 work/scratch/
+
+# DuckDB for the single-machine competitor (decision 4.d1): installed from work/requirements-alt.txt, see README
+work/.alt-libs/

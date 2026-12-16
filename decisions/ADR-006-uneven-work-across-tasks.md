@@ -1,0 +1,77 @@
+# ADR-006: Uneven work across tasks is measured on every timed run and fixed where it costs time; no key salting, adaptive execution left on
+
+- **Status:** Accepted (approved by the student, 2026-12-16, on condition that every claim is factual and provable; each figure below names its evidence). The measurements are untuned single runs; the tuning fixes of Phase 4 are re-measured against them, and this ADR is updated with the result.
+- **Date:** 2026-12-16
+- **Decision owner:** the data engineer, for the student's approval.
+
+## Context
+
+The brief asks for a decision note on "how you dealt with uneven work across tasks" (`context/lab_brief.md`, line 81), and for "Spark UI evidence (stages, shuffle, spill, skew)" behind performance claims (`CLAUDE.md`, rule 7).
+
+In Spark, a stage finishes when its slowest task finishes. If one task gets far more work than the others, the other cores sit idle. The usual sign is a longest task far above the median task.
+
+**How it was measured.** Every stage of the full rebuild at 1× (run 20261216T043530Z-523e3555) and at 3× (run 20261216T082951Z-108ccf3a), and of the month 2026-03, was read from Spark's event logs. The parser is `work/jobs/tools/eventlog_stages.py` (its step boundaries: `evidence/phase4_eventlog_steps_*.txt`); the output is in `evidence/phase4_why_slow_rebuild_523e3555_stages.txt`, `evidence/phase4_why_slow_rebuild_3x_108ccf3a_stages.txt` and `evidence/phase4_why_slow_month_history_2026-03_stages.txt`. All runs used 4 CPU / 6 GB, untuned.
+
+### What the event logs show
+
+Stages of 20 s or more, with at least 2 tasks, plus the month write:
+
+| Where | Stage (1× / 3×) | Tasks (1× / 3×) | Task seconds, median / longest (1×) | (3×) | Kind of unevenness |
+|---|---|---|---|---|---|
+| Reading the raw events | 28 / 29 | 303 / 908 | 0.5 / 37.2 | 0.3 / 38.0 | **input size**: a few read tasks are far larger than the rest |
+| Reading the raw events again, in the reconcile | 238 / 244 | 303 / 908 | 0.1 / 7.7 | 0.1 / 10.5 | input size, same cause |
+| Repeat check, sort by `event_id` | 30 / 31 | 200 / 200 | 14.4 / 21.0 | 46.2 / 59.8 | even (1.3–1.5×); the 3× stage ran 2,356.5 s and spilled 28,983 MB to disk |
+| Writing the events, by month | 37 / 38 | 30 / 88 | 32.9 / 43.6 | 29.8 / 45.6 | even (1.3–1.5×): months differ in size |
+| Order lines, newest export | 54 / 56 | 200 / 200 | 0.8 / 4.3 | 2.6 / 10.5 | small stage; at most 10.5 s |
+| Reconcile anti joins | 253, 257 / 259, 263 | 35, 29 / 98, 100 | 5.8 / 24.7; 14.4 / 17.4 | 6.3 / 16.4; 10.4 / 12.7 | mild |
+| **Month 2026-03, writing its events** | 12 | 1 | 19.7 (one task) | not run | **by design**: one month is one partition, so one task writes it while 3 cores wait |
+
+Two things are absent `[high]`:
+- **No hot key.** The repeat check groups by `event_id`, which is unique except for the February repeats (F-05: 429,495 pairs, each pair at most 2 rows). Its tasks are within 1.5× of each other at both volumes (1.5× at 1×, 1.3× at 3×).
+- **No spill caused by one task.** The 3× spill (28,983 MB) is in the sort, stage 31, whose 200 tasks ran 46.2 s median and 59.8 s longest. The spill comes from the volume every task holds, not from one heavy task `[med]`: the event log gives the stage total, not each task's spill.
+
+## Decision
+
+- **Measure unevenness on every timed run**, from the event logs: task median against longest task, per stage. A stage is acted on only when the gap costs measurable time.
+- **No salting** (adding a random suffix to a key to split it). There is no hot key to split.
+- **Adaptive query execution stays at Spark 4.1.2's default (on)** `[high]`. It merges small shuffle partitions and splits skewed join partitions on its own. The Spark 4.1.2 documentation gives `spark.sql.adaptive.enabled`, `spark.sql.adaptive.coalescePartitions.enabled` and `spark.sql.adaptive.skewJoin.enabled` all the default `true`, and `spark.sql.shuffle.partitions` the default 200 (spark.apache.org/docs/4.1.2/sql-performance-tuning.html). Nothing in our code or configuration sets them: `spark-defaults.conf` leaves performance settings at Spark's defaults on purpose (its lines 5–7), and no job under `work/jobs/` sets an `adaptive`, `shuffle.partitions` or `maxPartitionBytes` value (searched 2026-12-16). The 200 tasks of the shuffle stages match that default.
+- **Fix the two measured causes in the tuning work**, one change at a time, each with before and after numbers:
+  - **The uneven raw reads** come with fix 3 (read the folders instead of 9,199 listed paths). Its effect on the longest read task is measured, with the read split size as a second experiment if the gap stays.
+  - **The single-task month write** comes with fix 4 (how the write distributes rows). The trade-off with ADR-004's one file per month is written down when it is measured.
+- **Watch the one place where skew is predictable.** Fix 2 runs the repeat check only on rows whose `event_id` may repeat. Those rows are all from 9–13 February 2026 (F-05), so they could land on few tasks. Its stage gets the same median-against-longest check.
+
+## Alternatives considered
+
+### Alternative A: salt the keys
+
+- **How it would work:** add a random number 0–N to `event_id` or to the month before the shuffle, aggregate in two passes, then remove the salt.
+- **Why it is attractive:** the standard fix for a hot key; it spreads one heavy key over N tasks.
+- **Why rejected:** there is no hot key. The keyed stages are within 1.5× of even at both volumes. Salting would add a second shuffle (10.7 GB at 1×, 32.4 GB at 3×: stages 28 and 29) to remove an imbalance of a few seconds.
+
+### Alternative B: more, smaller partitions everywhere
+
+- **How it would work:** raise the shuffle partition count (200) and lower the read split size, so every task is small.
+- **Why it is attractive:** smaller tasks hide unevenness, and it is one setting.
+- **Why rejected for now:** the measured unevenness is in the raw read, where the split size, not the shuffle count, decides the task size. More shuffle partitions would also mean more, smaller files at write time, against ADR-004. It stays a candidate experiment for the raw read, one change at a time.
+
+### Alternative C: do nothing
+
+- **How it would work:** accept the current stages.
+- **Why it is attractive:** the measured cost is small: the longest read tasks take at most 37.2 + 7.7 = 44.9 s of the 2,044.6 s rebuild (2.2%) `[med: an upper bound, since a long task only costs time if it finishes last]`.
+- **Why rejected:** the month write is different. One task holding the stage for 19.7 s is 6.0–6.7% of a 292–326 s month run, on the path to the 3-minute target. It is worth fixing there.
+
+## Consequences
+
+- **What this buys:** effort goes where the time goes. The large costs are the volume of the shuffles and the repeated reads (`runtime_report.md`), not uneven tasks. This ADR keeps skew from being blamed for them.
+- **What this costs:** the per-stage check after every timed run. The parser is in `work/jobs/tools/` so others can rerun it; its refactor from the scratch version was proved output-identical (`evidence/phase4_eventlog_parser_refactor_equivalence.txt`).
+- **What it costs the client if I am wrong:** if skew grows with volume, for example Black Friday days at 12,000 orders a day, one task could hold a stage. The 3× run argues against that today: the longest write task grew from 43.6 to 45.6 s while the data tripled. The worst case is a slower rebuild, not a wrong number: unevenness changes timing, never results.
+- **What would make me revisit this:**
+  - a stage where the longest task is more than 3× the median and more than 30 s, in any timed run;
+  - fix 2 concentrating the February candidates on one task;
+  - a new export, or the mid-lab change to day partitions, changing how rows spread over tasks.
+
+## What this survives
+
+- **Triple volume:** measured. The keyed stages stay even (1.3–1.5×), and the longest raw-read task stays at about 38 s, so it does not grow with the data `[high]`.
+- **The mid-lab change** to day and category partitions: not measured yet. Smaller partitions spread writes over more tasks, which would ease the single-task month write `[guess]`; it is re-checked in Phase 5.
+- **A rerun:** the figures come from single untuned runs; the repeats running now are checked the same way.

@@ -1,0 +1,325 @@
+2026-12-16 10:15:31,250 INFO baseline_duckdb start /home/jovyan/data/dev duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T10:15:31
+2026-12-16 10:15:31,251 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 10:15:31,561 INFO baseline_duckdb START events
+2026-12-16 10:15:37,075 INFO baseline_duckdb END events ok in 5.5s days=728 events=2156785
+2026-12-16 10:15:37,076 INFO baseline_duckdb START order lines
+2026-12-16 10:15:39,837 INFO baseline_duckdb END order lines ok in 2.8s lines=101727
+2026-12-16 10:15:39,838 INFO baseline_duckdb START corrections
+2026-12-16 10:15:39,888 INFO baseline_duckdb END corrections ok in 0.0s applied=28
+2026-12-16 10:15:39,889 INFO baseline_duckdb START windows and lift
+2026-12-16 10:15:44,908 ERROR baseline_duckdb FAIL windows and lift after 5.0s
+Traceback (most recent call last):
+  File "/home/jovyan/work/jobs/common/logs.py", line 40, in step
+    yield info
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 256, in run
+    measure_windows(con, rows)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 194, in measure_windows
+    con.execute(f"""
+    ~~~~~~~~~~~^^^^^
+        CREATE TABLE ln_m AS
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        FROM lines l JOIN products pr USING (product_id) JOIN wc ON {in_window.format(t='l.order_ts')}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        GROUP BY ALL""")
+        ^^^^^^^^^^^^^^^^
+_duckdb.BinderException: Binder Error: Ambiguous reference to column name "promo_code" (use: 'l.promo_code' or 'wc.promo_code')
+
+LINE 3:         SELECT promo_code, weeks_before, count(DISTINCT order_id) FILTER...
+                       ^^^^^^^^^^
+2026-12-16 10:15:44,920 ERROR baseline_duckdb FAIL promo report (duckdb) after 13.7s
+Traceback (most recent call last):
+  File "/home/jovyan/work/jobs/common/logs.py", line 40, in step
+    yield info
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 278, in main
+    s.update(run(args.data, args.out, args.memory_limit, args.threads, args.temp_dir))
+             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 256, in run
+    measure_windows(con, rows)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 194, in measure_windows
+    con.execute(f"""
+    ~~~~~~~~~~~^^^^^
+        CREATE TABLE ln_m AS
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        FROM lines l JOIN products pr USING (product_id) JOIN wc ON {in_window.format(t='l.order_ts')}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        GROUP BY ALL""")
+        ^^^^^^^^^^^^^^^^
+_duckdb.BinderException: Binder Error: Ambiguous reference to column name "promo_code" (use: 'l.promo_code' or 'wc.promo_code')
+
+LINE 3:         SELECT promo_code, weeks_before, count(DISTINCT order_id) FILTER...
+                       ^^^^^^^^^^
+2026-12-16 10:16:00,561 INFO baseline_duckdb start /home/jovyan/data/dev duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T10:16:00
+2026-12-16 10:16:00,563 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 10:16:00,917 INFO baseline_duckdb START events
+2026-12-16 10:16:06,015 INFO baseline_duckdb END events ok in 5.1s days=728 events=2156785
+2026-12-16 10:16:06,016 INFO baseline_duckdb START order lines
+2026-12-16 10:16:09,778 INFO baseline_duckdb END order lines ok in 3.8s lines=101727
+2026-12-16 10:16:09,779 INFO baseline_duckdb START corrections
+2026-12-16 10:16:09,857 INFO baseline_duckdb END corrections ok in 0.1s applied=28
+2026-12-16 10:16:09,859 INFO baseline_duckdb START windows and lift
+2026-12-16 10:16:15,013 INFO baseline_duckdb END windows and lift ok in 5.2s promotions=74 comparison_windows_used=286
+2026-12-16 10:16:15,078 INFO baseline_duckdb END promo report (duckdb) ok in 14.5s promotions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv
+2026-12-16 10:17:02,618 INFO baseline_duckdb start /home/jovyan/data/dev duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T10:17:02
+2026-12-16 10:17:02,619 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 10:17:02,792 INFO baseline_duckdb START events
+2026-12-16 10:17:06,274 INFO baseline_duckdb END events ok in 3.5s days=728 events=2156785
+2026-12-16 10:17:06,275 INFO baseline_duckdb START order lines
+2026-12-16 10:17:10,061 INFO baseline_duckdb END order lines ok in 3.8s lines=101727
+2026-12-16 10:17:10,062 INFO baseline_duckdb START corrections
+2026-12-16 10:17:10,115 INFO baseline_duckdb END corrections ok in 0.1s applied=28
+2026-12-16 10:17:10,116 INFO baseline_duckdb START windows and lift
+2026-12-16 10:17:15,290 INFO baseline_duckdb END windows and lift ok in 5.2s promotions=74 comparison_windows_used=286
+2026-12-16 10:17:15,348 INFO baseline_duckdb END promo report (duckdb) ok in 12.7s promotions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv
+2026-12-16 10:17:49,543 INFO baseline_duckdb start /home/jovyan/data/dev duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T10:17:49
+2026-12-16 10:17:49,544 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 10:17:49,913 INFO baseline_duckdb START events
+2026-12-16 10:17:53,843 INFO baseline_duckdb END events ok in 3.9s days=728 events=2156785
+2026-12-16 10:17:53,845 INFO baseline_duckdb START order lines
+2026-12-16 10:17:56,982 INFO baseline_duckdb END order lines ok in 3.1s lines=101727
+2026-12-16 10:17:56,983 INFO baseline_duckdb START corrections
+2026-12-16 10:17:57,042 INFO baseline_duckdb END corrections ok in 0.1s applied=28
+2026-12-16 10:17:57,043 INFO baseline_duckdb START windows and lift
+2026-12-16 10:18:02,308 INFO baseline_duckdb END windows and lift ok in 5.3s promotions=74 comparison_windows_used=286
+2026-12-16 10:18:02,372 INFO baseline_duckdb END promo report (duckdb) ok in 12.8s promotions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv
+2026-12-16 10:18:40,010 INFO baseline_duckdb start /home/jovyan/data/dev duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T10:18:40
+2026-12-16 10:18:40,011 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 10:18:40,349 INFO baseline_duckdb START events
+2026-12-16 10:18:43,815 INFO baseline_duckdb END events ok in 3.5s days=728 events=2156785
+2026-12-16 10:18:43,816 INFO baseline_duckdb START order lines
+2026-12-16 10:18:47,712 INFO baseline_duckdb END order lines ok in 3.9s lines=101727
+2026-12-16 10:18:47,713 INFO baseline_duckdb START corrections
+2026-12-16 10:18:47,773 INFO baseline_duckdb END corrections ok in 0.1s applied=28
+2026-12-16 10:18:47,774 INFO baseline_duckdb START windows and lift
+2026-12-16 10:18:53,323 INFO baseline_duckdb END windows and lift ok in 5.6s promotions=74 comparison_windows_used=286
+2026-12-16 10:18:53,410 INFO baseline_duckdb END promo report (duckdb) ok in 13.4s promotions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv
+2026-12-16 10:20:15,572 INFO baseline_duckdb start /home/jovyan/data/dev duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T10:20:15
+2026-12-16 10:20:15,573 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 10:20:15,898 INFO baseline_duckdb START events
+2026-12-16 10:20:18,617 INFO baseline_duckdb END events ok in 2.7s days=728 events=2156785
+2026-12-16 10:20:18,618 INFO baseline_duckdb START order lines
+2026-12-16 10:20:21,685 INFO baseline_duckdb END order lines ok in 3.1s lines=101727
+2026-12-16 10:20:21,686 INFO baseline_duckdb START corrections
+2026-12-16 10:20:21,747 INFO baseline_duckdb END corrections ok in 0.1s applied=28
+2026-12-16 10:20:21,748 INFO baseline_duckdb START windows and lift
+2026-12-16 10:20:27,890 INFO baseline_duckdb END windows and lift ok in 6.1s promotions=74 comparison_windows_used=286
+2026-12-16 10:20:27,949 INFO baseline_duckdb END promo report (duckdb) ok in 12.4s promotions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv
+2026-12-16 10:21:08,748 INFO baseline_duckdb start /home/jovyan/data/dev duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T10:21:08
+2026-12-16 10:21:08,751 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 10:21:09,097 INFO baseline_duckdb START events
+2026-12-16 10:21:14,270 INFO baseline_duckdb END events ok in 5.2s days=728 events=2156785
+2026-12-16 10:21:14,271 INFO baseline_duckdb START order lines
+2026-12-16 10:21:17,956 INFO baseline_duckdb END order lines ok in 3.7s lines=101727
+2026-12-16 10:21:17,957 INFO baseline_duckdb START corrections
+2026-12-16 10:21:18,012 INFO baseline_duckdb END corrections ok in 0.1s applied=28
+2026-12-16 10:21:18,013 INFO baseline_duckdb START windows and lift
+2026-12-16 10:21:24,634 INFO baseline_duckdb END windows and lift ok in 6.6s promotions=74 comparison_windows_used=286
+2026-12-16 10:21:24,706 INFO baseline_duckdb END promo report (duckdb) ok in 16.0s promotions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv
+2026-12-16 10:22:03,135 INFO baseline_duckdb start /home/jovyan/data/dev duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T10:22:03
+2026-12-16 10:22:03,137 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 10:22:03,535 INFO baseline_duckdb START events
+2026-12-16 10:22:07,590 INFO baseline_duckdb END events ok in 4.1s days=728 events=2156785
+2026-12-16 10:22:07,592 INFO baseline_duckdb START order lines
+2026-12-16 10:22:10,440 INFO baseline_duckdb END order lines ok in 2.8s lines=101727
+2026-12-16 10:22:10,441 INFO baseline_duckdb START corrections
+2026-12-16 10:22:10,491 INFO baseline_duckdb END corrections ok in 0.1s applied=28
+2026-12-16 10:22:10,492 INFO baseline_duckdb START windows and lift
+2026-12-16 10:22:15,920 INFO baseline_duckdb END windows and lift ok in 5.4s promotions=74 comparison_windows_used=286
+2026-12-16 10:22:15,973 INFO baseline_duckdb END promo report (duckdb) ok in 12.8s promotions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv
+2026-12-16 10:24:55,004 INFO baseline_duckdb start /home/jovyan/data/dev duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T10:24:55
+2026-12-16 10:24:55,006 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 10:24:55,711 INFO baseline_duckdb START events
+2026-12-16 10:25:04,034 INFO baseline_duckdb END events ok in 8.3s days=728 events=2156785
+2026-12-16 10:25:04,035 INFO baseline_duckdb START order lines
+2026-12-16 10:25:09,673 INFO baseline_duckdb END order lines ok in 5.6s lines=101727
+2026-12-16 10:25:09,674 INFO baseline_duckdb START corrections
+2026-12-16 10:25:09,733 INFO baseline_duckdb END corrections ok in 0.1s applied=28
+2026-12-16 10:25:09,734 INFO baseline_duckdb START windows and lift
+2026-12-16 10:25:19,368 INFO baseline_duckdb END windows and lift ok in 9.6s promotions=74 comparison_windows_used=286
+2026-12-16 10:25:19,429 INFO baseline_duckdb END promo report (duckdb) ok in 24.4s promotions=74 out=/home/jovyan/work/reports/promo_baseline_duckdb_dev.csv
+2026-12-16 10:56:37,049 INFO baseline_duckdb start /home/jovyan/data/history duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T10:56:37
+2026-12-16 10:56:37,050 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 10:56:37,586 INFO baseline_duckdb START events
+2026-12-16 10:59:12,891 INFO baseline_duckdb END events ok in 155.3s days=730 events=107493310
+2026-12-16 10:59:12,894 INFO baseline_duckdb START order lines
+2026-12-16 11:00:17,392 INFO baseline_duckdb END order lines ok in 64.5s lines=5089479
+2026-12-16 11:00:17,395 INFO baseline_duckdb START corrections
+2026-12-16 11:00:18,511 INFO baseline_duckdb END corrections ok in 1.1s applied=1884
+2026-12-16 11:00:18,513 INFO baseline_duckdb START windows and lift
+2026-12-16 11:03:50,893 INFO baseline_duckdb END windows and lift ok in 212.4s promotions=74 comparison_windows_used=286
+2026-12-16 11:03:51,287 INFO baseline_duckdb END promo report (duckdb) ok in 434.3s promotions=74 out=/home/jovyan/work/reports/promo_baseline_duckdb_history.csv
+2026-12-16 11:11:03,762 INFO baseline_duckdb start /home/jovyan/data/history duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T11:11:03
+2026-12-16 11:11:03,764 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 11:11:04,213 INFO baseline_duckdb START events
+2026-12-16 11:13:16,022 INFO baseline_duckdb END events ok in 131.8s days=730 events=107493310
+2026-12-16 11:13:16,024 INFO baseline_duckdb START order lines
+2026-12-16 11:14:19,720 INFO baseline_duckdb END order lines ok in 63.7s lines=5089479
+2026-12-16 11:14:19,723 INFO baseline_duckdb START corrections
+2026-12-16 11:14:20,527 INFO baseline_duckdb END corrections ok in 0.8s applied=1884
+2026-12-16 11:14:20,529 INFO baseline_duckdb START windows and lift
+2026-12-16 11:16:52,185 INFO baseline_duckdb END windows and lift ok in 151.7s promotions=74 comparison_windows_used=286
+2026-12-16 11:16:52,518 INFO baseline_duckdb END promo report (duckdb) ok in 348.8s promotions=74 out=/home/jovyan/work/reports/promo_baseline_duckdb_history.csv
+2026-12-16 11:17:03,186 INFO baseline_duckdb start /home/jovyan/data/history duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T11:17:03
+2026-12-16 11:17:03,187 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 11:17:03,508 INFO baseline_duckdb START events
+2026-12-16 11:18:19,721 INFO baseline_duckdb END events ok in 76.2s days=730 events=107493310
+2026-12-16 11:18:19,722 INFO baseline_duckdb START order lines
+2026-12-16 11:18:53,621 INFO baseline_duckdb END order lines ok in 33.9s lines=5089479
+2026-12-16 11:18:53,622 INFO baseline_duckdb START corrections
+2026-12-16 11:18:53,948 INFO baseline_duckdb END corrections ok in 0.3s applied=1884
+2026-12-16 11:18:53,949 INFO baseline_duckdb START windows and lift
+2026-12-16 11:20:39,377 INFO baseline_duckdb END windows and lift ok in 105.4s promotions=74 comparison_windows_used=286
+2026-12-16 11:20:39,609 INFO baseline_duckdb END promo report (duckdb) ok in 216.4s promotions=74 out=/home/jovyan/work/reports/promo_baseline_duckdb_history.csv
+2026-12-16 11:20:47,504 INFO baseline_duckdb start /home/jovyan/data/history duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T11:20:47
+2026-12-16 11:20:47,504 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 11:20:47,741 INFO baseline_duckdb START events
+2026-12-16 11:22:02,840 INFO baseline_duckdb END events ok in 75.1s days=730 events=107493310
+2026-12-16 11:22:02,841 INFO baseline_duckdb START order lines
+2026-12-16 11:22:36,935 INFO baseline_duckdb END order lines ok in 34.1s lines=5089479
+2026-12-16 11:22:36,936 INFO baseline_duckdb START corrections
+2026-12-16 11:22:37,319 INFO baseline_duckdb END corrections ok in 0.4s applied=1884
+2026-12-16 11:22:37,320 INFO baseline_duckdb START windows and lift
+2026-12-16 11:24:33,159 INFO baseline_duckdb END windows and lift ok in 115.8s promotions=74 comparison_windows_used=286
+2026-12-16 11:24:33,378 INFO baseline_duckdb END promo report (duckdb) ok in 225.9s promotions=74 out=/home/jovyan/work/reports/promo_baseline_duckdb_history.csv
+2026-12-16 11:28:15,366 INFO baseline_duckdb start /home/jovyan/data/scale_3.0x duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T11:28:15
+2026-12-16 11:28:15,367 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 11:28:15,561 INFO baseline_duckdb START events
+2026-12-16 11:30:15,507 ERROR baseline_duckdb FAIL events after 120.0s
+Traceback (most recent call last):
+  File "/home/jovyan/work/jobs/common/logs.py", line 40, in step
+    yield info
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 250, in run
+    daily = daily_counts(con)
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 159, in daily_counts
+    rows = con.execute("SELECT d, count(*) FROM (SELECT DISTINCT CAST(ts AS DATE) AS d, event_id FROM ev) GROUP BY d").fetchall()
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.OutOfMemoryException: Out of Memory Error: could not allocate block of size 256.0 KiB (1.3 GiB/1.3 GiB used)
+
+Possible solutions:
+* Reducing the number of threads (SET threads=X)
+* Disabling insertion-order preservation (SET preserve_insertion_order=false)
+* Increasing the memory limit (SET memory_limit='...GB')
+
+See also https://duckdb.org/docs/current/guides/performance/how_to_tune_workloads
+2026-12-16 11:30:15,518 ERROR baseline_duckdb FAIL promo report (duckdb) after 120.2s
+Traceback (most recent call last):
+  File "/home/jovyan/work/jobs/common/logs.py", line 40, in step
+    yield info
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 282, in main
+    s.update(run(args.data, args.out, args.memory_limit, args.threads, args.temp_dir))
+             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 250, in run
+    daily = daily_counts(con)
+  File "/home/jovyan/work/jobs/baseline_duckdb.py", line 159, in daily_counts
+    rows = con.execute("SELECT d, count(*) FROM (SELECT DISTINCT CAST(ts AS DATE) AS d, event_id FROM ev) GROUP BY d").fetchall()
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_duckdb.OutOfMemoryException: Out of Memory Error: could not allocate block of size 256.0 KiB (1.3 GiB/1.3 GiB used)
+
+Possible solutions:
+* Reducing the number of threads (SET threads=X)
+* Disabling insertion-order preservation (SET preserve_insertion_order=false)
+* Increasing the memory limit (SET memory_limit='...GB')
+
+See also https://duckdb.org/docs/current/guides/performance/how_to_tune_workloads
+2026-12-16 11:38:03,797 INFO baseline_duckdb start /home/jovyan/data/dev duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T11:38:03
+2026-12-16 11:38:03,799 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 11:38:04,012 INFO baseline_duckdb START events
+2026-12-16 11:38:08,948 INFO baseline_duckdb END events ok in 4.9s days=728 events=2156785
+2026-12-16 11:38:08,949 INFO baseline_duckdb START order lines
+2026-12-16 11:38:12,031 INFO baseline_duckdb END order lines ok in 3.1s lines=101727
+2026-12-16 11:38:12,032 INFO baseline_duckdb START corrections
+2026-12-16 11:38:12,080 INFO baseline_duckdb END corrections ok in 0.0s applied=28
+2026-12-16 11:38:12,081 INFO baseline_duckdb START windows and lift
+2026-12-16 11:38:14,698 INFO baseline_duckdb END windows and lift ok in 2.6s promotions=74 comparison_windows_used=286
+2026-12-16 11:38:14,781 INFO baseline_duckdb END promo report (duckdb) ok in 11.0s promotions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv
+2026-12-16 11:40:13,921 INFO baseline_duckdb start /home/jovyan/data/history duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T11:40:13
+2026-12-16 11:40:13,922 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 11:40:14,107 INFO baseline_duckdb START events
+2026-12-16 11:42:31,821 INFO baseline_duckdb END events ok in 137.7s days=730 events=107493310
+2026-12-16 11:42:31,822 INFO baseline_duckdb START order lines
+2026-12-16 11:43:04,750 INFO baseline_duckdb END order lines ok in 32.9s lines=5089479
+2026-12-16 11:43:04,751 INFO baseline_duckdb START corrections
+2026-12-16 11:43:05,108 INFO baseline_duckdb END corrections ok in 0.4s applied=1884
+2026-12-16 11:43:05,109 INFO baseline_duckdb START windows and lift
+2026-12-16 11:43:40,985 INFO baseline_duckdb END windows and lift ok in 35.9s promotions=74 comparison_windows_used=286
+2026-12-16 11:43:41,292 INFO baseline_duckdb END promo report (duckdb) ok in 207.4s promotions=74 out=/home/jovyan/work/reports/promo_baseline_duckdb_history.csv
+2026-12-16 11:43:49,816 INFO baseline_duckdb start /home/jovyan/data/history duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T11:43:49
+2026-12-16 11:43:49,816 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 11:43:50,044 INFO baseline_duckdb START events
+2026-12-16 11:46:14,536 INFO baseline_duckdb END events ok in 144.5s days=730 events=107493310
+2026-12-16 11:46:14,538 INFO baseline_duckdb START order lines
+2026-12-16 11:46:54,367 INFO baseline_duckdb END order lines ok in 39.8s lines=5089479
+2026-12-16 11:46:54,368 INFO baseline_duckdb START corrections
+2026-12-16 11:46:54,746 INFO baseline_duckdb END corrections ok in 0.4s applied=1884
+2026-12-16 11:46:54,747 INFO baseline_duckdb START windows and lift
+2026-12-16 11:47:40,423 INFO baseline_duckdb END windows and lift ok in 45.7s promotions=74 comparison_windows_used=286
+2026-12-16 11:47:40,694 INFO baseline_duckdb END promo report (duckdb) ok in 230.9s promotions=74 out=/home/jovyan/work/reports/promo_baseline_duckdb_history.csv
+2026-12-16 11:47:48,312 INFO baseline_duckdb start /home/jovyan/data/history duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T11:47:48
+2026-12-16 11:47:48,313 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 11:47:48,607 INFO baseline_duckdb START events
+2026-12-16 11:50:14,267 INFO baseline_duckdb END events ok in 145.7s days=730 events=107493310
+2026-12-16 11:50:14,268 INFO baseline_duckdb START order lines
+2026-12-16 11:50:49,540 INFO baseline_duckdb END order lines ok in 35.3s lines=5089479
+2026-12-16 11:50:49,542 INFO baseline_duckdb START corrections
+2026-12-16 11:50:50,066 INFO baseline_duckdb END corrections ok in 0.5s applied=1884
+2026-12-16 11:50:50,068 INFO baseline_duckdb START windows and lift
+2026-12-16 11:51:28,099 INFO baseline_duckdb END windows and lift ok in 38.0s promotions=74 comparison_windows_used=286
+2026-12-16 11:51:28,548 INFO baseline_duckdb END promo report (duckdb) ok in 220.3s promotions=74 out=/home/jovyan/work/reports/promo_baseline_duckdb_history.csv
+2026-12-16 11:51:36,562 INFO baseline_duckdb start /home/jovyan/data/history duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T11:51:36
+2026-12-16 11:51:36,562 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 11:51:36,793 INFO baseline_duckdb START events
+2026-12-16 11:53:57,399 INFO baseline_duckdb END events ok in 140.6s days=730 events=107493310
+2026-12-16 11:53:57,400 INFO baseline_duckdb START order lines
+2026-12-16 11:54:30,256 INFO baseline_duckdb END order lines ok in 32.9s lines=5089479
+2026-12-16 11:54:30,258 INFO baseline_duckdb START corrections
+2026-12-16 11:54:31,017 INFO baseline_duckdb END corrections ok in 0.8s applied=1884
+2026-12-16 11:54:31,018 INFO baseline_duckdb START windows and lift
+2026-12-16 11:55:13,159 INFO baseline_duckdb END windows and lift ok in 42.1s promotions=74 comparison_windows_used=286
+2026-12-16 11:55:13,421 INFO baseline_duckdb END promo report (duckdb) ok in 216.9s promotions=74 out=/home/jovyan/work/reports/promo_baseline_duckdb_history.csv
+2026-12-16 11:55:20,805 INFO baseline_duckdb start /home/jovyan/data/scale_3.0x duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T11:55:20
+2026-12-16 11:55:20,806 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 11:55:21,044 INFO baseline_duckdb START events
+2026-12-16 12:02:15,614 INFO baseline_duckdb END events ok in 414.6s days=730 events=322479930
+2026-12-16 12:02:15,615 INFO baseline_duckdb START order lines
+2026-12-16 12:04:20,769 INFO baseline_duckdb END order lines ok in 125.2s lines=15268437
+2026-12-16 12:04:20,770 INFO baseline_duckdb START corrections
+2026-12-16 12:04:23,180 INFO baseline_duckdb END corrections ok in 2.4s applied=5652
+2026-12-16 12:04:23,182 INFO baseline_duckdb START windows and lift
+2026-12-16 12:06:07,318 INFO baseline_duckdb END windows and lift ok in 104.1s promotions=74 comparison_windows_used=286
+2026-12-16 12:06:07,922 INFO baseline_duckdb END promo report (duckdb) ok in 647.2s promotions=74 out=/home/jovyan/work/reports/promo_baseline_duckdb_scale_3.0x.csv
+2026-12-16 12:12:00,608 INFO baseline_duckdb start /home/jovyan/data/scale_3.0x duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T12:12:00
+2026-12-16 12:12:00,609 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 12:12:00,804 INFO baseline_duckdb START events
+2026-12-16 12:21:13,681 INFO baseline_duckdb END events ok in 552.9s days=730 events=322479930
+2026-12-16 12:21:13,683 INFO baseline_duckdb START order lines
+2026-12-16 12:23:32,901 INFO baseline_duckdb END order lines ok in 139.2s lines=15268437
+2026-12-16 12:23:32,902 INFO baseline_duckdb START corrections
+2026-12-16 12:23:35,561 INFO baseline_duckdb END corrections ok in 2.7s applied=5652
+2026-12-16 12:23:35,562 INFO baseline_duckdb START windows and lift
+2026-12-16 12:25:37,118 INFO baseline_duckdb END windows and lift ok in 121.6s promotions=74 comparison_windows_used=286
+2026-12-16 12:25:37,606 INFO baseline_duckdb END promo report (duckdb) ok in 817.1s promotions=74 out=/home/jovyan/work/reports/promo_baseline_duckdb_scale_3.0x.csv
+2026-12-16 12:25:47,093 INFO baseline_duckdb start /home/jovyan/data/scale_3.0x duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T12:25:47
+2026-12-16 12:25:47,094 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 12:25:47,401 INFO baseline_duckdb START events
+2026-12-16 12:32:42,618 INFO baseline_duckdb END events ok in 415.3s days=730 events=322479930
+2026-12-16 12:32:42,619 INFO baseline_duckdb START order lines
+2026-12-16 12:35:34,774 INFO baseline_duckdb END order lines ok in 172.2s lines=15268437
+2026-12-16 12:35:34,776 INFO baseline_duckdb START corrections
+2026-12-16 12:35:38,291 INFO baseline_duckdb END corrections ok in 3.5s applied=5652
+2026-12-16 12:35:38,293 INFO baseline_duckdb START windows and lift
+2026-12-16 12:38:01,206 INFO baseline_duckdb END windows and lift ok in 142.9s promotions=74 comparison_windows_used=286
+2026-12-16 12:38:02,125 INFO baseline_duckdb END promo report (duckdb) ok in 735.1s promotions=74 out=/home/jovyan/work/reports/promo_baseline_duckdb_scale_3.0x.csv
+2026-12-16 12:38:11,386 INFO baseline_duckdb start /home/jovyan/data/scale_3.0x duckdb 2.0.1 memory_limit=1500MB threads=2 at 2026-12-16T12:38:11
+2026-12-16 12:38:11,387 INFO baseline_duckdb START promo report (duckdb)
+2026-12-16 12:38:11,653 INFO baseline_duckdb START events
+2026-12-16 12:48:30,231 INFO baseline_duckdb END events ok in 618.6s days=730 events=322479930
+2026-12-16 12:48:30,233 INFO baseline_duckdb START order lines
+2026-12-16 12:51:32,651 INFO baseline_duckdb END order lines ok in 182.4s lines=15268437
+2026-12-16 12:51:32,652 INFO baseline_duckdb START corrections
+2026-12-16 12:51:36,055 INFO baseline_duckdb END corrections ok in 3.4s applied=5652
+2026-12-16 12:51:36,057 INFO baseline_duckdb START windows and lift
+2026-12-16 12:54:07,290 INFO baseline_duckdb END windows and lift ok in 151.3s promotions=74 comparison_windows_used=286
+2026-12-16 12:54:07,978 INFO baseline_duckdb END promo report (duckdb) ok in 956.7s promotions=74 out=/home/jovyan/work/reports/promo_baseline_duckdb_scale_3.0x.csv

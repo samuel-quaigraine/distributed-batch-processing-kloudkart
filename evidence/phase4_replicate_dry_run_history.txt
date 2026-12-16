@@ -1,0 +1,12 @@
+2026-12-16 08:12:56,494 INFO replicate_history START replicate /home/jovyan/data/history x3 -> /home/jovyan/data/scale_3.0x
+2026-12-16 08:13:04,584 INFO replicate_history 1000 of 9257 files
+2026-12-16 08:13:12,295 INFO replicate_history 2000 of 9257 files
+2026-12-16 08:13:18,871 INFO replicate_history 3000 of 9257 files
+2026-12-16 08:13:25,047 INFO replicate_history 4000 of 9257 files
+2026-12-16 08:13:31,134 INFO replicate_history 5000 of 9257 files
+2026-12-16 08:13:37,418 INFO replicate_history 6000 of 9257 files
+2026-12-16 08:13:43,605 INFO replicate_history 7000 of 9257 files
+2026-12-16 08:13:50,617 INFO replicate_history 8000 of 9257 files
+2026-12-16 08:14:30,614 INFO replicate_history 9000 of 9257 files
+2026-12-16 08:16:15,122 INFO replicate_history END replicate /home/jovyan/data/history x3 -> /home/jovyan/data/scale_3.0x ok in 198.6s files=9257 dry_run=True clickstream.source=107923388 corrections.source=1891 orders.source=5310290 clickstream.written=323770164 corrections.written=5673 orders.written=15930870
+exit 0 wall 207 s

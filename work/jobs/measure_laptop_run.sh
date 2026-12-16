@@ -7,6 +7,7 @@
 #   bash work/jobs/measure_laptop_run.sh <engine> <dataset> <scale> <run_type> <run_n>
 #     engine    analyst      Adwoa's analyst_promo_report.py, unchanged (read-only mount)
 #               alternative  work/jobs/baseline_alternative.py (our rewrite)
+#               duckdb       work/jobs/baseline_duckdb.py (like-for-like, 1500MB / 2 threads)
 #     dataset   folder under /home/jovyan/data (history, dev, scale_0.25, ...)
 #     scale     the --scale it was generated with (1.0 for history)
 #     run_type  first | repeat
@@ -24,26 +25,28 @@
 # The wrapper bash survives a kill of python, so peak and kill count are read after it.
 # A host-side `docker stats` poll (1 s) is kept beside the log as a cross-check.
 #
-# Writes: evidence/phase2_<engine>_<dataset>_r<run_n>.log, evidence/..._stats.csv,
+# Writes: evidence/phase<2 or 4>_<engine>_<dataset>_r<run_n>.log, evidence/..._stats.csv,
 #         one row appended to evidence/measurements.csv, the report CSV under work/reports/.
 # Edge cases: unknown engine or missing args -> usage error, exit 2; a failed run still
 # records its row (that is the measurement); the script's own exit code is the run's exit.
 set -euo pipefail
 
-usage() { sed -n '4,13p' "$0" >&2; exit 2; }
+usage() { sed -n '4,14p' "$0" >&2; exit 2; }
 [[ $# -eq 5 ]] || usage
 engine=$1 dataset=$2 scale=$3 run_type=$4 run_n=$5
 
 case "$engine" in
-  analyst)     script=/home/jovyan/baseline/analyst_promo_report.py ;;
-  alternative) script=/home/jovyan/work/jobs/baseline_alternative.py ;;
+  analyst)     script=/home/jovyan/baseline/analyst_promo_report.py phase=2 extra_args="" ;;
+  alternative) script=/home/jovyan/work/jobs/baseline_alternative.py phase=2 extra_args="" ;;
+  # 1500MB leaves room under the 2 GiB limit for Python and pyarrow; DuckDB spills past it.
+  duckdb)      script=/home/jovyan/work/jobs/baseline_duckdb.py phase=4 extra_args="--memory-limit 1500MB --threads 2" ;;
   *) usage ;;
 esac
 [[ $run_type == first || $run_type == repeat ]] || usage
 
 root=$(cd "$(dirname "$0")/../.." && pwd)
 evidence="$root/evidence"
-tag="phase2_${engine}_${dataset}_r${run_n}"
+tag="phase${phase}_${engine}_${dataset}_r${run_n}"
 log="$evidence/$tag.log"
 stats_csv="$evidence/${tag}_stats.csv"
 measurements="$evidence/measurements.csv"
@@ -58,10 +61,11 @@ set -u
 echo "limits cpu.max=$(cat /sys/fs/cgroup/cpu.max) memory.max=$(cat /sys/fs/cgroup/memory.max) swap.max=$(cat /sys/fs/cgroup/memory.swap.max)"
 echo "script_sha256_before=$(sha256sum "$SCRIPT" | cut -d' ' -f1)"
 echo "python=$(python --version 2>&1) pandas=$(python -c 'import pandas; print(pandas.__version__)') pyarrow=$(python -c 'import pyarrow; print(pyarrow.__version__)')"
+echo "duckdb=$(PYTHONPATH=/home/jovyan/work/.alt-libs python -c 'import duckdb; print(duckdb.__version__)' 2>/dev/null || echo not-installed)"
 t0=$(date +%s.%N)
 rc=0
 python /home/jovyan/work/jobs/peak_rss_launcher.py "$SCRIPT" \
-  --data "/home/jovyan/data/$DATASET" --out "$OUT" || rc=$?
+  --data "/home/jovyan/data/$DATASET" --out "$OUT" $EXTRA_ARGS || rc=$?  # word-split on purpose
 t1=$(date +%s.%N)
 echo "script_sha256_after=$(sha256sum "$SCRIPT" | cut -d' ' -f1)"
 echo "EXIT_CODE=$rc"
@@ -95,7 +99,7 @@ cd "$root"
 # A non-zero exit here is the measurement, not an error: capture it and carry on.
 set +e
 docker compose --profile baseline run --rm -T --name "$container" \
-  -e SCRIPT="$script" -e DATASET="$dataset" -e OUT="$out" \
+  -e SCRIPT="$script" -e DATASET="$dataset" -e OUT="$out" -e EXTRA_ARGS="$extra_args" \
   --entrypoint bash pandas -c "$inner" 2>&1 | tee -a "$log"
 rc=${PIPESTATUS[0]}
 set -e
@@ -108,6 +112,6 @@ rss=$(field MAX_RSS_MIB); launcher=$(field LAUNCHER_RSS_MIB)
 [[ -n $exit_code ]] || { log "ERROR: container did not report EXIT_CODE (docker rc=$rc)"; exit 1; }
 
 [[ -f $measurements ]] || echo "utc,phase,scenario,engine,dataset,scale,cpus,mem_gb,run_type,run_n,seconds,cgroup_peak_mib,max_rss_mib,exit_code,oom_kills,log,notes" > "$measurements"
-echo "$(date -u +%FT%TZ),2,promo_report,$engine,$dataset,$scale,2,2,$run_type,$run_n,$seconds,$peak,$rss,$exit_code,$kills,evidence/$tag.log,launcher_rss_mib=$launcher" >> "$measurements"
+echo "$(date -u +%FT%TZ),$phase,promo_report,$engine,$dataset,$scale,2,2,$run_type,$run_n,$seconds,$peak,$rss,$exit_code,$kills,evidence/$tag.log,launcher_rss_mib=$launcher" >> "$measurements"
 log "end exit_code=$exit_code seconds=$seconds cgroup_peak_mib=$peak max_rss_mib=$rss oom_kills=$kills"
 exit "$exit_code"

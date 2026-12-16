@@ -1,0 +1,9 @@
+events	24	70.0	96.4	148.5	2333.1	107493310
+order_lines	24	3.3	4.8	7.2	115.0	5089479
+rejects	4	0.0	3.1	17.3	23.5	650896
+PARQUET
+current-snapshot-id	4516730198519912505
+format	iceberg/parquet
+format-version	2
+write.parquet.compression-codec	zstd
+true	2024-10-31 23:59:59

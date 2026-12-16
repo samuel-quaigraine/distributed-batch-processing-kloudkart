@@ -1,0 +1,5 @@
+# Single-machine competitor for Phase 4 (item 4d): not part of the Spark image.
+# Installed into the git-ignored work/.alt-libs, inside the Spark container:
+#   docker compose exec -T spark pip install --no-cache-dir --target /home/jovyan/work/.alt-libs -r /home/jovyan/work/requirements-alt.txt
+# Version measured: evidence/phase4_duckdb_install.txt
+duckdb==2.0.1

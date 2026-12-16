@@ -1,0 +1,13 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/16 08:26:44 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+OK   1 schema gate passes on /home/jovyan/data/scale_3.0x (27765 files, hidden skipped 0)
+OK   2 corrections: 5,673 = 3 x 1,891
+OK   2 events_new: 217,755,432 = 3 x 72,585,144
+OK   2 events_old: 106,014,732 = 3 x 35,338,244
+OK   2 order_lines: 15,930,870 = 3 x 5,310,290
+OK   2 products: 1,200 = 1 x 1,200
+OK   2 promotions: 74 = 1 x 74
+OK   2 files: 27,765 = 3 x 9,254 + 3
+OK   3 sample of 40 source files (seed 20261216), 3 copies each: []
+PASS
+exit 0 wall 29 s

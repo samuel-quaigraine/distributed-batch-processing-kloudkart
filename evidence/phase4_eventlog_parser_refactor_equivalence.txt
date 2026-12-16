@@ -1,0 +1,13 @@
+# eventlog_stages.py: scratch version vs work/jobs/tools version (split into functions, sys.stdout.write), on a synthetic event log
+# harness: in-memory events replace the zstd reader; same steps file for both; run on the host 2026-12-16
+stage | step | start UTC | wall s | tasks | task s median / max | in MB | in rows M | shuffle write MB | shuffle read MB | spill mem MB | spill disk MB | out MB | gc s | name
+1 | before first step | 04:34:30 | 5.0 | 3 | 3.3 / 5.0 | 0 | 12.0 | 1,500 | 0 | 0 | 250 | 0 | 0.0 | collect at x.py:1 | job: job one
+2 | events | 04:36:00 | 900.0 | 4 | 562.5 / 900.0 | 0 | 12.0 | 3,000 | 0 | 0 | 250 | 0 | 0.0 | collect at x.py:2 | job: job one
+4 | reconcile | 04:51:40 | 125.0 | 2 | 93.8 / 125.0 | 0 | 12.0 | 6,000 | 0 | 0 | 250 | 0 | 0.0 | collect at x.py:4 | job: 
+
+per step: sum of stage wall s (stages can overlap) | executor run s | input MB | shuffle write MB | shuffle read MB | spill mem MB | spill disk MB | output MB
+before first step | 5 | 123 | 0 | 1,500 | 0 | 0 | 250 | 0
+events | 900 | 123 | 0 | 3,000 | 0 | 0 | 250 | 0
+reconcile | 126 | 247 | 0 | 10,500 | 0 | 0 | 500 | 0
+
+IDENTICAL 9 lines

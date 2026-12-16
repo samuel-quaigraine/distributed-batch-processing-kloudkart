@@ -1,0 +1,161 @@
+# Recovery runbook: Kloud Kart curated history
+
+**Status:** draft, 2026-12-16. Built from the Phase 3 code and from incident INC-001. Not yet rehearsed: the Phase 6 drills test it, and the changelog at the end records every fix.
+
+**Who this is for:** whoever is on call when a `build_history.py` or `maintain_tables.py` run fails or is stopped. It assumes no knowledge of the code.
+
+**The rule that keeps you safe:** never edit, move or delete anything under `/home/jovyan/data` (the raw exports). Those files are the evidence; every fix below either reruns from them or moves a table's pointer back.
+
+## 0. Setup for every command
+
+From the project folder, in Git Bash on the host:
+
+```bash
+export MSYS2_ARG_CONV_EXCL='*'; export MSYS_NO_PATHCONV=1
+J=/home/jovyan/work/jobs
+DS=history          # or dev
+NS=kk               # kk for history, kk_dev for dev
+sql() { docker compose exec -T spark spark-sql -S -e "$1" 2>/dev/null; }   # read-only queries in this runbook
+```
+
+`sql` uses the container's Spark settings, so the `lake` catalog is already there [high: checked 2026-12-16, three read-only queries in 20 s, `evidence/phase6_runbook_sparksql_check.txt`].
+
+**The curated tables** (all in `lake.$NS`): `products`, `promotions`, `events`, `order_lines`, `corrections_applied`, `rejects`, `reconciliation`, `promo_windows`, `promo_performance`.
+
+**What a full rebuild writes, in order** (each line is one or more separate commits; there is no transaction across tables):
+
+| # | Step | Tables it commits |
+|---|---|---|
+| 1 | schema gate | none (it only reads; a mismatch stops the run before any write) |
+| 2 | reference | `products`, `promotions` |
+| 3 | events | `events`, then `rejects` (delete its old rows, append the new ones) |
+| 4 | order lines | `order_lines`, then `rejects` |
+| 5 | corrections | tag `before_corrections` on `order_lines`, then MERGE into `order_lines`, then `corrections_applied`, then `rejects` |
+| 6 | reconcile | `reconciliation` (a failed balance fails the run after it is recorded) |
+| 7 | promotion lift | `promo_windows`, `promo_performance` (only after step 6 passed) |
+
+A month run (`--month YYYY-MM`) does steps 1, 3, 4, 5 and 6 for that month only, then step 7 whole.
+
+## 1. Did the run finish?
+
+Check all three. The table history is the source of truth; the log is only a hint.
+
+1. **Exit status.** 0 means finished. Anything else means it failed or was stopped.
+2. **The log**, `work/logs/build_history.log` (host path; the job appends to it). A finished run has, for its run id:
+   - an `END <step> ok` line for every step in the table above, ending with `END promo performance ok`;
+   - a line `gate mismatches none; row ids {...}` with every count 0.
+   A `FAIL <step> after N s` line names the step that failed. No `FAIL` and no final `END` means the process was killed.
+   ```bash
+   grep "<run_id>\|FAIL" work/logs/build_history.log | tail -20
+   ```
+3. **The tables' own history.** For each table the step should have written:
+   ```bash
+   sql "SELECT made_current_at, snapshot_id, is_current_ancestor FROM lake.$NS.order_lines.history ORDER BY made_current_at DESC LIMIT 5"
+   sql "SELECT committed_at, snapshot_id, operation, summary['added-records'], summary['deleted-records'] FROM lake.$NS.order_lines.snapshots ORDER BY committed_at DESC LIMIT 5"
+   sql "SELECT run_id, count(*), sum(CAST(NOT balance_ok AS INT)) AS unbalanced FROM lake.$NS.reconciliation GROUP BY run_id ORDER BY max(checked_at) DESC LIMIT 3"
+   ```
+   Where the tag points: `sql "SELECT name, type, snapshot_id FROM lake.$NS.order_lines.refs"`.
+   The run finished only if `reconciliation` has rows for its run id with `unbalanced = 0` and `promo_performance` has a snapshot after them.
+
+## 2. Could anyone have seen a half-written result?
+
+- **Inside one table: no.** An Iceberg commit is atomic. A reader sees the snapshot before the commit or the one after it, never part of a write. Files a killed write left on disk are not in any snapshot, so no query reads them (they are orphans, section 6).
+- **Across tables: yes, for a while.** The steps commit one table after another. A run stopped between two commits leaves the tables out of step with each other. The known cases:
+
+| Stopped after | What a reader sees until the rerun | How you can tell |
+|---|---|---|
+| step 3 `events`, before its `rejects` | new events, old rejects for them | reconciliation of this run missing; the next reconcile fails loudly |
+| step 4 `order_lines`, before step 5's MERGE | order lines **without** Finance's corrections, tagged `before_corrections` (INC-001) | the newest `order_lines` snapshot is an `overwrite` and the tag points at it; no `corrections_applied` rows of this run |
+| step 5 MERGE, before `corrections_applied` | corrected lines, an out-of-date audit table | `corrections_applied.run_id` older than the MERGE |
+| a month run, between `events` and `order_lines` of M | events of M new, order lines of M old (decision 6.9) | month's `order_lines` snapshot older than its `events` snapshot |
+| anything before step 7 | the **previous** run's promotion lift, consistent with the previous tables | `promo_performance` snapshot older than this run's `reconciliation` rows |
+
+Adwoa's promotion numbers come from `promo_performance`, which is written last and only after the reconciliation passed. So a stopped run never publishes lift from unbalanced tables; it leaves the previous lift in place.
+
+## 3. Recover a failed or stopped run (the default: rerun)
+
+Every step replaces what it owns, so a rerun repairs every case in section 2. Prefer it to a rollback.
+
+1. Find the step that failed (section 1). Read `knowledge/incidents.yaml`: has this happened before?
+2. If the failure was the **schema gate**, go to section 5 first. Rerunning will fail the same way.
+3. Fix the cause if it is in the code or the environment (memory, disk, Docker stopped). Do not raise the pinned limits (4 CPU / 6 GB).
+4. Rerun, choosing the smallest run that repairs it:
+
+| What failed | Rerun |
+|---|---|
+| a month run (`--month M`) | the same month: `--month M` |
+| a full rebuild, in step 2 or 3 | the full rebuild (no `--from-step`) |
+| a full rebuild, in step 4 or 5 (order lines or corrections) | `--from-step order_lines` (reuses products, promotions and events, re-checks them in the reconcile) |
+| a full rebuild, in step 6 or 7 | `--from-step order_lines` |
+
+```bash
+docker compose exec -T spark spark-submit $J/build_history.py --dataset $DS --from-step order_lines; echo "exit $?"
+```
+   Steps 4 and 5 always run together in one run (decision 4.2): never correct an order-lines table that a later step 4 has overwritten.
+5. Check section 1 again for the new run id, then reconcile (section 7).
+
+**Timings to expect** (4 CPU / 6 GB, before tuning): a full history rebuild about 34 min; `--from-step order_lines` on history about 10 min; one history month about 5 min (292–326 s); dev runs 1.5–5 min.
+
+## 4. Re-run one month safely
+
+```bash
+docker compose exec -T spark spark-submit $J/build_history.py --dataset $DS --month 2026-03; echo "exit $?"
+```
+
+- It needs the tables from a full rebuild; without them it stops before writing (`MissingTableError`).
+- It changes only month M in `events`, `order_lines`, `corrections_applied` and `rejects`. Other months' files are not rewritten (proved by `work/tests/check_month_equals_rebuild.py`, 8 of 8 months).
+- **Shrink guard:** it stops before the overwrite if month M would end with fewer rows than it has now. The raw exports never change, so fewer rows means rows of M were filed outside the month's read set. Do not add `--allow-shrink` unless you know why the month should lose rows; write the reason in `knowledge/incidents.yaml` first.
+- The month's own reconciliation runs at the end; the lift tables are rebuilt whole.
+- To prove the month equals a full rebuild: `check_month_equals_rebuild.py capture-pre` before the run and `compare --month M` after it (see the script's header).
+
+## 5. The schema gate stopped the run (a changed export)
+
+The gate checks every raw file against its contract before anything is written. A stop here means **nothing was written**; the tables are still the last good run's.
+
+1. Read the gate report: `work/reports/schema_gate_<dataset>.json` (full run) or `schema_gate_<dataset>_<month>.json` (month run). It names the file, the column, and the expected and found schema.
+2. Do not edit, rename or move the file. It is evidence.
+3. Decide with the data owner what the change means: a rename with the same meaning, a new type, a new column, or a broken export.
+4. Change the contract in code only when the meaning is documented (an ADR, with the alternative). Then rerun and reconcile.
+5. Until then the curated history stays at the last good run. Tell Adwoa which dates are not yet loaded.
+
+## 6. Roll a table back to a known-good snapshot
+
+Use this only when a run **finished** but its numbers are wrong and a rerun cannot fix it yet. A rollback is a write to the lake: agree it with the owner first.
+
+1. Find the last good snapshot:
+   ```bash
+   sql "SELECT made_current_at, snapshot_id FROM lake.$NS.order_lines.history ORDER BY made_current_at DESC LIMIT 10"
+   ```
+   The `reconciliation` rows of the run that wrote it must have 0 unbalanced.
+2. **Roll back every table that run wrote, not just one.** The tables depend on each other (order lines take their time from events; the lift reads both; rejects and reconciliation balance against them). One table rolled back alone leaves the others out of step, and the next reconciliation fails.
+   ```sql
+   CALL lake.system.rollback_to_snapshot('kk.order_lines', <snapshot_id>);
+   ```
+3. Snapshots older than the last 5 are expired by maintenance and cannot be rolled back to. The tag `before_corrections` is kept: `SELECT ... FROM lake.kk.order_lines VERSION AS OF 'before_corrections'` reads the order lines before Finance's corrections.
+4. Reconcile (section 7). Then find and fix why the run was wrong, and rerun.
+
+## 7. After any recovery: reconcile and clean up
+
+1. **Reconcile.** Every run reconciles itself, and fails if anything does not balance. Check its rows:
+   ```bash
+   sql "SELECT source, data_month, raw_rows, curated_rows, rejected_rows, rejected_by_reason FROM lake.$NS.reconciliation WHERE run_id = '<run_id>' AND NOT balance_ok"
+   ```
+   Zero rows is the pass. For a full rebuild, the HTML page is `work/jobs/reconcile_report.py --dataset $DS --log <log of the run>` (copy the result to `reports/`).
+2. **Orphan files.** A killed write leaves data files no snapshot names. They are harmless (no query reads them) and cost only disk. Iceberg refuses to delete orphans younger than 24 hours, because a write still running has files no snapshot names yet. So:
+   ```bash
+   docker compose exec -T spark spark-submit $J/maintain_tables.py --dataset $DS --dry-run   # lists candidates, changes nothing
+   ```
+   and run it without `--dry-run` at least 24 hours after the failed run, while no other job is writing. It fails the run if any table's data or tag would change.
+3. **Log it.** Append the incident to `knowledge/incidents.yaml` (schema at the top of that file) and, within a day, write a blameless post-mortem in `postmortems/`. Add here anything this runbook got wrong.
+
+## Known gaps (to close in the Phase 6 rehearsal)
+
+- `rollback_to_snapshot` has not been run on these tables [guess that it works on the file-system catalog; the drill will show it].
+- No single command yet reports "did run X finish" across all tables; section 1 is three manual checks.
+
+## Changelog
+
+| Date | Change | Why |
+|---|---|---|
+| 2026-12-16 | `spark-sql` checked; added the `refs` query (where `before_corrections` points) | The draft marked `spark-sql` untested; it works, `evidence/phase6_runbook_sparksql_check.txt`. |
+| 2026-12-16 | First draft | Phase 3 closed; drills can start any time. Includes the INC-001 lesson: a corrections failure leaves `order_lines` uncorrected but tagged; rerun from `order_lines`. |

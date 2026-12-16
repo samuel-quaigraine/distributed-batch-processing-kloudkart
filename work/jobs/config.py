@@ -27,7 +27,9 @@ SESSION_TIME_ZONE = "UTC"
 
 # Curated tables per generated copy, so a dev build never touches the real history.
 CATALOG = "lake"
-NAMESPACES = {"dev": "kk_dev", "history": "kk"}
+# scale_3.0x: the history three times over, built by tools/replicate_history.py (PHASES.md item 4,
+# the 3x measurement); its own namespace, so a 3x build never touches lake.kk.
+NAMESPACES = {"dev": "kk_dev", "history": "kk", "scale_3.0x": "kk_3x"}
 
 
 def namespace(dataset: str) -> str:
@@ -37,9 +39,9 @@ def namespace(dataset: str) -> str:
 
 
 def dataset_dir(dataset: str) -> Path:
-    """Folder of one generated copy: 'dev' (--scale 0.02) or 'history' (full)."""
-    if dataset not in ("dev", "history"):
-        raise ValueError(f"unknown dataset {dataset!r}; expected 'dev' or 'history'")
+    """Folder of one copy: 'dev' (--scale 0.02), 'history' (full) or 'scale_3.0x' (history x3)."""
+    if dataset not in NAMESPACES:
+        raise ValueError(f"unknown dataset {dataset!r}; expected one of {sorted(NAMESPACES)}")
     return DATA_ROOT / dataset
 
 

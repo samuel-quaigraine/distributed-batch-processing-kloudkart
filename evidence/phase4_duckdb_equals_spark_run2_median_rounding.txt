@@ -1,0 +1,69 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/16 10:16:23 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/16 10:16:25 INFO SparkContext: Running Spark version 4.1.2
+26/12/16 10:16:25 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 10:16:25 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/16 10:16:25 INFO ResourceUtils: ==============================================================
+26/12/16 10:16:25 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/16 10:16:25 INFO ResourceUtils: ==============================================================
+26/12/16 10:16:25 INFO SparkContext: Submitted application: check_duckdb_equals_spark
+26/12/16 10:16:25 INFO SecurityManager: Changing view acls to: jovyan
+26/12/16 10:16:25 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/16 10:16:25 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/16 10:16:25 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/16 10:16:25 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 10:16:25 INFO Utils: Successfully started service 'sparkDriver' on port 43999.
+26/12/16 10:16:25 INFO SparkEnv: Registering MapOutputTracker
+26/12/16 10:16:26 INFO SparkEnv: Registering BlockManagerMaster
+26/12/16 10:16:26 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/16 10:16:26 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/16 10:16:26 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/16 10:16:26 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-c938cd71-c956-41d8-bd59-cac8497dee14
+26/12/16 10:16:26 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/16 10:16:26 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/16 10:16:26 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/16 10:16:26 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:43999/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797416185596
+26/12/16 10:16:26 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/16 10:16:26 INFO ResourceProfile: Limiting resource is cpu
+26/12/16 10:16:26 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/16 10:16:26 INFO SecurityManager: Changing view acls to: jovyan
+26/12/16 10:16:26 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/16 10:16:26 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/16 10:16:26 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/16 10:16:26 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 10:16:26 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/16 10:16:26 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 10:16:26 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/16 10:16:26 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/16 10:16:26 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@27d97b78 for default.
+26/12/16 10:16:26 INFO Executor: Fetching spark://65bd0999553a:43999/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797416185596
+26/12/16 10:16:26 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:43999 after 34 ms (0 ms spent in bootstraps)
+26/12/16 10:16:26 INFO Utils: Fetching spark://65bd0999553a:43999/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-52c3ee59-39b8-4c6f-b2ee-f4fb60a8cb02/userFiles-a7e59181-920f-44ff-bfd2-49cc0e65baf0/fetchFileTemp5518179951354132478.tmp
+26/12/16 10:16:27 INFO Executor: Adding file:/tmp/spark-52c3ee59-39b8-4c6f-b2ee-f4fb60a8cb02/userFiles-a7e59181-920f-44ff-bfd2-49cc0e65baf0/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/16 10:16:27 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 42421.
+26/12/16 10:16:27 INFO NettyBlockTransferService: Server created on 65bd0999553a:42421
+26/12/16 10:16:27 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/16 10:16:27 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 42421, None)
+26/12/16 10:16:27 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:42421 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 42421, None)
+26/12/16 10:16:27 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 42421, None)
+26/12/16 10:16:27 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 42421, None)
+26/12/16 10:16:27 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797416186481/events_1_local-1797416186481.zstd
+26/12/16 10:16:32 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+promotions equal in every column: 59 of 74 (34 columns)
+FAIL FS2411C: ['base_net_revenue_ghs: spark 2845.50 csv 2845.49', 'lift_net_revenue_ghs: spark 43599.28 csv 43599.29']
+FAIL FS2501B: ['base_net_revenue_ghs: spark 3797.92 csv 3797.91', 'lift_net_revenue_ghs: spark 40323.44 csv 40323.45']
+FAIL FS2504A: ['base_net_revenue_ghs: spark 1684.95 csv 1684.94', 'lift_net_revenue_ghs: spark 53991.85 csv 53991.86']
+FAIL FS2506B: ['base_net_revenue_ghs: spark 7970.46 csv 7970.45', 'lift_net_revenue_ghs: spark 152712.91 csv 152712.92']
+FAIL FS2511A: ['base_net_revenue_ghs: spark 533.18 csv 533.17', 'lift_net_revenue_ghs: spark 2918.13 csv 2918.14']
+FAIL FS2511B: ['base_net_revenue_ghs: spark 2005.95 csv 2005.94', 'lift_net_revenue_ghs: spark 129505.67 csv 129505.68']
+FAIL FS2512A: ['base_net_revenue_ghs: spark 1073.48 csv 1073.47', 'lift_net_revenue_ghs: spark 84721.00 csv 84721.01', 'lift_net_revenue_ghs_pct: spark 7892.2 csv 7892.3']
+FAIL FS2601B: ['base_net_revenue_ghs: spark 5375.95 csv 5375.94', 'lift_net_revenue_ghs: spark 302724.89 csv 302724.90']
+FAIL FS2603A: ['base_net_revenue_ghs: spark 1401.93 csv 1401.92', 'lift_net_revenue_ghs: spark 18726.16 csv 18726.17', 'lift_net_revenue_ghs_pct: spark 1335.7 csv 1335.8']
+FAIL FS2603B: ['base_net_revenue_ghs: spark 645.89 csv 645.88', 'lift_net_revenue_ghs: spark 3938.04 csv 3938.05']
+FAIL FS2604B: ['base_net_revenue_ghs: spark 1205.92 csv 1205.91', 'lift_net_revenue_ghs: spark 9866.60 csv 9866.61']
+FAIL FS2605B: ['base_net_revenue_ghs: spark 1412.98 csv 1412.97', 'lift_net_revenue_ghs: spark 409036.43 csv 409036.44', 'lift_net_revenue_ghs_pct: spark 28948.5 csv 28948.7']
+FAIL FS2606C: ['base_net_revenue_ghs: spark 2025.98 csv 2025.97', 'lift_net_revenue_ghs: spark 79401.39 csv 79401.40']
+FAIL FS2608C: ['base_net_revenue_ghs: spark 195.80 csv 195.79', 'lift_net_revenue_ghs: spark 12613.30 csv 12613.31', 'lift_net_revenue_ghs_pct: spark 6441.9 csv 6442.3']
+FAIL FS2609C: ['base_net_revenue_ghs: spark 2058.98 csv 2058.97', 'lift_net_revenue_ghs: spark 90723.59 csv 90723.60', 'lift_net_revenue_ghs_pct: spark 4406.2 csv 4406.3']
+FAIL 15 problem(s)
