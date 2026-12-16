@@ -303,6 +303,23 @@ All rows: Spark 4.1.2 local mode, 4 CPU / 6 GB, sleep off.
 - **Decision for ADR-004:** months, zstd and compaction are confirmed. The mid-lab change (Phase 5) is made as partition evolution for new data, but rewriting the existing 90 days by day is not worth its cost: it would not speed up the 90-day query.
 - **Not used:** the stage input bytes. Iceberg reads report almost none (54,550 bytes for q1 on base), so that column is not a measure of data read here. The scan metrics above are.
 
+### Mid-lab change: maintenance with two partition specs (known limit, not fixed)
+
+**What happened (full history, 2026-12-16, 4 CPU / 6 GB):**
+- After the change, `events` held two specs: 32 files by month (23 months) and 28 files by day (2026-02, reprocessed after the change).
+- Maintenance compacts each spec into itself, so no old month is moved to days (check M1 PASS, `evidence/phase5_history_run.log`).
+- But the month-spec call rewrote all 32 old files (2,239,309,382 bytes) into 27, months that already had one file included.
+- It took 613.8 s, against 213.3 s for the same table in Phase 3, which rewrote 16 files into 7 and left single-file months alone (`evidence/phase3_step7_maintenance_history.json`).
+- 4 months ended with 2 files instead of 1 (`evidence/phase5_history_events_files_after_maintenance.txt`).
+- Content is unchanged: every month's row count and hash, and the 90-day answer, match the capture taken before the change (check M2 PASS).
+
+**Cause:** not found `[guess]`: the call passes a `where` over the spec's time ranges and `output-spec-id`; one of them seems to make every file a candidate. Confirming it would take a dev test with single-file months under two specs.
+
+**Why it is not fixed (student decision, 2026-12-16):**
+- Correctness is not affected, only maintenance time and rewritten bytes.
+- Under decision 5.5 the final timed rebuilds write every month by day, so the submitted table has one spec. Its maintenance takes the single-spec path, which is the Phase 3 behaviour.
+- Cost if it matters later: about 400 s more per maintenance run while a table holds two specs, and 2.2 GB rewritten each time.
+
 ## Caveats
 
 - **The Spark figures are single runs.** The measurement rule is one first run and at least 3 repeats. The rebuild and the months are repeated in Phase 4 before any before/after claim. The same events step took 37 min 18 s in an earlier run (step 2, 2026-12-15) and 23 min 34 s here. The cause is not known `[guess: operating-system file cache, or other load on the laptop]`.

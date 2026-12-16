@@ -1,6 +1,6 @@
 # Recovery runbook: Kloud Kart curated history
 
-**Status:** draft, 2026-12-16. Built from the Phase 3 code and from incident INC-001. Not yet rehearsed: the Phase 6 drills test it, and the changelog at the end records every fix.
+**Status:** draft, 2026-12-16. Built from the Phase 3 code and from incident INC-001; updated for the Phase 5 change (section 8). Not yet rehearsed: the Phase 6 drills test it, and the changelog at the end records every fix.
 
 **Who this is for:** whoever is on call when a `build_history.py` or `maintain_tables.py` run fails or is stopped. It assumes no knowledge of the code.
 
@@ -22,15 +22,17 @@ sql() { docker compose exec -T spark spark-sql -S -e "$1" 2>/dev/null; }   # rea
 
 **The curated tables** (all in `lake.$NS`): `products`, `promotions`, `events`, `order_lines`, `corrections_applied`, `rejects`, `reconciliation`, `promo_windows`, `promo_performance`.
 
+**Since the Phase 5 change (2026-12-16):** `events` writes new data partitioned by **day**; files written before stay by month until their month is rerun. `order_lines` has a column `correction_reason`, set on the lines Finance corrected. Section 8 explains what this changes for recovery.
+
 **What a full rebuild writes, in order** (each line is one or more separate commits; there is no transaction across tables):
 
 | # | Step | Tables it commits |
 |---|---|---|
 | 1 | schema gate | none (it only reads; a mismatch stops the run before any write) |
 | 2 | reference | `products`, `promotions` |
-| 3 | events | `events`, then `rejects` (delete its old rows, append the new ones) |
-| 4 | order lines | `order_lines`, then `rejects` |
-| 5 | corrections | tag `before_corrections` on `order_lines`, then MERGE into `order_lines`, then `corrections_applied`, then `rejects` |
+| 3 | events | if still by month, the partition change on `events` (metadata only); then `events`, then `rejects` (delete its old rows, append the new ones) |
+| 4 | order lines | if missing, the column `correction_reason` on `order_lines` (metadata only); then `order_lines`, then `rejects` |
+| 5 | corrections | tag `before_corrections` on `order_lines`, then MERGE into `order_lines` (sets `discount_ghs` and `correction_reason`), then `corrections_applied`, then `rejects` |
 | 6 | reconcile | `reconciliation` (a failed balance fails the run after it is recorded) |
 | 7 | promotion lift | `promo_windows`, `promo_performance` (only after step 6 passed) |
 
@@ -94,7 +96,7 @@ docker compose exec -T spark spark-submit $J/build_history.py --dataset $DS --fr
    Steps 4 and 5 always run together in one run (decision 4.2): never correct an order-lines table that a later step 4 has overwritten.
 5. Check section 1 again for the new run id, then reconcile (section 7).
 
-**Timings to expect** (4 CPU / 6 GB, before tuning): a full history rebuild about 34 min; `--from-step order_lines` on history about 10 min; one history month about 5 min (292–326 s); dev runs 1.5–5 min.
+**Timings to expect** (4 CPU / 6 GB): before tuning, a full history rebuild took about 34 min and one history month about 5 min (292–326 s). After tuning and the Phase 5 change, on 2026-12-16 (single runs, not the timed series): `--from-step order_lines` on history about 10 min, one history month (2026-02) about 4 min (`evidence/phase5_history_run.log`), a dev rebuild about 4.3 min (`evidence/phase5_dev_run3.log`). The timed series in `runtime_report.md` replaces these figures.
 
 ## 4. Re-run one month safely
 
@@ -103,7 +105,8 @@ docker compose exec -T spark spark-submit $J/build_history.py --dataset $DS --mo
 ```
 
 - It needs the tables from a full rebuild; without them it stops before writing (`MissingTableError`).
-- It changes only month M in `events`, `order_lines`, `corrections_applied` and `rejects`. Other months' files are not rewritten (proved by `work/tests/check_month_equals_rebuild.py`, 8 of 8 months).
+- It changes only month M in `events`, `order_lines`, `corrections_applied` and `rejects`. Other months' files are not rewritten (proved by `work/tests/check_month_equals_rebuild.py`, 8 of 8 months, and again after the Phase 5 change on dev and history).
+- Since the Phase 5 change, month M of `events` is written by day: expect 28–31 files for it instead of 1. This is normal. Months not rerun keep their monthly file.
 - **Shrink guard:** it stops before the overwrite if month M would end with fewer rows than it has now. The raw exports never change, so fewer rows means rows of M were filed outside the month's read set. Do not add `--allow-shrink` unless you know why the month should lose rows; write the reason in `knowledge/incidents.yaml` first.
 - The month's own reconciliation runs at the end; the lift tables are rebuilt whole.
 - To prove the month equals a full rebuild: `check_month_equals_rebuild.py capture-pre` before the run and `compare --month M` after it (see the script's header).
@@ -148,14 +151,48 @@ Use this only when a run **finished** but its numbers are wrong and a rerun cann
    and run it without `--dry-run` at least 24 hours after the failed run, while no other job is writing. It fails the run if any table's data or tag would change.
 3. **Log it.** Append the incident to `knowledge/incidents.yaml` (schema at the top of that file) and, within a day, write a blameless post-mortem in `postmortems/`. Add here anything this runbook got wrong.
 
+## 8. The Phase 5 change: what it changes for recovery
+
+**What was changed** (2026-12-16, both metadata only, no data file rewritten: `evidence/phase5_history_run.log`, checks A3 and A4):
+- `events`: `REPLACE PARTITION FIELD months(event_ts) WITH days(event_ts)` (`work/jobs/ddl/events_partition_by_day.sql`).
+- `order_lines`: `ADD COLUMNS (correction_reason STRING)` (`work/jobs/ddl/order_lines_add_correction_reason.sql`).
+
+Both are applied by the jobs themselves, after the table exists, and skipped when already done. So a rebuild after a loss, or on an empty catalog, ends in the same state. There is nothing extra to run.
+
+**Was the change applied?** (checked read-only on history, 2026-12-16: `days(event_ts)`, 27 month files and 28 day files, 1,884 reasons; `evidence/phase6_runbook_section8_check.txt`)
+```bash
+sql "DESCRIBE TABLE lake.$NS.events" | sed -n '/# Partitioning/,$p'      # Part 0 should be days(event_ts)
+sql "SELECT spec_id, count(*) FROM lake.$NS.events.files GROUP BY spec_id"   # 0 = month files, 1 = day files
+sql "SELECT count(*) FROM lake.$NS.order_lines WHERE correction_reason IS NOT NULL"   # equals corrections applied
+```
+
+**Maintenance with two specs (known limit, not fixed).** While `events` holds files of both specs, maintenance compacts each spec into itself, so it never moves an old month to days. But it rewrites every month-spec file, single-file months included. On the history that took 613.8 s instead of about 213 s (`runtime_report.md`, "Mid-lab change: maintenance with two partition specs"). This is slow, not wrong: let it finish. After a full rebuild every file is by day, and maintenance is back to its normal time.
+
+**Rolling the change back.** Do this only if the owner asks for it. These are writes to the lake, and none of them has been rehearsed `[guess]`.
+1. **Revert the code first.** The jobs re-apply the change on their next run. So without a code revert, a rollback lasts until the next run. Revert commit `7aa4970` (Phase 5 code) on a branch, and keep the tests.
+2. **Partitioning back to months:**
+   ```sql
+   ALTER TABLE lake.kk.events REPLACE PARTITION FIELD days(event_ts) WITH months(event_ts);
+   ```
+   New writes go by month again. Files already written by day stay readable as they are, until their month is rerun.
+3. **The column:**
+   ```sql
+   ALTER TABLE lake.kk.order_lines DROP COLUMN correction_reason;
+   ```
+   This is metadata only. The reasons stay in `corrections_applied.reason`, so nothing is lost.
+4. A snapshot rollback (section 6) does **not** undo either change `[med]`: Iceberg keeps the table's current schema and partition spec when the main branch moves to an older snapshot.
+5. Rerun the affected month or the order lines (section 3), then reconcile (section 7).
+
 ## Known gaps (to close in the Phase 6 rehearsal)
 
 - `rollback_to_snapshot` has not been run on these tables [guess that it works on the file-system catalog; the drill will show it].
 - No single command yet reports "did run X finish" across all tables; section 1 is three manual checks.
+- Section 8's rollback of the Phase 5 change has not been run, and the claim that a snapshot rollback keeps the current spec and schema is `[med]`.
 
 ## Changelog
 
 | Date | Change | Why |
 |---|---|---|
+| 2026-12-16 | Phase 5: new section 8 (check, maintenance limit, rollback of the change); day files in a month run; new timings; steps 3-5 name the migrations | The mid-lab change passed on dev and history (`evidence/phase5_history_run.log`); maintenance with two specs was slower than expected. |
 | 2026-12-16 | `spark-sql` checked; added the `refs` query (where `before_corrections` points) | The draft marked `spark-sql` untested; it works, `evidence/phase6_runbook_sparksql_check.txt`. |
 | 2026-12-16 | First draft | Phase 3 closed; drills can start any time. Includes the INC-001 lesson: a corrections failure leaves `order_lines` uncorrected but tagged; rerun from `order_lines`. |
