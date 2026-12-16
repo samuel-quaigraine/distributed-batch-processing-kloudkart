@@ -1,0 +1,147 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/16 15:33:43 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-12-16 15:33:50,085 INFO build_history run 20261216T153350Z-2ba76615 dataset=history namespace=lake.kk month=2026-03
+2026-12-16 15:33:50,087 INFO build_history START schema gate
+2026-12-16 15:33:50,975 INFO build_history gate report /home/jovyan/work/reports/schema_gate_history_2026-03.json
+2026-12-16 15:33:50,977 WARNING build_history skipped hidden path (not an export): corrections/.ipynb_checkpoints/finance_corrections-checkpoint.csv
+2026-12-16 15:33:50,978 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-16 15:33:50,980 INFO build_history END schema gate ok in 0.9s files=66 skipped_hidden=2 events_new=6020527 corrections=1891 order_lines=5310290 products=1200 promotions=74
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/16 15:33:51 INFO SparkContext: Running Spark version 4.1.2
+26/12/16 15:33:51 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 15:33:51 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/16 15:33:51 INFO ResourceUtils: ==============================================================
+26/12/16 15:33:51 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/16 15:33:51 INFO ResourceUtils: ==============================================================
+26/12/16 15:33:51 INFO SparkContext: Submitted application: build_history_history
+26/12/16 15:33:52 INFO SecurityManager: Changing view acls to: jovyan
+26/12/16 15:33:52 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/16 15:33:52 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/16 15:33:52 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/16 15:33:52 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 15:33:52 INFO Utils: Successfully started service 'sparkDriver' on port 40199.
+26/12/16 15:33:52 INFO SparkEnv: Registering MapOutputTracker
+26/12/16 15:33:52 INFO SparkEnv: Registering BlockManagerMaster
+26/12/16 15:33:52 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/16 15:33:52 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/16 15:33:52 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/16 15:33:52 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-0894d382-78ff-49a6-9dce-0e76ba312027
+26/12/16 15:33:52 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/16 15:33:53 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/16 15:33:54 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/16 15:33:54 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:40199/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797435231723
+26/12/16 15:33:54 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/16 15:33:54 INFO ResourceProfile: Limiting resource is cpu
+26/12/16 15:33:54 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/16 15:33:54 INFO SecurityManager: Changing view acls to: jovyan
+26/12/16 15:33:54 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/16 15:33:54 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/16 15:33:54 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/16 15:33:54 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 15:33:55 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/16 15:33:55 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 15:33:55 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/16 15:33:55 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/16 15:33:55 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@522afdba for default.
+26/12/16 15:33:55 INFO Executor: Fetching spark://65bd0999553a:40199/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797435231723
+26/12/16 15:33:55 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:40199 after 107 ms (0 ms spent in bootstraps)
+26/12/16 15:33:55 INFO Utils: Fetching spark://65bd0999553a:40199/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-888fc25f-f402-4908-a111-2b5091670006/userFiles-b094d22e-2b39-44be-8793-508a218987c7/fetchFileTemp15728193930237952423.tmp
+26/12/16 15:33:56 INFO Executor: Adding file:/tmp/spark-888fc25f-f402-4908-a111-2b5091670006/userFiles-b094d22e-2b39-44be-8793-508a218987c7/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/16 15:33:56 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 38537.
+26/12/16 15:33:56 INFO NettyBlockTransferService: Server created on 65bd0999553a:38537
+26/12/16 15:33:56 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/16 15:33:56 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 38537, None)
+26/12/16 15:33:56 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:38537 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 38537, None)
+26/12/16 15:33:56 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 38537, None)
+26/12/16 15:33:56 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 38537, None)
+26/12/16 15:33:57 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797435234897/events_1_local-1797435234897.zstd
+2026-12-16 15:34:11,331 INFO build_history month 2026-03 allow_shrink=False scope {'bounds': ['2026-03-01 00:00:00', '2026-04-01 00:00:00'], 'raw_range': ['2026-02-28 23:58:00', '2026-04-01 01:02:00'], 'purchase_range': ['2026-02-28 22:51:00', '2026-04-01 01:09:00']}
+2026-12-16 15:34:11,350 INFO build_history START events 2026-03
+26/12/16 15:37:21 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+2026-12-16 15:37:26,873 INFO build_history END events 2026-03 ok in 195.6s events_new.kept=4951418
+2026-12-16 15:37:27,007 INFO build_history lineage {'from_step': None, 'full_rebuild': False, 'reused_snapshots': {'products': 8582215950871763056, 'promotions': 1832811251618103364}, 'order_lines_from_events_snapshot': 8319769161137863285}
+2026-12-16 15:37:27,009 INFO build_history START order lines 2026-03
+2026-12-16 15:38:13,340 INFO build_history END order lines 2026-03 ok in 46.3s order_lines.kept=233851 rule.ORDER_TS_APP_PLUS_1H=100932 rule.PURCHASE_EVENT=132919 orders=133064 product_not_in_catalogue=0
+2026-12-16 15:38:13,342 INFO build_history START corrections 2026-03
+2026-12-16 15:39:58,756 INFO build_history corrections verify {'rows_only_one_side': 0, 'other_columns_changed': 0, 'lines_changed': 1884, 'discount_added': '347582.51', 'applied_rows': 1884, 'applied_change_sum': '347582.51', 'changed_not_in_applied': 0, 'per_line_mismatches': 0, 'duplicate_keys': 0, 'promo_lines_zero_discount_after': 0}
+2026-12-16 15:39:58,757 INFO build_history corrections before {'lines': 5089479, 'discount_ghs': '113329123.69', 'net_ghs': '6359239344.68'} after {'lines': 5089479, 'discount_ghs': '113676706.20', 'net_ghs': '6358891762.17'}
+2026-12-16 15:39:58,758 INFO build_history END corrections 2026-03 ok in 105.4s corrections.applied=1884 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=0 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=2 corrections_applied.removed_for_month=1884
+2026-12-16 15:39:58,759 INFO build_history START reconcile 2026-03
+26/12/16 15:40:25 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:40:25 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:40:25 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:40:25 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:40:26 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:40:26 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:40:26 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:40:26 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:40:26 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:40:26 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:40:26 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:40:26 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:40:49 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:40:49 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:40:49 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:40:49 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:40:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:40:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:40:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:40:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:40:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:40:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:40:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:40:50 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:27 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:27 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:27 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:27 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:34 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:34 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:34 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:34 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:40 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:41 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:41 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:41 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:41 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:41 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/16 15:41:41 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+2026-12-16 15:41:41,443 INFO build_history balance events_new 2026-03 raw=4951418 curated=4951418 rejected=0 {} OK
+2026-12-16 15:41:41,447 INFO build_history balance corrections None raw=1891 curated=1884 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-16 15:41:41,449 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}; order-line rows read 234013
+2026-12-16 15:41:42,136 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_history.json
+2026-12-16 15:41:42,138 INFO build_history END reconcile 2026-03 ok in 103.4s 
+2026-12-16 15:41:42,139 INFO build_history START promo performance
+2026-12-16 15:42:32,140 INFO build_history END promo performance ok in 50.0s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=288257 coded_lines_outside_window=1502 snapshots={'events': 8319769161137863285, 'order_lines': 8944887351029155461}
+HOST exit=0 wall_seconds=537 start_utc=2026-12-16T15:33:37Z side=old git=f8aeaf8 cpus=4 mem_gb=6

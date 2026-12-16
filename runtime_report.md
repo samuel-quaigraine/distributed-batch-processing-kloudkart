@@ -194,17 +194,23 @@ What the evidence shows:
 
 ## Before / after
 
-No tuning has been measured yet. The "before" figures are the Spark rows in Results above.
+The fixes are tested one at a time, in the order recorded in `PHASES.md` (Phase 4, one-day plan 4.d1-4.d6): (1) the month reconcile selects events by an `event_ts` range; (2a) the duplicate check ranks only repeated-id candidates; (3) reading folders instead of 9,199 paths; (3b) file numbering without a single-task window; (4) the write distribution. Fixes 2b, 5, 6 and 7 are held in reserve. A fix that does not help keeps its row.
 
-The fixes are tested one at a time, in the order recorded in `PHASES.md` (Phase 4 plan):
-1. The month filters on an `event_ts` range.
-2. A narrow duplicate check.
-3. Reading folders instead of 9,199 paths.
-4. The write distribution.
-5. Per-file reconciliation fingerprints.
-6. An incremental promotion lift.
+All rows: Spark 4.1.2 local mode, 4 CPU / 6 GB, sleep off.
 
-Each fix gets a row here (stage, before, after, change), with its hypothesis and whether it held. Fixes that fail stay in the table.
+| Fix | Query or stage | Before | After | Change |
+|---|---|---|---|---|
+| 1 | Month reconcile, scan of curated events (stage 245, pair 3) | 107.5M rows read, 34 tasks, 26.4 s | 5.0M rows read, 2 tasks, 6.8 s | −95% rows |
+| 1 | Month reconcile step, executor run time (pair 3) | 336 s | 175 s | −48% |
+| 1 | Month reconcile step, wall (3 back-to-back pairs) | 122.7, 103.4, 101.9 s (median 103.4) | 91.0, 77.9, 66.5 s (median 77.9) | −31.7 s median per pair (−25.5 to −35.4); new faster in 3 of 3 |
+| 1 | Whole month run 2026-03, host wall (3 pairs) | 629, 537, 466 s (median 537) | 533, 502, 461 s (median 502) | new faster in 3 of 3, by 5 to 96 s; within the run-to-run spread of 163 s |
+
+**Fix 1, hypothesis:** the month reconcile read all 107.5M curated events because it selected the month with `date_format(event_ts)`, which Iceberg cannot use to skip files; selecting by an `event_ts` range reads only month M. **Held.** The scan now carries the range (`evidence/phase4_fix1_test_before.txt` FAIL, `..._after.txt` PASS, same rows in 5 of 5 months on dev) and reads 5.0M rows instead of 107.5M. The dev month still equals the full rebuild (`evidence/phase4_fix1_month_dev_2026-03_check.log`). Every run reconciled (row ids 0/0/0).
+- Method: `work/jobs/run_ab_months.sh fix1 f8aeaf8 2026-03 3`, old code (`f8aeaf8`) against new (`6b5df5b`), order alternating per pair; logs `evidence/phase4_fix1_ab_2026-03_{old,new}_p{1,2,3}.log`; stages `evidence/phase4_fix1_ab_stages_p3_{old,new}.txt` (`work/jobs/tools/eventlog_stages.py`).
+- Conditions: the laptop was slower than in the morning: the same month took 292-326 s at 05:21 and 461-629 s in this series. Both sides ran in the same sitting, alternating, so the comparison holds; these whole-run times are not target figures. In pair 3, the steps fix 1 does not touch differed between old and new by +1% to +13% in executor time (events 456 / 461 s, corrections 323 / 364 s), under the 20% conditions limit (INC-002).
+- Not the month target: the month run is still 461-533 s here, because the events, corrections and order-line steps still do work across the whole history. Fixes 2a, 3 and 4 address the shared cost.
+
+**Fix 3b, measured before it is built:** the single-task window stages that log "No Partition Defined" took 3.1 s in total (9 stages, longest 2.76 s) of a 451 s month run, so 3b can save at most 0.7% of a month run. It removes a misleading warning; it is not a speed fix (`evidence/phase4_fix3b_window_stages_month_2026-03.txt`).
 
 ## Caveats
 
