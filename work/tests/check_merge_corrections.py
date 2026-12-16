@@ -23,7 +23,11 @@ Scenarios, each on a fresh "step 3" overwrite:
   3 repair (step 3 again, then corrections again): replaced, not doubled; tag moved
   4 conflicting file (T1 40.00 and 41.00): stops; tag on the new step-3 snapshot, no
     corrections_applied rows, no corrections rejects (no stale audit trail)
-  5 doctored tables: two values swapped (same sum) and another column changed; verify refuses both
+  5 doctored tables: two values swapped (same sum), another column changed, and a reason written
+    on a line that was not corrected; verify refuses all three
+correction_reason (Phase 5, decision 5.1): after scenario 1 the three corrected lines carry
+Finance's reason text for their row (three different texts), the other lines NULL, and the line at
+tag before_corrections has none.
 """
 
 import sys
@@ -55,6 +59,9 @@ EXPECTED_COUNTS = {"corrections.applied": 3, "corrections.NO_MATCHING_LINE": 1, 
                    "corrections.REPEATED_CORRECTION": 1, "corrections.INVALID_VALUE": 1}
 EXPECTED_AFTER = {"T1": Decimal("40.00"), "T2": Decimal("15.00"), "T3": Decimal("20.00"),
                   "T4": Decimal("0.00"), "T5": Decimal("5.00"), "T6": Decimal("0.00")}
+EXPECTED_REASON = {"T1": "promo discount not recorded on app orders",
+                   "T2": "voucher applied at the till but not in the export", "T3": "staff discount missed",
+                   "T4": None, "T5": None, "T6": None}
 EXPECTED_REJECTS = [("INVALID_VALUE", 4, 1), ("NO_CHANGE", 6, 1), ("NO_MATCHING_LINE", 1, 1),
                     ("REPEATED_CORRECTION", 3, 1)]
 
@@ -92,7 +99,8 @@ def check_applied(spark, summary: dict, step3: int) -> list[str]:
     fails = [f"{k}: expected {v}, got {summary.get(k)}" for k, v in EXPECTED_COUNTS.items() if summary.get(k) != v]
     v = summary["verify"]
     want = {"lines_changed": 3, "other_columns_changed": 0, "rows_only_one_side": 0, "per_line_mismatches": 0,
-            "duplicate_keys": 0, "discount_added": "75.00", "promo_lines_zero_discount_after": 0}
+            "duplicate_keys": 0, "discount_added": "75.00", "promo_lines_zero_discount_after": 0,
+            "reason_mismatches": 0}
     fails += [f"verify.{k}: expected {w}, got {v.get(k)}" for k, w in want.items() if v.get(k) != w]
     r = refs(spark)
     parent = spark.sql(f"SELECT parent_id FROM {LINES_TABLE}.snapshots WHERE snapshot_id = {r['main']}").first()[0]
@@ -101,6 +109,9 @@ def check_applied(spark, summary: dict, step3: int) -> list[str]:
     after = {row.order_id: row.discount_ghs for row in spark.table(LINES_TABLE).collect()}
     if after != EXPECTED_AFTER:
         fails.append(f"discount_ghs after: {after}")
+    reasons = {row.order_id: row.correction_reason for row in spark.table(LINES_TABLE).collect()}
+    if reasons != EXPECTED_REASON:
+        fails.append(f"correction_reason after: {reasons}")
     applied = {row.order_id: row for row in spark.table(f"{NS}.corrections_applied").collect()}
     for key, row in applied.items():
         if (row.discount_before_ghs, row.discount_after_ghs, row.before_snapshot_id, row.after_snapshot_id) \
@@ -110,9 +121,10 @@ def check_applied(spark, summary: dict, step3: int) -> list[str]:
         fails.append(f"corrections_applied keys {sorted(applied)}")
     if corrections_rejects(spark) != EXPECTED_REJECTS:
         fails.append(f"rejects (reason, file row, count): {corrections_rejects(spark)}")
-    old = spark.sql(f"SELECT discount_ghs FROM {LINES_TABLE} VERSION AS OF '{ac.TAG}' WHERE order_id = 'T1'").first()[0]
-    if old != Decimal("0.00"):
-        fails.append(f"T1 discount at tag {ac.TAG} should be 0.00, is {old}")
+    old = spark.sql(f"SELECT discount_ghs, correction_reason FROM {LINES_TABLE} VERSION AS OF '{ac.TAG}' "
+                    f"WHERE order_id = 'T1'").first()
+    if (old.discount_ghs, old.correction_reason) != (Decimal("0.00"), None):
+        fails.append(f"T1 at tag {ac.TAG} should be 0.00 with no reason, is {tuple(old)}")
     if (summary["before"]["discount_ghs"], summary["after"]["discount_ghs"]) != ("5.00", "80.00"):
         fails.append(f"totals before/after: {summary['before']} / {summary['after']}")
     return fails
@@ -168,6 +180,9 @@ def scenarios(spark) -> list[str]:
               "WHEN 'T2' THEN CAST(15.00 AS DECIMAL(12,2)) ELSE discount_ghs END, "
               "city = CASE order_id WHEN 'T4' THEN 'Kumasi' ELSE city END")
     fails += doctor_and_expect_refusal(spark, step3, unswap, "other_columns_changed")
+    reason_on_t4 = ("city = CASE order_id WHEN 'T4' THEN 'Accra' ELSE city END, "
+                    "correction_reason = CASE order_id WHEN 'T4' THEN 'not corrected' ELSE correction_reason END")
+    fails += doctor_and_expect_refusal(spark, step3, reason_on_t4, "reason_mismatches")
     return fails
 
 

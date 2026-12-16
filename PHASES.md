@@ -508,7 +508,13 @@ Circle back further if: a fix breaks correctness (revert, keep the row); targets
 3. Verify: no data files rewritten (metadata tables), queries across the change are correct, the reconciliation still balances, the maintenance job still works.
 
 **Done when:** all checks pass and are written down.
-**Status:** not started
+**Status:** in progress (2026-12-16): decisions taken, tests being written first (design: `work/scratch/phase5/DESIGN.md`).
+
+**Decisions (approved by the student, 2026-12-16):**
+- **5.1 correction_reason:** `ALTER TABLE order_lines ADD COLUMNS (correction_reason STRING ...)`, metadata only; filled from Finance's own `reason` text by the corrections MERGE, beside `discount_ghs`; NULL means the line was never corrected. Alternative rejected: no column, a lookup through `corrections_applied.reason` (no write at all), because the brief asks for the line itself to say why. Cost: none beyond today's MERGE, which already rewrites the order-line files that hold the corrected lines.
+- **5.2 order_lines stays monthly.** Alternative rejected: day partitions, 730 files of about 0.16 MB (ADR-004).
+- **5.3 events: `REPLACE PARTITION FIELD months(event_ts) WITH days(event_ts)`, for new writes only; the existing two years and the last 90 days are not rewritten.** Alternative rejected: rewrite the last 90 days by day (allowed only as a deliberate ADR), because the layout experiment shows it buys nothing for the question that motivates it: 2.55 s by month against 2.60 s by day for the 90-day query (`runtime_report.md`, layout experiments). Category stays a join to `products` (no category column on events, ADR-004 C). Consequence to state in the report: a month reprocessed after the change, and any later full rebuild, writes by day.
+- **5.4 one code path for a fresh and an evolved table:** the changes are migration files applied idempotently after `ensure_table` (the `reconciliation_add_source_file.sql` pattern), so a table created from nothing ends with the same spec and schema as the evolved one.
 
 ## Phase 6: Resilience (ready as soon as Phase 3 works; the drills are unannounced)
 **Graded under:** 7 Operate.
