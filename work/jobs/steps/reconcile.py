@@ -21,7 +21,7 @@ source_file through migrate) and to work/reports/reconcile_<dataset>.json.
 import json
 from collections import Counter, defaultdict
 
-from pyspark.sql import DataFrame, SparkSession, Window
+from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql import functions as F
 from pyspark.sql import types as T
 
@@ -83,11 +83,31 @@ def gate_mismatches(rows: list[dict], gate_raw: Counter) -> dict[str, tuple[int,
     return {s: (gate_raw[s], n) for s, n in read.items() if gate_raw[s] != n}
 
 
+class FileNumberCollisionError(RuntimeError):
+    """Two raw file names share an xxhash64, so the row-id check could merge their rows."""
+
+
+def _file_numbers(raw_ids: DataFrame, number=F.xxhash64) -> DataFrame:
+    """source_file -> file_no = xxhash64(source_file): a short join key with no global ordering.
+
+    Fix 3b (PHASES.md 4.d6): row_number() over an unpartitioned window ran in one task and logged
+    "No Partition Defined" on every plan. A shared number would let a missing row A:5 hide behind a
+    landed row B:5, so the run stops if any two names collide (expected pairs for 27,687 names:
+    n^2/2^65 ~ 2e-11). Cached: one row per file, reused by the check and both joins. number: the
+    numbering function of a column; tests pass a colliding one.
+    """
+    files = raw_ids.select("source_file").distinct().withColumn("file_no", number("source_file")).cache()
+    n = files.agg(F.count("*").alias("files"), F.countDistinct("file_no").alias("numbers")).first()
+    if n.files != n.numbers:
+        files.unpersist()
+        raise FileNumberCollisionError(f"{n.files} raw files but {n.numbers} distinct file numbers")
+    return files
+
+
 def id_check(spark: SparkSession, ns: str, raw_ids: DataFrame, curated_ids: DataFrame,
              sources: list[str]) -> dict[str, int]:
     """Counts of missing, written_twice and no_raw_ancestor row ids (all must be 0)."""
-    files = (raw_ids.select("source_file").distinct()
-             .withColumn("file_no", F.row_number().over(Window.orderBy("source_file"))))
+    files = _file_numbers(raw_ids)
     rejected = (spark.table(f"{ns}.rejects").where(F.col("source").isin(sources))
                 .select("source_file", "source_row"))
     target = (curated_ids.select("source_file", "source_row").unionByName(rejected)
@@ -103,6 +123,7 @@ def id_check(spark: SparkSession, ns: str, raw_ids: DataFrame, curated_ids: Data
         F.sum(F.when(F.col("is_raw").isNull(), 1).otherwise(0)).alias("no_raw_ancestor"),
     ).first()
     unknown_file = target.where(F.col("file_no").isNull()).count()
+    files.unpersist()
     return {"missing": totals.missing or 0, "written_twice": totals.written_twice or 0,
             "no_raw_ancestor": (totals.no_raw_ancestor or 0) + unknown_file}
 
@@ -122,8 +143,7 @@ def scoped_id_check(raw_ids: DataFrame, landed: DataFrame, required: DataFrame) 
     them (rows of other files are ignored). required: the rows this run wrote, each of which must
     have a raw ancestor in raw_ids. Same counts as id_check: missing, written_twice, no_raw_ancestor.
     """
-    files = (raw_ids.select("source_file").distinct()
-             .withColumn("file_no", F.row_number().over(Window.orderBy("source_file"))))
+    files = _file_numbers(raw_ids)
     raw = raw_ids.join(F.broadcast(files), "source_file").select("file_no", "source_row", F.lit(1).alias("is_raw"))
     land = (landed.join(F.broadcast(files), "source_file").groupBy("file_no", "source_row")
             .agg(F.count("*").alias("landed")))
@@ -132,6 +152,7 @@ def scoped_id_check(raw_ids: DataFrame, landed: DataFrame, required: DataFrame) 
         F.sum(F.when(F.col("landed") > 1, 1).otherwise(0)).alias("written_twice")).first()
     req = required.join(F.broadcast(files), "source_file", "left")
     orphans = (req.join(raw, ["file_no", "source_row"], "left_anti").count())
+    files.unpersist()
     return {"missing": side.missing or 0, "written_twice": side.written_twice or 0, "no_raw_ancestor": orphans}
 
 
