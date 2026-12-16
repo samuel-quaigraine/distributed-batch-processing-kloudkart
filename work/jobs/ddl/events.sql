@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS {ns}.events (
   product_id      INT       COMMENT 'Product viewed, added or bought; every value exists in products. NULL exactly on search events.',
   event_type      STRING    COMMENT 'Funnel step in one vocabulary for both platforms: page_view, cart_add, search, purchase, wishlist. New-platform view and add_to_cart are stored as page_view and cart_add (F-04). Any other name stops the build.',
   event_type_raw  STRING    COMMENT 'Event name exactly as the platform delivered it, kept for audit of the mapping into event_type.',
-  event_ts        TIMESTAMP COMMENT 'When the event happened, UTC. Old platform delivered it without a time zone; it is read as UTC because Ghana is UTC+0 all year and both platforms peak at 20:00 (ASSUMPTIONS.md A7). Partition source: months(event_ts).',
+  event_ts        TIMESTAMP COMMENT 'When the event happened, UTC. Old platform delivered it without a time zone; it is read as UTC because Ghana is UTC+0 all year and both platforms peak at 20:00 (ASSUMPTIONS.md A7). Partition source: months(event_ts) for data written before 2026-12-16; days(event_ts) for data written after (Phase 5 partition evolution, no rewrite of older files).',
   price_pesewas   BIGINT    COMMENT 'Price shown with the event, in pesewas (1/100 cedi), after any promotion discount. Old platform price_ghs times 100, rounded (no old price has more than 2 decimals). NULL on search events. 0 on some events, meaning unknown (data_findings.md, Could not verify).',
   device          STRING    COMMENT 'Device class: android, ios, mobile_web or desktop.',
   city            STRING    COMMENT 'City of the shopper as delivered by the platform.',

@@ -39,7 +39,7 @@ from pyspark.sql import functions as F
 import config
 import schemas
 from common.lake import ensure_table, reject_frame, replace_all, replace_range, replace_rejects, require_no_shrink
-from steps import month_scope
+from steps import change_request, month_scope
 
 # Raw name -> curated name, per platform (F-04; meaning per ASSUMPTIONS.md A4).
 EVENT_TYPES = {
@@ -176,6 +176,7 @@ def load_events(spark: SparkSession, files: dict[str, list[str]], ns: str, run_i
     try:
         require_known_event_types(classified)
         table = ensure_table(spark, ns, "events")
+        change_request.partition_events_by_day(spark, ns)          # Phase 5, decision 5.4
         scope = classified.where(F.col("data_month") == month) if month else classified
         kept = scope.where(F.col("_reason").isNull()).withColumn("loaded_run_id", F.lit(run_id))
         if month:
