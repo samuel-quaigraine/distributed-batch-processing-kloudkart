@@ -1,0 +1,82 @@
+26/12/16 19:03:09 INFO SparkContext: Submitted application: layout_queries_dev
+2026-12-16 19:03:24,445 INFO layout_queries run 1 base q1_90d_day_category 1.99s rows=1440
+2026-12-16 19:03:25,179 INFO layout_queries run 1 base q2_promo_windows 0.68s rows=5
+2026-12-16 19:03:25,697 INFO layout_queries run 1 base q3_one_month 0.48s rows=5
+2026-12-16 19:03:28,434 INFO layout_queries run 1 base q4_full_by_month 2.69s rows=24
+2026-12-16 19:03:30,635 INFO layout_queries run 1 day q1_90d_day_category 2.17s rows=1440
+2026-12-16 19:03:30,874 INFO layout_queries run 1 day q2_promo_windows 0.21s rows=5
+2026-12-16 19:03:31,255 INFO layout_queries run 1 day q3_one_month 0.35s rows=5
+2026-12-16 19:03:37,594 INFO layout_queries run 1 day q4_full_by_month 6.29s rows=24
+2026-12-16 19:03:38,141 INFO layout_queries run 1 snappy q1_90d_day_category 0.51s rows=1440
+2026-12-16 19:03:38,339 INFO layout_queries run 1 snappy q2_promo_windows 0.17s rows=5
+2026-12-16 19:03:38,540 INFO layout_queries run 1 snappy q3_one_month 0.16s rows=5
+2026-12-16 19:03:39,417 INFO layout_queries run 1 snappy q4_full_by_month 0.84s rows=24
+2026-12-16 19:03:40,545 INFO layout_queries run 1 small q1_90d_day_category 1.07s rows=1440
+2026-12-16 19:03:41,238 INFO layout_queries run 1 small q2_promo_windows 0.60s rows=5
+2026-12-16 19:03:41,613 INFO layout_queries run 1 small q3_one_month 0.33s rows=5
+2026-12-16 19:03:44,796 INFO layout_queries run 1 small q4_full_by_month 3.11s rows=24
+2026-12-16 19:03:45,969 INFO layout_queries run 2 day q1_90d_day_category 1.09s rows=1440
+2026-12-16 19:03:46,259 INFO layout_queries run 2 day q2_promo_windows 0.24s rows=5
+2026-12-16 19:03:46,542 INFO layout_queries run 2 day q3_one_month 0.23s rows=5
+2026-12-16 19:03:50,660 INFO layout_queries run 2 day q4_full_by_month 4.09s rows=24
+2026-12-16 19:03:51,015 INFO layout_queries run 2 snappy q1_90d_day_category 0.32s rows=1440
+2026-12-16 19:03:51,219 INFO layout_queries run 2 snappy q2_promo_windows 0.15s rows=5
+2026-12-16 19:03:51,534 INFO layout_queries run 2 snappy q3_one_month 0.25s rows=5
+2026-12-16 19:03:52,443 INFO layout_queries run 2 snappy q4_full_by_month 0.86s rows=24
+2026-12-16 19:03:53,460 INFO layout_queries run 2 small q1_90d_day_category 0.97s rows=1440
+2026-12-16 19:03:53,847 INFO layout_queries run 2 small q2_promo_windows 0.34s rows=5
+2026-12-16 19:03:54,038 INFO layout_queries run 2 small q3_one_month 0.16s rows=5
+2026-12-16 19:03:56,109 INFO layout_queries run 2 small q4_full_by_month 2.04s rows=24
+2026-12-16 19:03:56,607 INFO layout_queries run 2 base q1_90d_day_category 0.45s rows=1440
+2026-12-16 19:03:56,878 INFO layout_queries run 2 base q2_promo_windows 0.20s rows=5
+2026-12-16 19:03:57,154 INFO layout_queries run 2 base q3_one_month 0.21s rows=5
+2026-12-16 19:03:57,980 INFO layout_queries run 2 base q4_full_by_month 0.76s rows=24
+2026-12-16 19:03:58,399 INFO layout_queries run 3 snappy q1_90d_day_category 0.37s rows=1440
+2026-12-16 19:03:58,668 INFO layout_queries run 3 snappy q2_promo_windows 0.22s rows=5
+2026-12-16 19:03:58,863 INFO layout_queries run 3 snappy q3_one_month 0.15s rows=5
+2026-12-16 19:03:59,433 INFO layout_queries run 3 snappy q4_full_by_month 0.53s rows=24
+2026-12-16 19:04:00,377 INFO layout_queries run 3 small q1_90d_day_category 0.91s rows=1440
+2026-12-16 19:04:00,682 INFO layout_queries run 3 small q2_promo_windows 0.27s rows=5
+2026-12-16 19:04:00,885 INFO layout_queries run 3 small q3_one_month 0.16s rows=5
+2026-12-16 19:04:02,933 INFO layout_queries run 3 small q4_full_by_month 2.00s rows=24
+2026-12-16 19:04:03,533 INFO layout_queries run 3 base q1_90d_day_category 0.54s rows=1440
+2026-12-16 19:04:03,775 INFO layout_queries run 3 base q2_promo_windows 0.20s rows=5
+2026-12-16 19:04:04,003 INFO layout_queries run 3 base q3_one_month 0.18s rows=5
+2026-12-16 19:04:04,487 INFO layout_queries run 3 base q4_full_by_month 0.44s rows=24
+2026-12-16 19:04:05,087 INFO layout_queries run 3 day q1_90d_day_category 0.50s rows=1440
+2026-12-16 19:04:05,306 INFO layout_queries run 3 day q2_promo_windows 0.13s rows=5
+2026-12-16 19:04:05,515 INFO layout_queries run 3 day q3_one_month 0.17s rows=5
+2026-12-16 19:04:08,223 INFO layout_queries run 3 day q4_full_by_month 2.61s rows=24
+2026-12-16 19:04:08,867 INFO layout_queries run 4 small q1_90d_day_category 0.59s rows=1440
+2026-12-16 19:04:09,126 INFO layout_queries run 4 small q2_promo_windows 0.21s rows=5
+2026-12-16 19:04:09,337 INFO layout_queries run 4 small q3_one_month 0.16s rows=5
+2026-12-16 19:04:10,990 INFO layout_queries run 4 small q4_full_by_month 1.61s rows=24
+2026-12-16 19:04:11,339 INFO layout_queries run 4 base q1_90d_day_category 0.31s rows=1440
+2026-12-16 19:04:11,522 INFO layout_queries run 4 base q2_promo_windows 0.14s rows=5
+2026-12-16 19:04:11,696 INFO layout_queries run 4 base q3_one_month 0.13s rows=5
+2026-12-16 19:04:12,173 INFO layout_queries run 4 base q4_full_by_month 0.43s rows=24
+2026-12-16 19:04:12,757 INFO layout_queries run 4 day q1_90d_day_category 0.53s rows=1440
+2026-12-16 19:04:12,943 INFO layout_queries run 4 day q2_promo_windows 0.14s rows=5
+2026-12-16 19:04:13,158 INFO layout_queries run 4 day q3_one_month 0.15s rows=5
+2026-12-16 19:04:15,668 INFO layout_queries run 4 day q4_full_by_month 2.46s rows=24
+2026-12-16 19:04:16,021 INFO layout_queries run 4 snappy q1_90d_day_category 0.30s rows=1440
+2026-12-16 19:04:16,178 INFO layout_queries run 4 snappy q2_promo_windows 0.11s rows=5
+2026-12-16 19:04:16,318 INFO layout_queries run 4 snappy q3_one_month 0.10s rows=5
+2026-12-16 19:04:16,792 INFO layout_queries run 4 snappy q4_full_by_month 0.42s rows=24
+2026-12-16 19:04:17,745 INFO layout_queries SUMMARY base   q1_90d_day_category  cold   1.99s warm median   0.45s max   0.54s files     4 file MB      5.3 read MB      0.0
+2026-12-16 19:04:17,745 INFO layout_queries SUMMARY base   q2_promo_windows     cold   0.68s warm median   0.20s max   0.20s files     3 file MB      5.3 read MB      0.0
+2026-12-16 19:04:17,746 INFO layout_queries SUMMARY base   q3_one_month         cold   0.48s warm median   0.18s max   0.21s files     1 file MB      1.6 read MB      0.0
+2026-12-16 19:04:17,747 INFO layout_queries SUMMARY base   q4_full_by_month     cold   2.69s warm median   0.44s max   0.76s files    24 file MB     34.0 read MB      0.2
+2026-12-16 19:04:17,748 INFO layout_queries SUMMARY day    q1_90d_day_category  cold   2.17s warm median   0.53s max   1.09s files    91 file MB      5.7 read MB      0.6
+2026-12-16 19:04:17,749 INFO layout_queries SUMMARY day    q2_promo_windows     cold   0.21s warm median   0.14s max   0.24s files     9 file MB      0.5 read MB      0.1
+2026-12-16 19:04:17,751 INFO layout_queries SUMMARY day    q3_one_month         cold   0.35s warm median   0.17s max   0.23s files    31 file MB      1.8 read MB      0.2
+2026-12-16 19:04:17,752 INFO layout_queries SUMMARY day    q4_full_by_month     cold   6.29s warm median   2.61s max   4.09s files   728 file MB     38.2 read MB      5.0
+2026-12-16 19:04:17,753 INFO layout_queries SUMMARY snappy q1_90d_day_category  cold   0.51s warm median   0.32s max   0.37s files     4 file MB      7.0 read MB      0.0
+2026-12-16 19:04:17,754 INFO layout_queries SUMMARY snappy q2_promo_windows     cold   0.17s warm median   0.15s max   0.22s files     3 file MB      7.0 read MB      0.0
+2026-12-16 19:04:17,756 INFO layout_queries SUMMARY snappy q3_one_month         cold   0.16s warm median   0.15s max   0.25s files     1 file MB      2.1 read MB      0.0
+2026-12-16 19:04:17,757 INFO layout_queries SUMMARY snappy q4_full_by_month     cold   0.84s warm median   0.53s max   0.86s files    24 file MB     47.2 read MB      0.3
+2026-12-16 19:04:17,758 INFO layout_queries SUMMARY small  q1_90d_day_category  cold   1.07s warm median   0.91s max   0.97s files    68 file MB      6.1 read MB      0.5
+2026-12-16 19:04:17,759 INFO layout_queries SUMMARY small  q2_promo_windows     cold   0.60s warm median   0.27s max   0.34s files    48 file MB      4.5 read MB      0.3
+2026-12-16 19:04:17,760 INFO layout_queries SUMMARY small  q3_one_month         cold   0.33s warm median   0.16s max   0.16s files    20 file MB      1.8 read MB      0.1
+2026-12-16 19:04:17,761 INFO layout_queries SUMMARY small  q4_full_by_month     cold   3.11s warm median   2.00s max   2.04s files   445 file MB     38.4 read MB      3.2
+2026-12-16 19:04:17,762 INFO layout_queries PASS: answers differ between layouts for no query; report /home/jovyan/work/reports/layout_queries_dev.json
