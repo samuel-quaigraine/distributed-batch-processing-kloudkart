@@ -1,0 +1,44 @@
+# Fix 1 dev check, 2026-03, run 20261216T145514Z-8d501c88 (student's Git Bash, Spark 4 CPU / 6 GB)
+# capture-pre exit 0; build_history --dataset dev --month 2026-03 exit 0; compare exit 0
+## build_history job log (work/logs/build_history.log, 14:55:14 to 14:58:18)
+2026-12-16 14:55:14,309 INFO build_history run 20261216T145514Z-8d501c88 dataset=dev namespace=lake.kk_dev month=2026-03
+2026-12-16 14:55:14,317 INFO build_history START schema gate
+2026-12-16 14:55:15,994 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev_2026-03.json
+2026-12-16 14:55:15,999 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-16 14:55:16,004 INFO build_history END schema gate ok in 1.7s files=66 skipped_hidden=1 events_new=121604 corrections=35 order_lines=106023 products=1200 promotions=74
+2026-12-16 14:55:35,156 INFO build_history month 2026-03 allow_shrink=False scope {'bounds': ['2026-03-01 00:00:00', '2026-04-01 00:00:00'], 'raw_range': ['2026-02-28 23:58:00', '2026-04-01 01:02:00'], 'purchase_range': ['2026-02-28 22:51:00', '2026-04-01 01:09:00']}
+2026-12-16 14:55:35,157 INFO build_history START events 2026-03
+2026-12-16 14:56:24,525 INFO build_history END events 2026-03 ok in 49.4s events_new.kept=99302
+2026-12-16 14:56:24,680 INFO build_history lineage {'from_step': None, 'full_rebuild': False, 'reused_snapshots': {'products': 8255045325596747723, 'promotions': 9038362405003611800}, 'order_lines_from_events_snapshot': 2276291436021442113}
+2026-12-16 14:56:24,682 INFO build_history START order lines 2026-03
+2026-12-16 14:57:14,404 INFO build_history END order lines 2026-03 ok in 49.7s order_lines.kept=4520 rule.ORDER_TS_APP_PLUS_1H=2035 rule.PURCHASE_EVENT=2485 orders=2587 product_not_in_catalogue=0
+2026-12-16 14:57:14,407 INFO build_history START corrections 2026-03
+2026-12-16 14:57:40,144 INFO build_history corrections verify {'rows_only_one_side': 0, 'other_columns_changed': 0, 'lines_changed': 28, 'discount_added': '2209.00', 'applied_rows': 28, 'applied_change_sum': '2209.00', 'changed_not_in_applied': 0, 'per_line_mismatches': 0, 'duplicate_keys': 0, 'promo_lines_zero_discount_after': 0}
+2026-12-16 14:57:40,168 INFO build_history corrections before {'lines': 101727, 'discount_ghs': '2575744.09', 'net_ghs': '117984455.60'} after {'lines': 101727, 'discount_ghs': '2577953.09', 'net_ghs': '117982246.60'}
+2026-12-16 14:57:40,171 INFO build_history END corrections 2026-03 ok in 25.8s corrections.applied=28 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=0 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=2 corrections_applied.removed_for_month=28
+2026-12-16 14:57:40,173 INFO build_history START reconcile 2026-03
+2026-12-16 14:57:59,453 INFO build_history balance events_new 2026-03 raw=99302 curated=99302 rejected=0 {} OK
+2026-12-16 14:57:59,454 INFO build_history balance corrections None raw=35 curated=28 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-16 14:57:59,456 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}; order-line rows read 4522
+2026-12-16 14:58:00,294 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-16 14:58:00,304 INFO build_history END reconcile 2026-03 ok in 20.1s 
+2026-12-16 14:58:00,310 INFO build_history START promo performance
+2026-12-16 14:58:18,543 INFO build_history END promo performance ok in 18.2s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=5655 coded_lines_outside_window=38 snapshots={'events': 2276291436021442113, 'order_lines': 4048995166681238568}
+## compare output (console, copied verbatim)
+COMPARE dev month 2026-03 against full rebuild 20261216T035651Z-de95e8e7
+GROUPS events: 24 of 24 equal to the full rebuild
+OK   [1 month M equals rebuild] events 2026-03: rebuild [99302, '-37343005952577433524'] now [99302, '-37343005952577433524']
+GROUPS order_lines: 24 of 24 equal to the full rebuild
+OK   [1 month M equals rebuild] order_lines 2026-03: rebuild [4520, '-369234914781310114006'] now [4520, '-369234914781310114006']
+GROUPS rejects: 4 of 4 equal to the full rebuild
+GROUPS corrections_applied: 1 of 1 equal to the full rebuild
+OK   [1 month M equals rebuild] corrections_applied 2026-03: rebuild [28, '17343686821612098428'] now [28, '17343686821612098428']
+GROUPS promo_performance: 1 of 1 equal to the full rebuild
+GROUPS promo_windows: 1 of 1 equal to the full rebuild
+FILES events: 24 months compared, M 2026-03 1 -> 1 files
+FILES order_lines: 24 months compared, M 2026-03 1 -> 1 files
+MAIN events: 4898177218267245247 -> 2276291436021442113
+MAIN order_lines: 6008461187926180795 -> 4048995166681238568
+TAG before_corrections: 5946021106483570243 -> 5946021106483570243
+RECONCILE 20261216T145514Z-8d501c88: rows 2, unbalanced 0, events rows for 2026-03 1
+PASS
