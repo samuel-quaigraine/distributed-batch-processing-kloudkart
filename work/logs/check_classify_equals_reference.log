@@ -1,0 +1,7 @@
+2026-12-16 16:05:53,923 INFO check_classify_equals_reference check 3 plan {'BroadcastHashJoin': False, 'Window': True, 'Union': True} FAIL
+2026-12-16 16:08:46,910 INFO check_classify_equals_reference check 3 plan {'BroadcastHashJoin': True, 'Window': True, 'Union': True} OK
+2026-12-16 16:10:44,251 INFO check_classify_equals_reference check 1 rows 2165073, only in new 0, only in reference 0, differ 0
+2026-12-16 16:10:44,253 INFO check_classify_equals_reference check 1 same outcome OK
+2026-12-16 16:11:25,795 INFO check_classify_equals_reference check 2 counts new {('new', 'DUPLICATE_EVENT'): 8242, ('new', 'OUT_OF_HISTORY'): 46, ('new', 'kept'): 1443264, ('old', 'kept'): 713521}
+2026-12-16 16:11:25,802 INFO check_classify_equals_reference check 2 counts OK
+2026-12-16 16:11:26,954 INFO check_classify_equals_reference PASS: 0 failure(s)

@@ -1,5 +1,5 @@
 {
- "run_id": "20261216T145514Z-8d501c88",
+ "run_id": "20261216T162856Z-33b40cd0",
  "dataset": "dev",
  "gate_mismatches": {},
  "row_ids": {
@@ -21,18 +21,18 @@
  },
  "balance": [
   {
-   "run_id": "20261216T145514Z-8d501c88",
+   "run_id": "20261216T162856Z-33b40cd0",
    "source": "events_new",
-   "data_month": "2026-03",
+   "data_month": "2026-02",
    "source_file": null,
-   "raw_rows": 99302,
-   "curated_rows": 99302,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
+   "raw_rows": 96603,
+   "curated_rows": 88361,
+   "rejected_rows": 8242,
+   "rejected_by_reason": "{\"DUPLICATE_EVENT\": 8242}",
    "balance_ok": true
   },
   {
-   "run_id": "20261216T145514Z-8d501c88",
+   "run_id": "20261216T162856Z-33b40cd0",
    "source": "corrections",
    "data_month": null,
    "source_file": null,
@@ -43,43 +43,22 @@
    "balance_ok": true
   }
  ],
- "month": "2026-03",
- "order_lines_rows_read": 4522,
+ "month": "2026-02",
+ "order_lines_rows_read": 4290,
  "corrections": {
-  "corrections.applied": 28,
+  "corrections.applied": 0,
   "corrections.INVALID_VALUE": 0,
   "corrections.NO_MATCHING_LINE": 0,
   "corrections.NO_CHANGE": 0,
-  "corrections.REPEATED_CORRECTION": 2,
-  "corrections_applied.removed_for_month": 28,
-  "verify": {
-   "rows_only_one_side": 0,
-   "other_columns_changed": 0,
-   "lines_changed": 28,
-   "discount_added": "2209.00",
-   "applied_rows": 28,
-   "applied_change_sum": "2209.00",
-   "changed_not_in_applied": 0,
-   "per_line_mismatches": 0,
-   "duplicate_keys": 0,
-   "promo_lines_zero_discount_after": 0
-  },
-  "before": {
-   "lines": 101727,
-   "discount_ghs": "2575744.09",
-   "net_ghs": "117984455.60"
-  },
-  "after": {
-   "lines": 101727,
-   "discount_ghs": "2577953.09",
-   "net_ghs": "117982246.60"
-  }
+  "corrections.REPEATED_CORRECTION": 0,
+  "corrections_applied.removed_for_month": 0,
+  "verify": "no correction for this month: no MERGE"
  },
  "from_step": null,
  "full_rebuild": false,
  "reused_snapshots": {
-  "products": 8255045325596747723,
-  "promotions": 9038362405003611800
+  "products": 6356955080909994450,
+  "promotions": 9036617708743907596
  },
- "order_lines_from_events_snapshot": 2276291436021442113
+ "order_lines_from_events_snapshot": 5163262638576617427
 }
