@@ -1,0 +1,28 @@
+SUMMARY {'corrections.applied': 3, 'corrections.INVALID_VALUE': 1, 'corrections.NO_MATCHING_LINE': 1, 'corrections.NO_CHANGE': 1, 'corrections.REPEATED_CORRECTION': 1, 'verify': {'rows_only_one_side': 0, 'other_columns_changed': 0, 'lines_changed': 3, 'discount_added': '75.00', 'applied_rows': 3, 'applied_change_sum': '75.00', 'changed_not_in_applied': 0, 'per_line_mismatches': 0, 'reason_mismatches': 0, 'duplicate_keys': 0, 'promo_lines_zero_discount_after': 0}, 'before': {'lines': 6, 'discount_ghs': '5.00', 'net_ghs': '415.00'}, 'after': {'lines': 6, 'discount_ghs': '80.00', 'net_ghs': '340.00'}}
+STOP second call with the old step-3 snapshot (4.2): lake.kk_test.order_lines is not at the snapshot step 3 wrote (4832433731553099137); rerun from order_lines (decision 4.2
+STOP conflicting values: one line has corrections with different values (first 2 rows ['order_id', 'line_no', 'correct_discount_ghs', 'source_row
+REFUSED per_line_mismatches: corrections verification failed ['per_line_mismatches']: {'rows_only_one_side': 0, 'other_columns_ch
+REFUSED other_columns_changed: corrections verification failed ['other_columns_changed']: {'rows_only_one_side': 0, 'other_columns_
+REFUSED reason_mismatches: corrections verification failed ['reason_mismatches']: {'rows_only_one_side': 0, 'other_columns_chan
+PASS
+2026-12-16 19:53:01,746 INFO change_request END events partition by day ok in 3.3s changed=True partitioning=days(event_ts)
+2026-12-16 19:53:02,077 INFO change_request END order_lines correction_reason ok in 0.3s changed=True
+OK   [A1] events partitioning months(event_ts) -> days(event_ts)
+OK   [A2] order_lines.correction_reason [('correction_reason', 'string', 'Why Finance corrected this line: their reason text exactly as written in finance_corrections.csv (also in corrections_applied.reason), set by the corrections step on the lines it corrects. NULL: the line was not corrected. Added 2026-12-16 (Phase 5) without rewriting the table; lines written before then read NULL until the corrections step next ran.')]
+OK   [A3] events: 24 data files before, 24 after, identical: True
+OK   [A4] events: main snapshot 2671307889544157824 -> 2671307889544157824
+OK   [A3] order_lines: 24 data files before, 24 after, identical: True
+OK   [A4] order_lines: main snapshot 6523052938496520486 -> 6523052938496520486
+OK   [A5] 90-day answer unchanged
+OK   [A5] events: 24 months, differing: none
+OK   [A5] order_lines: 24 months, differing: none
+OK   [A6] lines with a correction_reason: 0
+PASS
+2026-12-16 19:53:37,284 INFO build_history END schema gate ok in 4.3s files=9226 skipped_hidden=1 events_new=1451552 events_old=713521 corrections=35 order_lines=106023 products=1200 promotions=74
+2026-12-16 19:54:33,792 INFO build_history END order lines ok in 45.8s order_lines.kept=101727 order_lines.REEXPORT_DUPLICATE=4296 rule.ORDER_TS_APP_PLUS_1H=25469 rule.PURCHASE_EVENT=76258 orders=57909 product_not_in_catalogue=0
+2026-12-16 19:54:49,347 INFO build_history END corrections ok in 15.6s corrections.applied=28 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=5 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=2
+2026-12-16 19:55:54,124 INFO build_history END reconcile ok in 64.8s 
+2026-12-16 19:56:01,850 INFO build_history END promo performance ok in 7.7s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=5655 coded_lines_outside_window=38 snapshots={'events': 2671307889544157824, 'order_lines': 8629371389348894787}
+FAIL last build 20261216T195332Z-c6b4a2f4 is not a full rebuild (from_step=order_lines, month=None); run build_history.py without --from-step first
+1 FAILURES
+final exit 1
