@@ -1,0 +1,45 @@
+# Read-only query, 2026-12-16 after evidence/phase5_history_run.log (4 CPU / 6 GB):
+#   SELECT spec_id, coalesce(date_format(add_months(DATE'1970-01-01', partition.event_ts_month),'yyyy-MM'),
+#          date_format(partition.event_ts_day,'yyyy-MM')) m, count(*) files, round(sum(file_size_in_bytes)/1e6,1) mb,
+#          round(min(file_size_in_bytes)/1e6,1) min_mb FROM lake.kk.events.files GROUP BY 1,2 ORDER BY 2
+#   SELECT committed_at, snapshot_id, operation, summary['added-data-files'], summary['deleted-data-files']
+#          FROM lake.kk.events.snapshots ORDER BY committed_at DESC LIMIT 4
+# Before this maintenance: 60 current files = 32 in spec 0 (23 months) + 28 in spec 1 (2026-02).
+# maintenance_history.json, events rewrite_data_files: spec 0 call rewrote 32 files (2,239,309,382 bytes) into 27; spec 1 call rewrote 0.
+# Phase 3 maintenance of the same table (evidence/phase3_step7_maintenance_history.json): 16 rewritten into 7, single-file months untouched, 213.3 s; this run 613.8 s.
++-------+-------+-----+-----+------+
+|spec_id|m      |files|mb   |min_mb|
++-------+-------+-----+-----+------+
+|0      |2024-10|1    |70.0 |70.0  |
+|0      |2024-11|1    |74.4 |74.4  |
+|0      |2024-12|1    |109.5|109.5 |
+|0      |2025-01|1    |72.0 |72.0  |
+|0      |2025-02|1    |71.8 |71.8  |
+|0      |2025-03|1    |80.7 |80.7  |
+|0      |2025-04|1    |81.0 |81.0  |
+|0      |2025-05|1    |86.2 |86.2  |
+|0      |2025-06|1    |85.4 |85.4  |
+|0      |2025-07|1    |85.5 |85.5  |
+|0      |2025-08|1    |91.9 |91.9  |
+|0      |2025-09|1    |89.9 |89.9  |
+|0      |2025-10|1    |96.7 |96.7  |
+|0      |2025-11|1    |101.4|101.4 |
+|0      |2025-12|1    |148.5|148.5 |
+|0      |2026-01|1    |96.9 |96.9  |
+|1      |2026-02|28   |74.1 |2.1   |
+|0      |2026-03|1    |107.4|107.4 |
+|0      |2026-04|1    |107.6|107.6 |
+|0      |2026-05|2    |114.2|26.4  |
+|0      |2026-06|2    |111.3|26.0  |
+|0      |2026-07|2    |117.6|27.3  |
+|0      |2026-08|1    |119.5|119.5 |
+|0      |2026-09|2    |119.5|27.7  |
++-------+-------+-----+-----+------+
++-----------------------+-------------------+---------+---+---+
+|committed_at           |snapshot_id        |operation|a  |d  |
++-----------------------+-------------------+---------+---+---+
+|2026-12-16 20:47:17.405|2442090777280426493|replace  |27 |32 |
+|2026-12-16 20:31:44.296|4058880844493595150|overwrite|28 |1  |
+|2026-12-16 15:53:10.363|3111447944107726912|overwrite|1  |1  |
+|2026-12-16 15:45:21.39 |8252662943713393268|overwrite|1  |1  |
++-----------------------+-------------------+---------+---+---+

@@ -7,21 +7,21 @@
   {
    "table": "lake.kk_dev.corrections_applied",
    "before": {
-    "snapshots": 10,
+    "snapshots": 23,
     "current_data_files": 4,
-    "current_data_bytes": 23818,
-    "all_data_files": 24,
-    "all_data_bytes": 142819,
+    "current_data_bytes": 23801,
+    "all_data_files": 45,
+    "all_data_bytes": 268059,
     "manifests": 1,
-    "disk_files": 58,
-    "disk_bytes": 385728,
+    "disk_files": 126,
+    "disk_bytes": 1082347,
     "unreferenced_files": 0
    },
    "operations": {
     "rewrite_data_files": {
      "rewritten_data_files_count": 4,
      "added_data_files_count": 1,
-     "rewritten_bytes_count": 23818,
+     "rewritten_bytes_count": 23801,
      "failed_data_files_count": 0,
      "removed_delete_files_count": 0
     },
@@ -30,11 +30,11 @@
      "added_manifests_count": 1
     },
     "expire_snapshots": {
-     "deleted_data_files_count": 16,
+     "deleted_data_files_count": 37,
      "deleted_position_delete_files_count": 0,
      "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 8,
-     "deleted_manifest_lists_count": 7,
+     "deleted_manifest_files_count": 21,
+     "deleted_manifest_lists_count": 20,
      "deleted_statistics_files_count": 0
     }
    },
@@ -44,85 +44,94 @@
     "current_data_files": 1,
     "current_data_bytes": 6197,
     "all_data_files": 9,
-    "all_data_bytes": 53816,
+    "all_data_bytes": 53799,
     "manifests": 1,
-    "disk_files": 36,
-    "disk_bytes": 268306,
+    "disk_files": 57,
+    "disk_bytes": 696021,
     "unreferenced_files": 0
    },
    "data_unchanged": true,
    "fingerprints": {
     "main": [
      28,
-     "10272391748773644220"
+     "37426608705547129634"
     ]
    }
   },
   {
    "table": "lake.kk_dev.events",
    "before": {
-    "snapshots": 10,
-    "current_data_files": 24,
-    "current_data_bytes": 40588403,
-    "all_data_files": 102,
-    "all_data_bytes": 172473228,
-    "manifests": 7,
-    "disk_files": 143,
-    "disk_bytes": 172897423,
+    "snapshots": 19,
+    "current_data_files": 51,
+    "current_data_bytes": 35699515,
+    "all_data_files": 1590,
+    "all_data_bytes": 317779154,
+    "manifests": 2,
+    "disk_files": 1682,
+    "disk_bytes": 319343070,
     "unreferenced_files": 0
    },
    "operations": {
-    "rewrite_data_files": {
-     "rewritten_data_files_count": 0,
-     "added_data_files_count": 0,
-     "rewritten_bytes_count": 0,
-     "failed_data_files_count": 0,
-     "removed_delete_files_count": 0
-    },
+    "rewrite_data_files": [
+     {
+      "rewritten_data_files_count": 23,
+      "added_data_files_count": 23,
+      "rewritten_bytes_count": 34105273,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     }
+    ],
     "rewrite_manifests": {
-     "rewritten_manifests_count": 7,
-     "added_manifests_count": 1
+     "rewritten_manifests_count": 0,
+     "added_manifests_count": 0
     },
     "expire_snapshots": {
-     "deleted_data_files_count": 75,
+     "deleted_data_files_count": 152,
      "deleted_position_delete_files_count": 0,
      "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 9,
-     "deleted_manifest_lists_count": 6,
+     "deleted_manifest_files_count": 35,
+     "deleted_manifest_lists_count": 15,
      "deleted_statistics_files_count": 0
     }
    },
    "orphans": [],
    "after": {
     "snapshots": 5,
-    "current_data_files": 24,
-    "current_data_bytes": 40588403,
-    "all_data_files": 27,
-    "all_data_bytes": 46051086,
-    "manifests": 1,
-    "disk_files": 57,
-    "disk_bytes": 46357500,
+    "current_data_files": 51,
+    "current_data_bytes": 35710597,
+    "all_data_files": 1461,
+    "all_data_bytes": 114698471,
+    "manifests": 3,
+    "disk_files": 1508,
+    "disk_bytes": 115810174,
     "unreferenced_files": 0
    },
    "data_unchanged": true,
    "fingerprints": {
     "main": [
      2156785,
-     "2485803217273234971325"
+     "-3281377070701399172835"
     ]
    }
   },
   {
    "table": "lake.kk_dev.order_lines",
    "before": {
-    "snapshots": 21,
+    "snapshots": 29,
     "current_data_files": 24,
-    "current_data_bytes": 2452950,
-    "all_data_files": 228,
-    "all_data_bytes": 23312194,
-    "manifests": 7,
-    "disk_files": 323,
-    "disk_bytes": 24572516,
+    "current_data_bytes": 2458298,
+    "all_data_files": 214,
+    "all_data_bytes": 21946531,
+    "manifests": 3,
+    "disk_files": 377,
+    "disk_bytes": 24715751,
     "unreferenced_files": 0
    },
    "operations": {
@@ -134,161 +143,53 @@
      "removed_delete_files_count": 0
     },
     "rewrite_manifests": {
-     "rewritten_manifests_count": 7,
+     "rewritten_manifests_count": 3,
      "added_manifests_count": 1
     },
     "expire_snapshots": {
-     "deleted_data_files_count": 198,
+     "deleted_data_files_count": 164,
      "deleted_position_delete_files_count": 0,
      "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 32,
-     "deleted_manifest_lists_count": 16,
+     "deleted_manifest_files_count": 60,
+     "deleted_manifest_lists_count": 25,
      "deleted_statistics_files_count": 0
     }
    },
    "orphans": [],
    "after": {
-    "snapshots": 6,
+    "snapshots": 5,
     "current_data_files": 24,
-    "current_data_bytes": 2452950,
-    "all_data_files": 30,
-    "all_data_bytes": 3055980,
+    "current_data_bytes": 2458298,
+    "all_data_files": 50,
+    "all_data_bytes": 5123771,
     "manifests": 1,
-    "disk_files": 81,
-    "disk_bytes": 3842176,
+    "disk_files": 132,
+    "disk_bytes": 7050730,
     "unreferenced_files": 0
    },
    "data_unchanged": true,
    "fingerprints": {
     "main": [
      101727,
-     "-1304625033110642868317"
+     "636599792396602153218"
     ],
     "before_corrections": [
      101727,
-     "514337644005041443838"
+     "535465670098790775986"
     ]
    }
   },
   {
    "table": "lake.kk_dev.products",
    "before": {
-    "snapshots": 5,
+    "snapshots": 11,
     "current_data_files": 1,
     "current_data_bytes": 21073,
-    "all_data_files": 5,
-    "all_data_bytes": 105365,
-    "manifests": 2,
-    "disk_files": 26,
-    "disk_bytes": 232654,
-    "unreferenced_files": 0
-   },
-   "operations": {
-    "rewrite_data_files": {
-     "rewritten_data_files_count": 0,
-     "added_data_files_count": 0,
-     "rewritten_bytes_count": 0,
-     "failed_data_files_count": 0,
-     "removed_delete_files_count": 0
-    },
-    "rewrite_manifests": {
-     "rewritten_manifests_count": 2,
-     "added_manifests_count": 1
-    },
-    "expire_snapshots": {
-     "deleted_data_files_count": 1,
-     "deleted_position_delete_files_count": 0,
-     "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 1,
-     "deleted_manifest_lists_count": 1,
-     "deleted_statistics_files_count": 0
-    }
-   },
-   "orphans": [],
-   "after": {
-    "snapshots": 5,
-    "current_data_files": 1,
-    "current_data_bytes": 21073,
-    "all_data_files": 4,
-    "all_data_bytes": 84292,
-    "manifests": 1,
-    "disk_files": 27,
-    "disk_bytes": 228240,
-    "unreferenced_files": 0
-   },
-   "data_unchanged": true,
-   "fingerprints": {
-    "main": [
-     1200,
-     "-140922575769597084319"
-    ]
-   }
-  },
-  {
-   "table": "lake.kk_dev.promo_performance",
-   "before": {
-    "snapshots": 10,
-    "current_data_files": 4,
-    "current_data_bytes": 59346,
-    "all_data_files": 40,
-    "all_data_bytes": 593456,
-    "manifests": 2,
-    "disk_files": 86,
-    "disk_bytes": 1562840,
-    "unreferenced_files": 0
-   },
-   "operations": {
-    "rewrite_data_files": {
-     "rewritten_data_files_count": 4,
-     "added_data_files_count": 1,
-     "rewritten_bytes_count": 59346,
-     "failed_data_files_count": 0,
-     "removed_delete_files_count": 0
-    },
-    "rewrite_manifests": {
-     "rewritten_manifests_count": 2,
-     "added_manifests_count": 1
-    },
-    "expire_snapshots": {
-     "deleted_data_files_count": 28,
-     "deleted_position_delete_files_count": 0,
-     "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 13,
-     "deleted_manifest_lists_count": 7,
-     "deleted_statistics_files_count": 0
-    }
-   },
-   "orphans": [],
-   "after": {
-    "snapshots": 5,
-    "current_data_files": 1,
-    "current_data_bytes": 24034,
-    "all_data_files": 13,
-    "all_data_bytes": 202072,
-    "manifests": 1,
-    "disk_files": 47,
-    "disk_bytes": 1157839,
-    "unreferenced_files": 0
-   },
-   "data_unchanged": true,
-   "fingerprints": {
-    "main": [
-     74,
-     "-17461860370540849356"
-    ]
-   }
-  },
-  {
-   "table": "lake.kk_dev.promo_windows",
-   "before": {
-    "snapshots": 10,
-    "current_data_files": 1,
-    "current_data_bytes": 24977,
     "all_data_files": 10,
-    "all_data_bytes": 249769,
+    "all_data_bytes": 210730,
     "manifests": 2,
-    "disk_files": 51,
-    "disk_bytes": 625159,
+    "disk_files": 57,
+    "disk_bytes": 554059,
     "unreferenced_files": 0
    },
    "operations": {
@@ -307,8 +208,8 @@
      "deleted_data_files_count": 6,
      "deleted_position_delete_files_count": 0,
      "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 11,
-     "deleted_manifest_lists_count": 6,
+     "deleted_manifest_files_count": 13,
+     "deleted_manifest_lists_count": 7,
      "deleted_statistics_files_count": 0
     }
    },
@@ -316,33 +217,87 @@
    "after": {
     "snapshots": 5,
     "current_data_files": 1,
-    "current_data_bytes": 24977,
+    "current_data_bytes": 21073,
     "all_data_files": 4,
-    "all_data_bytes": 99908,
+    "all_data_bytes": 84292,
     "manifests": 1,
-    "disk_files": 32,
-    "disk_bytes": 369100,
+    "disk_files": 35,
+    "disk_bytes": 324579,
     "unreferenced_files": 0
    },
    "data_unchanged": true,
    "fingerprints": {
     "main": [
-     666,
-     "103688766873727975895"
+     1200,
+     "157674109182193250180"
     ]
    }
   },
   {
-   "table": "lake.kk_dev.promotions",
+   "table": "lake.kk_dev.promo_performance",
    "before": {
+    "snapshots": 19,
+    "current_data_files": 4,
+    "current_data_bytes": 59346,
+    "all_data_files": 69,
+    "all_data_bytes": 1032912,
+    "manifests": 2,
+    "disk_files": 159,
+    "disk_bytes": 3355602,
+    "unreferenced_files": 0
+   },
+   "operations": {
+    "rewrite_data_files": {
+     "rewritten_data_files_count": 4,
+     "added_data_files_count": 1,
+     "rewritten_bytes_count": 59346,
+     "failed_data_files_count": 0,
+     "removed_delete_files_count": 0
+    },
+    "rewrite_manifests": {
+     "rewritten_manifests_count": 2,
+     "added_manifests_count": 1
+    },
+    "expire_snapshots": {
+     "deleted_data_files_count": 57,
+     "deleted_position_delete_files_count": 0,
+     "deleted_equality_delete_files_count": 0,
+     "deleted_manifest_files_count": 31,
+     "deleted_manifest_lists_count": 16,
+     "deleted_statistics_files_count": 0
+    }
+   },
+   "orphans": [],
+   "after": {
     "snapshots": 5,
     "current_data_files": 1,
-    "current_data_bytes": 5702,
-    "all_data_files": 5,
-    "all_data_bytes": 28510,
+    "current_data_bytes": 24034,
+    "all_data_files": 13,
+    "all_data_bytes": 202072,
+    "manifests": 1,
+    "disk_files": 64,
+    "disk_bytes": 2210429,
+    "unreferenced_files": 0
+   },
+   "data_unchanged": true,
+   "fingerprints": {
+    "main": [
+     74,
+     "7737651228347845637"
+    ]
+   }
+  },
+  {
+   "table": "lake.kk_dev.promo_windows",
+   "before": {
+    "snapshots": 19,
+    "current_data_files": 1,
+    "current_data_bytes": 24977,
+    "all_data_files": 18,
+    "all_data_bytes": 449585,
     "manifests": 2,
-    "disk_files": 26,
-    "disk_bytes": 159604,
+    "disk_files": 102,
+    "disk_bytes": 1377926,
     "unreferenced_files": 0
    },
    "operations": {
@@ -358,11 +313,65 @@
      "added_manifests_count": 1
     },
     "expire_snapshots": {
-     "deleted_data_files_count": 1,
+     "deleted_data_files_count": 14,
      "deleted_position_delete_files_count": 0,
      "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 1,
-     "deleted_manifest_lists_count": 1,
+     "deleted_manifest_files_count": 29,
+     "deleted_manifest_lists_count": 15,
+     "deleted_statistics_files_count": 0
+    }
+   },
+   "orphans": [],
+   "after": {
+    "snapshots": 5,
+    "current_data_files": 1,
+    "current_data_bytes": 24977,
+    "all_data_files": 4,
+    "all_data_bytes": 99908,
+    "manifests": 1,
+    "disk_files": 48,
+    "disk_bytes": 692185,
+    "unreferenced_files": 0
+   },
+   "data_unchanged": true,
+   "fingerprints": {
+    "main": [
+     666,
+     "35130687611969646425"
+    ]
+   }
+  },
+  {
+   "table": "lake.kk_dev.promotions",
+   "before": {
+    "snapshots": 11,
+    "current_data_files": 1,
+    "current_data_bytes": 5702,
+    "all_data_files": 10,
+    "all_data_bytes": 57020,
+    "manifests": 2,
+    "disk_files": 57,
+    "disk_bytes": 409046,
+    "unreferenced_files": 0
+   },
+   "operations": {
+    "rewrite_data_files": {
+     "rewritten_data_files_count": 0,
+     "added_data_files_count": 0,
+     "rewritten_bytes_count": 0,
+     "failed_data_files_count": 0,
+     "removed_delete_files_count": 0
+    },
+    "rewrite_manifests": {
+     "rewritten_manifests_count": 2,
+     "added_manifests_count": 1
+    },
+    "expire_snapshots": {
+     "deleted_data_files_count": 6,
+     "deleted_position_delete_files_count": 0,
+     "deleted_equality_delete_files_count": 0,
+     "deleted_manifest_files_count": 13,
+     "deleted_manifest_lists_count": 7,
      "deleted_statistics_files_count": 0
     }
    },
@@ -374,49 +383,49 @@
     "all_data_files": 4,
     "all_data_bytes": 22808,
     "manifests": 1,
-    "disk_files": 27,
-    "disk_bytes": 171028,
+    "disk_files": 35,
+    "disk_bytes": 269044,
     "unreferenced_files": 0
    },
    "data_unchanged": true,
    "fingerprints": {
     "main": [
      74,
-     "-31943085578201630231"
+     "30692955073015528036"
     ]
    }
   },
   {
    "table": "lake.kk_dev.reconciliation",
    "before": {
-    "snapshots": 16,
-    "current_data_files": 53,
-    "current_data_bytes": 181686,
-    "all_data_files": 53,
-    "all_data_bytes": 181686,
-    "manifests": 16,
-    "disk_files": 106,
-    "disk_bytes": 657847,
+    "snapshots": 19,
+    "current_data_files": 44,
+    "current_data_bytes": 156545,
+    "all_data_files": 97,
+    "all_data_bytes": 338231,
+    "manifests": 15,
+    "disk_files": 202,
+    "disk_bytes": 1471093,
     "unreferenced_files": 0
    },
    "operations": {
     "rewrite_data_files": {
-     "rewritten_data_files_count": 53,
+     "rewritten_data_files_count": 44,
      "added_data_files_count": 1,
-     "rewritten_bytes_count": 181686,
+     "rewritten_bytes_count": 156545,
      "failed_data_files_count": 0,
      "removed_delete_files_count": 0
     },
     "rewrite_manifests": {
-     "rewritten_manifests_count": 17,
+     "rewritten_manifests_count": 16,
      "added_manifests_count": 1
     },
     "expire_snapshots": {
-     "deleted_data_files_count": 0,
+     "deleted_data_files_count": 53,
      "deleted_position_delete_files_count": 0,
      "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 0,
-     "deleted_manifest_lists_count": 13,
+     "deleted_manifest_files_count": 33,
+     "deleted_manifest_lists_count": 16,
      "deleted_statistics_files_count": 0
     }
    },
@@ -424,40 +433,40 @@
    "after": {
     "snapshots": 5,
     "current_data_files": 1,
-    "current_data_bytes": 7153,
-    "all_data_files": 54,
-    "all_data_bytes": 188839,
+    "current_data_bytes": 8051,
+    "all_data_files": 45,
+    "all_data_bytes": 164596,
     "manifests": 1,
-    "disk_files": 117,
-    "disk_bytes": 834420,
+    "disk_files": 123,
+    "disk_bytes": 1161954,
     "unreferenced_files": 0
    },
    "data_unchanged": true,
    "fingerprints": {
     "main": [
-     498,
-     "-68351948291385505440"
+     891,
+     "-84126424353963863998"
     ]
    }
   },
   {
    "table": "lake.kk_dev.rejects",
    "before": {
-    "snapshots": 68,
+    "snapshots": 86,
     "current_data_files": 4,
-    "current_data_bytes": 423781,
-    "all_data_files": 21,
-    "all_data_bytes": 2729809,
+    "current_data_bytes": 423777,
+    "all_data_files": 32,
+    "all_data_bytes": 4523570,
     "manifests": 4,
-    "disk_files": 198,
-    "disk_bytes": 6067604,
-    "unreferenced_files": 0
+    "disk_files": 334,
+    "disk_bytes": 12943835,
+    "unreferenced_files": 53
    },
    "operations": {
     "rewrite_data_files": {
      "rewritten_data_files_count": 2,
      "added_data_files_count": 1,
-     "rewritten_bytes_count": 293807,
+     "rewritten_bytes_count": 293803,
      "failed_data_files_count": 0,
      "removed_delete_files_count": 0
     },
@@ -466,31 +475,51 @@
      "added_manifests_count": 1
     },
     "expire_snapshots": {
-     "deleted_data_files_count": 17,
+     "deleted_data_files_count": 28,
      "deleted_position_delete_files_count": 0,
      "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 34,
-     "deleted_manifest_lists_count": 65,
+     "deleted_manifest_files_count": 57,
+     "deleted_manifest_lists_count": 83,
      "deleted_statistics_files_count": 0
     }
    },
-   "orphans": [],
+   "orphans": [
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v1.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v10.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v11.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v12.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v13.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v14.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v15.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v16.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v17.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v18.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v19.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v2.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v3.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v4.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v5.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v6.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v7.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v8.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v9.metadata.json"
+   ],
    "after": {
     "snapshots": 5,
     "current_data_files": 3,
-    "current_data_bytes": 419352,
+    "current_data_bytes": 418689,
     "all_data_files": 5,
-    "all_data_bytes": 713159,
+    "all_data_bytes": 712492,
     "manifests": 1,
-    "disk_files": 92,
-    "disk_bytes": 3668660,
-    "unreferenced_files": 0
+    "disk_files": 157,
+    "disk_bytes": 8288705,
+    "unreferenced_files": 37
    },
    "data_unchanged": true,
    "fingerprints": {
     "main": [
      12591,
-     "497569873734283871955"
+     "-181422541442003046760"
     ]
    }
   }
