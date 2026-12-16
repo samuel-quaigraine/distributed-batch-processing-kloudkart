@@ -1,0 +1,11 @@
+FAIL [A1] events partitioning months(event_ts) -> months(event_ts)
+FAIL [A2] order_lines.correction_reason missing
+OK   [A3] events: 24 data files before, 24 after, identical: True
+OK   [A4] events: main snapshot 2671307889544157824 -> 2671307889544157824
+OK   [A3] order_lines: 24 data files before, 24 after, identical: True
+OK   [A4] order_lines: main snapshot 6523052938496520486 -> 6523052938496520486
+OK   [A5] 90-day answer unchanged
+OK   [A5] events: 24 months, differing: none
+OK   [A5] order_lines: 24 months, differing: none
+FAIL [A6] no correction_reason column to check
+FAIL 3: ['A1: events partitioning months(event_ts) -> months(event_ts)', 'A2: order_lines.correction_reason missing', 'A6: no correction_reason column to check']

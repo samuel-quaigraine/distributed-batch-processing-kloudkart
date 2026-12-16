@@ -52,6 +52,7 @@ from pyspark.sql import DataFrame, SparkSession  # noqa: E402
 from pyspark.sql import functions as F  # noqa: E402
 
 import config  # noqa: E402
+import lake_files  # noqa: E402
 
 MONTH_COLUMN = {"events": "event_ts", "order_lines": "order_ts"}   # tables partitioned by months()
 MUST_MOVE = ("events", "order_lines")                             # tables a month run always commits
@@ -90,20 +91,9 @@ def fingerprints(spark: SparkSession, ns: str) -> dict:
     return out
 
 
-def month_label(n: int) -> str:
-    """Iceberg months() partition value (months since 1970-01) as yyyy-MM."""
-    return f"{1970 + n // 12}-{n % 12 + 1:02d}"
-
-
 def file_sets(spark: SparkSession, ns: str, table: str) -> dict:
-    """{month: sorted data-file paths} of a months()-partitioned table's current snapshot."""
-    files = spark.table(f"{ns}.{table}.files")
-    field = files.schema["partition"].dataType.fields[0].name
-    rows = files.select(F.col("partition").getField(field).alias("m"), "file_path").collect()
-    out: dict = {}
-    for r in rows:
-        out.setdefault(month_label(r.m), []).append(r.file_path)
-    return {m: sorted(p) for m, p in out.items()}
+    """{month: sorted data-file paths} of the current snapshot, across partition evolution (lake_files)."""
+    return lake_files.file_sets(spark, f"{ns}.{table}")
 
 
 def refs(spark: SparkSession, ns: str, table: str) -> dict:
