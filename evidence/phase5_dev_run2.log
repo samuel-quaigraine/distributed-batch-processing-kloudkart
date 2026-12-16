@@ -1,0 +1,109 @@
+2026-12-16 19:58:58,297 INFO build_history END schema gate ok in 0.5s files=64 skipped_hidden=1 events_new=117671 corrections=35 order_lines=106023 products=1200 promotions=74
+2026-12-16 19:59:43,201 INFO build_history END events 2026-02 ok in 35.2s events_new.kept=88361 events_new.DUPLICATE_EVENT=8242
+2026-12-16 20:00:08,135 INFO build_history END order lines 2026-02 ok in 24.9s order_lines.kept=4287 rule.ORDER_TS_APP_PLUS_1H=1907 rule.PURCHASE_EVENT=2380 orders=2418 product_not_in_catalogue=0
+2026-12-16 20:00:12,271 INFO build_history END corrections 2026-02 ok in 4.1s corrections.applied=0 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=0 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=0 corrections_applied.removed_for_month=0
+2026-12-16 20:00:32,087 INFO build_history END reconcile 2026-02 ok in 19.8s 
+2026-12-16 20:00:41,323 INFO build_history END promo performance ok in 9.2s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=5655 coded_lines_outside_window=38 snapshots={'events': 4585477644825477840, 'order_lines': 4114802189734712461}
+OK   [R1] events: months other than 2026-02 changed: none; 2026-02: 28 files of spec [1] (old spec [0])
+OK   [R2] 90-day answer unchanged
+OK   [R2] events: 24 months, differing: none
+OK   [R2] order_lines: 24 months, differing: none
+OK   [R3] lines with a reason 28, corrections applied 28, mismatches 0
+OK   [R4] reconciliation run 20261216T195857Z-907043c7: unbalanced rows 0
+PASS
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+2026-12-16 20:01:49,209 INFO maintain_tables END maintain corrections_applied ok in 27.3s orphans=0
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+2026-12-16 20:02:19,821 INFO maintain_tables END maintain events ok in 30.6s orphans=0
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+2026-12-16 20:02:32,798 INFO maintain_tables END maintain order_lines ok in 13.0s orphans=0
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+2026-12-16 20:02:41,474 INFO maintain_tables END maintain products ok in 8.7s orphans=0
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+2026-12-16 20:02:49,970 INFO maintain_tables END maintain promo_performance ok in 8.5s orphans=0
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+2026-12-16 20:02:57,647 INFO maintain_tables END maintain promo_windows ok in 7.7s orphans=0
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+2026-12-16 20:03:05,069 INFO maintain_tables END maintain promotions ok in 7.4s orphans=0
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+2026-12-16 20:03:14,023 INFO maintain_tables END maintain reconciliation ok in 9.0s orphans=0
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+2026-12-16 20:03:22,897 INFO maintain_tables END maintain rejects ok in 8.9s orphans=19
+OK   [M1] events months re-partitioned by maintenance: none
+OK   [M2] 90-day answer unchanged
+OK   [M2] events: 24 months, differing: none
+OK   [M2] order_lines: 24 months, differing: none
+PASS
+final exit 0

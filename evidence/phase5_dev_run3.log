@@ -1,0 +1,35 @@
+2026-12-16 20:05:40,182 INFO build_history END schema gate ok in 2.3s files=9226 skipped_hidden=1 events_new=1451552 events_old=713521 corrections=35 order_lines=106023 products=1200 promotions=74
+2026-12-16 20:05:54,066 INFO build_history END reference ok in 9.6s products=1200 promotions=74
+2026-12-16 20:07:59,456 INFO build_history END events ok in 125.4s events_new.kept=1443264 events_new.DUPLICATE_EVENT=8242 events_old.kept=713521 events_new.OUT_OF_HISTORY=46
+2026-12-16 20:08:30,658 INFO build_history END order lines ok in 31.0s order_lines.kept=101727 order_lines.REEXPORT_DUPLICATE=4296 rule.ORDER_TS_APP_PLUS_1H=25469 rule.PURCHASE_EVENT=76258 orders=57909 product_not_in_catalogue=0
+2026-12-16 20:08:43,419 INFO build_history END corrections ok in 12.8s corrections.applied=28 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=5 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=2
+2026-12-16 20:09:40,693 INFO build_history END reconcile ok in 57.3s 
+2026-12-16 20:09:53,484 INFO build_history END promo performance ok in 12.8s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=5655 coded_lines_outside_window=38 snapshots={'events': 4205634463245953379, 'order_lines': 2007748032450759436}
+BASELINE saved from full rebuild 20261216T200537Z-a9df75de: events 24 keys, order_lines 24 keys, rejects 4 keys, corrections_applied 1 keys, promo_performance 1 keys, promo_windows 1 keys
+PASS
+PRE saved: main {'events': 4205634463245953379, 'order_lines': 2007748032450759436, 'rejects': 8566494501440608481, 'corrections_applied': 4964654070109733540}, tag 6098008763689777341, events 728 files, order_lines 24 files
+PASS
+2026-12-16 20:10:53,463 INFO build_history END schema gate ok in 0.3s files=64 skipped_hidden=1 events_new=117671 corrections=35 order_lines=106023 products=1200 promotions=74
+2026-12-16 20:11:36,285 INFO build_history END events 2026-02 ok in 34.0s events_new.kept=88361 events_new.DUPLICATE_EVENT=8242
+2026-12-16 20:12:00,040 INFO build_history END order lines 2026-02 ok in 23.7s order_lines.kept=4287 rule.ORDER_TS_APP_PLUS_1H=1907 rule.PURCHASE_EVENT=2380 orders=2418 product_not_in_catalogue=0
+2026-12-16 20:12:04,104 INFO build_history END corrections 2026-02 ok in 4.1s corrections.applied=0 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=0 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=0 corrections_applied.removed_for_month=0
+2026-12-16 20:12:25,177 INFO build_history END reconcile 2026-02 ok in 21.1s 
+2026-12-16 20:12:41,101 INFO build_history END promo performance ok in 15.9s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=5655 coded_lines_outside_window=38 snapshots={'events': 7563023818286441113, 'order_lines': 3862423592364693846}
+COMPARE dev month 2026-02 against full rebuild 20261216T200537Z-a9df75de
+GROUPS events: 24 of 24 equal to the full rebuild
+OK   [1 month M equals rebuild] events 2026-02: rebuild [88361, '471872622187200803395'] now [88361, '471872622187200803395']
+GROUPS order_lines: 24 of 24 equal to the full rebuild
+OK   [1 month M equals rebuild] order_lines 2026-02: rebuild [4287, '35881414762614127376'] now [4287, '35881414762614127376']
+GROUPS rejects: 4 of 4 equal to the full rebuild
+OK   [1 month M equals rebuild] rejects events_new|2026-02: rebuild [8242, '992626715643061104330'] now [8242, '992626715643061104330']
+GROUPS corrections_applied: 1 of 1 equal to the full rebuild
+GROUPS promo_performance: 1 of 1 equal to the full rebuild
+GROUPS promo_windows: 1 of 1 equal to the full rebuild
+FILES events: 24 months compared, M 2026-02 28 -> 28 files
+FILES order_lines: 24 months compared, M 2026-02 1 -> 1 files
+MAIN events: 4205634463245953379 -> 7563023818286441113
+MAIN order_lines: 2007748032450759436 -> 3862423592364693846
+TAG before_corrections: 6098008763689777341 -> 6098008763689777341
+RECONCILE 20261216T201053Z-960fb3d4: rows 2, unbalanced 0, events rows for 2026-02 1
+PASS
+final exit 0
