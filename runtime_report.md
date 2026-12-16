@@ -257,7 +257,7 @@ All rows: Spark 4.1.2 local mode, 4 CPU / 6 GB, sleep off.
 
 **Fix 4, hypothesis:** the shuffle by month before the events write is the largest cost left, so writing without it and compacting afterwards is cheaper. **Rejected on dev.** The shuffle was small (176 MB), and writing 1,385 small files without it took longer than shuffling and writing 24 files. The compaction then re-read and re-wrote every event. Decision rule agreed before the run: keep only if write plus compaction is faster. It was not, so the hash write stays (ADR-004 layout unchanged: one file per month).
 - Conditions: the untouched steps matched: order lines 50 / 46 s executor time, reconcile 128 / 129 s.
-- Correctness was not the issue: both runs balance in every source and month. Month 2026-02 equals the new rebuild, with 1 file per month (compare PASS, end of the student's run; same checks as fix 3).
+- Correctness was not the issue: both runs balance in every source and month. Month 2026-02 equals the new rebuild, with 1 file per month (compare PASS, `evidence/phase4_fix4_dev_month_2026-02_compare.txt`).
 - Not tested: the history, where the shuffle was 10.0 GB in run 1 (stage 34). The trade could differ there `[guess]`; the compaction would also have to re-read all 107.5M events. It is not re-run, for lack of time; the final series measures the kept code.
 
 ## Caveats
