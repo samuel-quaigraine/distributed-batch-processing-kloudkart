@@ -1,0 +1,11 @@
+2026-12-16 17:25:41,467 INFO check_month_reconcile_prunes 2024-10 check 1 pruning OK: filters=event_ts IS NOT NULL, event_ts >= 1727740800000000, event_ts < 1730419200000000, runtimeFilters=, groupedBy=) RuntimeFilters: []
+2026-12-16 17:25:46,684 INFO check_month_reconcile_prunes 2024-10 check 2 same rows OK: rows 65105 vs 65105
+2026-12-16 17:25:46,843 INFO check_month_reconcile_prunes 2025-07 check 1 pruning OK: filters=event_ts IS NOT NULL, event_ts >= 1751328000000000, event_ts < 1754006400000000, runtimeFilters=, groupedBy=) RuntimeFilters: []
+2026-12-16 17:25:48,238 INFO check_month_reconcile_prunes 2025-07 check 2 same rows OK: rows 80018 vs 80018
+2026-12-16 17:25:48,387 INFO check_month_reconcile_prunes 2025-11 check 1 pruning OK: filters=event_ts IS NOT NULL, event_ts >= 1761955200000000, event_ts < 1764547200000000, runtimeFilters=, groupedBy=) RuntimeFilters: []
+2026-12-16 17:25:50,034 INFO check_month_reconcile_prunes 2025-11 check 2 same rows OK: rows 93531 vs 93531
+2026-12-16 17:25:50,196 INFO check_month_reconcile_prunes 2026-03 check 1 pruning OK: filters=event_ts IS NOT NULL, event_ts >= 1772323200000000, event_ts < 1775001600000000, runtimeFilters=, groupedBy=) RuntimeFilters: []
+2026-12-16 17:25:51,301 INFO check_month_reconcile_prunes 2026-03 check 2 same rows OK: rows 99302 vs 99302
+2026-12-16 17:25:51,429 INFO check_month_reconcile_prunes 2026-09 check 1 pruning OK: filters=event_ts IS NOT NULL, event_ts >= 1788220800000000, event_ts < 1790812800000000, runtimeFilters=, groupedBy=) RuntimeFilters: []
+2026-12-16 17:25:52,237 INFO check_month_reconcile_prunes 2026-09 check 2 same rows OK: rows 106946 vs 106946
+2026-12-16 17:25:52,731 INFO check_month_reconcile_prunes PASS: 5 month(s), 0 failure(s)

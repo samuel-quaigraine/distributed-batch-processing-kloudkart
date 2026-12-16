@@ -1,0 +1,7 @@
+c1 {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0} OK
+c2 {'missing': 1, 'written_twice': 0, 'no_raw_ancestor': 0} OK
+c3 {'missing': 0, 'written_twice': 1, 'no_raw_ancestor': 0} OK
+c4 {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 1} OK
+c5 plan has Window: False OK
+c6 OK: 2 raw files but 1 distinct file numbers
+PASS check_file_numbers: 0 failure(s)

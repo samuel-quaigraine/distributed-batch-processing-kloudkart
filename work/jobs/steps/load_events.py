@@ -103,6 +103,10 @@ def classify(events: DataFrame, id_hash: Column | None = None) -> DataFrame:
     ids have equal hashes, so every copy of a repeated id is ranked with all its copies; a hash shared
     by different ids only adds candidates, and the window still compares the real event_id. All other
     rows are copy 1 without a sort. id_hash: default xxhash64(event_id); tests pass a colliding one.
+    events should be cached by the caller: the plan reads it three times (the hash count, the
+    candidates and the single copies). Known limit: the repeated hashes are broadcast; at 0.4%
+    repeats that is small, but a bulk re-delivery (say half a month repeated) could exhaust memory
+    and fail the run loudly, never give a wrong answer (code review 2026-12-16).
     """
     # Rank only valid rows: an invalid copy must never rank first and turn the valid
     # copy into a "duplicate" of a rejected row (review finding, 2026-12-15).
