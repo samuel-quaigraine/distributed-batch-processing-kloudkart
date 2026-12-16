@@ -58,6 +58,8 @@ def no_window(spark) -> list[str]:
         plan = (raw.select("source_file").distinct()
                 .withColumn("file_no", F.row_number().over(Window.orderBy("source_file")))
                 ._jdf.queryExecution().executedPlan().toString())
+    if files is not None:
+        files.unpersist()
     ok = "Window" not in plan
     print(f"c5 plan has Window: {not ok} {'OK' if ok else 'FAIL'}")
     return [] if ok else ["c5: the file numbering still uses a Window"]

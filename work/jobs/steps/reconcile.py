@@ -108,22 +108,24 @@ def id_check(spark: SparkSession, ns: str, raw_ids: DataFrame, curated_ids: Data
              sources: list[str]) -> dict[str, int]:
     """Counts of missing, written_twice and no_raw_ancestor row ids (all must be 0)."""
     files = _file_numbers(raw_ids)
-    rejected = (spark.table(f"{ns}.rejects").where(F.col("source").isin(sources))
-                .select("source_file", "source_row"))
-    target = (curated_ids.select("source_file", "source_row").unionByName(rejected)
-              .join(F.broadcast(files), "source_file", "left"))
-    raw = (raw_ids.join(F.broadcast(files), "source_file")
-           .select("file_no", "source_row", F.lit(1).alias("is_raw")))
-    landed = (target.where(F.col("file_no").isNotNull())
-              .groupBy("file_no", "source_row").agg(F.count("*").alias("landed")))
-    joined = raw.join(landed, ["file_no", "source_row"], "full_outer")
-    totals = joined.agg(
-        F.sum(F.when(F.col("landed").isNull(), 1).otherwise(0)).alias("missing"),
-        F.sum(F.when(F.col("landed") > 1, 1).otherwise(0)).alias("written_twice"),
-        F.sum(F.when(F.col("is_raw").isNull(), 1).otherwise(0)).alias("no_raw_ancestor"),
-    ).first()
-    unknown_file = target.where(F.col("file_no").isNull()).count()
-    files.unpersist()
+    try:    # release the cached file list even if a count fails (code review 2026-12-16)
+        rejected = (spark.table(f"{ns}.rejects").where(F.col("source").isin(sources))
+                    .select("source_file", "source_row"))
+        target = (curated_ids.select("source_file", "source_row").unionByName(rejected)
+                  .join(F.broadcast(files), "source_file", "left"))
+        raw = (raw_ids.join(F.broadcast(files), "source_file")
+               .select("file_no", "source_row", F.lit(1).alias("is_raw")))
+        landed = (target.where(F.col("file_no").isNotNull())
+                  .groupBy("file_no", "source_row").agg(F.count("*").alias("landed")))
+        joined = raw.join(landed, ["file_no", "source_row"], "full_outer")
+        totals = joined.agg(
+            F.sum(F.when(F.col("landed").isNull(), 1).otherwise(0)).alias("missing"),
+            F.sum(F.when(F.col("landed") > 1, 1).otherwise(0)).alias("written_twice"),
+            F.sum(F.when(F.col("is_raw").isNull(), 1).otherwise(0)).alias("no_raw_ancestor"),
+        ).first()
+        unknown_file = target.where(F.col("file_no").isNull()).count()
+    finally:
+        files.unpersist()
     return {"missing": totals.missing or 0, "written_twice": totals.written_twice or 0,
             "no_raw_ancestor": (totals.no_raw_ancestor or 0) + unknown_file}
 
@@ -144,15 +146,18 @@ def scoped_id_check(raw_ids: DataFrame, landed: DataFrame, required: DataFrame) 
     have a raw ancestor in raw_ids. Same counts as id_check: missing, written_twice, no_raw_ancestor.
     """
     files = _file_numbers(raw_ids)
-    raw = raw_ids.join(F.broadcast(files), "source_file").select("file_no", "source_row", F.lit(1).alias("is_raw"))
-    land = (landed.join(F.broadcast(files), "source_file").groupBy("file_no", "source_row")
-            .agg(F.count("*").alias("landed")))
-    side = raw.join(land, ["file_no", "source_row"], "left").agg(
-        F.sum(F.when(F.col("landed").isNull(), 1).otherwise(0)).alias("missing"),
-        F.sum(F.when(F.col("landed") > 1, 1).otherwise(0)).alias("written_twice")).first()
-    req = required.join(F.broadcast(files), "source_file", "left")
-    orphans = (req.join(raw, ["file_no", "source_row"], "left_anti").count())
-    files.unpersist()
+    try:    # release the cached file list even if a count fails (code review 2026-12-16)
+        raw = (raw_ids.join(F.broadcast(files), "source_file")
+               .select("file_no", "source_row", F.lit(1).alias("is_raw")))
+        land = (landed.join(F.broadcast(files), "source_file").groupBy("file_no", "source_row")
+                .agg(F.count("*").alias("landed")))
+        side = raw.join(land, ["file_no", "source_row"], "left").agg(
+            F.sum(F.when(F.col("landed").isNull(), 1).otherwise(0)).alias("missing"),
+            F.sum(F.when(F.col("landed") > 1, 1).otherwise(0)).alias("written_twice")).first()
+        req = required.join(F.broadcast(files), "source_file", "left")
+        orphans = req.join(raw, ["file_no", "source_row"], "left_anti").count()
+    finally:
+        files.unpersist()
     return {"missing": side.missing or 0, "written_twice": side.written_twice or 0, "no_raw_ancestor": orphans}
 
 

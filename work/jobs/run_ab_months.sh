@@ -24,6 +24,7 @@ set -euo pipefail
 [[ ($# -eq 4 || $# -eq 5) && $3 =~ ^([0-9]{4}-[0-9]{2}|full)$ && $4 =~ ^[1-9]$ ]] || { sed -n '5,8p' "$0" >&2; exit 2; }
 label=$1 old_ref=$2 month=$3 pairs=$4 dataset=${5:-history}
 [[ $dataset =~ ^(history|dev|scale_3\.0x)$ ]] || { echo "unknown dataset $dataset" >&2; exit 2; }
+[[ $label =~ ^[A-Za-z0-9_-]+$ ]] || { echo "label must be letters, digits, _ or -" >&2; exit 2; }
 scope=(--month "$month"); [[ $month == full ]] && scope=()
 root=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$root"
@@ -45,9 +46,10 @@ if docker compose exec -T spark pgrep -f "spark-submit|SparkSubmit" >/dev/null 2
 fi
 
 old_dir="work/scratch/ab/$old_sha"   # holds work/jobs of the old ref; /home/jovyan/work is ./work
-if [[ ! -d $old_dir/work/jobs ]]; then
-  mkdir -p "$old_dir"
-  git archive "$old_sha" work/jobs | tar -x -C "$old_dir"
+if [[ ! -d $old_dir/work/jobs ]]; then   # extract beside it, then move: a failed copy is never reused
+  rm -rf "$old_dir.tmp" && mkdir -p "$old_dir.tmp"
+  git archive "$old_sha" work/jobs | tar -x -C "$old_dir.tmp"
+  rm -rf "$old_dir" && mv "$old_dir.tmp" "$old_dir"
 fi
 
 run_side() {  # run_side <old|new> <pair number>

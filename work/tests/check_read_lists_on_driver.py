@@ -50,10 +50,17 @@ def fingerprint(df: DataFrame) -> tuple:
     return row.n, str(row.h)
 
 
+def wait_for_listeners(spark) -> None:
+    """Job ids reach statusTracker through the asynchronous listener bus: drain it first, so a job
+    that ended just before the read returned is still seen (code review 2026-12-16)."""
+    spark.sparkContext._jsc.sc().listenerBus().waitUntilEmpty()
+
+
 def no_listing_job(spark, files: dict) -> list[str]:
     tracker = spark.sparkContext.statusTracker()
     before = set(tracker.getJobIdsForGroup(None))
     read_events(spark, files)
+    wait_for_listeners(spark)
     started = sorted(set(tracker.getJobIdsForGroup(None)) - before)
     log.info("check 1 jobs started while creating the read: %s %s", started, "OK" if not started else "FAIL")
     return [] if not started else [f"check 1: {len(started)} job(s) started by the read"]

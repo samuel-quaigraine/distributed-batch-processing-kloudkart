@@ -73,7 +73,10 @@ def main() -> int:
     args = ap.parse_args()
     spark = config.spark_session("check_month_reconcile_prunes")
     ns = config.namespace(args.dataset)
-    failures = [f for m in MONTHS for f in check_month(spark, ns, m)]
+    try:
+        failures = [f for m in MONTHS for f in check_month(spark, ns, m)]
+    finally:
+        spark.stop()
     for f in failures:
         log.error("FAIL %s", f)
     log.info("%s: %d month(s), %d failure(s)", "PASS" if not failures else "FAIL", len(MONTHS), len(failures))
