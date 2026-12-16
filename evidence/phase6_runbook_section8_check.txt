@@ -1,0 +1,6 @@
+# Runbook section 8 checks, read-only, history, 2026-12-16T21:05:10Z
+# Partitioning      	                    	                    
+Part 0              	days(event_ts)      	                    
+1	28
+0	27
+1884
