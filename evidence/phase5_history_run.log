@@ -1,0 +1,100 @@
+2026-12-16 20:18:00,337 INFO change_request END events partition by day ok in 2.9s changed=True partitioning=days(event_ts)
+2026-12-16 20:18:00,601 INFO change_request END order_lines correction_reason ok in 0.3s changed=True
+OK   [A1] events partitioning months(event_ts) -> days(event_ts)
+OK   [A2] order_lines.correction_reason [('correction_reason', 'string', 'Why Finance corrected this line: their reason text exactly as written in finance_corrections.csv (also in corrections_applied.reason), set by the corrections step on the lines it corrects. NULL: the line was not corrected. Added 2026-12-16 (Phase 5) without rewriting the table; lines written before then read NULL until the corrections step next ran.')]
+OK   [A3] events: 33 data files before, 33 after, identical: True
+OK   [A4] events: main snapshot 3111447944107726912 -> 3111447944107726912
+OK   [A3] order_lines: 24 data files before, 24 after, identical: True
+OK   [A4] order_lines: main snapshot 6151614603503967561 -> 6151614603503967561
+OK   [A5] 90-day answer unchanged
+OK   [A5] events: 24 months, differing: none
+OK   [A5] order_lines: 24 months, differing: none
+OK   [A6] lines with a correction_reason: 0
+PASS
+2026-12-16 20:19:58,073 INFO build_history END schema gate ok in 7.9s files=9257 skipped_hidden=2 events_new=72585144 events_old=35338244 corrections=1891 order_lines=5310290 products=1200 promotions=74
+2026-12-16 20:22:30,498 INFO build_history END order lines ok in 141.8s order_lines.kept=5089479 order_lines.REEXPORT_DUPLICATE=220811 rule.ORDER_TS_APP_PLUS_1H=1274179 rule.PURCHASE_EVENT=3815300 orders=2894210 product_not_in_catalogue=0
+2026-12-16 20:23:47,495 INFO build_history END corrections ok in 77.0s corrections.applied=1884 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=5 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=2
+2026-12-16 20:29:21,108 INFO build_history END reconcile ok in 333.6s 
+2026-12-16 20:29:56,947 INFO build_history END promo performance ok in 35.8s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=288257 coded_lines_outside_window=1502 snapshots={'events': 3111447944107726912, 'order_lines': 4807315370720584538}
+2026-12-16 20:30:03,914 INFO build_history END schema gate ok in 0.5s files=64 skipped_hidden=2 events_new=5895176 corrections=1891 order_lines=5310290 products=1200 promotions=74
+2026-12-16 20:31:54,912 INFO build_history END events 2026-02 ok in 102.3s events_new.kept=4419701 events_new.DUPLICATE_EVENT=429495
+2026-12-16 20:32:28,347 INFO build_history END order lines 2026-02 ok in 33.4s order_lines.kept=209167 rule.ORDER_TS_APP_PLUS_1H=89883 rule.PURCHASE_EVENT=119284 orders=119156 product_not_in_catalogue=0
+2026-12-16 20:32:41,424 INFO build_history END corrections 2026-02 ok in 13.1s corrections.applied=0 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=0 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=0 corrections_applied.removed_for_month=0
+2026-12-16 20:33:25,540 INFO build_history END reconcile 2026-02 ok in 44.1s 
+2026-12-16 20:34:03,989 INFO build_history END promo performance ok in 38.5s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=288257 coded_lines_outside_window=1502 snapshots={'events': 4058880844493595150, 'order_lines': 1374323876783170201}
+OK   [R1] events: months other than 2026-02 changed: none; 2026-02: 28 files of spec [1] (old spec [0])
+OK   [R2] 90-day answer unchanged
+OK   [R2] events: 24 months, differing: none
+OK   [R2] order_lines: 24 months, differing: none
+OK   [R3] lines with a reason 1884, corrections applied 1884, mismatches 0
+OK   [R4] reconciliation run 20261216T203003Z-2cd442cd: unbalanced rows 0
+PASS
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+2026-12-16 20:37:47,607 INFO maintain_tables END maintain corrections_applied ok in 51.4s orphans=0
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+2026-12-16 20:48:43,363 INFO maintain_tables END maintain events ok in 613.8s orphans=0
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+2026-12-16 20:49:26,750 INFO maintain_tables END maintain order_lines ok in 43.4s orphans=0
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+2026-12-16 20:49:34,655 INFO maintain_tables END maintain products ok in 7.9s orphans=0
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+2026-12-16 20:49:50,623 INFO maintain_tables END maintain promo_performance ok in 16.0s orphans=0
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+2026-12-16 20:50:10,196 INFO maintain_tables END maintain promo_windows ok in 19.6s orphans=0
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+2026-12-16 20:50:20,894 INFO maintain_tables END maintain promotions ok in 10.7s orphans=0
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+2026-12-16 20:50:37,573 INFO maintain_tables END maintain reconciliation ok in 16.7s orphans=0
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+2026-12-16 20:50:59,426 INFO maintain_tables END maintain rejects ok in 21.9s orphans=0
+OK   [M1] events months re-partitioned by maintenance: none
+OK   [M2] 90-day answer unchanged
+OK   [M2] events: 24 months, differing: none
+OK   [M2] order_lines: 24 months, differing: none
+PASS
+final exit 0

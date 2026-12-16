@@ -1,0 +1,536 @@
+{
+ "q90": "770eb3cd2cf25aec723758d1b0bd3ee56bbc96ef3ec998148cfe502b2aede1fe",
+ "tables": {
+  "events": {
+   "columns": [
+    "event_id",
+    "session_id",
+    "customer_id",
+    "product_id",
+    "event_type",
+    "event_type_raw",
+    "event_ts",
+    "price_pesewas",
+    "device",
+    "city",
+    "referrer",
+    "order_id",
+    "app_version",
+    "platform",
+    "source_file",
+    "source_row"
+   ],
+   "partitioning": "months(event_ts)",
+   "main": 3111447944107726912,
+   "files": [
+    {
+     "month": "2026-03",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2026-03/00000-847-eb25fcda-d5db-4df8-ae32-89050ef10aa1-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2026-02",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2026-02/00000-10121-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-08",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2025-08/00001-10122-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-04",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2025-04/00002-10123-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-06",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2025-06/00003-10124-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-12",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2025-12/00003-10124-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00002.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-06",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2025-06/00004-10125-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-12",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2025-12/00004-10125-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00002.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-06",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2025-06/00005-10126-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-12",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2025-12/00005-10126-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00002.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-01",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2025-01/00006-10127-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2026-05",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2026-05/00008-10129-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2026-05",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2026-05/00009-10130-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-07",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2025-07/00010-10131-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2026-04",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2026-04/00011-10132-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2024-12",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2024-12/00012-10133-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2026-06",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2026-06/00013-10134-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2026-06",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2026-06/00014-10135-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-10",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2025-10/00015-10136-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2026-08",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2026-08/00016-10137-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2026-08",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2026-08/00017-10138-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2026-01",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2026-01/00018-10139-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-05",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2025-05/00019-10140-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-02",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2025-02/00020-10141-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2024-11",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2024-11/00021-10142-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2026-07",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2026-07/00022-10143-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2026-07",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2026-07/00023-10144-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-03",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2025-03/00024-10145-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2026-09",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2026-09/00025-10146-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2026-09",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2026-09/00026-10147-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-09",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2025-09/00027-10148-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2024-10",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2024-10/00028-10149-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-11",
+     "file_path": "/home/jovyan/lake/warehouse/kk/events/data/event_ts_month=2025-11/00029-10150-a65fb81b-6b43-4523-a781-2d978d5efb0c-0-00001.parquet",
+     "spec_id": 0
+    }
+   ],
+   "months": {
+    "2026-03": [
+     4951418,
+     "3532168938361483870348"
+    ],
+    "2026-02": [
+     4419701,
+     "13115000735424111931086"
+    ],
+    "2025-08": [
+     4302035,
+     "-13250236222396675406653"
+    ],
+    "2026-05": [
+     5216165,
+     "18307396425612529214413"
+    ],
+    "2026-04": [
+     4948750,
+     "4749863425650873095017"
+    ],
+    "2024-12": [
+     5007523,
+     "-9857687084720922896667"
+    ],
+    "2025-07": [
+     3908530,
+     "4640333176715038501312"
+    ],
+    "2026-06": [
+     5082715,
+     "2706070380601928985324"
+    ],
+    "2025-10": [
+     4473788,
+     "-24449417596525690644435"
+    ],
+    "2026-08": [
+     5517841,
+     "-9588471656967545891393"
+    ],
+    "2025-04": [
+     3737189,
+     "1839067943994354485708"
+    ],
+    "2026-01": [
+     4500584,
+     "32353615525455580627955"
+    ],
+    "2025-05": [
+     3976915,
+     "460561450520940029286"
+    ],
+    "2025-01": [
+     3331274,
+     "-1675729044897183775514"
+    ],
+    "2024-11": [
+     3439383,
+     "-825223463319317502755"
+    ],
+    "2026-07": [
+     5404456,
+     "-2618054037803656426628"
+    ],
+    "2025-02": [
+     3313561,
+     "4544362077517310636692"
+    ],
+    "2025-03": [
+     3747659,
+     "-20369255188967576340708"
+    ],
+    "2026-09": [
+     5429284,
+     "-6354829162296941023090"
+    ],
+    "2025-12": [
+     6785351,
+     "-20890648227354077986973"
+    ],
+    "2025-09": [
+     4199033,
+     "6758298839073503597777"
+    ],
+    "2024-10": [
+     3224330,
+     "-12164634190735580718587"
+    ],
+    "2025-11": [
+     4670547,
+     "6495308650229218213136"
+    ],
+    "2025-06": [
+     3905278,
+     "1691500851251703372923"
+    ]
+   }
+  },
+  "order_lines": {
+   "columns": [
+    "order_id",
+    "line_no",
+    "customer_id",
+    "product_id",
+    "quantity",
+    "unit_price_ghs",
+    "discount_ghs",
+    "promo_code",
+    "order_ts",
+    "order_ts_raw",
+    "order_ts_rule",
+    "channel",
+    "city",
+    "status",
+    "exported_at",
+    "schema_version",
+    "source_file",
+    "source_row"
+   ],
+   "partitioning": "months(order_ts)",
+   "main": 6151614603503967561,
+   "files": [
+    {
+     "month": "2026-03",
+     "file_path": "/home/jovyan/lake/warehouse/kk/order_lines/data/order_ts_month=2026-03/00000-3549-c2f00f4c-75f9-4cb9-b31b-db19a78c7301-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-06",
+     "file_path": "/home/jovyan/lake/warehouse/kk/order_lines/data/order_ts_month=2025-06/00000-11597-6d498046-dac8-4a8e-b7fc-f5074c08a716-0-00004.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-04",
+     "file_path": "/home/jovyan/lake/warehouse/kk/order_lines/data/order_ts_month=2025-04/00000-11597-6d498046-dac8-4a8e-b7fc-f5074c08a716-0-00003.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-08",
+     "file_path": "/home/jovyan/lake/warehouse/kk/order_lines/data/order_ts_month=2025-08/00000-11597-6d498046-dac8-4a8e-b7fc-f5074c08a716-0-00002.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2026-02",
+     "file_path": "/home/jovyan/lake/warehouse/kk/order_lines/data/order_ts_month=2026-02/00000-11597-6d498046-dac8-4a8e-b7fc-f5074c08a716-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-12",
+     "file_path": "/home/jovyan/lake/warehouse/kk/order_lines/data/order_ts_month=2025-12/00000-11597-6d498046-dac8-4a8e-b7fc-f5074c08a716-0-00005.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-01",
+     "file_path": "/home/jovyan/lake/warehouse/kk/order_lines/data/order_ts_month=2025-01/00000-11597-6d498046-dac8-4a8e-b7fc-f5074c08a716-0-00006.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-07",
+     "file_path": "/home/jovyan/lake/warehouse/kk/order_lines/data/order_ts_month=2025-07/00001-11598-6d498046-dac8-4a8e-b7fc-f5074c08a716-0-00003.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2026-05",
+     "file_path": "/home/jovyan/lake/warehouse/kk/order_lines/data/order_ts_month=2026-05/00001-11598-6d498046-dac8-4a8e-b7fc-f5074c08a716-0-00002.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2026-04",
+     "file_path": "/home/jovyan/lake/warehouse/kk/order_lines/data/order_ts_month=2026-04/00001-11598-6d498046-dac8-4a8e-b7fc-f5074c08a716-0-00004.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2024-12",
+     "file_path": "/home/jovyan/lake/warehouse/kk/order_lines/data/order_ts_month=2024-12/00001-11598-6d498046-dac8-4a8e-b7fc-f5074c08a716-0-00005.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-05",
+     "file_path": "/home/jovyan/lake/warehouse/kk/order_lines/data/order_ts_month=2025-05/00002-11599-6d498046-dac8-4a8e-b7fc-f5074c08a716-0-00005.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2026-08",
+     "file_path": "/home/jovyan/lake/warehouse/kk/order_lines/data/order_ts_month=2026-08/00002-11599-6d498046-dac8-4a8e-b7fc-f5074c08a716-0-00003.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-10",
+     "file_path": "/home/jovyan/lake/warehouse/kk/order_lines/data/order_ts_month=2025-10/00002-11599-6d498046-dac8-4a8e-b7fc-f5074c08a716-0-00002.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2026-01",
+     "file_path": "/home/jovyan/lake/warehouse/kk/order_lines/data/order_ts_month=2026-01/00002-11599-6d498046-dac8-4a8e-b7fc-f5074c08a716-0-00004.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2026-06",
+     "file_path": "/home/jovyan/lake/warehouse/kk/order_lines/data/order_ts_month=2026-06/00002-11599-6d498046-dac8-4a8e-b7fc-f5074c08a716-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-02",
+     "file_path": "/home/jovyan/lake/warehouse/kk/order_lines/data/order_ts_month=2025-02/00002-11599-6d498046-dac8-4a8e-b7fc-f5074c08a716-0-00006.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2026-09",
+     "file_path": "/home/jovyan/lake/warehouse/kk/order_lines/data/order_ts_month=2026-09/00003-11600-6d498046-dac8-4a8e-b7fc-f5074c08a716-0-00004.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2026-07",
+     "file_path": "/home/jovyan/lake/warehouse/kk/order_lines/data/order_ts_month=2026-07/00003-11600-6d498046-dac8-4a8e-b7fc-f5074c08a716-0-00002.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-03",
+     "file_path": "/home/jovyan/lake/warehouse/kk/order_lines/data/order_ts_month=2025-03/00003-11600-6d498046-dac8-4a8e-b7fc-f5074c08a716-0-00003.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-09",
+     "file_path": "/home/jovyan/lake/warehouse/kk/order_lines/data/order_ts_month=2025-09/00003-11600-6d498046-dac8-4a8e-b7fc-f5074c08a716-0-00005.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2024-10",
+     "file_path": "/home/jovyan/lake/warehouse/kk/order_lines/data/order_ts_month=2024-10/00003-11600-6d498046-dac8-4a8e-b7fc-f5074c08a716-0-00006.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2024-11",
+     "file_path": "/home/jovyan/lake/warehouse/kk/order_lines/data/order_ts_month=2024-11/00003-11600-6d498046-dac8-4a8e-b7fc-f5074c08a716-0-00001.parquet",
+     "spec_id": 0
+    },
+    {
+     "month": "2025-11",
+     "file_path": "/home/jovyan/lake/warehouse/kk/order_lines/data/order_ts_month=2025-11/00004-11601-6d498046-dac8-4a8e-b7fc-f5074c08a716-0-00001.parquet",
+     "spec_id": 0
+    }
+   ],
+   "months": {
+    "2025-04": [
+     177483,
+     "-2978936356350908441555"
+    ],
+    "2025-06": [
+     185349,
+     "3585371157902994263615"
+    ],
+    "2026-03": [
+     233851,
+     "-419287031993972805685"
+    ],
+    "2025-08": [
+     203607,
+     "2881425482003748497628"
+    ],
+    "2026-02": [
+     209167,
+     "-1115967530079215962323"
+    ],
+    "2025-12": [
+     321352,
+     "-2829253706861368996474"
+    ],
+    "2026-05": [
+     247535,
+     "-1295753431294265040593"
+    ],
+    "2025-01": [
+     156543,
+     "-2158652749349740473669"
+    ],
+    "2025-07": [
+     184920,
+     "-384313886349164904880"
+    ],
+    "2026-04": [
+     234763,
+     "-4539411678576899014818"
+    ],
+    "2024-12": [
+     237264,
+     "-1966647091558986603742"
+    ],
+    "2025-05": [
+     188637,
+     "-1855868553130707898477"
+    ],
+    "2026-08": [
+     261216,
+     "1916059869043666947308"
+    ],
+    "2025-10": [
+     211853,
+     "-574205383885421991177"
+    ],
+    "2026-01": [
+     212318,
+     "2296765475269953027213"
+    ],
+    "2026-06": [
+     240917,
+     "-3108378858625136043537"
+    ],
+    "2026-09": [
+     256672,
+     "2753736556930484076196"
+    ],
+    "2025-02": [
+     156370,
+     "-2212707268938716559988"
+    ],
+    "2025-03": [
+     178108,
+     "2116933781816010175537"
+    ],
+    "2025-09": [
+     198931,
+     "-2403358020835522060652"
+    ],
+    "2026-07": [
+     256796,
+     "-1772889229020176238641"
+    ],
+    "2025-11": [
+     220809,
+     "5326637748627144427735"
+    ],
+    "2024-11": [
+     162996,
+     "-2124484809236741534056"
+    ],
+    "2024-10": [
+     152022,
+     "-1321310553931388079842"
+    ]
+   }
+  }
+ }
+}
