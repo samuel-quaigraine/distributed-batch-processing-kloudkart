@@ -52,7 +52,7 @@ def layout_ns(dataset: str) -> str:
 
 
 def fingerprint(spark: SparkSession, table: str, snapshot: int | None = None) -> tuple[int, str]:
-    df = spark.read.option("snapshot-id", snapshot).table(table) if snapshot else spark.table(table)
+    df = spark.read.option("versionAsOf", snapshot).table(table) if snapshot else spark.table(table)
     row = df.agg(F.count("*").alias("n"),
                  F.sum(F.xxhash64("event_id", "event_ts", "source_file", "source_row")
                        .cast("decimal(38,0)")).alias("h")).first()
