@@ -13,7 +13,8 @@ Queries (the readers in ADR-004):
   q4_full_by_month     a full read by month, with a value column (5B reading everything)
 
 Measured per run: wall seconds around collect() (an action); bytes read = input bytes of the run's
-stages; files read = the Iceberg scan metric "result data files" of the run's query, both from the
+stages (only the columns the query needs); files read and their total size = the Iceberg scan metrics
+"number of result data files" and "total data file size (bytes)" of the run's query; all from the
 Spark UI REST API of this application. Run 1 is reported as cold, runs 2+ as warm (median). The
 order of the layouts rotates per run, so no layout always runs first. Every layout must return the
 same rows for a query (same row count and hash), or the script fails: layout may change speed only.
@@ -83,8 +84,10 @@ def run_metrics(spark: SparkSession, group: str) -> dict:
         if job_ids & set(q.get("successJobIds", []) + q.get("failedJobIds", [])):
             scans += [{m["name"]: m["value"] for m in n.get("metrics", [])}
                       for n in q.get("nodes", []) if n.get("nodeName", "").startswith("BatchScan")]
-    files = sum(int(str(v).replace(",", "")) for s in scans for k, v in s.items() if k == "result data files")
-    return {"input_bytes": in_bytes, "files_read": files, "scan_metrics": scans}
+    def total(name: str) -> int:   # Iceberg scan metric names, Iceberg 1.11.0 on Spark 4.1.2
+        return sum(int(str(s[name]).replace(",", "")) for s in scans if name in s)
+    return {"input_bytes": in_bytes, "files_read": total("number of result data files"),
+            "file_bytes": total("total data file size (bytes)"), "scan_metrics": scans}
 
 
 def answer_hash(rows) -> tuple[int, int]:
@@ -116,7 +119,8 @@ def summary(results: dict) -> list[dict]:
             warm = [r["wall_s"] for r in rs[1:]] or [rs[0]["wall_s"]]
             out.append({"layout": name, "query": q, "cold_s": rs[0]["wall_s"],
                         "warm_median_s": round(statistics.median(warm), 2), "warm_max_s": max(warm),
-                        "files_read": rs[-1]["files_read"], "mb_read": round(rs[-1]["input_bytes"] / 2**20, 1)})
+                        "files_read": rs[-1]["files_read"], "file_mb": round(rs[-1]["file_bytes"] / 2**20, 1),
+                        "mb_read": round(rs[-1]["input_bytes"] / 2**20, 1)})
     return out
 
 
@@ -141,8 +145,9 @@ def main() -> int:
     out = REPORT_DIR / f"layout_queries_{args.dataset}.json"
     out.write_text(json.dumps(report, indent=2, default=str), encoding="utf-8")
     for r in rows:
-        log.info("SUMMARY %-6s %-20s cold %6.2fs warm median %6.2fs max %6.2fs files %5d MB %8.1f",
-                 r["layout"], r["query"], r["cold_s"], r["warm_median_s"], r["warm_max_s"], r["files_read"], r["mb_read"])
+        log.info("SUMMARY %-6s %-20s cold %6.2fs warm median %6.2fs max %6.2fs files %5d file MB %8.1f read MB %8.1f",
+                 r["layout"], r["query"], r["cold_s"], r["warm_median_s"], r["warm_max_s"], r["files_read"],
+                 r["file_mb"], r["mb_read"])
     log.info("%s: answers differ between layouts for %s; report %s",
              "FAIL" if differ else "PASS", differ or "no query", out)
     return 1 if differ else 0
