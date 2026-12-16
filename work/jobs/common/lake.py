@@ -78,35 +78,13 @@ def current_snapshot(spark: SparkSession, table: str) -> int | None:
     return snap.snapshot_id if snap else None
 
 
-def replace_all(df: DataFrame, table: str, distribution: str | None = None) -> None:
+def replace_all(df: DataFrame, table: str) -> None:
     """Replace every row of a table, partitioned or not, in one atomic commit (rerun-safe).
 
     Readers see the old rows or the new rows, never a mix. A single-month reprocess
     (Phase 3 step 6) uses a month-scoped overwrite instead, never this.
-    distribution: Iceberg's write option distribution-mode for this write only; None keeps the
-    table's setting (Iceberg's default for a partitioned table shuffles rows by partition first).
-    "none" skips that shuffle, so each task writes a file per partition it holds: follow it
-    with compact() (tuning fix 4).
     """
-    writer = df.writeTo(table)
-    if distribution is not None:
-        writer = writer.option("distribution-mode", distribution)
-    writer.overwrite(F.lit(True))
-
-
-COMPACT_MIN_INPUT_FILES = 2     # a partition already in one file is left alone
-
-
-def compact(spark: SparkSession, table: str) -> dict:
-    """Bin-pack each partition's data files up to the table's target file size, in one commit.
-
-    Same rows, fewer files (tuning fix 4): after a write without a shuffle this restores one file
-    per month on our sizes. Returns the procedure's counts (files rewritten and added).
-    """
-    catalog = table.split(".", 1)[0]     # full name: a short one logs a CATALOG_NOT_FOUND trace
-    row = spark.sql(f"CALL {catalog}.system.rewrite_data_files(table => '{table}', "
-                    f"options => map('min-input-files', '{COMPACT_MIN_INPUT_FILES}'))").first()
-    return row.asDict() if row else {}
+    df.writeTo(table).overwrite(F.lit(True))
 
 
 def replace_range(df: DataFrame, table: str, column: str, start, end) -> None:
