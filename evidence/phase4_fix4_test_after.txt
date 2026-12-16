@@ -1,0 +1,8 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/16 17:02:30 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+2026-12-16 17:02:47,958 INFO check_events_write_distribution check 1 default write files {673: 1, 674: 1, 672: 1} OK
+2026-12-16 17:02:51,138 INFO check_events_write_distribution check 2 no-shuffle write files {673: 4, 674: 4, 672: 4}, rows (300, '90930397213212502276') vs (300, '90930397213212502276') OK
+2026-12-16 17:02:54,254 INFO check_events_write_distribution check 3 after compaction files {673: 1, 674: 1, 672: 1}, rows (300, '90930397213212502276') OK
+2026-12-16 17:02:54,255 INFO check_events_write_distribution check 4 load_events.FULL_REBUILD_DISTRIBUTION = 'none' OK
+2026-12-16 17:02:55,662 INFO check_events_write_distribution PASS: 0 failure(s)

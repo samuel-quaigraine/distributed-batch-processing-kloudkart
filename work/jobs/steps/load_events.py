@@ -27,6 +27,9 @@ is fixed so future data gets a predictable reason.
 Only rows whose event_id hash is seen more than once are ranked (tuning fix 2a, PHASES.md
 4.d4); the rest are copy 1 without a sort. The classified rows are cached once so the checks,
 the two writes and the counts do not repeat the read and the shuffle. Its cost at full volume is measured in Phase 4.
+The full rebuild writes without a shuffle by month and then compacts each month back to one
+file (tuning fix 4, work/scratch/fix4/DESIGN.md); a month run keeps the default write, its rows
+are one month already.
 Rerun-safe: the table is replaced whole and the two sources' rejects are replaced; a
 single-month run replaces only that month of both (6.2).
 """
@@ -38,8 +41,11 @@ from pyspark.sql import functions as F
 
 import config
 import schemas
-from common.lake import ensure_table, reject_frame, replace_all, replace_range, replace_rejects, require_no_shrink
+from common.lake import compact, ensure_table, reject_frame, replace_all, replace_range, replace_rejects, require_no_shrink
+from common.logs import get_logger
 from steps import month_scope
+
+log = get_logger("build_history")
 
 # Raw name -> curated name, per platform (F-04; meaning per ASSUMPTIONS.md A4).
 EVENT_TYPES = {
@@ -48,6 +54,7 @@ EVENT_TYPES = {
     "new": {"view": "page_view", "add_to_cart": "cart_add", "search": "search",
             "purchase": "purchase", "wishlist": "wishlist"},
 }
+FULL_REBUILD_DISTRIBUTION = "none"    # Iceberg write option for the full rebuild (fix 4)
 SOURCES = {"old": "events_old", "new": "events_new"}     # rejects.source values
 RAW_SCHEMAS = {"old": schemas.CLICKSTREAM_OLD, "new": schemas.CLICKSTREAM_NEW}
 
@@ -178,7 +185,8 @@ def load_events(spark: SparkSession, files: dict[str, list[str]], ns: str, run_i
             require_no_shrink(spark, table, "event_ts", *month_scope.bounds(month), kept.count(), allow_shrink)
             replace_range(kept.select(*spark.table(table).columns), table, "event_ts", *month_scope.bounds(month))
         else:
-            replace_all(kept.select(*spark.table(table).columns), table)
+            replace_all(kept.select(*spark.table(table).columns), table, FULL_REBUILD_DISTRIBUTION)
+            log.info("events compaction %s", compact(spark, table))
         replace_rejects(spark, ns, list(SOURCES.values()), _rejects(scope, run_id), month)
         counts = (scope.groupBy("platform", F.coalesce("_reason", F.lit("kept")).alias("outcome"))
                   .count().collect())

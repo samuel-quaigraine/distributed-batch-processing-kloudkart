@@ -34,12 +34,12 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import config
+from common.lake import COMPACT_MIN_INPUT_FILES
 from common.logs import get_logger, step
 
 log = get_logger("maintain_tables")
 KEEP_SNAPSHOTS = 5
 ORPHAN_AGE = timedelta(hours=24)
-COMPACT_MIN_INPUT_FILES = 2
 
 
 class MaintenanceError(RuntimeError):
