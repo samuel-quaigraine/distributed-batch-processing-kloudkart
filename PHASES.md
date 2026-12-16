@@ -489,6 +489,8 @@ Phase 7: client memo (no jargon, caveats first), the improvement beyond the brie
 
 **Fix 1 done (2026-12-16, 15:05-15:58 UTC, 4 CPU / 6 GB):** test FAIL before / PASS after (5 of 5 months, same rows); dev month equals the rebuild; A/B on the history, 3 alternating pairs: the reconcile scan reads 5.0M rows instead of 107.5M (stage 245), reconcile step median 103.4 s -> 77.9 s, new faster in 3 of 3 pairs. Whole-run wall is within noise (laptop slow again: 461-629 s against 292-326 s in the morning). Report row in `runtime_report.md`, Before / after; CLAIMS rows added. Fix 3b measured before building: at most 3.1 s of a 451 s month run.
 
+**Fix 2a done (2026-12-16, 16:05-16:31 UTC, 4 CPU / 6 GB):** tests FAIL before / PASS after; on dev every raw event keeps its outcome (2,165,073 rows, 0 differ). Dev pair: duplicate-check shuffle 231 -> 30 MB, events step 202.6 -> 152.2 s, rebuild 423 -> 329 s; reconciles 0/0/0; month 2026-02 equals the rebuild (compare PASS). Cost: the raw files are read twice. Report rows and CLAIMS row added.
+
 Circle back further if: a fix breaks correctness (revert, keep the row); targets still missed after all seven (report the measured gap and the next lever, e.g. days partitioning or ADR-005's trade-off); the laptop too unstable (only conditions-checked quiet runs count).
 
 ## Phase 5: Change request

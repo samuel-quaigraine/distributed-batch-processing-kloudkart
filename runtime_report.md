@@ -210,6 +210,19 @@ All rows: Spark 4.1.2 local mode, 4 CPU / 6 GB, sleep off.
 - Conditions: the laptop was slower than in the morning: the same month took 292-326 s at 05:21 and 461-629 s in this series. Both sides ran in the same sitting, alternating, so the comparison holds; these whole-run times are not target figures. In pair 3, the steps fix 1 does not touch differed between old and new by +1% to +13% in executor time (events 456 / 461 s, corrections 323 / 364 s), under the 20% conditions limit (INC-002).
 - Not the month target: the month run is still 461-533 s here, because the events, corrections and order-line steps still do work across the whole history. Fixes 2a, 3 and 4 address the shared cost.
 
+**Fix 2a (dev before/after, 4.d1):** full dev rebuild, old `c5db4db` then new `e98ef48`, back to back (`run_ab_months.sh fix2a_dev c5db4db full 1 dev`; logs `evidence/phase4_fix2a_dev_ab_full_{old,new}_p1.log`; stages `evidence/phase4_fix2a_dev_stages_{old,new}.txt`).
+
+| Fix | Query or stage | Before | After | Change |
+|---|---|---|---|---|
+| 2a | Duplicate check shuffle (dev; old stage 28 vs new stages 28 + 32) | 231 MB, all rows and columns | 28 MB of id hashes + 2 MB of candidate rows | −87% |
+| 2a | Events step shuffle write (dev) | 430 MB | 207 MB | −52%; the rest is the write's shuffle (fix 4) |
+| 2a | Events step executor run time (dev) | 388 s | 325 s | −16% |
+| 2a | Events step wall (dev) | 202.6 s | 152.2 s | −25% |
+| 2a | Whole dev rebuild, host wall | 423 s | 329 s | −22% (one pair; supporting only) |
+| 2a | Spill (dev, every step) | 0 | 0 | none either side at dev size |
+
+**Fix 2a, hypothesis:** sorting every event to find 0.4% repeats is the largest cost of the rebuild; ranking only ids whose hash repeats removes most of that shuffle without changing any outcome. **Held on dev.** The duplicate check's shuffle fell from 231 MB to 30 MB. Every raw event has the same outcome as the rank-everything rule (2,165,073 rows, 0 differ; `evidence/phase4_fix2a_check_classify_equals_reference_{before,after}.txt`), the crafted cases pass under forced hash collisions (`..._check_classify_events_{before,after}.txt`), the rebuild reconciles (row ids 0/0/0), and month 2026-02, where all the duplicates are, equals the full rebuild including its 8,242 rejected repeats (compare PASS, same fingerprint). Cost seen: the raw files are now read twice (the hash count, then the classification; stage walls 24.7 s + 17.9 s against 37.8 s for the one old read). At dev size there is no spill either side, so the 3× spill (28,983 MB) can only be checked on the history, in the final series.
+
 **Fix 3b, measured before it is built:** the single-task window stages that log "No Partition Defined" took 3.1 s in total (9 stages, longest 2.76 s) of a 451 s month run, so 3b can save at most 0.7% of a month run. It removes a misleading warning; it is not a speed fix (`evidence/phase4_fix3b_window_stages_month_2026-03.txt`).
 
 ## Caveats
