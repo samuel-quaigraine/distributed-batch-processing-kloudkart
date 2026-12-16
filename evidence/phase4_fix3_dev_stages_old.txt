@@ -1,0 +1,41 @@
+# fix 3+3b dev pair 1 old 475e154 (eventlog_v2_local-1797439373155), full dev rebuild, 4 CPU / 6 GB; parser work/jobs/tools/eventlog_stages.py; steps from evidence/phase4_fix3_dev_ab_full_old_p1.log
+stage | step | start UTC | wall s | tasks | task s median / max | in MB | in rows M | shuffle write MB | shuffle read MB | spill mem MB | spill disk MB | out MB | gc s | name
+27 | events | 16:43:09 | 49.0 | 9188 | 0.0 / 0.2 | 0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 4.0 | parquet at NativeMethodAccessorImpl.java:0 | job: Listing leaf files and directories for 9188 paths:<br/>file:
+28 | events | 16:44:00 | 28.9 | 292 | 0.3 / 3.2 | 23 | 2.2 | 28 | 0 | 0 | 0 | 0 | 3.7 | collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/steps/load_e | job: collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/st
+30 | events | 16:44:29 | 1.5 | 4 | 1.5 / 1.5 | 0 | 0.0 | 0 | 28 | 0 | 0 | 0 | 0.0 | collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/steps/load_e | job: collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/st
+31 | events | 16:44:29 | 3.9 | 4 | 2.5 / 2.5 | 0 | 0.0 | 0 | 28 | 0 | 0 | 0 | 0.3 | collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/steps/load_e | job: collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/st
+32 | events | 16:44:33 | 17.9 | 292 | 0.1 / 3.9 | 23 | 2.2 | 2 | 0 | 0 | 0 | 0 | 3.2 | collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/steps/load_e | job: collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/st
+34 | events | 16:44:51 | 28.6 | 492 | 0.1 / 9.5 | 23 | 2.2 | 0 | 2 | 0 | 0 | 0 | 6.9 | collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/steps/load_e | job: collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/st
+36 | events | 16:45:20 | 4.3 | 492 | 0.0 / 0.1 | 143 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.5 | collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/steps/load_e | job: collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/st
+38 | events | 16:45:25 | 6.8 | 492 | 0.0 / 1.6 | 143 | 0.0 | 176 | 0 | 0 | 0 | 0 | 0.6 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+41 | events | 16:45:32 | 9.0 | 5 | 7.8 / 8.5 | 0 | 0.0 | 0 | 176 | 0 | 0 | 36 | 1.4 | overwrite at NativeMethodAccessorImpl.java:0 | job: 
+43 | events | 16:45:41 | 4.5 | 492 | 0.0 / 0.2 | 143 | 0.0 | 1 | 0 | 0 | 0 | 0 | 0.5 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+48 | events | 16:45:46 | 3.7 | 492 | 0.0 / 0.4 | 143 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.6 | collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/steps/load_e | job: collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/st
+54 | order lines | 16:45:51 | 1.5 | 6 | 1.0 / 1.1 | 2 | 2.2 | 1 | 0 | 0 | 0 | 0 | 0.0 | collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/steps/load_o | job: collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/st
+55 | order lines | 16:45:51 | 2.1 | 7 | 0.4 / 0.7 | 0 | 0.1 | 5 | 0 | 0 | 0 | 0 | 0.3 | collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/steps/load_o | job: collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/st
+59 | order lines | 16:45:54 | 6.0 | 200 | 0.1 / 0.5 | 0 | 0.0 | 0 | 5 | 0 | 0 | 0 | 0.6 | collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/steps/load_o | job: collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/st
+81 | order lines | 16:46:02 | 1.7 | 200 | 0.0 / 0.1 | 12 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.4 | collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/steps/load_o | job: collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/st
+83 | order lines | 16:46:04 | 1.6 | 200 | 0.0 / 0.1 | 12 | 0.0 | 7 | 0 | 0 | 0 | 0 | 0.4 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+86 | order lines | 16:46:06 | 1.2 | 4 | 1.1 / 1.2 | 0 | 0.0 | 0 | 7 | 0 | 0 | 2 | 0.0 | overwrite at NativeMethodAccessorImpl.java:0 | job: 
+88 | order lines | 16:46:07 | 1.7 | 200 | 0.0 / 0.1 | 12 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+93 | order lines | 16:46:09 | 1.8 | 200 | 0.0 / 0.1 | 12 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.4 | collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/steps/load_o | job: collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/st
+98 | order lines | 16:46:11 | 1.3 | 200 | 0.0 / 0.1 | 12 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.1 | collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/steps/load_o | job: collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/st
+103 | order lines | 16:46:13 | 1.2 | 200 | 0.0 / 0.1 | 12 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+119 | corrections | 16:46:17 | 1.1 | 4 | 1.0 / 1.1 | 0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.0 | collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/steps/apply_ | job: collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/st
+203 | reconcile | 16:46:28 | 40.9 | 9188 | 0.0 / 0.2 | 0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 5.1 | parquet at NativeMethodAccessorImpl.java:0 | job: Listing leaf files and directories for 9188 paths:<br/>file:
+204 | reconcile | 16:47:10 | 8.6 | 292 | 0.1 / 1.4 | 23 | 2.2 | 0 | 0 | 0 | 0 | 0 | 1.8 | collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/steps/reconc | job: collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/st
+213 | reconcile | 16:47:20 | 5.2 | 292 | 0.1 / 0.4 | 23 | 2.2 | 1 | 0 | 0 | 0 | 0 | 0.9 | first at /home/jovyan/work/scratch/ab/475e154/work/jobs/steps/reconcil | job: first at /home/jovyan/work/scratch/ab/475e154/work/jobs/step
+219 | reconcile | 16:47:26 | 3.9 | 7 | 2.2 / 2.4 | 0 | 2.2 | 17 | 0 | 0 | 0 | 0 | 0.5 | first at /home/jovyan/work/scratch/ab/475e154/work/jobs/steps/reconcil | job: first at /home/jovyan/work/scratch/ab/475e154/work/jobs/step
+220 | reconcile | 16:47:27 | 9.2 | 292 | 0.1 / 1.2 | 23 | 2.2 | 21 | 0 | 0 | 0 | 0 | 2.1 | first at /home/jovyan/work/scratch/ab/475e154/work/jobs/steps/reconcil | job: first at /home/jovyan/work/scratch/ab/475e154/work/jobs/step
+223 | reconcile | 16:47:36 | 2.5 | 4 | 2.4 / 2.5 | 0 | 0.0 | 0 | 38 | 0 | 0 | 0 | 0.2 | first at /home/jovyan/work/scratch/ab/475e154/work/jobs/steps/reconcil | job: first at /home/jovyan/work/scratch/ab/475e154/work/jobs/step
+228 | reconcile | 16:47:39 | 4.3 | 292 | 0.1 / 0.2 | 23 | 2.2 | 1 | 0 | 0 | 0 | 0 | 0.8 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+329 | promo performance | 16:47:53 | 2.2 | 6 | 1.1 / 1.2 | 2 | 2.2 | 0 | 0 | 0 | 0 | 0 | 0.7 | collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/steps/promo_ | job: collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/st
+330 | promo performance | 16:47:53 | 2.4 | 6 | 0.5 / 0.6 | 0 | 0.1 | 0 | 0 | 0 | 0 | 0 | 0.2 | collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/steps/promo_ | job: collect at /home/jovyan/work/scratch/ab/475e154/work/jobs/st
+
+per step: sum of stage wall s (stages can overlap) | executor run s | input MB | shuffle write MB | shuffle read MB | spill mem MB | spill disk MB | output MB
+reference | 3 | 2 | 0 | 0 | 0 | 0 | 0 | 0
+events | 158 | 376 | 643 | 207 | 235 | 0 | 0 | 36
+order lines | 24 | 50 | 110 | 14 | 14 | 0 | 0 | 3
+corrections | 7 | 18 | 3 | 9 | 9 | 0 | 0 | 0
+reconcile | 80 | 134 | 93 | 42 | 42 | 0 | 0 | 0
+promo performance | 8 | 17 | 5 | 1 | 1 | 0 | 0 | 0
