@@ -1,0 +1,64 @@
+{
+ "run_id": "20261216T052915Z-9bbcbb1d",
+ "dataset": "history",
+ "gate_mismatches": {},
+ "row_ids": {
+  "events": {
+   "missing": 0,
+   "written_twice": 0,
+   "no_raw_ancestor": 0
+  },
+  "order_lines": {
+   "missing": 0,
+   "written_twice": 0,
+   "no_raw_ancestor": 0
+  },
+  "corrections": {
+   "missing": 0,
+   "written_twice": 0,
+   "no_raw_ancestor": 0
+  }
+ },
+ "balance": [
+  {
+   "run_id": "20261216T052915Z-9bbcbb1d",
+   "source": "events_new",
+   "data_month": "2025-11",
+   "source_file": null,
+   "raw_rows": 4670547,
+   "curated_rows": 4670547,
+   "rejected_rows": 0,
+   "rejected_by_reason": "{}",
+   "balance_ok": true
+  },
+  {
+   "run_id": "20261216T052915Z-9bbcbb1d",
+   "source": "corrections",
+   "data_month": null,
+   "source_file": null,
+   "raw_rows": 1891,
+   "curated_rows": 1884,
+   "rejected_rows": 7,
+   "rejected_by_reason": "{\"NO_MATCHING_LINE\": 5, \"REPEATED_CORRECTION\": 2}",
+   "balance_ok": true
+  }
+ ],
+ "month": "2025-11",
+ "order_lines_rows_read": 441800,
+ "corrections": {
+  "corrections.applied": 0,
+  "corrections.INVALID_VALUE": 0,
+  "corrections.NO_MATCHING_LINE": 0,
+  "corrections.NO_CHANGE": 0,
+  "corrections.REPEATED_CORRECTION": 0,
+  "corrections_applied.removed_for_month": 0,
+  "verify": "no correction for this month: no MERGE"
+ },
+ "from_step": null,
+ "full_rebuild": false,
+ "reused_snapshots": {
+  "products": 5909412646907252681,
+  "promotions": 6716651796040967901
+ },
+ "order_lines_from_events_snapshot": 2275467071491981469
+}

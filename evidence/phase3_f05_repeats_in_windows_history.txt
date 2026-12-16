@@ -1,0 +1,38 @@
+WINDOWS [('FS2602A', 'Groceries', '2026-02-19 10:00:00', '2026-02-19 12:00:00', '120'), ('FS2602B', 'Groceries', '2026-02-22 20:00:00', '2026-02-22 22:00:00', '120'), ('FS2602C', 'Appliances', '2026-02-25 18:00:00', '2026-02-25 20:00:00', '120')]
+REPEATS total 429495 null_ts 0 outside_feb 0
+WINDOW FS2602A Groceries 2026-02-19 10:00:00 kept 107233 repeat 0 raw 107233 repeat_share_of_raw_pct 0.0
+WINDOW FS2602B Groceries 2026-02-22 20:00:00 kept 99576 repeat 0 raw 99576 repeat_share_of_raw_pct 0.0
+WINDOW FS2602C Appliances 2026-02-25 18:00:00 kept 115692 repeat 0 raw 115692 repeat_share_of_raw_pct 0.0
+INSIDE_WINDOWS repeats 0 of 429495 share_pct 0.0
+INSIDE_WINDOWS kept 322501 of 4419701 share_pct 7.297
+FEB repeat_share_of_raw_pct 8.857
+REPEATS_BY_TYPE [('add_to_cart', 44021), ('purchase', 20411), ('search', 26808), ('view', 321591), ('wishlist', 16664)]
+REPEATS_BY_TYPE_IN_WINDOWS []
+DAY 2026-02-01 Sun kept 127796 repeat 0 repeat_share_of_raw_pct 0.0
+DAY 2026-02-02 Mon kept 141393 repeat 0 repeat_share_of_raw_pct 0.0
+DAY 2026-02-03 Tue kept 141097 repeat 0 repeat_share_of_raw_pct 0.0
+DAY 2026-02-04 Wed kept 141254 repeat 0 repeat_share_of_raw_pct 0.0
+DAY 2026-02-05 Thu kept 145499 repeat 0 repeat_share_of_raw_pct 0.0
+DAY 2026-02-06 Fri kept 158316 repeat 0 repeat_share_of_raw_pct 0.0
+DAY 2026-02-07 Sat kept 165862 repeat 0 repeat_share_of_raw_pct 0.0
+DAY 2026-02-08 Sun kept 127543 repeat 0 repeat_share_of_raw_pct 0.0
+DAY 2026-02-09 Mon kept 143576 repeat 124 repeat_share_of_raw_pct 0.086
+DAY 2026-02-10 Tue kept 141919 repeat 141611 repeat_share_of_raw_pct 49.946
+DAY 2026-02-11 Wed kept 142290 repeat 142290 repeat_share_of_raw_pct 50.0
+DAY 2026-02-12 Thu kept 145363 repeat 145180 repeat_share_of_raw_pct 49.969
+DAY 2026-02-13 Fri kept 159607 repeat 290 repeat_share_of_raw_pct 0.181
+DAY 2026-02-14 Sat kept 170194 repeat 0 repeat_share_of_raw_pct 0.0
+DAY 2026-02-15 Sun kept 129976 repeat 0 repeat_share_of_raw_pct 0.0
+DAY 2026-02-16 Mon kept 141508 repeat 0 repeat_share_of_raw_pct 0.0
+DAY 2026-02-17 Tue kept 140230 repeat 0 repeat_share_of_raw_pct 0.0
+DAY 2026-02-18 Wed kept 144325 repeat 0 repeat_share_of_raw_pct 0.0
+DAY 2026-02-19 Thu kept 245856 repeat 0 repeat_share_of_raw_pct 0.0
+DAY 2026-02-20 Fri kept 161715 repeat 0 repeat_share_of_raw_pct 0.0
+DAY 2026-02-21 Sat kept 170162 repeat 0 repeat_share_of_raw_pct 0.0
+DAY 2026-02-22 Sun kept 216778 repeat 0 repeat_share_of_raw_pct 0.0
+DAY 2026-02-23 Mon kept 142775 repeat 0 repeat_share_of_raw_pct 0.0
+DAY 2026-02-24 Tue kept 144309 repeat 0 repeat_share_of_raw_pct 0.0
+DAY 2026-02-25 Wed kept 246480 repeat 0 repeat_share_of_raw_pct 0.0
+DAY 2026-02-26 Thu kept 149204 repeat 0 repeat_share_of_raw_pct 0.0
+DAY 2026-02-27 Fri kept 161958 repeat 0 repeat_share_of_raw_pct 0.0
+DAY 2026-02-28 Sat kept 172716 repeat 0 repeat_share_of_raw_pct 0.0

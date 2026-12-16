@@ -1,0 +1,22 @@
+Phase 3 step 2 (events) pre-build checks, 2026-12-15. Container: spark (4 CPU / 6 GB), Spark 4.1.2. All read-only.
+
+1. Parquet _metadata.row_index (work/scratch/row_index_check.py, dev, ingest_date=2025-07-14/mb-00000.parquet)
+   CHECK {'n': 26, 'lo': 0, 'hi': 25, 'distinct_ri': 26} contiguous= True
+   OLD_TS cast NTZ -> TIMESTAMP (session UTC): ('2024-10-01T00:02:21', '2024-10-01T00:02:21')
+
+2. Dry run of steps/load_events.py on dev (work/scratch/events_dry_run.py; nothing written)
+   OUTCOMES [('new','DUPLICATE_EVENT',8242), ('new','OUT_OF_HISTORY',46), ('new','kept',1443264), ('old','kept',713521)]
+   NAMES    new add_to_cart->cart_add 148089, purchase 68589, search 90811, view->page_view 1086982, wishlist 57081;
+            old cart_add 72714, page_view 534569, purchase 33537, search 44708, wishlist 27993
+   REJECT_MONTHS [('new','DUPLICATE_EVENT','2026-02',8242), ('new','OUT_OF_HISTORY','2026-10',46)]
+   PRICE_CHECK mismatch=0, min 0, max 934999
+   RAW_READ_VS_GATE {'events_old': (713521, 713521), 'events_new': (1451552, 1451552)}
+   wall 6m10.7s (includes two listings of 9,188 files; not a measurement)
+
+3. Review claims tested (work/scratch/ansi_check.py)
+   ANSI true
+   SUBSCRIPT [Row(x='page_view'), Row(x=None)]      -> missing map key gives NULL, no error
+   QUOTE Row(a="exports' C-prefixed", b="it's")     -> '' inside a SQL literal is stored as '
+
+4. Crafted-row test after the ranking fix (work/tests/check_classify_events.py)
+   PASS check_classify_events: 6 rows classified as expected; unknown name stops the run

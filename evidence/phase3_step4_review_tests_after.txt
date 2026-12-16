@@ -1,0 +1,12 @@
+STOP s1: one line has corrections with different values (first 2 rows ['order_id', 'line_no', 'correct_discount_ghs', '
+STOP s2: line to correct has a discount that is not 0 (or NULL); replace or add is for Finance to say (A8) (first 1 row
+STOP s3: line to correct has a discount that is not 0 (or NULL); replace or add is for Finance to say (A8) (first 1 row
+STOP s4: line to correct has a NULL quantity or unit price; the above-value check cannot run (first 1 rows ['order_id',
+STOP s5: one line has corrections with different values (first 2 rows ['order_id', 'line_no', 'correct_discount_ghs', '
+PASS
+SUMMARY {'corrections.applied': 3, 'corrections.INVALID_VALUE': 1, 'corrections.NO_MATCHING_LINE': 1, 'corrections.NO_CHANGE': 1, 'corrections.REPEATED_CORRECTION': 1, 'verify': {'rows_only_one_side': 0, 'other_columns_changed': 0, 'lines_changed': 3, 'discount_added': '75.00', 'applied_rows': 3, 'applied_change_sum': '75.00', 'changed_not_in_applied': 0, 'per_line_mismatches': 0, 'duplicate_keys': 0, 'promo_lines_zero_discount_after': 0}, 'before': {'lines': 6, 'discount_ghs': '5.00', 'net_ghs': '415.00'}, 'after': {'lines': 6, 'discount_ghs': '80.00', 'net_ghs': '340.00'}}
+STOP second call with the old step-3 snapshot (4.2): lake.kk_test.order_lines is not at the snapshot step 3 wrote (103476885721695492); rerun from order_lines (decision 4.2)
+STOP conflicting values: one line has corrections with different values (first 2 rows ['order_id', 'line_no', 'correct_discount_ghs', 'source_row
+REFUSED per_line_mismatches: corrections verification failed ['per_line_mismatches']: {'rows_only_one_side': 0, 'other_columns_ch
+REFUSED other_columns_changed: corrections verification failed ['other_columns_changed']: {'rows_only_one_side': 0, 'other_columns_
+PASS

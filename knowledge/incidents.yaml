@@ -22,4 +22,32 @@
 #   follow_ups: ["..."]
 #   postmortem: postmortems/YYYY-MM-DD-slug.md
 
-incidents: []
+incidents:
+  - id: INC-001
+    date: 2026-12-15
+    type: other
+    drill: false
+    job: work/jobs/build_history.py (steps/apply_corrections.py)
+    table: lake.kk_dev.order_lines
+    month: null
+    symptom: "dev build 20261215T161144Z-34b1ac33 (--from-step order_lines) failed in the corrections step after 7.2 s: AnalysisException INVALID_NON_DETERMINISTIC_EXPRESSIONS on the MERGE condition ((order_id = order_id) AND (line_no = line_no)), exists(order_id, line_no)."
+    root_cause: "[high, reproduced read-only 2026-12-15, evidence/inc001_repro_dev.txt, work/scratch/inc001_repro.py] Copy-on-write MERGE is rewritten into ReplaceData whose condition is exists(subquery over the source); Spark requires that condition to be deterministic. The source view corrections_to_apply descends from read_corrections_raw, whose source_row is monotonically_increasing_id(), the only non-deterministic expression in its analysed plan. Proof by variants, analysed with command execution off (no write): A module as is -> same INVALID_NON_DETERMINISTIC_EXPRESSIONS text; B same plan with source_row = lit(0) -> analysis OK (so first()/collect_set in classify() are not the cause); C collect + createDataFrame and D localCheckpoint -> analysis OK and EXPLAIN plans, same 28 rows as A. Contributing factor: the crafted-row test checks classification only and never runs the MERGE. Open [guess]: B passes analysis but EXPLAIN reports a planning error with an empty message; not investigated, since the chosen fix must pass both."
+    half_written_visible: false
+    snapshots:
+      before: "7346797631725199156 (step-3 post-review run 20261215T154007Z-7a4a4bc5)"
+      failed: "none: no MERGE commit. 3032010900440558835 (16:12:32.998 UTC, overwrite, 101,727 records) is this run's step-3 write, correct and uncorrected, tagged before_corrections"
+      recovered: "1170927676119751722 (MERGE, child of 5619627867202953105 = tag before_corrections), dev run 20261216T021911Z-e5d04f28"
+    state_verified: "[high, read-only 2026-12-15, evidence/inc001_state_dev.txt, work/scratch/inc001_state.py] main = tag before_corrections = 3032010900440558835; no snapshot after it; corrections_applied does not exist; rejects hold no source 'corrections' rows (order_lines 4,296 from this run, events_new 8,288 from run 20261215T151712Z-64714718); reconciliation has 0 rows for this run, last three runs 53 rows each, 0 unbalanced; current totals 101,727 lines, discount GHS 2,575,744.09, net GHS 117,984,455.60 and 28 promotion lines (not FREEGIFT) with discount 0, all equal to the step-4 dry run's before figures."
+    recovery: "Fixed the code (follow-ups 1 and 3), then the student reran the dev build --from-step order_lines: run 20261216T021911Z-e5d04f28, exit 0, wall 3 min 54 s on 4 CPU / 6 GB (order lines 42.0 s, corrections 12.2 s, reconcile 149.7 s). Step 3 rewrote order_lines (5619627867202953105); CREATE OR REPLACE TAG moved before_corrections onto it; the MERGE committed 1170927676119751722 (1 data file rewritten, 4,520 records = all of 2026-03). Verified read-only (evidence/phase3_step4_state_dev_run1.txt): 28 applied, discount_before 0 on all, +GHS 2,209.00, only 2026-03 changes between tag and main."
+    reconciled_detail: "run 20261216T021911Z-e5d04f28: 54 balance rows, 0 unbalanced; corrections 35 = 28 + 5 NO_MATCHING_LINE + 2 REPEATED_CORRECTION; row ids 0/0/0 for events, order_lines and corrections (work/reports/reconcile_dev.json)."
+    cleanup: "none needed: no failed commit, so no orphan data files from the MERGE (it never planned). Superseded order_lines snapshots stay until maintenance (step 7)."
+    reconciled: true
+    status: "closed 2026-12-16"
+    closed_detail: "The fix held on the full history: run 20261216T024947Z-b00b6fc1 (--from-step order_lines, run by the student, 4 CPU / 6 GB, wall 10 min 12.6 s, sleep off) exit 0. 1,891 = 1,884 applied + 5 NO_MATCHING_LINE + 2 REPEATED_CORRECTION; verify per_line_mismatches 0, duplicate_keys 0, other_columns_changed 0; +GHS 347,582.51. lake.kk.order_lines: tag before_corrections 874195001694858532 is the parent of MERGE snapshot 1849824966093061331; only 2026-03 differs; 55 reconciliation rows, 0 unbalanced (evidence/phase3_step4_state_history.txt). Dev was rerun twice more after the fix and a code review, all OK (runs 20261216T022704Z-2c309bec, 20261216T024345Z-d317eee7)."
+    runbook_gaps: "OPEN until runbooks/recovery.md is written (Phase 6). It must say: a corrections failure leaves order_lines uncorrected but tagged; rerun from order_lines."
+    follow_ups:
+      - "DONE 2026-12-15: apply_corrections.freeze() collects the classified corrections and rebuilds them with createDataFrame (stop above MAX_CORRECTIONS_IN_MEMORY = 100,000), so the MERGE source has no non-deterministic expression and no lineage to order_lines. Chosen over localCheckpoint (rows on executors, lost if one fails) and over deterministic row ids alone (repro variant B still fails planning)."
+      - "DONE 2026-12-15: the freeze also removes a second risk [med, not observed]: Spark may recompute a cached frame that reads order_lines after the MERGE writes it, which would record corrected values as discount_before."
+      - "DONE 2026-12-15: work/tests/check_merge_corrections.py runs the real tag, MERGE, writes and verify on crafted rows in lake.kk_test. Before the fix it failed with the INC-001 error (evidence/inc001_merge_check_before_fix.txt, exit 1); after, PASS (evidence/inc001_merge_check_after_fix.txt), including discount_before 0.00 and a second run stopping with no commit."
+      - "Tag timing kept: the tag is created after require_decidable, just before the MERGE; a later failure leaves the tag on the uncorrected step-3 snapshot, which a rerun from order_lines moves (runbook item)."
+    postmortem: null

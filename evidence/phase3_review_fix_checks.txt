@@ -1,0 +1,21 @@
+# review fixes, read-only checks (2026-12-16, 4 CPU / 6 GB)
+REFUSED '2026-03\n'
+REFUSED ' 2026-03'
+REFUSED '2026-03 '
+ACCEPTED 2026-03
+EQUAL_OR_MORE passes, month rows 99302
+SHRINK refused: lake.kk_dev.events: the month would go from 99,302 to 99,301 rows; rows filed outside the month's read set may
+SHRINK allowed with allow=True
+PASS
+== check_classify_events
+PASS check_classify_events: 6 rows classified as expected; unknown name stops the run
+== check_classify_order_lines
+PASS
+== check_classify_corrections
+PASS
+== check_promo_performance
+PASS: choose_windows 9 promotions + data starting late + 3 stops; measures, coded figures and lift on 4 crafted promotions (empty and shared windows); unknown products stop; DDL columns match
+== report page refuses a month log
+/home/jovyan/work/scratch/month.log is not the log of a full rebuild (no --from-step, no --month)
+== report page rebuilt from the full rebuild
+wrote /home/jovyan/work/reports/reconcile_report_history.html: 55 units, unbalanced 0, runs 6

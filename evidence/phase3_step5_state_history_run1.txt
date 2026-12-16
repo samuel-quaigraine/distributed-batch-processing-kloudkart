@@ -1,0 +1,20 @@
+COMMENTS promo_windows columns 20 without comment [] | table comment set True
+FP promo_windows rows 666 checksum 53981754878724726020
+ID promo_windows snapshots 1 lineage [{'events_snapshot_id': 1665176054662540038, 'order_lines_snapshot_id': 1849824966093061331, 'loaded_run_id': '20261216T033009Z-dbb00489'}]
+COMMENTS promo_performance columns 37 without comment [] | table comment set True
+FP promo_performance rows 74 checksum 159757480483292098434
+ID promo_performance snapshots 1 lineage [{'events_snapshot_id': 1665176054662540038, 'order_lines_snapshot_id': 1849824966093061331, 'loaded_run_id': '20261216T033009Z-dbb00489'}]
+LINEAGE_IS_CURRENT True True
+WINDOWS used/skip [('BEFORE_HISTORY', 28), ('BLACK_FRIDAY_WEEK', 10), ('LOW_TRAFFIC', 1), ('NOT_NEEDED', 212), ('OTHER_PROMOTION', 55), ('used', 360)]
+BLACK_FRIDAY pending share of net revenue (own window, then each comparison window):
+   BLACKFRI24 0 2024-11-29 14511319.95 71.8
+   BLACKFRI24 1 2024-11-22 5753252.58 0.0
+   BLACKFRI24 2 2024-11-15 5533161.13 0.0
+   BLACKFRI24 3 2024-11-08 5450800.26 0.0
+   BLACKFRI24 4 2024-11-01 4826450.75 0.0
+   BLACKFRI25 0 2025-11-28 17901146.47 0.0
+   BLACKFRI25 2 2025-11-14 9118489.96 0.0
+   BLACKFRI25 3 2025-11-07 7547037.03 0.0
+   BLACKFRI25 5 2025-10-24 8956250.50 0.0
+   BLACKFRI25 6 2025-10-17 7134391.57 0.0
+PERF_TOTALS {'rows': 74, 'windows': 286, 'coded': 288257, 'net': Decimal('444069971.69'), 'lift_net': Decimal('413655038.02')}

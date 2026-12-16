@@ -6,6 +6,8 @@ our code. Performance settings are added per job when they are measured
 (Phase 4), never silently here.
 """
 
+import time
+from datetime import datetime
 from pathlib import Path
 
 from pyspark.sql import SparkSession
@@ -23,6 +25,17 @@ HISTORY_END_EXCLUSIVE = "2026-10-01"
 SESSION_TIME_ZONE = "UTC"
 
 
+# Curated tables per generated copy, so a dev build never touches the real history.
+CATALOG = "lake"
+NAMESPACES = {"dev": "kk_dev", "history": "kk"}
+
+
+def namespace(dataset: str) -> str:
+    """Fully qualified Iceberg namespace for a dataset, e.g. 'lake.kk'."""
+    dataset_dir(dataset)                      # same validation, same error
+    return f"{CATALOG}.{NAMESPACES[dataset]}"
+
+
 def dataset_dir(dataset: str) -> Path:
     """Folder of one generated copy: 'dev' (--scale 0.02) or 'history' (full)."""
     if dataset not in ("dev", "history"):
@@ -30,7 +43,24 @@ def dataset_dir(dataset: str) -> Path:
     return DATA_ROOT / dataset
 
 
+class TimeZoneError(RuntimeError):
+    """The Python process is not on UTC, so dates collected from Spark would shift."""
+
+
+def require_utc_process() -> None:
+    """collect() and createDataFrame convert TIMESTAMPs through the Python process's local zone;
+    the Spark session uses SESSION_TIME_ZONE. Both must be UTC (step-5 review, R3)."""
+    offset = datetime.now().astimezone().utcoffset()
+    if offset is None or offset.total_seconds() != 0:
+        raise TimeZoneError(f"Python local time is UTC{offset} ({time.tzname}); set TZ=UTC in the container")
+
+
 def spark_session(app_name: str) -> SparkSession:
-    return (SparkSession.builder.appName(app_name)
-            .config("spark.sql.session.timeZone", SESSION_TIME_ZONE)
-            .getOrCreate())
+    require_utc_process()
+    spark = (SparkSession.builder.appName(app_name)
+             .config("spark.sql.session.timeZone", SESSION_TIME_ZONE)
+             .getOrCreate())
+    # Spark's INFO chatter buries the job's own log lines; the event log (history
+    # server) keeps the full stage detail regardless of this level.
+    spark.sparkContext.setLogLevel("WARN")
+    return spark
