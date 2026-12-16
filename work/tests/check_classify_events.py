@@ -9,6 +9,16 @@ Cases (expected outcome written before running):
   x3  event_ts 2026-10-01 00:00:00 (first instant after the history) -> OUT_OF_HISTORY
   x4  event_ts 2024-10-01 00:00:00 (first instant of the history) -> kept
   x5  unknown name on the old platform -> UnknownEventTypeError
+Added for tuning fix 2a (PHASES.md 4.d4; classify ranks only ids whose hash is seen twice):
+  x6  three valid copies of one id in three files -> f0.parquet:9 (lowest file, row) kept; the two
+      others DUPLICATE_EVENT with detail "repeat of the copy kept at f0.parquet:9"
+  x7  p1 and q2, one copy each -> both kept, also when their hashes collide
+  x8  copies of a repeated id: a.parquet has NULL event_ts (INVALID_VALUE); b.parquet:1 kept;
+      c.parquet:2 DUPLICATE_EVENT of b.parquet:1 (an invalid copy is never the kept one)
+Every case runs under three id hashes: the default (xxhash64), length(event_id) (every
+two-letter id collides: x1-x8, p1, q2) and a constant (every id collides, so every row is ranked,
+as before the fix). The outcome and the duplicate detail must be the same under all three.
+Before fix 2a, classify takes no id_hash argument, so this test fails with a TypeError.
 """
 
 import sys
@@ -27,10 +37,32 @@ ROWS = [  # event_id, event_ts, event_type (curated), platform, source_file, sou
     ("x2", "2026-02-10 11:00:00", "cart_add", "new", "c.parquet", 1),
     ("x3", "2026-10-01 00:00:00", "page_view", "new", "a.parquet", 7),
     ("x4", "2024-10-01 00:00:00", "page_view", "old", "o.parquet", 0),
+    ("x6", "2026-02-11 09:00:00", "page_view", "new", "f1.parquet", 3),
+    ("x6", "2026-02-11 09:00:00", "page_view", "new", "f2.parquet", 0),
+    ("x6", "2026-02-11 09:00:00", "page_view", "new", "f0.parquet", 9),
+    ("p1", "2026-02-11 10:00:00", "page_view", "new", "a.parquet", 20),
+    ("q2", "2026-02-11 10:00:00", "page_view", "new", "a.parquet", 21),
+    ("x8", None, "cart_add", "new", "a.parquet", 30),
+    ("x8", "2026-02-12 08:00:00", "cart_add", "new", "b.parquet", 1),
+    ("x8", "2026-02-12 08:00:00", "cart_add", "new", "c.parquet", 2),
 ]
 EXPECTED = {("x1", "a.parquet"): "INVALID_VALUE", ("x1", "b.parquet"): "kept",
             ("x2", "a.parquet"): "kept", ("x2", "c.parquet"): "DUPLICATE_EVENT",
-            ("x3", "a.parquet"): "OUT_OF_HISTORY", ("x4", "o.parquet"): "kept"}
+            ("x3", "a.parquet"): "OUT_OF_HISTORY", ("x4", "o.parquet"): "kept",
+            ("x6", "f0.parquet"): "kept", ("x6", "f1.parquet"): "DUPLICATE_EVENT",
+            ("x6", "f2.parquet"): "DUPLICATE_EVENT", ("p1", "a.parquet"): "kept", ("q2", "a.parquet"): "kept",
+            ("x8", "a.parquet"): "INVALID_VALUE", ("x8", "b.parquet"): "kept",
+            ("x8", "c.parquet"): "DUPLICATE_EVENT"}
+DUPLICATE_DETAIL = {("x2", "c.parquet"): "repeat of the copy kept at a.parquet:5",
+                    ("x6", "f1.parquet"): "repeat of the copy kept at f0.parquet:9",
+                    ("x6", "f2.parquet"): "repeat of the copy kept at f0.parquet:9",
+                    ("x8", "c.parquet"): "repeat of the copy kept at b.parquet:1"}
+
+
+def id_hashes() -> dict:
+    """Built after the session starts (a Column needs one)."""
+    return {"default": None, "length (two-letter ids collide)": F.length("event_id").cast("bigint"),
+            "constant (all collide)": F.lit(0).cast("bigint")}
 SCHEMA = ("event_id string, event_ts string, event_type string, platform string, "
           "source_file string, source_row bigint")
 
@@ -39,9 +71,15 @@ def main() -> int:
     spark = config.spark_session("check_classify_events")
     try:
         df = spark.createDataFrame(ROWS, SCHEMA).withColumn("event_ts", F.to_timestamp("event_ts"))
-        got = {(r.event_id, r.source_file): r.outcome for r in classify(df).select(
-            "event_id", "source_file", F.coalesce("_reason", F.lit("kept")).alias("outcome")).collect()}
-        assert got == EXPECTED, f"classify: expected {EXPECTED}, got {got}"
+        hashes = id_hashes()
+        for name, id_hash in hashes.items():
+            rows = classify(df, id_hash=id_hash).select(
+                "event_id", "source_file", "_detail",
+                F.coalesce("_reason", F.lit("kept")).alias("outcome")).collect()
+            got = {(r.event_id, r.source_file): r.outcome for r in rows}
+            assert got == EXPECTED, f"classify, hash {name}: expected {EXPECTED}, got {got}"
+            details = {(r.event_id, r.source_file): r._detail for r in rows if r.outcome == "DUPLICATE_EVENT"}
+            assert details == DUPLICATE_DETAIL, f"detail, hash {name}: expected {DUPLICATE_DETAIL}, got {details}"
         unknown = df.withColumn("event_type", F.lit(None).cast("string")).withColumn(
             "event_type_raw", F.lit("add_cart"))
         try:
@@ -50,7 +88,8 @@ def main() -> int:
             assert "add_cart" in str(err), err
         else:
             raise AssertionError("unknown event name did not stop the run")
-        print("PASS check_classify_events: 6 rows classified as expected; unknown name stops the run")
+        print(f"PASS check_classify_events: {len(ROWS)} rows as expected under {len(hashes)} id hashes; "
+              "unknown name stops the run")
         return 0
     finally:
         spark.stop()

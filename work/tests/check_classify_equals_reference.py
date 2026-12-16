@@ -1,0 +1,112 @@
+"""Proof for tuning fix 2a: ranking only hash candidates gives the same outcome for every raw event.
+
+Read only (nothing written to the lake). Usage (exit 0 = pass):
+
+    spark-submit /home/jovyan/work/tests/check_classify_equals_reference.py --dataset dev
+
+Background (PHASES.md 4.d4, work/scratch/fix2/DESIGN.md): load_events.classify ranked every event
+with a window over (event_id, _invalid), shuffling and sorting all rows and columns to find 0.4%
+repeats. Fix 2a ranks only rows whose id hash is seen more than once; the rest keep copy 1.
+
+Checks, each printed OK or FAIL:
+  1 same outcome: classify(events) against the reference classify(events, id_hash=constant). A
+    constant hash makes every valid row a candidate, so the reference ranks every row, which is the
+    rule before the fix (check_classify_events.py proves the three hashes agree on crafted rows).
+    Full outer join on the raw row id (source_file, source_row): 0 rows on one side only, 0 rows
+    whose _reason, _detail or data_month differ (NULL-safe), and rows > 0.
+  2 counts: kept, DUPLICATE_EVENT and OUT_OF_HISTORY per platform equal the reference's.
+  3 plan: the physical plan of classify(events) has a BroadcastHashJoin (the candidate hashes), a
+    Window and a Union (ranked candidates + the rest). The BroadcastHashJoin is what tells the two
+    apart: before the fix the plan already has a Union (the two platforms' reads) and a Window. Check 3 runs first, so the run before the fix
+    logs it as FAIL before classify(..., id_hash=...) stops the test with a TypeError.
+Edge cases: a NULL event_id or event_ts is never a candidate (INVALID_VALUE, copy 1), as before;
+the raw files are the schema gate's list, as in a build. Dev only by default: on the history the
+reference is the old full sort (~15 min), so the history is covered by the build's reconciliation.
+"""
+
+import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
+
+from functools import reduce  # noqa: E402
+
+from pyspark.sql import DataFrame  # noqa: E402
+from pyspark.sql import functions as F  # noqa: E402
+
+import config  # noqa: E402
+from common.logs import get_logger  # noqa: E402
+from schema_gate import run_gate  # noqa: E402
+from steps import load_events  # noqa: E402
+
+log = get_logger("check_classify_equals_reference")
+COMPARED = ("_reason", "_detail", "data_month")
+
+
+def raw_events(spark, dataset: str) -> DataFrame:
+    checked, _ = run_gate(config.dataset_dir(dataset))
+    files = load_events.files_by_platform(checked)
+    return reduce(DataFrame.unionByName,
+                  [load_events.read_platform(spark, files[p], p) for p in load_events.present(files)])
+
+
+def same_outcome(new: DataFrame, ref: DataFrame) -> list[str]:
+    key = ["source_file", "source_row"]
+    a = new.select(*key, *[F.col(c).alias(f"n{c}") for c in COMPARED], F.lit(1).alias("in_new"))
+    b = ref.select(*key, *[F.col(c).alias(f"r{c}") for c in COMPARED], F.lit(1).alias("in_ref"))
+    differs = reduce(lambda x, y: x | y, [~F.col(f"n{c}").eqNullSafe(F.col(f"r{c}")) for c in COMPARED])
+    row = a.join(b, key, "full_outer").agg(
+        F.count("*").alias("rows"),
+        F.sum(F.when(F.col("in_ref").isNull(), 1).otherwise(0)).alias("only_new"),
+        F.sum(F.when(F.col("in_new").isNull(), 1).otherwise(0)).alias("only_ref"),
+        F.sum(F.when(F.col("in_new").isNotNull() & F.col("in_ref").isNotNull() & differs, 1)
+              .otherwise(0)).alias("differ")).first()
+    log.info("check 1 rows %s, only in new %s, only in reference %s, differ %s",
+             row.rows, row.only_new, row.only_ref, row.differ)
+    ok = row.rows > 0 and row.only_new == 0 and row.only_ref == 0 and row.differ == 0
+    log.info("check 1 same outcome %s", "OK" if ok else "FAIL")
+    return [] if ok else [f"check 1: {row.asDict()}"]
+
+
+def same_counts(new: DataFrame, ref: DataFrame) -> list[str]:
+    def counts(df: DataFrame) -> dict:
+        outcome = F.coalesce("_reason", F.lit("kept"))
+        return {(r.platform, r.outcome): r["count"] for r in
+                df.groupBy("platform", outcome.alias("outcome")).count().collect()}
+    got, want = counts(new), counts(ref)
+    log.info("check 2 counts new %s", dict(sorted(got.items())))
+    log.info("check 2 counts %s", "OK" if got == want else f"FAIL reference {dict(sorted(want.items()))}")
+    return [] if got == want else ["check 2: counts differ"]
+
+
+def ranks_only_candidates(new: DataFrame) -> list[str]:
+    plan = new._jdf.queryExecution().executedPlan().toString()
+    has = {name: name in plan for name in ("BroadcastHashJoin", "Window", "Union")}
+    ok = all(has.values())
+    log.info("check 3 plan %s %s", has, "OK" if ok else "FAIL")
+    return [] if ok else [f"check 3: plan lacks {[n for n, v in has.items() if not v]}"]
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dataset", default="dev", choices=["dev"])
+    args = parser.parse_args()
+    spark = config.spark_session("check_classify_equals_reference")
+    try:
+        events = raw_events(spark, args.dataset).cache()
+        new = load_events.classify(events)
+        failures = ranks_only_candidates(new)   # first: runs on the code before the fix too
+        ref = load_events.classify(events, id_hash=F.lit(0).cast("bigint"))
+        failures += same_outcome(new, ref) + same_counts(new, ref)
+        events.unpersist()
+    finally:
+        spark.stop()
+    for f in failures:
+        log.error("FAIL %s", f)
+    log.info("%s: %d failure(s)", "PASS" if not failures else "FAIL", len(failures))
+    return 0 if not failures else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

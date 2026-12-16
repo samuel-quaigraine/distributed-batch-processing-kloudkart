@@ -1,0 +1,60 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/16 16:03:46 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/16 16:03:50 INFO SparkContext: Running Spark version 4.1.2
+26/12/16 16:03:50 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 16:03:50 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/16 16:03:50 INFO ResourceUtils: ==============================================================
+26/12/16 16:03:50 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/16 16:03:50 INFO ResourceUtils: ==============================================================
+26/12/16 16:03:50 INFO SparkContext: Submitted application: check_classify_events
+26/12/16 16:03:50 INFO SecurityManager: Changing view acls to: jovyan
+26/12/16 16:03:50 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/16 16:03:50 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/16 16:03:50 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/16 16:03:50 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 16:03:50 INFO Utils: Successfully started service 'sparkDriver' on port 34431.
+26/12/16 16:03:50 INFO SparkEnv: Registering MapOutputTracker
+26/12/16 16:03:50 INFO SparkEnv: Registering BlockManagerMaster
+26/12/16 16:03:50 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/16 16:03:50 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/16 16:03:50 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/16 16:03:50 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-79ef4c7a-1e97-410a-99a2-3f93ff3609e6
+26/12/16 16:03:50 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/16 16:03:51 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/16 16:03:51 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/16 16:03:51 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:34431/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797437030058
+26/12/16 16:03:51 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/16 16:03:51 INFO ResourceProfile: Limiting resource is cpu
+26/12/16 16:03:51 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/16 16:03:51 INFO SecurityManager: Changing view acls to: jovyan
+26/12/16 16:03:51 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/16 16:03:51 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/16 16:03:51 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/16 16:03:51 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/16 16:03:51 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/16 16:03:51 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/16 16:03:51 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/16 16:03:51 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/16 16:03:51 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@4e65c85e for default.
+26/12/16 16:03:51 INFO Executor: Fetching spark://65bd0999553a:34431/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797437030058
+26/12/16 16:03:51 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:34431 after 49 ms (0 ms spent in bootstraps)
+26/12/16 16:03:51 INFO Utils: Fetching spark://65bd0999553a:34431/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-6dd378b5-b7ad-43b6-8e60-58e33df845ee/userFiles-7ce8d1b5-b208-4979-ab88-5a9aaa6a4b63/fetchFileTemp17728396805082895968.tmp
+26/12/16 16:03:52 INFO Executor: Adding file:/tmp/spark-6dd378b5-b7ad-43b6-8e60-58e33df845ee/userFiles-7ce8d1b5-b208-4979-ab88-5a9aaa6a4b63/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/16 16:03:52 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 33927.
+26/12/16 16:03:52 INFO NettyBlockTransferService: Server created on 65bd0999553a:33927
+26/12/16 16:03:52 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/16 16:03:52 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 33927, None)
+26/12/16 16:03:52 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:33927 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 33927, None)
+26/12/16 16:03:52 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 33927, None)
+26/12/16 16:03:52 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 33927, None)
+26/12/16 16:03:53 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797437031531/events_1_local-1797437031531.zstd
+Traceback (most recent call last):
+  File "/home/jovyan/work/tests/check_classify_events.py", line 99, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/jovyan/work/tests/check_classify_events.py", line 76, in main
+    rows = classify(df, id_hash=id_hash).select(
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+TypeError: classify() got an unexpected keyword argument 'id_hash'
+exit=1

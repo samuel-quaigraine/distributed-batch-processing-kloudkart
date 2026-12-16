@@ -1,26 +1,30 @@
 #!/usr/bin/env bash
-# run_ab_months.sh: back-to-back timed A/B pairs of a single-month reprocess on the history, old code
+# run_ab_months.sh: back-to-back timed A/B pairs of a single-month reprocess or a full rebuild, old code
 # (a git ref, before a fix) against new code (HEAD), for the Phase 4 one-fix-at-a-time method (INC-002).
 #
 # Usage (host, Git Bash, project root; spark service up; quiet laptop, sleep off, standalone window):
 #   export MSYS2_ARG_CONV_EXCL='*'; export MSYS_NO_PATHCONV=1
-#   bash work/jobs/run_ab_months.sh <label> <old git ref> <month YYYY-MM> <pairs>
-#   e.g. bash work/jobs/run_ab_months.sh fix1 f8aeaf8 2026-03 3
+#   bash work/jobs/run_ab_months.sh <label> <old git ref> <month YYYY-MM | full> <pairs> [dataset]
+#   e.g. bash work/jobs/run_ab_months.sh fix1 f8aeaf8 2026-03 3            (history month)
+#        bash work/jobs/run_ab_months.sh fix2a c5db4db full 1 dev          (dev full rebuild, 4.d1)
 #
 # Why pairs, in alternating order: laptop speed drifts (INC-002), so each old run sits next to a new
 # run, and the order flips each pair (old,new / new,old / ...) so drift does not favour one side.
 # Old code: `git archive <ref> work/jobs` extracted to work/scratch/ab/<sha>/ (ignored by git); its
 # job logs go to that copy's own work/logs, its reports to work/reports like the new code's.
 # Writes evidence/phase4_<label>_ab_<month>_<old|new>_p<k>.log, each ending with a HOST line (exit,
-# wall seconds on the host clock, start time, git sha, cpus=4 mem_gb=6). WRITES lake.kk month <month>;
-# both codes were proved to write the same rows as a full rebuild (check_month_equals_rebuild.py).
+# wall seconds on the host clock, start time, git sha, cpus=4 mem_gb=6). WRITES the dataset's namespace
+# (default history = lake.kk): month <month>, or every table for "full". Correctness of each side is
+# proved separately (reconciliation in every run, check_month_equals_rebuild.py, the fix's own tests).
 # Edge cases: refuses if a Spark job is running, if any of its logs exist (never overwrites a
 # measurement), or if work/jobs has uncommitted changes (the new side must be a commit). Stops at the
 # first failed run, with that run's exit code.
 set -euo pipefail
 
-[[ $# -eq 4 && $3 =~ ^[0-9]{4}-[0-9]{2}$ && $4 =~ ^[1-9]$ ]] || { sed -n '5,7p' "$0" >&2; exit 2; }
-label=$1 old_ref=$2 month=$3 pairs=$4
+[[ ($# -eq 4 || $# -eq 5) && $3 =~ ^([0-9]{4}-[0-9]{2}|full)$ && $4 =~ ^[1-9]$ ]] || { sed -n '5,8p' "$0" >&2; exit 2; }
+label=$1 old_ref=$2 month=$3 pairs=$4 dataset=${5:-history}
+[[ $dataset =~ ^(history|dev|scale_3\.0x)$ ]] || { echo "unknown dataset $dataset" >&2; exit 2; }
+scope=(--month "$month"); [[ $month == full ]] && scope=()
 root=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$root"
 
@@ -51,10 +55,10 @@ run_side() {  # run_side <old|new> <pair number>
   if [[ $side == old ]]; then jobs="/home/jovyan/$old_dir/work/jobs"; sha=$old_sha   # container path
   else jobs=/home/jovyan/work/jobs; sha=$new_sha; fi
   logfile="evidence/phase4_${label}_ab_${month}_${side}_p$k.log"
-  log "START pair $k $side ($sha) month $month"
+  log "START pair $k $side ($sha) $dataset $month"
   t0=$(date +%s)
   set +e
-  docker compose exec -T spark spark-submit "$jobs/build_history.py" --dataset history --month "$month" 2>&1 \
+  docker compose exec -T spark spark-submit "$jobs/build_history.py" --dataset "$dataset" "${scope[@]}" 2>&1 \
     | tee "$logfile"
   rc=${PIPESTATUS[0]}
   set -e
@@ -65,7 +69,7 @@ run_side() {  # run_side <old|new> <pair number>
   return "$rc"
 }
 
-log "A/B $label month $month: old $old_sha vs new $new_sha, $pairs pair(s)"
+log "A/B $label $dataset $month: old $old_sha vs new $new_sha, $pairs pair(s)"
 for k in $(seq 1 "$pairs"); do
   if (( k % 2 == 1 )); then order=(old new); else order=(new old); fi
   for side in "${order[@]}"; do
