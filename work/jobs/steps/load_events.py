@@ -24,8 +24,9 @@ Each raw row gets exactly one outcome, the first that applies, in this order:
 Rules 2 and 3 never meet on this data (repeats are all in February 2026); the order
 is fixed so future data gets a predictable reason.
 
-The classified rows are cached once so the checks, the two writes and the counts do
-not repeat the read and the shuffle. Its cost at full volume is measured in Phase 4.
+Only rows whose event_id hash is seen more than once are ranked (tuning fix 2a, PHASES.md
+4.d4); the rest are copy 1 without a sort. The classified rows are cached once so the checks,
+the two writes and the counts do not repeat the read and the shuffle. Its cost at full volume is measured in Phase 4.
 Rerun-safe: the table is replaced whole and the two sources' rejects are replaced; a
 single-month run replaces only that month of both (6.2).
 """
@@ -95,29 +96,43 @@ def read_platform(spark: SparkSession, files: list[str], platform: str) -> DataF
         F.col(price_raw).cast("string").alias("_price_raw"))
 
 
-def classify(events: DataFrame) -> DataFrame:
-    """Add _reason (NULL = kept), _detail and data_month; see the module docstring."""
+def classify(events: DataFrame, id_hash: Column | None = None) -> DataFrame:
+    """Add _reason (NULL = kept), _detail and data_month; see the module docstring.
+
+    Only rows whose id hash is seen more than once among valid rows are ranked (tuning fix 2a): equal
+    ids have equal hashes, so every copy of a repeated id is ranked with all its copies; a hash shared
+    by different ids only adds candidates, and the window still compares the real event_id. All other
+    rows are copy 1 without a sort. id_hash: default xxhash64(event_id); tests pass a colliding one.
+    """
     # Rank only valid rows: an invalid copy must never rank first and turn the valid
     # copy into a "duplicate" of a rejected row (review finding, 2026-12-15).
     first = Window.partitionBy("event_id", "_invalid").orderBy("source_file", "source_row")
     in_history = ((F.col("event_ts") >= F.lit(config.HISTORY_START).cast("timestamp"))
                   & (F.col("event_ts") < F.lit(config.HISTORY_END_EXCLUSIVE).cast("timestamp")))
     invalid = F.col("_invalid")
-    copy_no = F.when(invalid, F.lit(1)).otherwise(F.row_number().over(first))
-    kept_at = F.concat_ws(":", F.first("source_file").over(first),
-                          F.first("source_row").over(first).cast("string"))
-    return (events.withColumn("_invalid", F.col("event_id").isNull() | F.col("event_ts").isNull())
-            .withColumn("_copy", copy_no)
+    base = (events.withColumn("_invalid", F.col("event_id").isNull() | F.col("event_ts").isNull())
+            .withColumn("_h", F.when(~invalid, F.xxhash64("event_id") if id_hash is None else id_hash)))
+    repeated = (base.where(~invalid).groupBy("_h").count().where(F.col("count") > 1)
+                .select("_h", F.lit(True).alias("_cand")))
+    tagged = base.join(F.broadcast(repeated), "_h", "left")
+    ranked = (tagged.where(F.col("_cand"))
+              .withColumn("_copy", F.row_number().over(first))
+              .withColumn("_kept_at", F.concat_ws(":", F.first("source_file").over(first),
+                                                  F.first("source_row").over(first).cast("string"))))
+    single = (tagged.where(F.col("_cand").isNull())
+              .withColumn("_copy", F.lit(1)).withColumn("_kept_at", F.lit(None).cast("string")))
+    return (ranked.unionByName(single).drop("_h", "_cand")
             .withColumn("_reason", F.when(invalid, "INVALID_VALUE")
                         .when(F.col("_copy") > 1, "DUPLICATE_EVENT")
                         .when(~in_history, "OUT_OF_HISTORY"))
             .withColumn("_detail", F.when(F.col("_reason") == "INVALID_VALUE",
                                           F.lit("event_id or event_ts is NULL"))
                         .when(F.col("_reason") == "DUPLICATE_EVENT",
-                              F.concat(F.lit("repeat of the copy kept at "), kept_at))
+                              F.concat(F.lit("repeat of the copy kept at "), F.col("_kept_at")))
                         .when(F.col("_reason") == "OUT_OF_HISTORY",
                               F.concat(F.lit("event_ts "), F.col("event_ts").cast("string"),
                                        F.lit(" outside the history"))))
+            .drop("_kept_at")
             .withColumn("data_month", F.date_format("event_ts", "yyyy-MM")))
 
 
