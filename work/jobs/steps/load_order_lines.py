@@ -41,6 +41,7 @@ from pyspark.sql import functions as F
 import config
 import schemas
 from common.lake import ensure_table, reject_frame, replace_all, replace_range, replace_rejects, require_no_shrink
+from steps import change_request
 
 SOURCE = "order_lines"                                   # rejects.source value
 RAW_SCHEMAS = {"ORDERS_V1": schemas.ORDERS_V1, "ORDERS_V2": schemas.ORDERS_V2}
@@ -212,8 +213,10 @@ def load_order_lines(spark: SparkSession, files: dict[str, list[str]], ns: str, 
                  if r.promo_code is not None]          # a NULL in isin() would hide every unknown code
         require_decidable(classified, codes)
         table = ensure_table(spark, ns, "order_lines")
+        change_request.add_correction_reason(spark, ns)            # Phase 5, decision 5.4
         scope = classified.where(F.col("data_month") == month["month"]) if month else classified
-        kept = scope.where(F.col("_reason").isNull()).withColumn("loaded_run_id", F.lit(run_id))
+        kept = (scope.where(F.col("_reason").isNull()).withColumn("loaded_run_id", F.lit(run_id))
+                .withColumn("correction_reason", F.lit(None).cast("string")))   # set by the corrections step
         if month:
             require_no_shrink(spark, table, "order_ts", *month["bounds"], kept.count(), month.get("allow_shrink", False))
             replace_range(kept.select(*spark.table(table).columns), table, "order_ts", *month["bounds"])

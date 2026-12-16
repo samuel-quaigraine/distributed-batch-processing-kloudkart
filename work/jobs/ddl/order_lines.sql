@@ -19,7 +19,8 @@ CREATE TABLE IF NOT EXISTS {ns}.order_lines (
   schema_version  INT           COMMENT 'Export contract of the source file: 1 (customer_id integer, exports to 2025-07-02) or 2 (customer_id text, from 2025-08-02).',
   source_file     STRING        COMMENT 'Raw Parquet export file the row was read from.',
   source_row      BIGINT        COMMENT 'Row position in that file, from 0 (Parquet row index). With source_file, the exact raw row; the reconciliation anti joins use this pair.',
-  loaded_run_id   STRING        COMMENT 'Pipeline run that wrote this row.'
+  loaded_run_id   STRING        COMMENT 'Pipeline run that wrote this row.',
+  correction_reason STRING      COMMENT 'Why Finance corrected this line: their reason text exactly as written in finance_corrections.csv (also in corrections_applied.reason), set by the corrections step on the lines it corrects. NULL: the line was not corrected. Added 2026-12-16 (Phase 5) without rewriting the table; lines written before then read NULL until the corrections step next ran.'
 )
 USING iceberg
 PARTITIONED BY (months(order_ts))

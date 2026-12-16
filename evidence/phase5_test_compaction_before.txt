@@ -1,0 +1,8 @@
+BEFORE [('2026-01', 0), ('2026-01', 0), ('2026-02', 0), ('2026-02', 0), ('2026-03', 1), ('2026-03', 1), ('2026-03', 1), ('2026-03', 1)]
+COMPACTION [{'rewritten_data_files_count': 8, 'added_data_files_count': 6, 'rewritten_bytes_count': 7913, 'failed_data_files_count': 0, 'removed_delete_files_count': 0}]
+AFTER  [('2026-01', 1), ('2026-01', 1), ('2026-02', 1), ('2026-02', 1), ('2026-03', 1), ('2026-03', 1)]
+FAIL 1 old months keep spec 0
+FAIL 2 old months compacted to 1 file each
+OK   3 new month in the day spec, 1 file per day
+OK   4 same rows
+FAIL ['1 old months keep spec 0', '2 old months compacted to 1 file each']

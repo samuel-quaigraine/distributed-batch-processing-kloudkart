@@ -114,12 +114,50 @@ def orphans(spark, table: str, dry_run: bool) -> list[str]:
     return sorted(r["orphan_file_location"] for r in rows)
 
 
+PARTITION_SUFFIXES = ("_month", "_day")       # Iceberg's names for months() and days() partition fields
+
+
+def _rewrite(spark, table: str, where: str | None = None, spec: int | None = None) -> list[dict]:
+    """One rewrite_data_files call; where limits it to matching files, spec sets the output spec."""
+    catalog = table.split(".", 1)[0]
+    scope = f", where => '{where.replace(chr(39), chr(39) * 2)}'" if where else ""
+    out_spec = f", 'output-spec-id', '{spec}'" if spec is not None else ""
+    return [r.asDict() for r in spark.sql(
+        f"CALL {catalog}.system.rewrite_data_files(table => '{table}'{scope}, "
+        f"options => map('min-input-files', '{COMPACT_MIN_INPUT_FILES}'{out_spec}))").collect()]
+
+
+def compact(spark, table: str) -> list[dict]:
+    """Step 1: bin-pack small data files (a group needs >= COMPACT_MIN_INPUT_FILES files).
+
+    A table with one partition spec is compacted in one call. After partition evolution (Phase 5,
+    events: months -> days), rewrite_data_files would write every group in the current spec and so
+    re-partition old months by day (work/tests/check_compaction_keeps_old_spec.py, FAIL before this
+    fix). So each spec is compacted on its own, into itself (output-spec-id), and only over its own
+    files: a where on the time ranges of that spec's files (a month is wholly in one spec, because a
+    month reprocess replaces the whole month).
+    """
+    specs = [r.spec_id for r in spark.sql(f"SELECT DISTINCT spec_id FROM {table}.files ORDER BY 1").collect()]
+    if len(specs) <= 1:
+        return _rewrite(spark, table)
+    fields = spark.table(f"{table}.files").schema["partition"].dataType.fieldNames()
+    sources = {f[: -len(s)] for f in fields for s in PARTITION_SUFFIXES if f.endswith(s)}
+    if len(sources) != 1:
+        raise MaintenanceError(f"{table}: cannot compact specs {specs} of partition fields {fields} separately")
+    col = sources.pop()
+    done = []
+    for spec in specs:
+        bounds = spark.sql(f"SELECT DISTINCT readable_metrics.{col}.lower_bound lo, "
+                           f"readable_metrics.{col}.upper_bound hi FROM {table}.files WHERE spec_id = {spec}").collect()
+        where = " OR ".join(f"({col} >= TIMESTAMP '{b.lo}' AND {col} <= TIMESTAMP '{b.hi}')" for b in bounds)
+        done += _rewrite(spark, table, where, spec)
+    return done
+
+
 def operations(spark, table: str) -> dict:
     """Steps 1-4 of the module docstring; returns each procedure's own counts."""
     ident, now = _ident(table), datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
-    done = {"rewrite_data_files": _call(spark, "rewrite_data_files",
-                                        f"table => '{ident}', options => map('min-input-files', "
-                                        f"'{COMPACT_MIN_INPUT_FILES}')"),
+    done = {"rewrite_data_files": compact(spark, table),
             "rewrite_manifests": _call(spark, "rewrite_manifests", f"table => '{ident}'"),
             "expire_snapshots": _call(spark, "expire_snapshots",
                                       f"table => '{ident}', older_than => TIMESTAMP '{now}', "

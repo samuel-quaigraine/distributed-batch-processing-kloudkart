@@ -8,7 +8,7 @@ Order, inside the same run as step 3 (4.2):
      corrections_applied and drop the corrections rejects (4.11), so a stop leaves an audit
      trail that describes the uncorrected table, not the previous run
   4. stop rules (below); then MERGE the applied ones on (order_id, line_no), setting only
-     discount_ghs (4.6-4.7)
+     discount_ghs (4.6-4.7) and correction_reason, Finance's reason text (Phase 5, 5.1)
   5. write corrections_applied and the corrections rejects
   6. verify by time travel, before vs after, line by line (4.9, 4.11); any failure fails the run
 
@@ -42,6 +42,7 @@ from common.lake import (column_comment, current_snapshot, ensure_table, reject_
 SOURCE = "corrections"                                     # rejects.source value
 TAG = "before_corrections"
 KEY = ["order_id", "line_no"]
+REASON = "correction_reason"                               # order_lines column the MERGE sets (5.1)
 MAX_CORRECTIONS_IN_MEMORY = 100_000      # Finance's file has 1,891 rows (F-03); far above that, stop
 PLAIN_AMOUNT = r"^[0-9]+(\.[0-9]{1,2})?$"  # cedis as Finance writes them: digits, at most 2 decimals
 OUTCOMES = ("applied", "INVALID_VALUE", "NO_MATCHING_LINE", "NO_CHANGE", "REPEATED_CORRECTION")
@@ -151,11 +152,12 @@ def sync_comments(spark: SparkSession, ns: str) -> bool:
 
 
 def merge(spark: SparkSession, table: str, applied: DataFrame) -> None:
-    applied.select(*KEY, "correct_discount_ghs").createOrReplaceTempView("corrections_to_apply")
+    applied.select(*KEY, "correct_discount_ghs", "reason").createOrReplaceTempView("corrections_to_apply")
     spark.sql(f"""
         MERGE INTO {table} t USING corrections_to_apply c
         ON t.order_id = c.order_id AND t.line_no = c.line_no
-        WHEN MATCHED THEN UPDATE SET t.discount_ghs = c.correct_discount_ghs""")
+        WHEN MATCHED THEN UPDATE SET t.discount_ghs = c.correct_discount_ghs,
+                                     t.correction_reason = c.reason""")
 
 
 def applied_rows(applied: DataFrame, run_id: str, before: int, after: int) -> DataFrame:
@@ -198,8 +200,14 @@ def apply_corrections(spark: SparkSession, path: str, ns: str, run_id: str, step
 
 
 def _side(spark: SparkSession, table: str, snapshot: int, others: list[str]) -> DataFrame:
-    return spark.sql(f"SELECT * FROM {table} VERSION AS OF {snapshot}").select(
-        *KEY, F.col("discount_ghs").alias("d"), F.xxhash64(*others).alias("h"), F.lit(True).alias("present"))
+    """Key, discount (d), hash of the other columns (h) and correction_reason (r) at a snapshot.
+
+    A snapshot from before the column was added (Phase 5) has no correction_reason: r is NULL there.
+    """
+    rows = spark.sql(f"SELECT * FROM {table} VERSION AS OF {snapshot}")
+    reason = F.col(REASON) if REASON in rows.columns else F.lit(None).cast("string")
+    return rows.select(*KEY, F.col("discount_ghs").alias("d"), F.xxhash64(*others).alias("h"),
+                       reason.alias("r"), F.lit(True).alias("present"))
 
 
 def totals(spark: SparkSession, table: str, version: str) -> dict:
@@ -234,10 +242,17 @@ def _against_applied(spark: SparkSession, ns: str, b: DataFrame, a: DataFrame, o
                 .join(a.select(*KEY, F.col("d").alias("ad")), KEY, "left")
                 .where(~F.col("bd").eqNullSafe(F.col("discount_before_ghs"))
                        | ~F.col("ad").eqNullSafe(F.col("discount_after_ghs"))))
+    # correction_reason: Finance's reason on each applied line, unchanged on every other line
+    expected = (b.select(*KEY, F.col("r").alias("br"))
+                .join(applied.select(*KEY, F.col("reason").alias("ar"), F.lit(True).alias("is_applied")), KEY, "left")
+                .select(*KEY, F.when(F.col("is_applied"), F.col("ar")).otherwise(F.col("br")).alias("want")))
+    reasons = (a.select(*KEY, "r").join(expected, KEY, "full_outer")
+               .where(~F.col("r").eqNullSafe(F.col("want"))))
     return {"applied_rows": applied.count(),
             "applied_change_sum": applied.agg(F.sum("discount_change_ghs")).first()[0],
             "changed_not_in_applied": changed.join(applied.select(*KEY), KEY, "left_anti").count(),
-            "per_line_mismatches": per_line.count()}
+            "per_line_mismatches": per_line.count(),
+            "reason_mismatches": reasons.count()}
 
 
 def verify(spark: SparkSession, ns: str, before: int, after: int, only_run: str | None = None) -> dict:
@@ -247,7 +262,7 @@ def verify(spark: SparkSession, ns: str, before: int, after: int, only_run: str 
     the month run's own pre-MERGE snapshot instead of the tag, which stays on the full build.
     """
     table = f"{ns}.order_lines"
-    others = [c for c in spark.table(table).columns if c != "discount_ghs"]
+    others = [c for c in spark.table(table).columns if c not in ("discount_ghs", REASON)]
     b, a = _side(spark, table, before, others), _side(spark, table, after, others)
     dup = sum(side.count() - side.select(*KEY).distinct().count() for side in (b, a))
     promo = F.col("promo_code").isNotNull() & (F.col("promo_code") != "FREEGIFT")
@@ -262,6 +277,7 @@ def verify(spark: SparkSession, ns: str, before: int, after: int, only_run: str 
         "lines_changed = applied_rows": check["lines_changed"] == check["applied_rows"],
         "changed_not_in_applied": check["changed_not_in_applied"] == 0,
         "per_line_mismatches": check["per_line_mismatches"] == 0,
+        "reason_mismatches": check["reason_mismatches"] == 0,
         "discount_added = applied_change_sum": (check["discount_added"] or 0) == (check["applied_change_sum"] or 0),
         "promo_lines_zero_discount_after": zero == 0}.items() if not ok]
     shown = {k: str(v) if v is not None and not isinstance(v, int) else v for k, v in check.items()}
