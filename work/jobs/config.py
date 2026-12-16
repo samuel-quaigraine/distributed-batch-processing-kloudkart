@@ -23,6 +23,11 @@ HISTORY_END_EXCLUSIVE = "2026-10-01"
 # Session time zone pinned to UTC so TIMESTAMP values print and group the same
 # way for everyone, whatever the container's local zone is.
 SESSION_TIME_ZONE = "UTC"
+# Tuning fix 3 (PHASES.md 4.d4): list raw file paths on the driver instead of in a Spark job with one
+# task per path (Spark's default threshold is 32 paths; Spark 4.1.2 configuration docs). Must stay above
+# every dataset's event path count: dev 9,198, history 9,229, scale_3.0x 27,687 (schema gate reports,
+# 2026-12-16). work/tests/check_read_lists_on_driver.py fails if a dataset outgrows it.
+LIST_ON_DRIVER_MAX_PATHS = 100_000
 
 
 # Curated tables per generated copy, so a dev build never touches the real history.
@@ -61,6 +66,7 @@ def spark_session(app_name: str) -> SparkSession:
     require_utc_process()
     spark = (SparkSession.builder.appName(app_name)
              .config("spark.sql.session.timeZone", SESSION_TIME_ZONE)
+             .config("spark.sql.sources.parallelPartitionDiscovery.threshold", str(LIST_ON_DRIVER_MAX_PATHS))
              .getOrCreate())
     # Spark's INFO chatter buries the job's own log lines; the event log (history
     # server) keeps the full stage detail regardless of this level.
