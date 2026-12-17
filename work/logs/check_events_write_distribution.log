@@ -1,0 +1,18 @@
+2026-12-16 17:01:03,751 INFO check_events_write_distribution check 1 default write files {673: 1, 674: 1, 672: 1} OK
+2026-12-16 17:01:03,752 INFO check_events_write_distribution check 2 replace_all has no distribution option: replace_all() got an unexpected keyword argument 'distribution' FAIL
+2026-12-16 17:01:03,753 INFO check_events_write_distribution check 3 no compaction helper: module 'common.lake' has no attribute 'compact' FAIL
+2026-12-16 17:01:03,754 INFO check_events_write_distribution check 4 load_events.FULL_REBUILD_DISTRIBUTION = None FAIL
+2026-12-16 17:01:04,455 ERROR check_events_write_distribution FAIL check 2: replace_all has no distribution option: replace_all() got an unexpected keyword argument 'distribution'
+2026-12-16 17:01:04,457 ERROR check_events_write_distribution FAIL check 3: no compaction helper: module 'common.lake' has no attribute 'compact'
+2026-12-16 17:01:04,458 ERROR check_events_write_distribution FAIL check 4: load_events.FULL_REBUILD_DISTRIBUTION = None
+2026-12-16 17:01:04,459 INFO check_events_write_distribution FAIL: 3 failure(s)
+2026-12-16 17:02:03,980 INFO check_events_write_distribution check 1 default write files {673: 1, 674: 1, 672: 1} OK
+2026-12-16 17:02:06,649 INFO check_events_write_distribution check 2 no-shuffle write files {673: 4, 674: 4, 672: 4}, rows (300, '90930397213212502276') vs (300, '90930397213212502276') OK
+2026-12-16 17:02:09,929 INFO check_events_write_distribution check 3 after compaction files {673: 1, 674: 1, 672: 1}, rows (300, '90930397213212502276') OK
+2026-12-16 17:02:09,930 INFO check_events_write_distribution check 4 load_events.FULL_REBUILD_DISTRIBUTION = 'none' OK
+2026-12-16 17:02:11,314 INFO check_events_write_distribution PASS: 0 failure(s)
+2026-12-16 17:02:47,958 INFO check_events_write_distribution check 1 default write files {673: 1, 674: 1, 672: 1} OK
+2026-12-16 17:02:51,138 INFO check_events_write_distribution check 2 no-shuffle write files {673: 4, 674: 4, 672: 4}, rows (300, '90930397213212502276') vs (300, '90930397213212502276') OK
+2026-12-16 17:02:54,254 INFO check_events_write_distribution check 3 after compaction files {673: 1, 674: 1, 672: 1}, rows (300, '90930397213212502276') OK
+2026-12-16 17:02:54,255 INFO check_events_write_distribution check 4 load_events.FULL_REBUILD_DISTRIBUTION = 'none' OK
+2026-12-16 17:02:55,662 INFO check_events_write_distribution PASS: 0 failure(s)
