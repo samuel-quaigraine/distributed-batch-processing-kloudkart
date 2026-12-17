@@ -1,6 +1,6 @@
 # ADR-006: Uneven work across tasks is measured on every timed run and fixed where it costs time; no key salting, adaptive execution left on
 
-- **Status:** Accepted (approved by the student, 2026-12-16, on condition that every claim is factual and provable; each figure below names its evidence). The measurements are untuned single runs; the tuning fixes of Phase 4 are re-measured against them, and this ADR is updated with the result.
+- **Status:** Accepted (approved by the student, 2026-12-16, on condition that every claim is factual and provable; each figure below names its evidence). Written on untuned single runs; re-measured on 2026-12-17 on the final timed series (tuned code, events by day; section "Re-measured on the final series"). The decision stands. One revisit trigger fired (the cache build stage); it is recorded and not acted on (student, 2026-12-17: record the missed targets and move to Phases 6–7).
 - **Date:** 2026-12-16
 - **Decision owner:** the data engineer, for the student's approval.
 
@@ -30,16 +30,34 @@ Two things are absent `[high]`:
 - **No hot key.** The repeat check groups by `event_id`, which is unique except for the February repeats (F-05: 429,495 pairs, each pair at most 2 rows). Its tasks are within 1.5× of each other at both volumes (1.5× at 1×, 1.3× at 3×).
 - **No spill caused by one task.** The 3× spill (28,983 MB) is in the sort, stage 31, whose 200 tasks ran 46.2 s median and 59.8 s longest. The spill comes from the volume every task holds, not from one heavy task `[med]`: the event log gives the stage total, not each task's spill.
 
+### Re-measured on the final series (tuned code, events by day)
+
+These figures come from rebuild run 2 (1,871 s) and month 2026-03 run 2 (290 s) of the final series, at 4 CPU / 6 GB. The stages are in `evidence/final_rebuild_history_run2_stages.txt` and `evidence/final_month_history_2026-03_run2_stages.txt`.
+
+| Where | Untuned: tasks, median / longest | Final series: stage, tasks, median / longest | Result |
+|---|---|---|---|
+| Reading the raw events | 303 tasks, 0.5 / 37.2 s | stages 27 and 31, 303 tasks, 0.3 / 18.7 s and 0.2 / 17.3 s | longest read task halved (fix 3) `[high]` |
+| Repeat check (fix 2a: candidates only) | 200 tasks, 14.4 / 21.0 s (all rows) | stages 29 and 30, 20 tasks, 10.9 / 13.8 s and 8.2 / 11.3 s | even; the February candidates did not pile onto one task `[high]` |
+| Writing the events, full rebuild | 30 tasks, 32.9 / 43.6 s (by month) | stage 40, 28 tasks, 39.8 / 49.0 s (by day, 730 files) | still even (1.2×) `[high]` |
+| **Month 2026-03, writing its events** | **1 task, 19.7 s** | stage 16, 5 tasks, 12.7 / 12.7 s; 14.2 s of stage wall | **the single-task write is gone**; day partitions spread it without fix 4 `[high]` |
+| **Cache build, first action on the classified events** | not separate (one stage with the sort) | **stage 33, 503 tasks, 0.9 / 107.0 s, 566.8 s wall, 125.3 s of garbage collection** | **new: longest task 119× the median**; trips this ADR's revisit trigger |
+
+About the cache-build stage (`require_known_event_types`, `work/jobs/steps/load_events.py:145`):
+- It is the stage that fills the cache of the classified events. That cache does not fit the 2.2 GiB of storage memory, and each rebuild of the series logged 255–261 blocks written to disk instead.
+- In rebuild run 2, every cached block of 40 MiB or more belonged to partitions 200–226; the largest was 272.9 MiB (partition 204), against a few MiB for most (from the run's own MemoryStore warnings, `evidence/final_rebuild_history_run2.log`). Why those input splits are large is not known `[guess: the larger raw files of the new platform's busiest months]`.
+- **Cost:** at most 107 s of the 566.8 s stage, if that task finished last `[med: an upper bound, from the stage summary only, without per-task timing]`.
+- **Not acted on.** The rebuild is about 660 s over its target, and this bound is smaller than that gap. Splitting those reads (Alternative B, a smaller read split size) is the next experiment if the rebuild is tuned again.
+
 ## Decision
 
 - **Measure unevenness on every timed run**, from the event logs: task median against longest task, per stage. A stage is acted on only when the gap costs measurable time.
 - **No salting** (adding a random suffix to a key to split it). There is no hot key to split.
 - **Adaptive query execution stays at Spark 4.1.2's default (on)** `[high]`. It merges small shuffle partitions and splits skewed join partitions on its own. The Spark 4.1.2 documentation gives `spark.sql.adaptive.enabled`, `spark.sql.adaptive.coalescePartitions.enabled` and `spark.sql.adaptive.skewJoin.enabled` all the default `true`, and `spark.sql.shuffle.partitions` the default 200 (spark.apache.org/docs/4.1.2/sql-performance-tuning.html). Nothing in our code or configuration sets them: `spark-defaults.conf` leaves performance settings at Spark's defaults on purpose (its lines 5–7), and no job under `work/jobs/` sets an `adaptive`, `shuffle.partitions` or `maxPartitionBytes` value (searched 2026-12-16). The 200 tasks of the shuffle stages match that default.
 - **Fix the two measured causes in the tuning work**, one change at a time, each with before and after numbers:
-  - **The uneven raw reads** come with fix 3 (list the raw files on the driver). On dev, fix 3 removed two 9,188-task listing jobs (49.0 s and 40.9 s) and the events step fell from 163.9 s to 109.0 s (`runtime_report.md`, fixes 3 and 3b). Its effect on the longest read task at full size is checked in the final timed series.
+  - **The uneven raw reads** come with fix 3 (list the raw files on the driver). On dev, fix 3 removed two 9,188-task listing jobs (49.0 s and 40.9 s) and the events step fell from 163.9 s to 109.0 s (`runtime_report.md`, fixes 3 and 3b). On the history, the longest read task fell from 37.2 s to 18.7 s (final series).
   - **The single-task month write** was the target of fix 4 (write without a shuffle by month, then compact). Measured on dev, it was slower: the events step went from 111.3 s to 138.6 s, and it was not kept (`runtime_report.md`, fix 4).
-  - Since the mid-lab change (ADR-004 amendment), a month of `events` is written as 28–31 day partitions, not one. That spreads the month write over more tasks without fix 4 `[med]`. The final series' event logs measure it.
-- **Watch the one place where skew is predictable.** Fix 2 runs the repeat check only on rows whose `event_id` may repeat. Those rows are all from 9–13 February 2026 (F-05), so they could land on few tasks. Its stage gets the same median-against-longest check.
+  - Since the mid-lab change (ADR-004 amendment), a month of `events` is written as 28–31 day partitions, not one. On the history, the month write went from 1 task of 19.7 s to 5 tasks of 12.7 s (final series) `[high]`.
+- **Watch the one place where skew is predictable.** Fix 2 runs the repeat check only on rows whose `event_id` may repeat. Those rows are all from 9–13 February 2026 (F-05), so they could land on few tasks. Measured on the history: 20 tasks, 10.9 s median against 13.8 s longest, so they did not pile up `[high]`.
 
 ## Alternatives considered
 
@@ -67,12 +85,11 @@ Two things are absent `[high]`:
 - **What this costs:** the per-stage check after every timed run. The parser is in `work/jobs/tools/` so others can rerun it; its refactor from the scratch version was proved output-identical (`evidence/phase4_eventlog_parser_refactor_equivalence.txt`).
 - **What it costs the client if I am wrong:** if skew grows with volume, for example Black Friday days at 12,000 orders a day, one task could hold a stage. The 3× run argues against that today: the longest write task grew from 43.6 to 45.6 s while the data tripled. The worst case is a slower rebuild, not a wrong number: unevenness changes timing, never results.
 - **What would make me revisit this:**
-  - a stage where the longest task is more than 3× the median and more than 30 s, in any timed run;
-  - fix 2 concentrating the February candidates on one task;
+  - a stage where the longest task is more than 3× the median and more than 30 s, in any timed run. **Fired on 2026-12-17** by the cache-build stage (0.9 s median, 107.0 s longest); recorded above, not acted on;
   - a new export, or the mid-lab change to day partitions, changing how rows spread over tasks.
 
 ## What this survives
 
 - **Triple volume:** measured. The keyed stages stay even (1.3–1.5×), and the longest raw-read task stays at about 38 s, so it does not grow with the data `[high]`.
-- **The mid-lab change** to day partitions: done (ADR-004 amendment). Category stays a join, not a partition. The day partitions should ease the single-task month write `[med]`; the final series' event logs show whether they do.
-- **A rerun:** the figures come from single untuned runs; the repeats running now are checked the same way.
+- **The mid-lab change** to day partitions: done (ADR-004 amendment). Category stays a join, not a partition. The day partitions removed the single-task month write (1 task of 19.7 s became 5 tasks of 12.7 s) `[high]`.
+- **A rerun:** the untuned figures come from single runs. The final-series figures come from one run each of a 4-run series, whose wall times agree within 31 s for the rebuild and 19 s for the month.

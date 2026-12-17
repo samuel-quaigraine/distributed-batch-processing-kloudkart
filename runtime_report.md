@@ -1,16 +1,16 @@
 # Runtime report
 
-**Status:** 2026-12-16. Covers the single-machine baseline (Phase 2) and the untuned Spark build (Phase 3), with the reasons it is slow. Tuning (Phase 4) adds its rows to "Before / after"; the 3× runs add theirs to "Results".
+**Status:** 2026-12-17. Covers the single-machine baseline (Phase 2), the untuned Spark build (Phase 3) with the reasons it is slow, the tuning fixes (Phase 4) and the final timed series on the tuned code after the mid-lab change. **Both time targets are missed** on the final series (section "Final timed series"); the misses are recorded with their causes, not fixed (student, 2026-12-17).
 
 ## Target
 
-| Target | Source | Status before tuning |
-|---|---|---|
-| Full rebuild of the curated history in **< 20 min** (1,200 s), with margin for 3× growth | `context/lab_brief.md`, line 26 | **missed:** 34 min 4.6 s (2,044.6 s) |
-| One month reprocessed alone in **< 3 min** (180 s), other months untouched, with margin for 3× | same line | **missed:** 292–326 s |
-| Where and why Adwoa's Pandas script fails: peak memory and the largest scale it survives | brief line 83; rubric criterion 1 | **done** |
-| The same question answered by a single-machine alternative that was actually run | brief line 81; rubric criterion 5 | **done** at 1× and 2× (the analyst's logic); like-for-like (DuckDB, corrected) **done at 1× and 3×**: 221.6 s and 648.6 s on 2 CPU / 2 GB |
-| The pipeline at 3× today's volume | brief line 28 | **Spark measured:** 96 min 36 s untuned, correct (lift identical to 1×) |
+| Target | Source | Status before tuning | Final series, tuned (4 CPU / 6 GB) |
+|---|---|---|---|
+| Full rebuild of the curated history in **< 20 min** (1,200 s), with margin for 3× growth | `context/lab_brief.md`, line 26 | **missed:** 34 min 4.6 s (2,044.6 s) | **missed:** median 1,862.5 s (31 min 2.5 s) of 4 runs, 1.55× the target; 3× not run |
+| One month reprocessed alone in **< 3 min** (180 s), other months untouched, with margin for 3× | same line | **missed:** 292–326 s | **missed** on time: median 294 s of 4 runs, 1.6× the target; **met** on "other months untouched" (23 of 23 months' files unchanged) |
+| Where and why Adwoa's Pandas script fails: peak memory and the largest scale it survives | brief line 83; rubric criterion 1 | **done** | unchanged |
+| The same question answered by a single-machine alternative that was actually run | brief line 81; rubric criterion 5 | **done** at 1× and 2× (the analyst's logic); like-for-like (DuckDB, corrected) **done at 1× and 3×**: 221.6 s and 648.6 s on 2 CPU / 2 GB | unchanged; DuckDB 3× repeats added: median 818.3 s |
+| The pipeline at 3× today's volume | brief line 28 | **Spark measured:** 96 min 36 s untuned, correct (lift identical to 1×) | tuned 3× not run (time); projected about 5,300 s `[guess]` |
 
 ## Method
 
@@ -35,11 +35,13 @@
 | DuckDB version 1 (whole-history repeat check), full history, 2 CPU / 2 GB | 1 first + 3 repeats | 227.5 s | 351.5 s (= worst, 3 runs) | 351.5 s; first run 438.1 s | answer only (no curated tables); equal to Spark on 74 of 74; process peak 1,625–1,654 MiB |
 | DuckDB version 1, 3× history, 2 CPU / 2 GB | 1 first | failed | failed | stopped at 121.5 s, exit 1: DuckDB out of memory (1.3 of 1.3 GiB) removing repeat events; process peak 1,652 MiB, 0 kernel kills | **no:** does not finish as written |
 | **DuckDB version 2 (repeat check month by month), full history, 2 CPU / 2 GB** | 1 first + 3 repeats | **221.6 s** | 232.2 s (= worst, 3 runs) | 232.2 s; first run 208.4 s | answer only; equal to Spark on 74 of 74; process peak 1,625–1,644 MiB |
-| **DuckDB version 2, 3× history, 2 CPU / 2 GB** | 1 first | **648.6 s** | n/a (1 run) | 648.6 s | answer only; equal to Spark's 3× table on 74 of 74; process peak 1,765 MiB, 0 kills |
+| **DuckDB version 2, 3× history, 2 CPU / 2 GB** | 1 first + 3 repeats | **818.3 s** | 958.5 s (= worst, 3 runs) | 958.5 s; first run 648.6 s | answer only; equal to Spark's 3× table on 74 of 74 (first run); process peak 1,765–1,791 MiB, 0 kills |
 | Spark full rebuild, history, 4 CPU / 6 GB, untuned | 1 | 2,044.6 s | n/a (1 run) | 2,044.6 s | **no:** 1,200 s target, 1.7× over |
 | Spark one month (2026-03, with corrections), history, 4 CPU / 6 GB, untuned | 1 | 326 s | n/a | 326 s | **no:** 180 s target |
 | Spark one month (2025-11), history, 4 CPU / 6 GB, untuned | 1 | 292 s | n/a | 292 s | **no** |
 | Spark full rebuild, 3× history, 4 CPU / 6 GB, untuned | 1 | 5,796 s | n/a (1 run) | 5,796 s | **no:** 4.8× the 1,200 s target |
+| **Spark full rebuild, history, 4 CPU / 6 GB, tuned, events by day (final series)** | 1 first + 3 repeats | **1,862.5 s** (all 4); repeats 1,858 s | n/a (4 runs) | 1,871 s; first run 1,867 s | **no:** 1.55× the 1,200 s target |
+| **Spark one month 2026-03, history, 4 CPU / 6 GB, tuned (final series)** | 1 first + 3 repeats | **294 s** (all 4); repeats 291 s | n/a (4 runs) | 309 s; first run 297 s | **no:** 1.6× the 180 s target; other months untouched |
 
 ### Where and why the analyst's Pandas script fails (2 CPU / 2 GB)
 
@@ -108,10 +110,12 @@ What this shows:
 
 Source: `evidence/phase4_duckdb_history_r{5..8}.log`, `evidence/phase4_duckdb_scale_3.0x_r2.log`, `evidence/measurements.csv`; equality `evidence/phase4_duckdb_v2_laptop_{history,scale_3.0x}_equals_spark.txt`. 0 Kernel-Power events 11:40–12:06 UTC.
 
+3× repeats (added 2026-12-17): 818.3, 736.7 and 958.5 s, median **818.3 s**, process peak 1,768–1,791 MiB, 0 kills (`evidence/phase4_duckdb_scale_3.0x_r{3,4,5}.log`, `evidence/measurements.csv` lines 37–39). 0 Kernel-Power events 12:00–13:10 UTC. The repeats were slower than the first run, by 88–310 s; the cause is not known. The series ran one job at a time, so no Spark job overlapped them `[high]` (`work/jobs/run_before_series.sh`).
+
 What version 2 shows:
-- **One 2-CPU, 2 GB machine gives the corrected answer at triple volume in 10.8 minutes** `[high]`, one run so far. It equals Spark's 3× table on all 74 promotions.
-- **It scales about linearly**: 648.6 s at 3× against 221.6 s at 1× (2.93×) `[high]`.
-- **Spark's steps up to the same table took 4,811.2 s at 3×**, untuned: about 7.4× the DuckDB run, on twice the CPUs and three times the memory. Spark also writes the curated history and reconciles every row; DuckDB keeps nothing `[high]`.
+- **One 2-CPU, 2 GB machine gives the corrected answer at triple volume in 10.8–16.0 minutes** (median of the repeats 818.3 s, 13.6 min) `[high]`. It equals Spark's 3× table on all 74 promotions.
+- **It scales a little worse than linearly**: the repeat medians are 818.3 s at 3× against 221.6 s at 1× (3.69×); the first runs were 648.6 s against 208.4 s (3.11×) `[high]`.
+- **Spark's steps up to the same table took 4,811.2 s at 3×**, untuned: about 5.9× the DuckDB repeat median (7.4× its first run), on twice the CPUs and three times the memory. Spark also writes the curated history and reconciles every row; DuckDB keeps nothing `[high]`.
 - **Memory stays under the limit**: the process peaked at 1,765 MiB of 2,048 at 3× `[high]`. The margin is about 280 MiB; at much more than 3× it could fail again `[guess]`.
 - **The month-by-month check also made the windows step faster** (212.4 → 35.9 s on a first run), because the windows now read already de-duplicated files.
 
@@ -260,6 +264,60 @@ All rows: Spark 4.1.2 local mode, 4 CPU / 6 GB, sleep off.
 - Correctness was not the issue: both runs balance in every source and month. Month 2026-02 equals the new rebuild, with 1 file per month (compare PASS, `evidence/phase4_fix4_dev_month_2026-02_compare.txt`).
 - Not tested: the history, where the shuffle was 10.0 GB in run 1 (stage 34). The trade could differ there `[guess]`; the compaction would also have to re-read all 107.5M events. It is not re-run, for lack of time; the final series measures the kept code.
 
+### Final timed series (tuned code, events by day; targets missed)
+
+What was timed: the code as submitted (fixes 1, 2a, 3 and 3b; the mid-lab change, so every event is written by day under decision 5.5).
+
+- **Method:** `work/jobs/run_final_series.sh`, started 2026-12-17 00:19:46 UTC, ended 02:47:36 UTC. It ran 4 full rebuilds of the history, then 4 runs of month 2026-03, one at a time. It refuses to start if another Spark job is running or the limits are not 4 CPU / 6 GB, and it stops at the first failure.
+- **Conditions:** Spark 4.1.2, local mode, 4 CPU / 6 GB, sleep off. The Windows event log shows one power event in the window, a wake at 00:09:04, ten minutes before run 1 started, so no timed run was interrupted.
+- **Logs:**
+  - `evidence/final_rebuild_history_run{1..4}.log` and `evidence/final_month_history_2026-03_run{1..4}.log`;
+  - `evidence/final_month_check.log`;
+  - `evidence/final_series_console.log`;
+  - stages of rebuild run 2 and month run 2 in `evidence/final_{rebuild_history_run2,month_history_2026-03_run2}_stages.txt` (step boundaries `evidence/final_eventlog_steps_*.txt`).
+- **Correctness:** every run exited 0. Every rebuild balanced in all reconciliation units, with row ids 0/0/0 and 1,884 corrections applied with 0 reason mismatches. Month 2026-03 run alone equals the fourth full rebuild in every group of every table (24 of 24 months, files 31 -> 31). The `before_corrections` tag is unchanged (compare PASS, `evidence/final_month_check.log`).
+
+| Run, 4 CPU / 6 GB | Run 1 (first) | Run 2 | Run 3 | Run 4 | Median of 4 | Median of the 3 repeats | Worst | Target |
+|---|---|---|---|---|---|---|---|---|
+| Full rebuild, host wall | 1,867 s | 1,871 s | 1,858 s | 1,840 s | **1,862.5 s** | 1,858 s | 1,871 s | 1,200 s: **missed**, 1.55× |
+| Month 2026-03, host wall | 297 s | 290 s | 309 s | 291 s | **294 s** | 291 s | 309 s | 180 s: **missed**, 1.6× |
+
+Steps, before tuning (one run, Phase 3, by month) against the final series (median of 4, by day):
+
+| Step | Rebuild before | Rebuild final | Change | Month 2026-03 before | Month final | Change |
+|---|---|---|---|---|---|---|
+| schema gate | 4.9 s | 5.8 s | +0.9 s | n/a | 0.4 s | |
+| reference | 11.6 s | 11.1 s | −0.5 s | n/a | n/a | |
+| events | 1,413.6 s | 1,303.7 s | −8% | 105.5 s | 69.5 s | −34% |
+| order lines | 106.8 s | 109.7 s | +3% | 36.1 s | 39.7 s | +10% |
+| corrections | 65.6 s | 70.5 s | +7% | 65.6 s | 77.5 s | +18% |
+| reconcile | 397.2 s | 305.0 s | −23% | 68.7 s | 42.9 s | −38% |
+| promotion lift | 34.8 s | 45.5 s | +31% | 35.3 s | 47.6 s | +35% |
+| **host wall** | **2,044.6 s** | **1,862.5 s** | **−9%** | **326 s** | **294 s** | **−10%** |
+
+The two sides differ in more than the fixes: the final series writes events by day (730 files) where the baseline wrote them by month (24). The baseline is one run.
+
+**Why the rebuild is still slow** (rebuild run 2, 1,871 s, from its event log):
+- **The events step alone (1,303.7 s median) is longer than the whole 1,200 s budget.** The 4 cores are busy throughout: 5,116 s of executor time in 1,306.9 s of step wall.
+- **Fix 2a held on the history, but its saving went into spill.**
+  - The shuffle written by the events step fell from 20,807 MB to 11,125 MB (−47%).
+  - The step now spills 4,546 MB to disk where the untuned run spilled none: the duplicate check's stages 27, 29 and 30 spill 683, 1,931 and 1,931 MB.
+  - Executor time fell only 4% (5,328 s to 5,116 s).
+- **The largest stage is the first action on the cached classification:** stage 33, `require_known_event_types` at `load_events.py:145`. It ran 566.8 s over 503 tasks, with a median task of 0.9 s, a longest task of 107.0 s, and 125.3 s of garbage collection.
+  - The cache does not fit the 2.2 GiB of storage memory, so Spark writes part of it to disk. Each rebuild of the series logged 255–261 "Persisting block … to disk instead" warnings; the untuned runs logged 0 (Phase 3 run 1) and 159 (Phase 4 run 2).
+  - The 3 later reads of the cache take 10.0–20.7 s each (stages 35, 42 and 47).
+- **Writing 730 day partitions:** 425.4 s of stage wall (stage 37 at 147.0 s, shuffling 9,780 MB; stage 40 at 278.4 s, 28 tasks of median 39.8 s and longest 49.0 s).
+- **Reconcile:** 305 s; its anti-join stage 278 spills 1,190 MB to disk (818 MB untuned).
+- **Promotion lift reads more after the change:** 124 MB of input in the rebuild against 10 MB untuned, and +10.7 s of step wall. The cause is not known `[guess: the day layout gives the windowed reads more files to open]`.
+
+**Why the month is still slow:** the events (69.5 s) and reconcile (42.9 s) steps now touch only month M. The corrections (77.5 s) and promotion-lift (47.6 s) steps still recompute the whole history on every month run (`lines 5,089,479` and `promotions=74` in every month log).
+
+**Not done, and what each would need** (decision: record the misses and move to Phases 6–7, student, 2026-12-17):
+- **Month:** limit corrections to month M, and recompute only the promotions whose windows touch M (fix 6). Together they might save about 90 s `[guess]`. That would leave about 200 s, still over 180 s and with no margin for 3×.
+- **Rebuild:** the events step needs about 660 s cut on its own before any other step counts. The three measured parts (cache build 566.8 s, day write 425.4 s, duplicate check with its spill) would each need a change of its own. None is designed or measured.
+- **The cache spill:** left as it is. Smaller or disk-only caching could save tens of seconds `[guess]`, but not the 660 s the rebuild is over. Removing the cache would recompute the classification for each of its 3 reuses.
+- **3× with the tuned code:** not run (plan 4.d4, time). The untuned rebuild grew 2.83× from 1× to 3× (5,796 / 2,044.6 s). At that ratio the tuned rebuild would take about 1,862.5 × 2.83 ≈ 5,300 s at 3× `[guess: the tuned code may scale differently, because its spill is new]`.
+
 ### Layout experiments (ADR-004)
 
 **Question:** does the chosen layout of `events` (partitioned by month, zstd, about one file per month after compaction) make the readers' queries cheap, against one-change alternatives? `events` is the only table large enough to matter (2,333.1 MB of 2,471.6 MB across the three large tables, `evidence/phase3_layout_state_history.txt`).
@@ -322,7 +380,7 @@ All rows: Spark 4.1.2 local mode, 4 CPU / 6 GB, sleep off.
 
 ## Caveats
 
-- **The Spark figures are single runs.** The measurement rule is one first run and at least 3 repeats. The rebuild and the months are repeated in Phase 4 before any before/after claim. The same events step took 37 min 18 s in an earlier run (step 2, 2026-12-15) and 23 min 34 s here. The cause is not known `[guess: operating-system file cache, or other load on the laptop]`.
+- **The untuned Spark figures are single runs.** The measurement rule is one first run and at least 3 repeats; the final series follows it (1 first + 3 repeats each), the untuned baseline it is compared with does not. The rebuild and the months are repeated in Phase 4 before any before/after claim. The same events step took 37 min 18 s in an earlier run (step 2, 2026-12-15) and 23 min 34 s here. The cause is not known `[guess: operating-system file cache, or other load on the laptop]`.
 - **Spark UI evidence comes from the event logs,** parsed into text, not from screenshots. The history server (`docker compose --profile history up -d spark-history`) replays the same logs, if a reviewer wants the pages.
 - **The parser** is `work/jobs/tools/eventlog_stages.py`. It was moved out of a scratch folder and split into functions; its output is identical to the version that produced the evidence files (`evidence/phase4_eventlog_parser_refactor_equivalence.txt`). It runs inside the Spark container, because the event logs live in the lake volume.
 - **3× is replicated, not generated.** The generator stops at 2.0. The 3× copy repeats the history three times with shifted IDs: same days, same products, same customers. Real growth would add new customers and products; that does not change the volume per day, which is what the timings depend on `[med]`.

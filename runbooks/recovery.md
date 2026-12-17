@@ -96,7 +96,7 @@ docker compose exec -T spark spark-submit $J/build_history.py --dataset $DS --fr
    Steps 4 and 5 always run together in one run (decision 4.2): never correct an order-lines table that a later step 4 has overwritten.
 5. Check section 1 again for the new run id, then reconcile (section 7).
 
-**Timings to expect** (4 CPU / 6 GB): before tuning, a full history rebuild took about 34 min and one history month about 5 min (292–326 s). After tuning and the Phase 5 change, on 2026-12-16 (single runs, not the timed series): `--from-step order_lines` on history about 10 min, one history month (2026-02) about 4 min (`evidence/phase5_history_run.log`), a dev rebuild about 4.3 min (`evidence/phase5_dev_run3.log`). The timed series in `runtime_report.md` replaces these figures.
+**Timings to expect** (4 CPU / 6 GB): before tuning, a full history rebuild took about 34 min and one history month about 5 min (292–326 s). After tuning and the Phase 5 change, on 2026-12-16 (single runs, not the timed series): `--from-step order_lines` on history about 10 min, one history month (2026-02) about 4 min (`evidence/phase5_history_run.log`), a dev rebuild about 4.3 min (`evidence/phase5_dev_run3.log`). The final timed series (2026-12-17, 4 runs each, `runtime_report.md`, "Final timed series") replaces these figures: **a full history rebuild takes about 31 min (median 1,862.5 s, worst 1,871 s) and one history month about 5 min (median 294 s, worst 309 s).** A run much longer than that is a sign to check the logs, not proof of a fault.
 
 ## 4. Re-run one month safely
 
