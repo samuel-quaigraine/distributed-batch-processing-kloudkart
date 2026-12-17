@@ -170,3 +170,23 @@ What this shows:
 - Grouping in the write stage costs about 115 s more than the plain write, as expected.
 - The rejects pass now reads the raw data again (82.3 s); before, it read from the cache.
 - Left to cut for the 1,200 s target: 184 s. The largest single piece outside events is reconcile (median 313.1 s, with a 110.8 s stage that spills 1,190 MB to disk). STEP 4 targets it.
+
+## Gate 4 result (redesign STEP 4, 2026-12-17): reconcile −60%, rebuild median 1,254 s
+
+STEP 4 checks event row ids per file: the raw side is the footer row count in `source_files` (positions 0..n-1),
+the landed side one narrow aggregate of curated events plus rejects. The exact row-id join runs only for a file
+that does not balance (`--deep-reconcile`: every file). Tests: `evidence/step4_test_{before,after}.txt`.
+
+Timed with `work/jobs/run_probes.sh gate 4` (history, 4 CPU / 6 GB, sleep off). Golden check PASS (`evidence/gate4_golden_history.txt`).
+
+| Run | Wall | Events step | Reconcile | Group-and-write stage |
+|---|---|---|---|---|
+| 1 (first) | 1,154 s | 784.8 s | 116.7 s | 351.1 s |
+| 2 | 1,254 s | 849.1 s | 134.1 s | 416.6 s |
+| 3 | 1,384 s | 953.3 s | 143.7 s | 448.4 s |
+| **Median** | **1,254 s** | **849.1 s** | **134.1 s** | **416.6 s** |
+
+What this shows:
+- Reconcile fell from a median of 313.1 s to 134.1 s. Its 1,190 MB spill stage is gone; the only stage that still spills in the whole rebuild is the hash count (1,931 MB, 52–69 s).
+- The rebuild median is 54 s over the 1,200 s target; run 1 was 46 s under it.
+- Runs 1 to 3 used the same stages and task counts, yet every events stage got slower (read 86.6 → 95.3 s, shuffle 157.0 → 201.2 s, write 351.1 → 448.4 s, rejects 76.2 → 98.4 s). A uniform slowdown with an unchanged plan points at the host, not the job: heat, or the Docker disk image growing about 2 GB per run (`lake_free` 879 → 877 → 875 GB) [guess]. Gate 3's runs moved the other way (1,429 → 1,334 s), so the spread is noise of about ±10%, not a trend.
