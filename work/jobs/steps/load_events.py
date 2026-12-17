@@ -1,8 +1,9 @@
 """Load both clickstream platforms into one curated table, {ns}.events.
 
 Reads exactly the files the schema gate checked (never a folder glob), so the rows the
-gate counted are the rows read. Each raw row keeps its id: (source_file, source_row),
-the Parquet row index.
+gate counted are the rows read. Each raw row keeps its id as numbers (redesign STEP 1):
+file_id (from source_files), row_index (the Parquet row index) and raw_key; the path text is
+dropped straight after the read and joined back only for duplicate candidates and rejects.
 
 One shape for both platforms (data_findings.md F-04):
   * event_type: one vocabulary, the old names. Mapped per platform (EVENT_TYPES); a
@@ -16,7 +17,7 @@ Each raw row gets exactly one outcome, the first that applies, in this order:
   1. INVALID_VALUE    event_id or event_ts is NULL (0 in the Phase 1 profile; guarded so
                       a NULL id is never grouped as a duplicate)
   2. DUPLICATE_EVENT  a later valid copy of an event_id (F-05). The kept copy is the one with
-                      the lowest (source_file, source_row): the first delivered, since the
+                      the lowest (source_file, row_index): the first delivered, since the
                       new folders are named ingest_date=YYYY-MM-DD. Copies are identical
                       in every column (profile: same_id_different_content = 0).
   3. OUT_OF_HISTORY   event_ts outside [HISTORY_START, HISTORY_END_EXCLUSIVE) (F-08)
@@ -39,7 +40,7 @@ from pyspark.sql import functions as F
 import config
 import schemas
 from common.lake import ensure_table, reject_frame, replace_all, replace_range, replace_rejects, require_no_shrink
-from steps import change_request, month_scope
+from steps import change_request, month_scope, row_identity, source_files
 
 # Raw name -> curated name, per platform (F-04; meaning per ASSUMPTIONS.md A4).
 EVENT_TYPES = {
@@ -96,8 +97,12 @@ def read_platform(spark: SparkSession, files: list[str], platform: str) -> DataF
         F.col(price_raw).cast("string").alias("_price_raw"))
 
 
-def classify(events: DataFrame, id_hash: Column | None = None) -> DataFrame:
+def classify(events: DataFrame, paths: DataFrame, id_hash: Column | None = None) -> DataFrame:
     """Add _reason (NULL = kept), _detail and data_month; see the module docstring.
+
+    events carry file_id/row_index (row_identity.identify); paths is (file_id, source_file). Only the
+    candidates get their path back, to rank by (source_file, row_index), the rule used before STEP 1
+    (probe P3: 0 differences), whatever order file_ids were assigned in.
 
     Only rows whose id hash is seen more than once among valid rows are ranked (tuning fix 2a): equal
     ids have equal hashes, so every copy of a repeated id is ranked with all its copies; a hash shared
@@ -110,7 +115,7 @@ def classify(events: DataFrame, id_hash: Column | None = None) -> DataFrame:
     """
     # Rank only valid rows: an invalid copy must never rank first and turn the valid
     # copy into a "duplicate" of a rejected row (review finding, 2026-12-15).
-    first = Window.partitionBy("event_id", "_invalid").orderBy("source_file", "source_row")
+    first = Window.partitionBy("event_id", "_invalid").orderBy("source_file", "row_index")
     in_history = ((F.col("event_ts") >= F.lit(config.HISTORY_START).cast("timestamp"))
                   & (F.col("event_ts") < F.lit(config.HISTORY_END_EXCLUSIVE).cast("timestamp")))
     invalid = F.col("_invalid")
@@ -119,10 +124,11 @@ def classify(events: DataFrame, id_hash: Column | None = None) -> DataFrame:
     repeated = (base.where(~invalid).groupBy("_h").count().where(F.col("count") > 1)
                 .select("_h", F.lit(True).alias("_cand")))
     tagged = base.join(F.broadcast(repeated), "_h", "left")
-    ranked = (tagged.where(F.col("_cand"))
+    ranked = (tagged.where(F.col("_cand")).join(F.broadcast(paths), "file_id", "left")
               .withColumn("_copy", F.row_number().over(first))
               .withColumn("_kept_at", F.concat_ws(":", F.first("source_file").over(first),
-                                                  F.first("source_row").over(first).cast("string"))))
+                                                  F.first("row_index").over(first).cast("string")))
+              .drop("source_file"))
     single = (tagged.where(F.col("_cand").isNull())
               .withColumn("_copy", F.lit(1)).withColumn("_kept_at", F.lit(None).cast("string")))
     return (ranked.unionByName(single).drop("_h", "_cand")
@@ -149,15 +155,15 @@ def require_known_event_types(classified: DataFrame) -> None:
             f"{[tuple(r) for r in unknown]}; extend EVENT_TYPES after checking their meaning")
 
 
-def _rejects(classified: DataFrame, run_id: str) -> DataFrame:
-    """Rejected rows; payload = raw field names and values (customer_id and price as text)."""
+def _rejects(classified: DataFrame, run_id: str, paths: DataFrame) -> DataFrame:
+    """Rejected rows, with their path joined back; payload = raw field names and values (customer_id and price as text)."""
     raw_fields = F.struct(
         "event_id", "session_id", "customer_id", "product_id",
         F.col("event_type_raw").alias("event_type"), "event_ts",
         F.when(F.col("platform") == "old", F.col("_price_raw")).alias("price_ghs"),
         F.when(F.col("platform") == "new", F.col("_price_raw")).alias("price_pesewas"),
         "device", "city", "referrer", "order_id", "app_version")
-    bad = classified.where(F.col("_reason").isNotNull())
+    bad = row_identity.with_paths(classified.where(F.col("_reason").isNotNull()), paths)
     return reject_frame(bad, F.concat(F.lit("events_"), F.col("platform")), F.col("_reason"),
                         F.col("_detail"), F.col("data_month"), run_id,
                         payload=F.to_json(raw_fields))
@@ -171,12 +177,15 @@ def load_events(spark: SparkSession, files: dict[str, list[str]], ns: str, run_i
     classified as in a full run, then only rows of that month are written, replacing the
     month's events and its events rejects. Counts are for the month only.
     """
-    events = reduce(DataFrame.unionByName, [read_platform(spark, files[p], p) for p in present(files)])
-    classified = classify(events).persist()
+    paths = source_files.paths(spark, ns)
+    raw = reduce(DataFrame.unionByName, [read_platform(spark, files[p], p) for p in present(files)])
+    events = row_identity.identify(raw, source_files.ids(spark, ns))
+    classified = classify(events, paths).persist()
     try:
         require_known_event_types(classified)
         table = ensure_table(spark, ns, "events")
         change_request.partition_events_by_day(spark, ns)          # Phase 5, decision 5.4
+        row_identity.migrate_events(spark, ns, full_rebuild=month is None)   # redesign STEP 1
         scope = classified.where(F.col("data_month") == month) if month else classified
         kept = scope.where(F.col("_reason").isNull()).withColumn("loaded_run_id", F.lit(run_id))
         if month:
@@ -184,7 +193,7 @@ def load_events(spark: SparkSession, files: dict[str, list[str]], ns: str, run_i
             replace_range(kept.select(*spark.table(table).columns), table, "event_ts", *month_scope.bounds(month))
         else:
             replace_all(kept.select(*spark.table(table).columns), table)
-        replace_rejects(spark, ns, list(SOURCES.values()), _rejects(scope, run_id), month)
+        replace_rejects(spark, ns, list(SOURCES.values()), _rejects(scope, run_id, paths), month)
         counts = (scope.groupBy("platform", F.coalesce("_reason", F.lit("kept")).alias("outcome"))
                   .count().collect())
     finally:
@@ -210,9 +219,9 @@ def curated_ids(spark: SparkSession, ns: str, rows: Column | None = None) -> Dat
     table = spark.table(f"{ns}.events")
     if rows is not None:
         table = table.where(rows)
-    return table.select(
-        F.concat(F.lit("events_"), F.col("platform")).alias("source"), "source_file",
-        "source_row", F.date_format("event_ts", "yyyy-MM").alias("data_month"))
+    ids = table.select(F.concat(F.lit("events_"), F.col("platform")).alias("source"), "file_id",
+                       "row_index", F.date_format("event_ts", "yyyy-MM").alias("data_month"))
+    return row_identity.with_paths(ids, source_files.paths(spark, ns))
 
 
 def files_by_platform(checked: list) -> dict[str, list[str]]:

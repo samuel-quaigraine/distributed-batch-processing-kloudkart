@@ -8,6 +8,8 @@
 Steps, in order (Phase 3 adds the rest one at a time, each reconciled before the next):
   1. schema gate: every raw file checked against its contract; any mismatch stops the
      run before anything is written (schema_gate.py)
+  1b. source files: every checked file gets a stable file_id in {ns}.source_files (steps/source_files.py,
+     redesign STEP 1), before any write, on every kind of run
   2. reference: products and promotions (steps/load_reference.py)
   3. events: both clickstream platforms into one table (steps/load_events.py)
   4. order lines: both export contracts into one table, newest export wins, order time from
@@ -51,7 +53,7 @@ import month_reprocess
 from common.lake import current_snapshot, new_run_id
 from common.logs import get_logger, step
 from schema_gate import run_gate
-from steps import apply_corrections, load_events, load_order_lines, month_scope, promo_performance, reconcile
+from steps import apply_corrections, load_events, load_order_lines, month_scope, promo_performance, reconcile, source_files
 from steps.load_reference import load_products, load_promotions
 
 log = get_logger("build_history")
@@ -243,6 +245,8 @@ def main() -> int:
 
     spark = config.spark_session(f"build_history_{args.dataset}")
     try:
+        with step(log, "source files") as s:                 # redesign STEP 1: stable file_ids first
+            s.update(source_files.register(spark, ns, checked, run_id))
         if args.month:
             month_reprocess.run(spark, ns, args.dataset, run_id, args.month, checked, raw_by_source,
                                 str(root / CORRECTIONS_FILE), args.allow_shrink)

@@ -12,7 +12,7 @@ Checks, each printed OK or FAIL:
   1 same outcome: classify(events) against the reference classify(events, id_hash=constant). A
     constant hash makes every valid row a candidate, so the reference ranks every row, which is the
     rule before the fix (check_classify_events.py proves the three hashes agree on crafted rows).
-    Full outer join on the raw row id (source_file, source_row): 0 rows on one side only, 0 rows
+    Full outer join on the raw row id (file_id, row_index): 0 rows on one side only, 0 rows
     whose _reason, _detail or data_month differ (NULL-safe), and rows > 0.
   2 counts: kept, DUPLICATE_EVENT and OUT_OF_HISTORY per platform equal the reference's.
   3 plan: the physical plan of classify(events) has a BroadcastHashJoin (the candidate hashes), a
@@ -32,13 +32,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
 
 from functools import reduce  # noqa: E402
 
-from pyspark.sql import DataFrame  # noqa: E402
+from pyspark.sql import DataFrame, Window  # noqa: E402
 from pyspark.sql import functions as F  # noqa: E402
 
 import config  # noqa: E402
 from common.logs import get_logger  # noqa: E402
 from schema_gate import run_gate  # noqa: E402
-from steps import load_events  # noqa: E402
+from steps import load_events, row_identity  # noqa: E402
 
 log = get_logger("check_classify_equals_reference")
 COMPARED = ("_reason", "_detail", "data_month")
@@ -47,12 +47,20 @@ COMPARED = ("_reason", "_detail", "data_month")
 def raw_events(spark, dataset: str) -> DataFrame:
     checked, _ = run_gate(config.dataset_dir(dataset))
     files = load_events.files_by_platform(checked)
-    return reduce(DataFrame.unionByName,
-                  [load_events.read_platform(spark, files[p], p) for p in load_events.present(files)])
+    raw = reduce(DataFrame.unionByName,
+                 [load_events.read_platform(spark, files[p], p) for p in load_events.present(files)])
+    return raw
+
+
+def numbered(raw: DataFrame) -> tuple[DataFrame, DataFrame]:
+    """(events with file_id/row_index, paths): file_ids in path order, as source_files assigns them first."""
+    paths = (raw.select("source_file").distinct()
+             .withColumn("file_id", F.row_number().over(Window.orderBy("source_file")).cast("int")))
+    return row_identity.identify(raw, paths), paths.select("file_id", "source_file")
 
 
 def same_outcome(new: DataFrame, ref: DataFrame) -> list[str]:
-    key = ["source_file", "source_row"]
+    key = ["file_id", "row_index"]
     a = new.select(*key, *[F.col(c).alias(f"n{c}") for c in COMPARED], F.lit(1).alias("in_new"))
     b = ref.select(*key, *[F.col(c).alias(f"r{c}") for c in COMPARED], F.lit(1).alias("in_ref"))
     differs = reduce(lambda x, y: x | y, [~F.col(f"n{c}").eqNullSafe(F.col(f"r{c}")) for c in COMPARED])
@@ -94,10 +102,11 @@ def main() -> int:
     args = parser.parse_args()
     spark = config.spark_session("check_classify_equals_reference")
     try:
-        events = raw_events(spark, args.dataset).cache()
-        new = load_events.classify(events)
+        events, paths = numbered(raw_events(spark, args.dataset))
+        events, paths = events.cache(), paths.cache()
+        new = load_events.classify(events, paths)
         failures = ranks_only_candidates(new)   # first: runs on the code before the fix too
-        ref = load_events.classify(events, id_hash=F.lit(0).cast("bigint"))
+        ref = load_events.classify(events, paths, id_hash=F.lit(0).cast("bigint"))
         failures += same_outcome(new, ref) + same_counts(new, ref)
         events.unpersist()
     finally:

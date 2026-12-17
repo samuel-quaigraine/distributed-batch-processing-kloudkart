@@ -1,0 +1,76 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/17 07:35:40 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-12-17 07:35:42,604 INFO build_history run 20261217T073542Z-6ef77de5 dataset=dev namespace=lake.kk_dev month=2026-02
+2026-12-17 07:35:42,605 INFO build_history START schema gate
+2026-12-17 07:35:42,947 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev_2026-02.json
+2026-12-17 07:35:42,947 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-17 07:35:42,948 INFO build_history END schema gate ok in 0.3s files=64 skipped_hidden=1 events_new=117671 corrections=35 order_lines=106023 products=1200 promotions=74
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/17 07:35:43 INFO SparkContext: Running Spark version 4.1.2
+26/12/17 07:35:43 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/17 07:35:43 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/17 07:35:43 INFO ResourceUtils: ==============================================================
+26/12/17 07:35:43 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/17 07:35:43 INFO ResourceUtils: ==============================================================
+26/12/17 07:35:43 INFO SparkContext: Submitted application: build_history_dev
+26/12/17 07:35:43 INFO SecurityManager: Changing view acls to: jovyan
+26/12/17 07:35:43 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/17 07:35:43 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/17 07:35:43 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/17 07:35:43 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/17 07:35:43 INFO Utils: Successfully started service 'sparkDriver' on port 41817.
+26/12/17 07:35:43 INFO SparkEnv: Registering MapOutputTracker
+26/12/17 07:35:43 INFO SparkEnv: Registering BlockManagerMaster
+26/12/17 07:35:43 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/17 07:35:43 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/17 07:35:43 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/17 07:35:43 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-30de19b5-0d7d-4042-b085-6ca3412cfe8c
+26/12/17 07:35:43 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/17 07:35:44 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/17 07:35:44 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/17 07:35:44 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:41817/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797492943402
+26/12/17 07:35:44 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/17 07:35:44 INFO ResourceProfile: Limiting resource is cpu
+26/12/17 07:35:44 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/17 07:35:44 INFO SecurityManager: Changing view acls to: jovyan
+26/12/17 07:35:44 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/17 07:35:44 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/17 07:35:44 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/17 07:35:44 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/17 07:35:44 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/17 07:35:44 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/17 07:35:44 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/17 07:35:44 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/17 07:35:44 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@27d97b78 for default.
+26/12/17 07:35:44 INFO Executor: Fetching spark://65bd0999553a:41817/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797492943402
+26/12/17 07:35:44 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:41817 after 63 ms (0 ms spent in bootstraps)
+26/12/17 07:35:44 INFO Utils: Fetching spark://65bd0999553a:41817/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-d5a2ebe7-4c71-4cbd-8597-a927ca40aa22/userFiles-17f22cb0-87ad-47f7-a3d9-85a4d97f638c/fetchFileTemp9115130046398482399.tmp
+26/12/17 07:35:45 INFO Executor: Adding file:/tmp/spark-d5a2ebe7-4c71-4cbd-8597-a927ca40aa22/userFiles-17f22cb0-87ad-47f7-a3d9-85a4d97f638c/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/17 07:35:45 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 40225.
+26/12/17 07:35:45 INFO NettyBlockTransferService: Server created on 65bd0999553a:40225
+26/12/17 07:35:45 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/17 07:35:45 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 40225, None)
+26/12/17 07:35:45 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:40225 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 40225, None)
+26/12/17 07:35:45 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 40225, None)
+26/12/17 07:35:45 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 40225, None)
+26/12/17 07:35:45 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797492944266/events_1_local-1797492944266.zstd
+2026-12-17 07:35:47,712 INFO build_history START source files
+2026-12-17 07:35:52,459 INFO build_history END source files ok in 4.7s source_files.known=9226 source_files.added=0 rejects.migrated=False
+2026-12-17 07:35:53,151 INFO build_history month 2026-02 allow_shrink=False scope {'bounds': ['2026-02-01 00:00:00', '2026-03-01 00:00:00'], 'raw_range': ['2026-01-31 23:58:00', '2026-03-01 01:02:00'], 'purchase_range': ['2026-01-31 22:51:00', '2026-03-01 01:09:00']}
+2026-12-17 07:35:53,152 INFO build_history START events 2026-02
+26/12/17 07:36:22 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+2026-12-17 07:36:28,724 INFO build_history END events 2026-02 ok in 35.6s events_new.kept=88361 events_new.DUPLICATE_EVENT=8242
+2026-12-17 07:36:28,810 INFO build_history lineage {'from_step': None, 'full_rebuild': False, 'reused_snapshots': {'products': 6122135712330964984, 'promotions': 7544088569498386743}, 'order_lines_from_events_snapshot': 3656907236087416391}
+2026-12-17 07:36:28,811 INFO build_history START order lines 2026-02
+2026-12-17 07:36:51,969 INFO build_history END order lines 2026-02 ok in 23.2s order_lines.kept=4287 rule.ORDER_TS_APP_PLUS_1H=1907 rule.PURCHASE_EVENT=2380 orders=2418 product_not_in_catalogue=0
+2026-12-17 07:36:51,970 INFO build_history START corrections 2026-02
+2026-12-17 07:36:56,061 INFO build_history corrections verify no correction for this month: no MERGE
+2026-12-17 07:36:56,063 INFO build_history END corrections 2026-02 ok in 4.1s corrections.applied=0 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=0 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=0 corrections_applied.removed_for_month=0
+2026-12-17 07:36:56,064 INFO build_history START reconcile 2026-02
+2026-12-17 07:37:16,339 INFO build_history balance events_new 2026-02 raw=96603 curated=88361 rejected=8242 {"DUPLICATE_EVENT": 8242} OK
+2026-12-17 07:37:16,340 INFO build_history balance corrections None raw=35 curated=28 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-17 07:37:16,342 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}; order-line rows read 4290
+2026-12-17 07:37:16,733 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-17 07:37:16,734 INFO build_history END reconcile 2026-02 ok in 20.7s 
+2026-12-17 07:37:16,735 INFO build_history START promo performance
+2026-12-17 07:37:31,983 INFO build_history END promo performance ok in 15.2s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=5655 coded_lines_outside_window=38 snapshots={'events': 3656907236087416391, 'order_lines': 4694287689589499930}

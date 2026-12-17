@@ -14,8 +14,9 @@ CREATE TABLE IF NOT EXISTS {ns}.events (
   order_id        STRING    COMMENT 'Order placed by this event; set on purchase events only, and every value exists in the order exports.',
   app_version     STRING    COMMENT 'Mobile app version. New platform only, and only for android and ios; NULL for browsers and for every old-platform event.',
   platform        STRING    COMMENT 'Storefront platform that recorded the event, from the raw folder layout: old (year=/month= folders, up to 2025-07-12) or new (ingest_date= folders, from 2025-07-13).',
-  source_file     STRING    COMMENT 'Raw Parquet file the row was read from.',
-  source_row      BIGINT    COMMENT 'Row position in that file, from 0 (Parquet row index). With source_file, the exact raw row; the reconciliation anti joins use this pair.',
+  file_id         INT       COMMENT 'Raw Parquet file the row was read from, as its number in source_files (join on file_id for the path). Stored instead of the path text since the redesign of 2026-12-17, so a row carries 4 bytes, not about 90.',
+  row_index       BIGINT    COMMENT 'Row position in that file, from 0 (Parquet row index). With file_id, the exact raw row.',
+  raw_key         BIGINT    COMMENT 'The exact raw row as one number: file_id times 2^32 plus row_index. The reconciliation compares raw and curated rows on it.',
   loaded_run_id   STRING    COMMENT 'Pipeline run that wrote this row.'
 )
 USING iceberg

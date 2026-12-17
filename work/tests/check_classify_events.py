@@ -29,6 +29,7 @@ from pyspark.sql import functions as F  # noqa: E402
 
 import config  # noqa: E402
 from steps.load_events import UnknownEventTypeError, classify, require_known_event_types  # noqa: E402
+from steps import row_identity  # noqa: E402
 
 ROWS = [  # event_id, event_ts, event_type (curated), platform, source_file, source_row
     ("x1", None, "page_view", "new", "a.parquet", 0),
@@ -72,14 +73,21 @@ def main() -> int:
     try:
         df = spark.createDataFrame(ROWS, SCHEMA).withColumn("event_ts", F.to_timestamp("event_ts"))
         hashes = id_hashes()
-        for name, id_hash in hashes.items():
-            rows = classify(df, id_hash=id_hash).select(
-                "event_id", "source_file", "_detail",
-                F.coalesce("_reason", F.lit("kept")).alias("outcome")).collect()
-            got = {(r.event_id, r.source_file): r.outcome for r in rows}
-            assert got == EXPECTED, f"classify, hash {name}: expected {EXPECTED}, got {got}"
-            details = {(r.event_id, r.source_file): r._detail for r in rows if r.outcome == "DUPLICATE_EVENT"}
-            assert details == DUPLICATE_DETAIL, f"detail, hash {name}: expected {DUPLICATE_DETAIL}, got {details}"
+        names = sorted({r[4] for r in ROWS})
+        # file_ids in path order and in reverse: the keep rule must follow the path either way (STEP 1)
+        numberings = {"ids in path order": names, "ids in reverse path order": names[::-1]}
+        for numbering, ordered in numberings.items():
+            paths = spark.createDataFrame(list(enumerate(ordered, 1)), "file_id int, source_file string")
+            events = row_identity.identify(df, paths.select("source_file", "file_id"))
+            for name, id_hash in hashes.items():
+                rows = (classify(events, paths, id_hash=id_hash).join(paths, "file_id")
+                        .select("event_id", "source_file", "_detail",
+                                F.coalesce("_reason", F.lit("kept")).alias("outcome")).collect())
+                got = {(r.event_id, r.source_file): r.outcome for r in rows}
+                assert got == EXPECTED, f"classify, {numbering}, hash {name}: expected {EXPECTED}, got {got}"
+                details = {(r.event_id, r.source_file): r._detail for r in rows if r.outcome == "DUPLICATE_EVENT"}
+                assert details == DUPLICATE_DETAIL, (f"detail, {numbering}, hash {name}: "
+                                                     f"expected {DUPLICATE_DETAIL}, got {details}")
         unknown = df.withColumn("event_type", F.lit(None).cast("string")).withColumn(
             "event_type_raw", F.lit("add_cart"))
         try:
@@ -88,7 +96,8 @@ def main() -> int:
             assert "add_cart" in str(err), err
         else:
             raise AssertionError("unknown event name did not stop the run")
-        print(f"PASS check_classify_events: {len(ROWS)} rows as expected under {len(hashes)} id hashes; "
+        print(f"PASS check_classify_events: {len(ROWS)} rows as expected under {len(hashes)} id hashes "
+              f"and {len(numberings)} file numberings; "
               "unknown name stops the run")
         return 0
     finally:
