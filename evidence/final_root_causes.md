@@ -138,3 +138,35 @@ What this shows:
 - The saved time did not reach the wall clock. The cache build (about 550 s) and the write (about 420 s) still dominate the events step. STEP 3 removes the cache and one of the two shuffles.
 - Reconcile was 41.6 s slower, with 689 instead of 303 read tasks in its scans [med]. STEP 4 replaces those scans.
 - Decision: keep the read settings for gate 3, so that gate 3 differs from gate 2 by STEP 3 alone.
+
+## Gate 3 result (redesign STEP 3, 2026-12-17): −26%, still over target
+
+STEP 3 removes duplicates in one shuffle: rows go to one partition per day, are grouped by every business column, and the first copy in path order is kept (`min(raw_key)`).
+It also drops the cache and writes with `write.distribution-mode=none` plus fanout.
+Precondition: copies of an event id are identical in every business column (`evidence/step3_precondition_{dev,history}.txt`, PASS on both).
+
+Timed with `work/jobs/run_probes.sh gate 3` (history, 4 CPU / 6 GB, sleep off).
+
+| Run | Wall | Events step | Reconcile |
+|---|---|---|---|
+| 1 (first) | 1,429 s | 827.1 s | 332.6 s |
+| 2 | 1,384 s | 818.9 s | 313.1 s |
+| 3 | 1,334 s | 815.4 s | 285.7 s |
+| **Median** | **1,384 s** | **818.9 s** | **313.1 s** |
+
+Golden check PASS (`evidence/gate3_golden_history.txt`). Events table: 730 data files for 730 day partitions (`evidence/gate3_files_history.txt`).
+
+| Events step stage | Gate 2 run 1 | Gate 3 run 2 |
+|---|---|---|
+| Read plus id hash | 86.2 s | 90.1 s |
+| Hash count (STEP 2): wall, disk spill | 62.9 s, 1,931 MB | 50.9 s, 1,931 MB |
+| Extra read for the cache plus cache build | 116.2 s + 552.7 s | gone |
+| Shuffle, map side: wall, MB | 154.4 s, 10,357 MB | 165.8 s, 8,917 MB |
+| Group and write: wall, tasks, disk spill, GC | 266.6 s, 30 tasks, 0, 87.8 s | 381.8 s, 169 tasks, 0, 52.1 s |
+| Rejects pass | 24.6 s | 82.3 s + 34.4 s |
+
+What this shows:
+- Removing the cache saved about 490 s in the events step. The memory warnings are gone.
+- Grouping in the write stage costs about 115 s more than the plain write, as expected.
+- The rejects pass now reads the raw data again (82.3 s); before, it read from the cache.
+- Left to cut for the 1,200 s target: 184 s. The largest single piece outside events is reconcile (median 313.1 s, with a 110.8 s stage that spills 1,190 MB to disk). STEP 4 targets it.

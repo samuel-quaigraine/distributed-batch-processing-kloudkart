@@ -1,0 +1,2 @@
+FILES kk {'n': 730, 'parts': 730, 'avg_mb': 2.46, 'max_mb': 6.41}
+PROPS kk {'write.distribution-mode': 'none', 'write.parquet.compression-codec': 'zstd', 'write.spark.fanout.enabled': 'true'}
