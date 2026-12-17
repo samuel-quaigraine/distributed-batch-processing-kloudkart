@@ -28,6 +28,12 @@ SESSION_TIME_ZONE = "UTC"
 # every dataset's event path count: dev 9,198, history 9,229, scale_3.0x 27,687 (schema gate reports,
 # 2026-12-16). work/tests/check_read_lists_on_driver.py fails if a dataset outgrows it.
 LIST_ON_DRIVER_MAX_PATHS = 100_000
+# Redesign read split (2026-12-17, the student's change): the raw read stage has 303 tasks with a median of
+# 0.3 s and a slowest of 19.2 s (gate 1 run 2, stage 31). Smaller splits cut large files into more tasks;
+# a lower open cost packs more small files into one task. Spark defaults: 128 MB and 4 MB (Spark 4.1.2
+# configuration docs). Measured as one change against gate 1 (evidence/gate2_rebuild_history_run1*).
+READ_SPLIT_MAX_BYTES = "16m"
+READ_FILE_OPEN_COST_BYTES = "1m"
 
 
 # Curated tables per generated copy, so a dev build never touches the real history.
@@ -67,6 +73,8 @@ def spark_session(app_name: str) -> SparkSession:
     spark = (SparkSession.builder.appName(app_name)
              .config("spark.sql.session.timeZone", SESSION_TIME_ZONE)
              .config("spark.sql.sources.parallelPartitionDiscovery.threshold", str(LIST_ON_DRIVER_MAX_PATHS))
+             .config("spark.sql.files.maxPartitionBytes", READ_SPLIT_MAX_BYTES)
+             .config("spark.sql.files.openCostInBytes", READ_FILE_OPEN_COST_BYTES)
              .getOrCreate())
     # Spark's INFO chatter buries the job's own log lines; the event log (history
     # server) keeps the full stage detail regardless of this level.
