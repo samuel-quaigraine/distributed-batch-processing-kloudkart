@@ -16,6 +16,8 @@ DDL_DIR = Path(__file__).resolve().parents[1] / "ddl"     # work/jobs/ddl
 
 REJECT_COLUMNS = ["source", "source_file", "source_row", "reason_code", "reason_detail",
                   "data_month", "payload", "run_id", "rejected_at"]
+# Added to every rejects row on write (redesign STEP 1), from {ns}.source_files.
+REJECT_IDENTITY = ["file_id", "row_index", "raw_key"]
 
 
 def new_run_id() -> str:
@@ -150,6 +152,9 @@ def replace_rejects(spark: SparkSession, ns: str, sources: list[str],
                     rejects: DataFrame | None, month: str | None = None) -> None:
     """Drop earlier rejects for these sources (only data_month = month, if given), then append.
 
+    Each row gets file_id, row_index and raw_key from {ns}.source_files (registered at the start of
+    the run); a path missing there keeps NULLs, which the reconciliation reports.
+
     Two commits: a reader between them sees no rejects for these sources; the
     reconciliation runs after both, so its result is unaffected. Rerun-safe.
     """
@@ -158,4 +163,9 @@ def replace_rejects(spark: SparkSession, ns: str, sources: list[str],
     in_month = f" AND data_month = '{month}'" if month else ""
     spark.sql(f"DELETE FROM {table} WHERE source IN ({listed}){in_month}")
     if rejects is not None:
-        rejects.select(*REJECT_COLUMNS).writeTo(table).append()
+        files = spark.table(f"{ns}.source_files").select("source_file", "file_id")
+        identified = (rejects.select(*REJECT_COLUMNS).join(F.broadcast(files), "source_file", "left")
+                      .withColumn("row_index", F.col("source_row"))
+                      .withColumn("raw_key", F.shiftleft(F.col("file_id").cast("bigint"), 32)
+                                  .bitwiseOR(F.col("row_index"))))
+        identified.select(*spark.table(table).columns).writeTo(table).append()

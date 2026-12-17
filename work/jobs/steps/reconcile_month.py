@@ -19,7 +19,7 @@ from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql import functions as F
 
 from common.logs import get_logger
-from steps import apply_corrections, load_events, load_order_lines, month_scope, reconcile
+from steps import apply_corrections, load_events, load_order_lines, month_scope, reconcile, row_identity, source_files
 
 log = get_logger("build_history")
 
@@ -34,7 +34,8 @@ def _in(column: str, low_high: tuple) -> F.Column:
 
 
 def month_curated_events(spark: SparkSession, ns: str, month: str) -> DataFrame:
-    """Row ids of the curated events of month M (source, source_file, source_row, data_month).
+    """Row ids of the curated events of month M (source, source_file, source_row, data_month); the path
+    is joined back from source_files (redesign STEP 1).
 
     Selects by an event_ts range [first of M, first of M+1) so Iceberg prunes to month M's files
     (the table is partitioned by months(event_ts)). The session timezone is UTC (config.py), so the
@@ -54,7 +55,8 @@ def events(spark: SparkSession, ns: str, run_id: str, month: str, files: dict) -
     rows = reconcile.balance_rows({k: v for k, v in raw.items() if k[1] == month},
                                   reconcile.counts(curated), rejected, run_id)
     table = spark.table(f"{ns}.events")
-    near = table.where(_in("event_ts", month_scope.landing_range(month))).select("source_file", "source_row")
+    near_ids = table.where(_in("event_ts", month_scope.landing_range(month))).select("file_id", "row_index")
+    near = row_identity.with_paths(near_ids, source_files.paths(spark, ns)).select("source_file", "source_row")
     rej = _rejects(spark, ns, sources)
     landed = near.unionByName(rej.select("source_file", "source_row"))
     required = (curated.select("source_file", "source_row")
