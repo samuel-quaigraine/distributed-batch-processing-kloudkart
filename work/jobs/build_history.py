@@ -20,7 +20,9 @@ Steps, in order (Phase 3 adds the rest one at a time, each reconciled before the
   6. reconcile (steps/reconcile.py): rows read = rows the gate counted, per source;
      raw = curated + rejected per source and month (events) or export file (order lines);
      for events, order lines and corrections, every raw row id lands exactly once in the curated table
-     or rejects. Any failure fails the run (after recording it).
+     or rejects (events: per-file fingerprints from the footer counts, with the exact join only for a
+     file that does not balance, or for every file with --deep-reconcile; steps/reconcile_events.py).
+     Any failure fails the run (after recording it).
   7. promotion lift: promo_windows and promo_performance from the reconciled tables
      (steps/promo_performance.py; decisions/ADR-001, ADR-002). Runs only after the
      reconciliation passed, so no lift is published from unbalanced tables.
@@ -53,7 +55,8 @@ import month_reprocess
 from common.lake import current_snapshot, new_run_id
 from common.logs import get_logger, step
 from schema_gate import run_gate
-from steps import apply_corrections, load_events, load_order_lines, month_scope, promo_performance, reconcile, source_files
+from steps import (apply_corrections, load_events, load_order_lines, month_scope, promo_performance, reconcile,
+                   reconcile_events, source_files)
 from steps.load_reference import load_products, load_promotions
 
 log = get_logger("build_history")
@@ -90,17 +93,20 @@ def write_gate_report(dataset: str, run_id: str, checked: list, skipped: list[st
     log.info("gate report %s", out)
 
 
-def _month_rows(spark, ns: str, run_id: str, reference: list[dict], event_files: dict) -> tuple:
-    """Reference (in total) and events (per month): balance rows plus the event row-id check."""
+def _month_rows(spark, ns: str, run_id: str, reference: list[dict], event_files: dict, deep: bool) -> tuple:
+    """Reference (in total) and events (per month): balance rows plus the event row-id check.
+
+    Raw rows per month: an independent re-read of event_ts. Curated rows per month and the row ids:
+    per-file fingerprints (steps/reconcile_events.py, redesign STEP 4); deep: the exact join on every file.
+    """
     raw = {(r["source"], None): r["raw"] for r in reference}
     curated = {(r["source"], None): r["curated"] for r in reference}
-    raw_ids, curated_ids = load_events.read_raw_ids(spark, event_files), load_events.curated_ids(spark, ns)
-    raw.update(reconcile.counts(raw_ids))
-    curated.update(reconcile.counts(curated_ids))
-    event_sources = list(load_events.SOURCES.values())
-    sources = [r["source"] for r in reference] + event_sources
+    raw.update(reconcile.counts(load_events.read_raw_ids(spark, event_files)))
+    event_curated, event_ids = reconcile_events.full_check(spark, ns, event_files, deep)
+    curated.update(event_curated)
+    sources = [r["source"] for r in reference] + list(load_events.SOURCES.values())
     rows = reconcile.balance_rows(raw, curated, reconcile.rejected_counts(spark, ns, sources), run_id)
-    return rows, reconcile.id_check(spark, ns, raw_ids, curated_ids, event_sources)
+    return rows, event_ids
 
 
 def _file_rows(spark, ns: str, run_id: str, order_files: dict) -> tuple:
@@ -119,9 +125,9 @@ def _correction_rows(spark, ns: str, run_id: str, path: str) -> tuple:
 
 
 def reconcile_all(spark, ns: str, dataset: str, run_id: str, reference: list[dict],
-                  inputs: dict, gate_raw: Counter, lineage: dict) -> None:
+                  inputs: dict, gate_raw: Counter, lineage: dict, deep: bool = False) -> None:
     """inputs: event_files, order_files, corrections_path and the corrections summary."""
-    month_rows, event_ids = _month_rows(spark, ns, run_id, reference, inputs["event_files"])
+    month_rows, event_ids = _month_rows(spark, ns, run_id, reference, inputs["event_files"], deep)
     file_rows, order_ids = _file_rows(spark, ns, run_id, inputs["order_files"])
     corr_rows, corr_ids = _correction_rows(spark, ns, run_id, inputs["corrections_path"])
     rows = month_rows + file_rows + corr_rows
@@ -208,7 +214,7 @@ def full_build(spark, root, ns: str, args, run_id: str, checked: list, raw_by_so
     inputs = orders_and_corrections(spark, root, ns, run_id, checked)
     inputs["event_files"] = event_files
     with step(log, "reconcile"):
-        reconcile_all(spark, ns, args.dataset, run_id, results, inputs, raw_by_source, lineage)
+        reconcile_all(spark, ns, args.dataset, run_id, results, inputs, raw_by_source, lineage, args.deep_reconcile)
     with step(log, "promo performance") as s:
         s.update(promo_performance.build(spark, ns, run_id))
 
@@ -219,11 +225,16 @@ def parse_args():
     ap.add_argument("--from-step", choices=LOAD_STEPS,
                     help="skip earlier load steps and reuse their tables (gate and reconcile always run)")
     ap.add_argument("--month", help="reprocess one month, yyyy-MM, on its own (step 6)")
+    ap.add_argument("--deep-reconcile", action="store_true",
+                    help="full build: check every event row id by the exact join, not only files whose "
+                         "fingerprint differs (redesign STEP 4; drills and ADR evidence)")
     ap.add_argument("--allow-shrink", action="store_true",
                     help="with --month: let the month end with fewer rows than it has now (review 6.12)")
     args = ap.parse_args()
     if args.month and args.from_step:
         ap.error("--month and --from-step cannot be combined (decision 6.1)")
+    if args.deep_reconcile and args.month:
+        ap.error("--deep-reconcile applies to a full build")
     if args.allow_shrink and not args.month:
         ap.error("--allow-shrink only applies to --month")
     if args.month:
