@@ -4,6 +4,7 @@
 # Usage (host, Git Bash, project root; spark service up; quiet laptop, sleep and hibernate off):
 #   export MSYS2_ARG_CONV_EXCL='*'; export MSYS_NO_PATHCONV=1
 #   bash work/jobs/run_final_series.sh
+#   SERIES=final2 REBUILDS=3 MONTH_RUNS=3 bash work/jobs/run_final_series.sh   # a later series, own logs
 #
 # Order, one run at a time so no run competes with another for CPU or disk:
 #   1. full rebuild of the history, run 1 (first) and runs 2-4 (repeats); WRITES lake.kk.
@@ -25,9 +26,12 @@ J=/home/jovyan/work/jobs
 T=/home/jovyan/work/tests
 DS=history
 TEST_MONTH=2026-03    # the month timed before tuning (evidence/phase4_month_history_2026-03_run*.log)
-REBUILDS=4            # first run plus 3 repeats (.claude/skills/measure-run/SKILL.md:16)
-MONTH_RUNS=4
-CHECK_LOG=evidence/final_month_check.log
+SERIES=${SERIES:-final}           # log name prefix; the redesign series is final2 (redesign plan: 1 cold + 2 warm)
+REBUILDS=${REBUILDS:-4}           # first run plus repeats (.claude/skills/measure-run/SKILL.md:16)
+MONTH_RUNS=${MONTH_RUNS:-4}
+[[ $SERIES =~ ^[a-z0-9_]+$ && $REBUILDS =~ ^[1-9]$ && $MONTH_RUNS =~ ^[1-9]$ ]] \
+  || { echo "usage: SERIES=[a-z0-9_]+ REBUILDS=1-9 MONTH_RUNS=1-9" >&2; exit 2; }
+CHECK_LOG=evidence/${SERIES}_month_check.log
 
 log() { printf '%s %s\n' "$(date -u +%FT%TZ)" "$*"; }
 
@@ -70,18 +74,18 @@ check() {   # check <mode> [args]: one check_month_equals_rebuild.py call, appen
 # Refuse before anything runs.
 busy && { log "ERROR: a Spark job is already running in the container; not starting"; exit 1; }
 [[ $(limits) == "cpus=4 mem_gb=6" ]] || { log "ERROR: spark limits are '$(limits)', not cpus=4 mem_gb=6"; exit 1; }
-for f in "$CHECK_LOG" evidence/final_rebuild_history_run*.log "evidence/final_month_history_${TEST_MONTH}"_run*.log; do
+for f in "$CHECK_LOG" evidence/"${SERIES}"_rebuild_history_run*.log "evidence/${SERIES}_month_history_${TEST_MONTH}"_run*.log; do
   [[ ! -e $f ]] || { log "ERROR: $f exists; this series never overwrites a measurement"; exit 1; }
 done
 
-log "series start, $(limits)"
+log "series $SERIES start, $REBUILDS rebuilds and $MONTH_RUNS month runs, $(limits)"
 for ((n = 1; n <= REBUILDS; n++)); do
-  timed_run "final_rebuild_history_run$n" --dataset "$DS"
+  timed_run "${SERIES}_rebuild_history_run$n" --dataset "$DS"
 done
 check capture-baseline
 check capture-pre
 for ((n = 1; n <= MONTH_RUNS; n++)); do
-  timed_run "final_month_history_${TEST_MONTH}_run$n" --dataset "$DS" --month "$TEST_MONTH"
+  timed_run "${SERIES}_month_history_${TEST_MONTH}_run$n" --dataset "$DS" --month "$TEST_MONTH"
 done
 check compare --month "$TEST_MONTH"
 log "series done"
