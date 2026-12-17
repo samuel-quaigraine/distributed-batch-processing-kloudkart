@@ -1,16 +1,16 @@
 # Runtime report
 
-**Status:** 2026-12-17. Covers the single-machine baseline (Phase 2), the untuned Spark build (Phase 3) with the reasons it is slow, the tuning fixes (Phase 4) and the final timed series on the tuned code after the mid-lab change. **Both time targets are missed** on the final series (section "Final timed series"); the misses are recorded with their causes, not fixed (student, 2026-12-17).
+**Status:** 2026-12-17. Covers the single-machine baseline (Phase 2), the untuned Spark build (Phase 3) with the reasons it is slow, the tuning fixes (Phase 4), the first final timed series, and the redesign of the events step that followed it (STEPs 0–4) with its own final series. **Both time targets are still missed** on the final redesign series (section "Redesign of the events step, and the final redesign series"): the full rebuild by 17 s at the median (1,217 s against 1,200 s), one month by 98 s (278 s against 180 s). The misses are recorded with their causes; the month speed-up (STEP 5) was not built (student, 2026-12-17).
 
 ## Target
 
-| Target | Source | Status before tuning | Final series, tuned (4 CPU / 6 GB) |
-|---|---|---|---|
-| Full rebuild of the curated history in **< 20 min** (1,200 s), with margin for 3× growth | `context/lab_brief.md`, line 26 | **missed:** 34 min 4.6 s (2,044.6 s) | **missed:** median 1,862.5 s (31 min 2.5 s) of 4 runs, 1.55× the target; 3× not run |
-| One month reprocessed alone in **< 3 min** (180 s), other months untouched, with margin for 3× | same line | **missed:** 292–326 s | **missed** on time: median 294 s of 4 runs, 1.6× the target; **met** on "other months untouched" (23 of 23 months' files unchanged) |
-| Where and why Adwoa's Pandas script fails: peak memory and the largest scale it survives | brief line 83; rubric criterion 1 | **done** | unchanged |
-| The same question answered by a single-machine alternative that was actually run | brief line 81; rubric criterion 5 | **done** at 1× and 2× (the analyst's logic); like-for-like (DuckDB, corrected) **done at 1× and 3×**: 221.6 s and 648.6 s on 2 CPU / 2 GB | unchanged; DuckDB 3× repeats added: median 818.3 s |
-| The pipeline at 3× today's volume | brief line 28 | **Spark measured:** 96 min 36 s untuned, correct (lift identical to 1×) | tuned 3× not run (time); projected about 5,300 s `[guess]` |
+| Target | Source | Status before tuning | First final series, tuned (4 CPU / 6 GB) | Final redesign series (4 CPU / 6 GB) |
+|---|---|---|---|---|
+| Full rebuild of the curated history in **< 20 min** (1,200 s), with margin for 3× growth | `context/lab_brief.md`, line 26 | **missed:** 34 min 4.6 s (2,044.6 s) | **missed:** median 1,862.5 s (31 min 2.5 s) of 4 runs, 1.55× the target | **missed by 17 s:** median 1,217 s (20 min 17 s) of 3 runs, 1.01× the target; one run of three under it (1,145 s); no margin for 3× |
+| One month reprocessed alone in **< 3 min** (180 s), other months untouched, with margin for 3× | same line | **missed:** 292–326 s | **missed** on time: median 294 s of 4 runs, 1.6× the target; **met** on "other months untouched" (23 of 23 months' files unchanged) | **missed** on time: median 278 s (4 min 38 s) of 3 runs, 1.54× the target; **met** on "other months untouched" |
+| Where and why Adwoa's Pandas script fails: peak memory and the largest scale it survives | brief line 83; rubric criterion 1 | **done** | unchanged | unchanged |
+| The same question answered by a single-machine alternative that was actually run | brief line 81; rubric criterion 5 | **done** at 1× and 2× (the analyst's logic); like-for-like (DuckDB, corrected) **done at 1× and 3×**: 221.6 s and 648.6 s on 2 CPU / 2 GB | unchanged; DuckDB 3× repeats added: median 818.3 s | unchanged |
+| The pipeline at 3× today's volume | brief line 28 | **Spark measured:** 96 min 36 s untuned, correct (lift identical to 1×) | tuned 3× not run (time); projected about 5,300 s `[guess]` | not run (time); projected about 3,440 s `[guess]` (1,217 × the untuned ratio 2.83) |
 
 ## Method
 
@@ -42,6 +42,8 @@
 | Spark full rebuild, 3× history, 4 CPU / 6 GB, untuned | 1 | 5,796 s | n/a (1 run) | 5,796 s | **no:** 4.8× the 1,200 s target |
 | **Spark full rebuild, history, 4 CPU / 6 GB, tuned, events by day (final series)** | 1 first + 3 repeats | **1,862.5 s** (all 4); repeats 1,858 s | n/a (4 runs) | 1,871 s; first run 1,867 s | **no:** 1.55× the 1,200 s target |
 | **Spark one month 2026-03, history, 4 CPU / 6 GB, tuned (final series)** | 1 first + 3 repeats | **294 s** (all 4); repeats 291 s | n/a (4 runs) | 309 s; first run 297 s | **no:** 1.6× the 180 s target; other months untouched |
+| **Spark full rebuild, history, 4 CPU / 6 GB, after the redesign (final redesign series)** | 1 first + 2 repeats | **1,217 s** (all 3); repeats 1,145 and 1,240 s | n/a (3 runs) | 1,240 s; first run 1,217 s | **no, by 17 s:** 1.01× the 1,200 s target |
+| **Spark one month 2026-03, history, 4 CPU / 6 GB, after the redesign (final redesign series)** | 1 first + 2 repeats | **278 s** (all 3); repeats 282 and 278 s | n/a (3 runs) | 282 s; first run 277 s | **no:** 1.54× the 180 s target; other months untouched |
 
 ### Where and why the analyst's Pandas script fails (2 CPU / 2 GB)
 
@@ -318,6 +320,74 @@ The two sides differ in more than the fixes: the final series writes events by d
 - **The cache spill:** left as it is. Smaller or disk-only caching could save tens of seconds `[guess]`, but not the 660 s the rebuild is over. Removing the cache would recompute the classification for each of its 3 reuses.
 - **3× with the tuned code:** not run (plan 4.d4, time). The untuned rebuild grew 2.83× from 1× to 3× (5,796 / 2,044.6 s). At that ratio the tuned rebuild would take about 1,862.5 × 2.83 ≈ 5,300 s at 3× `[guess: the tuned code may scale differently, because its spill is new]`.
 
+The rebuild items above were then taken up as the redesign below; the month items were not.
+
+### Redesign of the events step, and the final redesign series
+
+**Why:** the first final series showed the events step alone (1,303.7 s) longer than the whole 1,200 s budget, with a cache that spilled to disk and two full shuffles of every event to find 0.4% repeats. The root causes and the estimates for each change are in `evidence/final_root_causes.md`. The changes R1–R4 there became STEPs 1–4.
+
+**Method, different from the dev pairs above:**
+- **STEP 0, a golden reference before any change:** fingerprints of every curated table per month, and every row of the promotion table, taken from the pre-redesign build (`work/tests/golden_snapshot.py`, tag `pre-redesign`). `work/tests/check_golden.py` must PASS after every gate, so no step may change a number. Its negative test proves it catches a changed row (`work/tests/check_golden_detects_changes.py`).
+- **Probes before building** (`work/jobs/run_probes.sh`, history, 4 CPU / 6 GB):
+  - P1: rewriting the 107,493,310 cleaned events into a new day-partitioned table, with no other work, took 340.5 s (730 files; `evidence/probe_p1_write_floor.log`). That is the floor for the events step under this layout.
+  - P2 and P3: a raw row's position in its file is stable, and keeping the lowest file number keeps the same copy as keeping the lowest path (0 differences on dev and history).
+  - P4: the same month run twice differed by 9 s (3.3%), the noise to expect between back-to-back runs.
+- **Each STEP:** tests written first and failing (the "before" is kept in `evidence/step{3,4}_test_before.txt`), then the dev chain (rebuild reconciles, golden PASS, a month equals the rebuild), then a **gate** on the history: 1 first + 2 repeat rebuilds, or 1 run for gate 2 (`run_probes.sh gate N`), golden PASS, stages from every run's event log. One change per gate.
+- All gates: Spark 4.1.2, local mode, 4 CPU / 6 GB, sleep off.
+
+**Before / after, per STEP (history, 4 CPU / 6 GB, medians unless one run):**
+
+| STEP | Change | Measure | Before | After | Held? |
+|---|---|---|---|---|---|
+| 1 | Store a file number and row position (`file_id`, `row_index`, `raw_key`) instead of the file path in every event | write shuffle (map side) | 9,780 MB | 10,357 MB (+5.9%) | **no:** rebuild 1,862.5 → 1,871 s. The path text compressed to almost nothing in the shuffle `[med]`. Kept: STEP 4 needs the integer row key |
+| 2 | Count the repeated id hashes once, kept with `localCheckpoint`; read splits 16 MB | hash-count stages | 2 stages, 46.0 + 95.0 s | 1 stage, 62.9 s | **no:** rebuild 1,909 s (one run); the slowest read task fell 19.2 → 4.7 s, but the read stage was not the limit |
+| 3 | Remove duplicates in one shuffle: rows go to one task per day, are grouped by every business column, and the first delivered copy is kept (`min(raw_key)`); no cache; write without a second shuffle (`write.distribution-mode=none`, fanout) | events step | 1,308.2 s (gate 2) | 818.9 s | **yes:** rebuild 1,871 → 1,384 s (−26%); the 552.7 s cache stage and its disk writes are gone; write shuffle 10,357 → 8,917 MB; 0 spill in the dedupe and write stages; 730 files for 730 days |
+| 4 | Reconcile events per file: footer row counts against one narrow aggregate of curated events plus rejects (count, sum and sum of squares of row positions, min, max); the exact row-id join only for a file that does not balance | reconcile step | 313.1 s, 1,190 MB spill | 134.1 s, 0 spill | **yes:** rebuild 1,384 → 1,254 s |
+
+Sources: `evidence/gate{1,2,3,4}_rebuild_history_run*.log` and `_stages.txt`, `evidence/gate{1,2,3,4}_golden_history.txt` (all PASS), `CLAIMS.md` (Redesign rows), `evidence/final_root_causes.md` (Gate 1–4 results). The STEP 3 precondition, that copies of an event id are identical in every business column, holds on dev and on the history (107,493,893 distinct business rows = 107,493,893 distinct ids; `evidence/step3_precondition_{dev,history}.txt`). The build does not re-check it on every run. If a future export broke it, the later copy would land both in the table and in `rejects` (the rejects still rank by event id), and the reconcile gate would fail the run with that row written twice `[med: reasoned from the code; the doubled-row case itself is tested, `work/tests/check_reconcile_fingerprints.py` check 5]`.
+
+STEPs 1 and 2 are failed experiments, kept here with their numbers. Neither made the rebuild faster. STEP 1 was kept because STEP 4 depends on it. STEP 2 was kept because it removes repeated work, even though the time did not reach the wall clock.
+
+**The final redesign series** (`SERIES=final2 REBUILDS=3 MONTH_RUNS=3 work/jobs/run_final_series.sh` at commit `da08233`, 2026-12-17 15:08–16:25 UTC; 4 CPU / 6 GB, sleep off; the Spark container restarted just before, so run 1 is a first run):
+
+| Run, 4 CPU / 6 GB | Run 1 (first) | Run 2 | Run 3 | Median of 3 | Worst | Target |
+|---|---|---|---|---|---|---|
+| Full rebuild, host wall | 1,217 s | 1,145 s | 1,240 s | **1,217 s** | 1,240 s | 1,200 s: **missed by 17 s** |
+| Month 2026-03, host wall | 277 s | 282 s | 278 s | **278 s** | 282 s | 180 s: **missed by 98 s** |
+
+- **Correctness:** every run exited 0 and reconciled, with 0 unbalanced files. Month 2026-03 run alone equals the third rebuild in every group of every table; the other 23 months are unchanged (files for 2026-03: 31 → 31; `evidence/final2_month_check.log`). The `before_corrections` tag is unchanged. Golden check PASS, 10 of 10 tables (`evidence/final2_golden_history.txt`).
+- **Logs:** `evidence/final2_rebuild_history_run{1,2,3}.log`, `evidence/final2_month_history_2026-03_run{1,2,3}.log`; stages of all six runs in `evidence/final2_*_stages.txt`.
+
+Steps across the three measured states (median of each series; untuned is one run):
+
+| Step | Rebuild untuned | Rebuild first final | **Rebuild redesign** | Month untuned | Month first final | **Month redesign** |
+|---|---|---|---|---|---|---|
+| events | 1,413.6 s | 1,303.7 s | **837.8 s** | 105.5 s | 69.5 s | **65.0 s** |
+| order lines | 106.8 s | 109.7 s | **97.4 s** | 36.1 s | 39.7 s | **38.4 s** |
+| corrections | 65.6 s | 70.5 s | **69.4 s** | 65.6 s | 77.5 s | **71.9 s** |
+| reconcile | 397.2 s | 305.0 s | **123.4 s** | 68.7 s | 42.9 s | **42.2 s** |
+| promotion lift | 34.8 s | 45.5 s | **42.5 s** | 35.3 s | 47.6 s | **45.8 s** |
+| **host wall** | **2,044.6 s** | **1,862.5 s** | **1,217 s (−40% from untuned)** | **326 s** | **294 s** | **278 s (−15%)** |
+
+**Where the rebuild's 1,217 s go** (rebuild run 2, `evidence/final2_rebuild_history_run2_stages.txt`):
+- The events step is 837.8 s at the median, 497 s above the 340.5 s write floor of probe P1.
+- Its largest stage is the group-and-write: 377.9 s, 169 tasks, 8.2 s median and 23.5 s longest, 0 spill.
+- The shuffle that feeds it writes 8,917 MB (stage 34, 154.7 s).
+- **The only spill left in the rebuild** is the hash count (stage 32): 20 tasks, 52.7 s, 1,931 MB to disk.
+- Reconcile is 123.4 s. Its largest stages are a 689-task read of the raw footers (41.2 s) and the curated aggregate (50.9 s).
+
+**Run-to-run spread:** the three rebuilds ran the same stages with the same task counts. The group-and-write stage alone took 386.1, 377.9 and 441.2 s. Gate 4 showed the same: 1,154 to 1,384 s with an unchanged plan. A median 17 s over the line sits inside that spread. The honest reading is "at the target, with no margin", not "under it" `[high for the numbers; med for the reading]`. The cause of the spread is not known `[guess: host heat, or the Docker disk image growing by about 2 GB per rebuild]`.
+
+**Why the month is still 278 s:** two steps still redo the whole history on every month run, by design of the first build:
+- Corrections re-apply and verify all 1,884 corrections against every order line: 71.9 s.
+- Promotion lift rebuilds all 74 promotions from all 107.5 M events: 45.8 s. Stage 363 alone reads 107.5 M rows.
+- Together that is 117.7 s of the 278 s. The month-only steps (events, order lines, reconcile) take 145.6 s.
+
+**Not done** (student decision, 2026-12-17: run the final series and write up, rather than build STEP 5):
+- **STEP 5, the month speed-up:** scope the corrections to the month's lines (M1), and recompute only the promotions whose windows touch the month (M2). Estimated saving 80–100 s `[guess]`, which would bring the month to about 180–200 s. That is at the target at best, with no margin for 3×.
+- **The rebuild's remaining spill** (the 1,931 MB hash count): not changed. It costs about 55 s of stage time; removing it would put the median a little under 1,200 s, still with no margin `[guess]`.
+- **A tuned 3× run:** not run. At the untuned growth ratio (2.83×) the rebuild would take about 3,440 s at 3× `[guess]`. Even then, 1,200 s at 3× would need about a 3× faster rebuild on the same 4 CPU / 6 GB. ADR-005 weighs what that means for the engine choice.
+
 ### Layout experiments (ADR-004)
 
 **Question:** does the chosen layout of `events` (partitioned by month, zstd, about one file per month after compaction) make the readers' queries cheap, against one-change alternatives? `events` is the only table large enough to matter (2,333.1 MB of 2,471.6 MB across the three large tables, `evidence/phase3_layout_state_history.txt`).
@@ -381,6 +451,8 @@ The two sides differ in more than the fixes: the final series writes events by d
 ## Caveats
 
 - **The untuned Spark figures are single runs.** The measurement rule is one first run and at least 3 repeats; the final series follows it (1 first + 3 repeats each), the untuned baseline it is compared with does not. The rebuild and the months are repeated in Phase 4 before any before/after claim. The same events step took 37 min 18 s in an earlier run (step 2, 2026-12-15) and 23 min 34 s here. The cause is not known `[guess: operating-system file cache, or other load on the laptop]`.
+- **The final redesign series has 1 first run + 2 repeats, not 3 repeats.** The measurement rule asks for at least 3 repeats; the redesign plan cut it to 2 for time (1 h 17 min for the series). With 3 runs the median is the middle run, so one more slow run could move it. The gates show how far: gate 4's three rebuilds spread from 1,154 to 1,384 s with the same code. The rebuild verdict is therefore stated as "at the target, with no margin".
+- **The redesign gates run 1 first + 2 repeats** (gate 2: one run). Each gate's before is the previous gate on the same day, not a back-to-back pair, so a step change smaller than the spread (about ±10% between gate runs) is not claimed. STEPs 3 and 4 moved their own step by 37% and 57%, well outside it.
 - **Spark UI evidence comes from the event logs,** parsed into text, not from screenshots. The history server (`docker compose --profile history up -d spark-history`) replays the same logs, if a reviewer wants the pages.
 - **The parser** is `work/jobs/tools/eventlog_stages.py`. It was moved out of a scratch folder and split into functions; its output is identical to the version that produced the evidence files (`evidence/phase4_eventlog_parser_refactor_equivalence.txt`). It runs inside the Spark container, because the event logs live in the lake volume.
 - **3× is replicated, not generated.** The generator stops at 2.0. The 3× copy repeats the history three times with shifted IDs: same days, same products, same customers. Real growth would add new customers and products; that does not change the volume per day, which is what the timings depend on `[med]`.

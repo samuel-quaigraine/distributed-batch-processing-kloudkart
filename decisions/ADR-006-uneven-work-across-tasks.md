@@ -1,6 +1,6 @@
 # ADR-006: Uneven work across tasks is measured on every timed run and fixed where it costs time; no key salting, adaptive execution left on
 
-- **Status:** Accepted (approved by the student, 2026-12-16, on condition that every claim is factual and provable; each figure below names its evidence). Written on untuned single runs; re-measured on 2026-12-17 on the final timed series (tuned code, events by day; section "Re-measured on the final series"). The decision stands. One revisit trigger fired (the cache build stage); it is recorded and not acted on (student, 2026-12-17: record the missed targets and move to Phases 6–7).
+- **Status:** Accepted (approved by the student, 2026-12-16, on condition that every claim is factual and provable; each figure below names its evidence). Written on untuned single runs; re-measured on 2026-12-17 on the final timed series (tuned code, events by day; section "Re-measured on the final series"). The decision stands. One revisit trigger fired (the cache build stage); it is recorded and not acted on (student, 2026-12-17: record the missed targets and move to Phases 6–7). Re-measured again after the redesign (final redesign series, 2026-12-17): the stage that fired the trigger no longer exists, and no stage fires it (section "Re-measured after the redesign").
 - **Date:** 2026-12-16
 - **Decision owner:** the data engineer, for the student's approval.
 
@@ -48,6 +48,20 @@ About the cache-build stage (`require_known_event_types`, `work/jobs/steps/load_
 - **Cost:** at most 107 s of the 566.8 s stage, if that task finished last `[med: an upper bound, from the stage summary only, without per-task timing]`.
 - **Not acted on.** The rebuild is about 660 s over its target, and this bound is smaller than that gap. Splitting those reads (Alternative B, a smaller read split size) is the next experiment if the rebuild is tuned again.
 
+### Re-measured after the redesign (final redesign series)
+
+From rebuild run 2 (1,145 s) and month 2026-03 run 2 (282 s) of the final redesign series, at 4 CPU / 6 GB (`evidence/final2_rebuild_history_run2_stages.txt`, `evidence/final2_month_history_2026-03_run2_stages.txt`). Stages of 20 s or more:
+
+| Where | First final series: stage, tasks, median / longest | Redesign: stage, tasks, median / longest | Result |
+|---|---|---|---|
+| Reading the raw events | 27, 303 tasks, 0.3 / 18.7 s | 30, 689 tasks, 0.2 / 4.8 s | longest read task 18.7 → 4.8 s, from the 16 MB read split (redesign STEP 2's setting; Alternative B, tried) `[high]` |
+| Repeat check, counting id hashes | 29 and 30, 20 tasks, 10.9 / 13.8 s and 8.2 / 11.3 s | 32, 20 tasks, 10.2 / 11.9 s | even; counted once instead of twice `[high]` |
+| Cache build | 33, 503 tasks, 0.9 / 107.0 s | **gone** | the cache was removed by the redesign (STEP 3); **the trigger that fired is resolved by removal, not by tuning** `[high]` |
+| Grouping and writing the events by day | 40, 28 tasks, 39.8 / 49.0 s | 36, 169 tasks, 8.2 / 23.5 s, 377.9 s wall, 0 spill | longest task 2.9× the median but under 30 s, so the trigger does not fire `[high]` |
+| Month 2026-03, writing its events | 16, 5 tasks, 12.7 / 12.7 s | 21, 7 tasks, 12.4 / 13.5 s | even `[high]` |
+
+Likely cause of the grouping stage's spread `[med]`: each task holds whole days, assigned by a hash of the date. 730 days over 169 tasks is about 4.3 days a task on average, but a hash gives some tasks more days than others, and days differ in size (December 2025 holds 6.8 M events against about 4.5 M in a typical new-platform month, `evidence/final2_rebuild_history_run2.log`). Per-task rows are not in the stage summary, so this is not confirmed. Its cost is bounded by the longest task, 23.5 s of a 377.9 s stage `[med: an upper bound, from the stage summary]`. The decision below stands: no salting, because no single key is hot.
+
 ## Decision
 
 - **Measure unevenness on every timed run**, from the event logs: task median against longest task, per stage. A stage is acted on only when the gap costs measurable time.
@@ -85,7 +99,7 @@ About the cache-build stage (`require_known_event_types`, `work/jobs/steps/load_
 - **What this costs:** the per-stage check after every timed run. The parser is in `work/jobs/tools/` so others can rerun it; its refactor from the scratch version was proved output-identical (`evidence/phase4_eventlog_parser_refactor_equivalence.txt`).
 - **What it costs the client if I am wrong:** if skew grows with volume, for example Black Friday days at 12,000 orders a day, one task could hold a stage. The 3× run argues against that today: the longest write task grew from 43.6 to 45.6 s while the data tripled. The worst case is a slower rebuild, not a wrong number: unevenness changes timing, never results.
 - **What would make me revisit this:**
-  - a stage where the longest task is more than 3× the median and more than 30 s, in any timed run. **Fired on 2026-12-17** by the cache-build stage (0.9 s median, 107.0 s longest); recorded above, not acted on;
+  - a stage where the longest task is more than 3× the median and more than 30 s, in any timed run. **Fired on 2026-12-17** by the cache-build stage (0.9 s median, 107.0 s longest); recorded above. That stage was removed by the redesign the same day, and no stage of the final redesign series fires it;
   - a new export, or the mid-lab change to day partitions, changing how rows spread over tasks.
 
 ## What this survives

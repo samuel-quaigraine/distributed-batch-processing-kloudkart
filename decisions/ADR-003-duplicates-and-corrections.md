@@ -1,6 +1,6 @@
 # ADR-003: Duplicates are removed by business key with a recorded reason, and Finance's corrections are merged once, on a tagged snapshot, with fixed rules for every awkward row
 
-- **Status:** Accepted (approved by the student, 2026-12-16). Amended by the mid-lab change (Phase 5, decision 5.1): the corrections `MERGE` also sets `correction_reason`.
+- **Status:** Accepted (approved by the student, 2026-12-16). Amended by the mid-lab change (Phase 5, decision 5.1): the corrections `MERGE` also sets `correction_reason`. Amended by the redesign (2026-12-17, STEPs 3 and 4): the same duplicate rule is now computed in one shuffle, and event rows are reconciled by per-file fingerprints (section "Amendment: the redesign").
 - **Date:** 2026-12-16
 - **Decision owner:** the data engineer. The student approved the duplicate rules (decisions 2.4–2.6) and the order-line rules (3.1–3.2) on 2026-12-15, and the correction rules (4.1–4.10) on 2026-12-15, with the review fixes (4.11) on 2026-12-16. The decision numbers refer to `PHASES.md`.
 
@@ -54,6 +54,28 @@ The brief asks "how duplicates and corrections are applied" (`context/lab_brief.
 
 Both versions can be read with `VERSION AS OF 'before_corrections'`.
 
+## Amendment: the redesign (STEPs 3 and 4, 2026-12-17)
+
+The rules above are unchanged. What changed is how the events rule is computed and how event rows are reconciled. Both changes came from the event logs of the first final series: the duplicate check and its cache took about 550 s and spilled to disk, and the reconcile re-read every raw row and spilled 1,190 MB (`evidence/final_root_causes.md`).
+
+**STEP 3: the events rule in one shuffle** (`work/jobs/steps/dedupe_events.py`):
+- Each raw row carries `raw_key` = file number × 2^32 + row position (STEP 1). File numbers follow path order, and the run stops if they do not (`source_files.require_path_order`). So the lowest `raw_key` of an event id is the lowest (`source_file`, `source_row`): the first delivered copy, exactly the rule in decision item 1. Probe P3 found 0 differences between the two keep rules on dev and on the history.
+- Valid rows are sent to one task per day, then grouped by the day and every business column. Each group keeps `min(raw_key)` and its row count. That is one shuffle, with no sort and no cache.
+- **Precondition:** this keeps one row per event id only if every copy of an id is identical in every business column. Checked on the raw data: 107,493,893 distinct business rows for 107,493,893 distinct ids on the history, and the same on dev (`evidence/step3_precondition_{dev,history}.txt`). F-05 already said every pair is identical.
+- The rejected copies still come from ranking only the repeated-id candidates (fix 2a), so their `reason_detail` still names the kept copy.
+- **Proof that nothing changed:** every raw event has the same outcome as the rank-everything rule on dev (0 rows differ, `work/tests/check_classify_equals_reference.py` check 5, which also asserts 1 shuffle and 0 sorts in the plan). On the history, the golden check passed after the change (`evidence/gate3_golden_history.txt`).
+
+**STEP 4: event rows reconciled per file** (`work/jobs/steps/file_fingerprints.py`, `reconcile_events.py`):
+- The raw side is free: each file's row count from its Parquet footer, stored in `source_files`. A file of n rows has positions 0 to n−1. So its expected count, sum of positions and sum of squared positions are known by formula: n, n(n−1)/2 and (n−1)n(2n−1)/6. Its minimum and maximum are 0 and n−1.
+- The landed side is one narrow aggregate: curated events plus event rejects, grouped by file, with the same five numbers.
+- A file whose numbers match is balanced. Only a file that does not match is re-read and checked row by row with the old exact join. `--deep-reconcile` runs the exact join on every file.
+- **Tested both ways:** on dev it gives the same answer as the old exact join on every file, and it catches a dropped row (`missing` 1) and a doubled row (`written_twice` 1) (`evidence/step4_test_after.txt`, `work/tests/check_reconcile_fingerprints.py`).
+- **Known limit:** three coordinated errors in one file can keep all five numbers equal. For example, positions {1, 5, 6} lost while {2, 3, 7} land twice gives the same count, sum and sum of squares. The unit test records this case (`work/tests/check_file_fingerprints.py`). Such errors need a bug that moves rows inside one file in a matched way. The month runs and `--deep-reconcile` still use the exact join.
+
+**Measured** (history, 4 CPU / 6 GB, `runtime_report.md`, "Redesign of the events step"):
+- STEP 3: events step median 1,308.2 → 818.9 s; the cache stage and its disk writes are gone.
+- STEP 4: reconcile median 313.1 → 134.1 s; its 1,190 MB spill is gone; 0 unbalanced files in every run since.
+
 ## Alternatives considered
 
 ### Alternative A: keep every copy and flag repeats, instead of rejecting them
@@ -92,6 +114,18 @@ Both versions can be read with `VERSION AS OF 'before_corrections'`.
 - **Why it is attractive:** no schema change and no write at all; the reason is already stored there.
 - **Why rejected (5.1):** the brief asks that "every corrected line … say why it was corrected" (`context/lab_brief.md`, line 30). A column added with `ALTER TABLE … ADD COLUMNS` is metadata only, and the `MERGE` already rewrites the files that hold the corrected lines, so the column costs nothing beyond today's write.
 
+### Alternative H: keep ranking copies with a window, but over fewer rows (fix 2a alone)
+
+- **How it would work:** the state before the redesign: rank only the repeated-id candidates, cache the classified rows, then shuffle again by day for the write.
+- **Why it is attractive:** already built and proved; no precondition on the data.
+- **Why rejected (STEP 3):** the cache did not fit memory and the write needed a second full shuffle. The events step stayed at 1,303.7 s, longer than the whole 20-minute budget. The cost of STEP 3 is the precondition, which is checked on the data and would surface as a reconcile failure, not a wrong number (`runtime_report.md`, redesign section).
+
+### Alternative I: keep the exact row-id anti join for every event row
+
+- **How it would work:** the reconcile before STEP 4: re-read every raw row id and anti join it with the curated table and the rejects, both ways.
+- **Why it is attractive:** it misses nothing. The fingerprint has a known blind spot (three coordinated errors in one file).
+- **Why rejected as the default:** it took 313.1 s of a rebuild at the median and spilled 1,190 MB. The fingerprint gives the same answer on every file tested, catches every single dropped or doubled row, and falls back to the exact join wherever a file does not balance. The exact join stays available as `--deep-reconcile`, for a rebuild after a code change.
+
 ### Alternative F: add the correction to the existing discount, rather than replace it
 
 - **Why rejected, for now:** every matched line has a discount of 0, so the two give the same total today (A8). The run stops on a line with a non-zero discount, so the choice is made by a person when it starts to matter, not silently.
@@ -103,7 +137,8 @@ Both versions can be read with `VERSION AS OF 'before_corrections'`.
   - Finance's change can be shown line by line, before and after, from the table itself.
   - A rerun gives the same tables: the tag moves to the new step-3 snapshot, and `corrections_applied` is rebuilt (proved by dev runs 1–3, `evidence/phase3_step4_fp_dev_run{1,2}.txt`).
 - **What this costs:**
-  - Before tuning, the duplicate check sorted all 107.9 million events, which was 934 s of the 34-minute rebuild (`evidence/phase4_why_slow_rebuild_523e3555_stages.txt`, stages 28 and 30). Tuning fix 2a now ranks only the events whose id hash repeats. On dev its shuffle fell from 231 MB to 30 MB and the events step from 202.6 s to 152.2 s, with every raw event's outcome unchanged (`runtime_report.md`, fix 2a).
+  - Before tuning, the duplicate check sorted all 107.9 million events, which was 934 s of the 34-minute rebuild (`evidence/phase4_why_slow_rebuild_523e3555_stages.txt`, stages 28 and 30). Tuning fix 2a ranked only the events whose id hash repeats, and the redesign (STEP 3) folded the check into the write's own shuffle. The events step is now 837.8 s at the median of the final redesign series, with every raw event's outcome unchanged (`runtime_report.md`).
+  - The repeated-hash count still spills 1,931 MB to disk on the history (about 55 s); it is the only spill left in the rebuild.
   - Known limit of fix 2a: the repeated hashes are broadcast to every task. At 0.4% repeats that is small. A bulk re-delivery, for example half a month sent twice, could exhaust memory and fail the run loudly; it cannot give a wrong answer (`work/jobs/steps/load_events.py`, `classify`).
   - The corrections are written as several commits (tag, `MERGE`, `corrections_applied`, rejects). A crash between them is repaired by a rerun from `order_lines` (`runbooks/recovery.md`, section 3).
   - Two stop rules can block the corrections on one bad row. That is deliberate.

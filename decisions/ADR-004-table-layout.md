@@ -1,6 +1,6 @@
 # ADR-004: The two large tables are partitioned by calendar month of their business time, stored as zstd Parquet and compacted; since the mid-lab change, events are partitioned by day for new writes
 
-- **Status:** Accepted (approved by the student, 2026-12-16). Confirmed by the Phase 4 layout experiments, which measured file counts, bytes scanned and runtime on four queries (`runtime_report.md`, "Layout experiments"). Amended by the mid-lab change (Phase 5, decisions 5.3 and 5.5): `events` is partitioned by day for new writes.
+- **Status:** Accepted (approved by the student, 2026-12-16). Confirmed by the Phase 4 layout experiments, which measured file counts, bytes scanned and runtime on four queries (`runtime_report.md`, "Layout experiments"). Amended by the mid-lab change (Phase 5, decisions 5.3 and 5.5): `events` is partitioned by day for new writes. Amended by the redesign (STEP 3, 2026-12-17): `events` is written with `write.distribution-mode=none` and fanout, one file per day without a second shuffle.
 - **Date:** 2026-12-16
 - **Decision owner:** the data engineer. The student approved `months(order_ts)` (decision 3.9) on 2026-12-15 and the month-scoped overwrite (6.2) on 2026-12-16. The decision numbers refer to `PHASES.md`.
 
@@ -41,6 +41,13 @@ The month is the unit of everything else: the month reprocess replaces exactly o
 - Category stays a join to `products` (alternative C).
 - **The final timed rebuilds write every event by day (5.5).** A rebuild from raw rewrites everything anyway, and it writes in the current spec. The submitted `events` table therefore holds day files only; the change from months stays visible in its snapshot and spec history. The cost is measured below (alternative A, the `day` layout).
 - The month is still the unit of the reprocess. A month of `events` is now about 28–31 day partitions, replaced together in one commit, and the other months are untouched (`evidence/phase5_history_run.log`, check R1).
+
+**Amendment, the redesign (STEP 3, 2026-12-17):**
+- `lake.kk.events` sets `write.distribution-mode = none` and `write.spark.fanout.enabled = true` (`work/jobs/ddl/events_write_layout.sql`, applied on every run; metadata only).
+- Why it is safe here: the job's own duplicate check already sends each day's rows to one task (ADR-003, amendment). Iceberg's default would shuffle every row again by day before writing. With `none`, it writes the rows where they are. Fanout lets one task write the several days it holds without sorting them first.
+- Result on the history: **730 files for 730 days**, 2.46 MB on average and 6.41 MB at most (`evidence/gate3_files_history.txt`). A rebuild needs no compaction afterwards. A month run writes 31 files for 31 days (`evidence/final2_month_check.log`).
+- Cost removed: the second full shuffle of every event. The write shuffle fell from 10,357 MB to 8,917 MB, and the events step from 1,308.2 s to 818.9 s together with the rest of STEP 3 (`runtime_report.md`, redesign section).
+- Partitioning, compression and the month as the unit of reprocess are unchanged.
 
 ## Alternatives considered
 
@@ -85,6 +92,12 @@ The month is the unit of everything else: the month reprocess replaces exactly o
 - **How it would work:** skip `rewrite_data_files` in maintenance.
 - **Why it is attractive:** maintenance is cheaper, and nothing is rewritten.
 - **Why rejected, measured in Phase 4:** a copy with a ~6.4 MB file target, the state of a table that is never compacted (626 files), was slower on the full read (15.06 against 14.22 s) and on a promotion's windows (0.61 against 0.44 s). It was faster on a single month (0.35 against 0.56 s), because 28 files spread over 4 cores. Compaction stays.
+
+### Alternative F: write without a shuffle, then compact (Phase 4 fix 4)
+
+- **How it would work:** `write.distribution-mode = none` on rows in their read order, then `rewrite_data_files` to bring each partition back to one file.
+- **Why it is attractive:** it removes the shuffle before the write, the same saving as the redesign.
+- **Why rejected (measured on dev, Phase 4):** the rows were not clustered, so every task wrote a piece of every month: 1,385 small files, then a compaction that re-read every event. The events step went from 111.3 s to 138.6 s (`runtime_report.md`, fix 4). The redesign takes the same setting only because its rows already arrive clustered by day from the duplicate check: one file per day, and nothing to compact.
 
 ## Consequences
 
