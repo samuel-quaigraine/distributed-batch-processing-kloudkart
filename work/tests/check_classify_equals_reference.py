@@ -25,6 +25,10 @@ Checks, each printed OK or FAIL:
     without R has at least one (control: the pattern does match) and the same outcome as the
     reference (check 1's comparison). The code before STEP 2 has no repeated_hashes, so the test
     stops there with an AttributeError (evidence/step2_test_before.txt).
+  5 one-shuffle dedupe (redesign STEP 3): dedupe_events.kept_rows(events) holds exactly the rows the
+    reference keeps (same file_id, row_index: 0 on one side only), and load_events.reject_rows holds
+    exactly the reference's rejected rows with the same _reason and _detail. kept_rows's physical plan
+    has one Exchange (hashpartitioning on _day), no Sort and no SortAggregate.
 Edge cases: a NULL event_id or event_ts is never a candidate (INVALID_VALUE, copy 1), as before;
 the raw files are the schema gate's list, as in a build. Dev only by default: on the history the
 reference is the old full sort (~15 min), so the history is covered by the build's reconciliation.
@@ -66,6 +70,8 @@ def numbered(raw: DataFrame) -> tuple[DataFrame, DataFrame]:
     return row_identity.identify(raw, paths), paths.select("file_id", "source_file")
 
 
+SHUFFLE = re.compile(r"\bExchange (hashpartitioning|rangepartitioning|SinglePartition|RoundRobinPartitioning)")
+SORT = re.compile(r"\bSort \[|SortAggregate")   # check 5
 HASH_AGG = re.compile(r"HashAggregate\(keys=\[[^]]*\], functions=\[count\(1\)\], output=\[_h#")   # check 4: final count by id hash
 
 
@@ -120,6 +126,30 @@ def aggregates_once(events: DataFrame, paths: DataFrame, ref: DataFrame) -> list
     return failures + [f.replace("check 1", "check 4") for f in same_outcome(new, ref)]
 
 
+def one_shuffle(spark, dataset: str, paths: DataFrame, ref: DataFrame) -> list[str]:
+    from steps import dedupe_events
+    # Fresh, uncached input with the same file numbers: a cached input prints its own plan (the file
+    # numbering's distinct and sort) inside this one and would be counted.
+    local = spark.createDataFrame(paths.collect(), "file_id int, source_file string")
+    events = row_identity.identify(raw_events(spark, dataset), local.select("source_file", "file_id"))
+    repeated = load_events.repeated_hashes(events).localCheckpoint(eager=True)
+    kept = dedupe_events.kept_rows(events)
+    plan = kept._jdf.queryExecution().executedPlan().toString()
+    exchanges, sorts = len(SHUFFLE.findall(plan)), len(SORT.findall(plan))
+    key = ["file_id", "row_index"]
+    want_kept = ref.where(F.col("_reason").isNull()).select(*key)
+    got_kept = kept.select(*key)
+    kept_diff = got_kept.exceptAll(want_kept).count() + want_kept.exceptAll(got_kept).count()
+    cols = [*key, "_reason", "_detail"]
+    want_rej = ref.where(F.col("_reason").isNotNull()).select(*cols)
+    got_rej = load_events.reject_rows(events, local, repeated, None).select(*cols)
+    rej_diff = got_rej.exceptAll(want_rej).count() + want_rej.exceptAll(got_rej).count()
+    ok = exchanges == 1 and sorts == 0 and kept_diff == 0 and rej_diff == 0
+    log.info("check 5 one shuffle: exchanges %d, sorts %d, kept rows differing %d, rejected rows differing %d %s",
+             exchanges, sorts, kept_diff, rej_diff, "OK" if ok else "FAIL")
+    return [] if ok else [f"check 5: exchanges={exchanges} sorts={sorts} kept_diff={kept_diff} rej_diff={rej_diff}"]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset", default="dev", choices=["dev"])
@@ -132,6 +162,7 @@ def main() -> int:
         failures = ranks_only_candidates(new)   # first: runs on the code before the fix too
         ref = load_events.classify(events, paths, id_hash=F.lit(0).cast("bigint"))
         failures += same_outcome(new, ref) + same_counts(new, ref) + aggregates_once(events, paths, ref)
+        failures += one_shuffle(spark, args.dataset, paths, ref)
         events.unpersist()
     finally:
         spark.stop()

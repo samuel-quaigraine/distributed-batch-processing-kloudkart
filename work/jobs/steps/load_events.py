@@ -25,22 +25,30 @@ Each raw row gets exactly one outcome, the first that applies, in this order:
 Rules 2 and 3 never meet on this data (repeats are all in February 2026); the order
 is fixed so future data gets a predictable reason.
 
-Only rows whose event_id hash is seen more than once are ranked (tuning fix 2a, PHASES.md
-4.d4); the rest are copy 1 without a sort. The classified rows are cached once so the checks,
-the two writes and the counts do not repeat the read and the shuffle. Its cost at full volume is measured in Phase 4.
+How (redesign STEPs 2-3, 2026-12-17; nothing is cached):
+  * the id hashes seen more than once are counted once and stored (stored_repeated); the same pass
+    stops the run on an unknown event name, before any write;
+  * kept rows: dedupe_events.kept_rows, one shuffle by day that removes duplicates and feeds the
+    write (lowest raw_key = lowest (source_file, row_index), file_ids in path order, checked);
+  * rejected rows: reject_rows ranks only the rows that can be rejected (tuning fix 2a's candidates,
+    NULLs, out of history), with the rule above, so their reason and detail are unchanged;
+  * counts: Observations on the two writes.
 Rerun-safe: the table is replaced whole and the two sources' rejects are replaced; a
 single-month run replaces only that month of both (6.2).
 """
 
 from functools import reduce
 
-from pyspark.sql import Column, DataFrame, SparkSession, Window
+from py4j.protocol import Py4JJavaError
+from pyspark.errors import PySparkException
+from pyspark.sql import Column, DataFrame, Observation, SparkSession, Window
 from pyspark.sql import functions as F
 
 import config
 import schemas
-from common.lake import ensure_table, reject_frame, replace_all, replace_range, replace_rejects, require_no_shrink
-from steps import change_request, month_scope, row_identity, source_files
+from common.lake import (ensure_table, reject_frame, replace_all, replace_range, replace_rejects, require_no_shrink,
+                         sql_statements)
+from steps import change_request, dedupe_events, month_scope, row_identity, source_files
 
 # Raw name -> curated name, per platform (F-04; meaning per ASSUMPTIONS.md A4).
 EVENT_TYPES = {
@@ -50,6 +58,8 @@ EVENT_TYPES = {
             "purchase": "purchase", "wishlist": "wishlist"},
 }
 SOURCES = {"old": "events_old", "new": "events_new"}     # rejects.source values
+REASONS = ("INVALID_VALUE", "DUPLICATE_EVENT", "OUT_OF_HISTORY")
+UNKNOWN_EVENT_MARK = "UNKNOWN_EVENT_TYPE"    # text of the raise_error that stops a run on an unknown name
 RAW_SCHEMAS = {"old": schemas.CLICKSTREAM_OLD, "new": schemas.CLICKSTREAM_NEW}
 
 
@@ -81,7 +91,7 @@ def present(files: dict[str, list[str]]) -> list[str]:
 def read_platform(spark: SparkSession, files: list[str], platform: str) -> DataFrame:
     """Raw rows of one platform in the curated shape, plus _price_raw for the payload."""
     # A name missing from the map gives NULL (checked on Spark 4.1.2 with ANSI on), which
-    # require_known_event_types turns into a stop before any write.
+    # stored_repeated turns into a stop before any write.
     mapping = F.create_map(*[F.lit(x) for pair in EVENT_TYPES[platform].items() for x in pair])
     raw = spark.read.schema(RAW_SCHEMAS[platform]).parquet(*files)
     price_raw = "price_ghs" if platform == "old" else "price_pesewas"
@@ -103,10 +113,29 @@ def repeated_hashes(events: DataFrame, id_hash: Column | None = None) -> DataFra
     Redesign STEP 2: load_events computes this once and stores it with localCheckpoint, so the
     aggregation over all 107.9M ids runs once; before, the plan ran it twice (final series stages 29
     and 30, each spilling 1,931 MB). About 0.4% of ids repeat, so the result is small (P3: 429,495).
+    It also reads every row's event_type: a name outside the platform's map (NULL after mapping) makes
+    the job fail with UNKNOWN_EVENT_MARK (raise_error, built in), so stored_repeated stops the run
+    before anything is written (STEP 3: this replaces a separate scan, require_known_event_types).
     """
     valid = F.col("event_id").isNotNull() & F.col("event_ts").isNotNull()
     h = F.xxhash64("event_id") if id_hash is None else id_hash
-    return events.where(valid).groupBy(h.alias("_h")).count().where(F.col("count") > 1).select("_h")
+    unknown = F.raise_error(F.concat(F.lit(f"{UNKNOWN_EVENT_MARK} platform "), F.col("platform"),
+                                     F.lit(" name "), F.coalesce("event_type_raw", F.lit("NULL"))))
+    checked = F.when(F.col("event_type").isNull(), unknown).when(valid, h)
+    return (events.select(checked.alias("_h")).where(F.col("_h").isNotNull())
+            .groupBy("_h").count().where(F.col("count") > 1).select("_h"))
+
+
+def stored_repeated(events: DataFrame) -> DataFrame:
+    """repeated_hashes computed now and kept (localCheckpoint); UnknownEventTypeError on an unknown name."""
+    try:
+        return repeated_hashes(events).localCheckpoint(eager=True)
+    except (PySparkException, Py4JJavaError) as err:
+        if UNKNOWN_EVENT_MARK in str(err):
+            found = str(err).split(UNKNOWN_EVENT_MARK, 1)[1].splitlines()[0][:200]
+            raise UnknownEventTypeError(f"event name outside the mapping:{found}; extend EVENT_TYPES after "
+                                        f"checking its meaning. Nothing written.") from err
+        raise
 
 
 def classify(events: DataFrame, paths: DataFrame, id_hash: Column | None = None,
@@ -158,15 +187,6 @@ def classify(events: DataFrame, paths: DataFrame, id_hash: Column | None = None,
             .withColumn("data_month", F.date_format("event_ts", "yyyy-MM")))
 
 
-def require_known_event_types(classified: DataFrame) -> None:
-    unknown = (classified.where(F.col("event_type").isNull())
-               .groupBy("platform", "event_type_raw").count().limit(20).collect())
-    if unknown:
-        raise UnknownEventTypeError(
-            f"event names outside the mapping (platform, name, rows): "
-            f"{[tuple(r) for r in unknown]}; extend EVENT_TYPES after checking their meaning")
-
-
 def _rejects(classified: DataFrame, run_id: str, paths: DataFrame) -> DataFrame:
     """Rejected rows, with their path joined back; payload = raw field names and values (customer_id and price as text)."""
     raw_fields = F.struct(
@@ -181,37 +201,66 @@ def _rejects(classified: DataFrame, run_id: str, paths: DataFrame) -> DataFrame:
                         payload=F.to_json(raw_fields))
 
 
+def reject_rows(events: DataFrame, paths: DataFrame, repeated: DataFrame, month: str | None) -> DataFrame:
+    """Rejected raw rows, classified by the rule before STEP 3, reading only rows that can be rejected.
+
+    A row can be rejected only if its id or time is NULL, it is outside the history, or its id hash is
+    repeated (all copies of a repeated id share the hash, so every copy is present to rank). classify on
+    that small set gives each row the reason the full classification gave it.
+    """
+    maybe = (events.withColumn("_h", F.xxhash64("event_id"))
+             .join(F.broadcast(repeated.withColumn("_r", F.lit(True))), "_h", "left")
+             .where(F.coalesce("_r", F.lit(False)) | F.col("event_id").isNull() | F.col("event_ts").isNull()
+                    | ~dedupe_events.in_history())
+             .drop("_h", "_r"))
+    rejected = classify(maybe, paths, repeated=repeated).where(F.col("_reason").isNotNull())
+    return rejected.where(F.col("data_month") == month) if month else rejected
+
+
+def _observed_counts(kept: Observation, rejected: Observation) -> dict:
+    """{'events_old.kept': n, 'events_new.DUPLICATE_EVENT': n, ...}, outcomes with 0 rows left out."""
+    values = {**kept.get, **rejected.get}
+    return {f"{SOURCES[k.split('|')[0]]}.{k.split('|')[1]}": v for k, v in values.items() if v}
+
+
 def load_events(spark: SparkSession, files: dict[str, list[str]], ns: str, run_id: str,
                 month: str | None = None, allow_shrink: bool = False) -> dict:
     """files: {'old': [...], 'new': [...]} from the gate. Returns counts per source.
 
-    month (single-month reprocess, 6.2-6.3): files is the month's read set; every row is
-    classified as in a full run, then only rows of that month are written, replacing the
-    month's events and its events rejects. Counts are for the month only.
+    month (single-month reprocess, 6.2-6.3): files is the month's read set; only rows of that month are
+    kept and written, replacing the month's events and its events rejects. Counts are for the month only.
+    Redesign STEP 3: nothing is cached. Before any write: file_ids in path order, unknown names (both stop
+    the run). Then two passes over the raw rows: the kept rows (one shuffle, by day) and the rows that can
+    be rejected (a small filtered set). Counts come from Observations on those two writes, no extra action.
     """
+    source_files.require_path_order(spark, ns, list(SOURCES.values()))
     paths = source_files.paths(spark, ns)
     raw = reduce(DataFrame.unionByName, [read_platform(spark, files[p], p) for p in present(files)])
     events = row_identity.identify(raw, source_files.ids(spark, ns))
-    repeated = repeated_hashes(events).localCheckpoint(eager=True)    # STEP 2: aggregated once
-    classified = classify(events, paths, repeated=repeated).persist()
-    try:
-        require_known_event_types(classified)
-        table = ensure_table(spark, ns, "events")
-        change_request.partition_events_by_day(spark, ns)          # Phase 5, decision 5.4
-        row_identity.migrate_events(spark, ns, full_rebuild=month is None)   # redesign STEP 1
-        scope = classified.where(F.col("data_month") == month) if month else classified
-        kept = scope.where(F.col("_reason").isNull()).withColumn("loaded_run_id", F.lit(run_id))
-        if month:
-            require_no_shrink(spark, table, "event_ts", *month_scope.bounds(month), kept.count(), allow_shrink)
-            replace_range(kept.select(*spark.table(table).columns), table, "event_ts", *month_scope.bounds(month))
-        else:
-            replace_all(kept.select(*spark.table(table).columns), table)
-        replace_rejects(spark, ns, list(SOURCES.values()), _rejects(scope, run_id, paths), month)
-        counts = (scope.groupBy("platform", F.coalesce("_reason", F.lit("kept")).alias("outcome"))
-                  .count().collect())
-    finally:
-        classified.unpersist()
-    return {f"{SOURCES[r.platform]}.{r.outcome}": r["count"] for r in counts}
+    repeated = stored_repeated(events)                                 # STEP 2; stops on unknown names
+    table = ensure_table(spark, ns, "events")
+    change_request.partition_events_by_day(spark, ns)                  # Phase 5, decision 5.4
+    row_identity.migrate_events(spark, ns, full_rebuild=month is None)  # redesign STEP 1
+    for body in sql_statements("events_write_layout", ns):            # redesign STEP 3
+        spark.sql(body)
+    scope = events
+    if month:                                  # a range on event_ts, [first day, first day of next month)
+        start, end = month_scope.bounds(month)
+        scope = events.where((F.col("event_ts") >= F.lit(start)) & (F.col("event_ts") < F.lit(end)))
+    kept_obs, rejected_obs = Observation("events_kept"), Observation("events_rejected")
+    kept = (dedupe_events.kept_rows(scope).withColumn("loaded_run_id", F.lit(run_id))
+            .observe(kept_obs, *[F.sum(F.when(F.col("platform") == p, 1).otherwise(0)).alias(f"{p}|kept")
+                                 for p in SOURCES]))
+    rejected = reject_rows(events, paths, repeated, month).observe(rejected_obs, *[
+        F.sum(F.when((F.col("platform") == p) & (F.col("_reason") == r), 1).otherwise(0)).alias(f"{p}|{r}")
+        for p in SOURCES for r in REASONS])
+    if month:
+        require_no_shrink(spark, table, "event_ts", *month_scope.bounds(month), kept.count(), allow_shrink)
+        replace_range(kept.select(*spark.table(table).columns), table, "event_ts", *month_scope.bounds(month))
+    else:
+        replace_all(kept.select(*spark.table(table).columns), table)
+    replace_rejects(spark, ns, list(SOURCES.values()), _rejects(rejected, run_id, paths), month)
+    return _observed_counts(kept_obs, rejected_obs)
 
 
 def read_raw_ids(spark: SparkSession, files: dict[str, list[str]]) -> DataFrame:
