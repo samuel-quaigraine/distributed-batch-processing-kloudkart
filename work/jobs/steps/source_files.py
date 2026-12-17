@@ -31,6 +31,10 @@ class SourceFileChangedError(RuntimeError):
     """A raw file's row count differs from the one recorded when it was first checked. Nothing written."""
 
 
+class PathOrderError(RuntimeError):
+    """file_ids of these sources are not in path order, so min(raw_key) would keep a different copy."""
+
+
 def spark_path(local: str) -> str:
     """The gate's local path as Spark's _metadata.file_path reports it (probe P3: 0 unmatched)."""
     return "file:" + local
@@ -86,3 +90,21 @@ def paths(spark: SparkSession, ns: str) -> DataFrame:
 def ids(spark: SparkSession, ns: str) -> DataFrame:
     """(source_file, file_id), the same lookup keyed for the raw side."""
     return paths(spark, ns).select("source_file", F.col("file_id"))
+
+
+def require_path_order(spark: SparkSession, ns: str, sources: list[str]) -> int:
+    """Stop unless the file_ids of these sources rise with the path (redesign STEP 3).
+
+    The event dedupe keeps the copy with the lowest raw_key, which is the lowest (source_file, row_index)
+    only while file_ids follow path order. True for every file registered so far (assigned sorted); a file
+    that arrives later with a path sorting before a known one would break it: the run stops before any
+    write, and the fix is a decision (renumber in a full rebuild), not a silent change of kept copies.
+    Paths are ASCII (register refuses others), so Python's sort equals Spark's. Returns files checked.
+    """
+    rows = (spark.table(f"{ns}.source_files").where(F.col("source").isin(sources))
+            .select("source_file", "file_id").collect())
+    ordered = [r.file_id for r in sorted(rows, key=lambda r: r.source_file)]
+    breaks = [(a, b) for a, b in zip(ordered, ordered[1:]) if b <= a]
+    if breaks:
+        raise PathOrderError(f"{len(breaks)} file_id pairs out of path order in {ns}.source_files, first {breaks[:5]}")
+    return len(rows)

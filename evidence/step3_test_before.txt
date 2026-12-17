@@ -1,0 +1,8 @@
+# STEP 3 tests run against the pre-STEP 3 code (git HEAD 4a5de3a work/jobs, copied to work/scratch/step3_before)
+WARNING: Using incubator modules: jdk.incubator.vector
+Traceback (most recent call last):
+  File "/home/jovyan/work/scratch/step3_before/work/tests/check_classify_events.py", line 37, in <module>
+    from steps.load_events import UnknownEventTypeError, classify, stored_repeated  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'stored_repeated' from 'steps.load_events' (/home/jovyan/work/scratch/step3_before/work/jobs/steps/load_events.py)
+exit=1

@@ -1,0 +1,15 @@
+# STEP 3 tests on the STEP 3 code, dev, 4 CPU / 6 GB
+## check_classify_events.py
+exit: exit=0
+PASS check_classify_events: 16 rows as expected under 3 id hashes and 2 file numberings; kept_rows keeps classify's copies only with ids in path order; unknown name stops the run
+## check_classify_equals_reference.py --dataset dev (work/logs/check_classify_equals_reference.log)
+2026-12-17 11:11:25,840 INFO check_classify_equals_reference check 3 plan {'BroadcastHashJoin': True, 'Window': True, 'Union': True} OK
+2026-12-17 11:13:34,654 INFO check_classify_equals_reference check 1 rows 2165073, only in new 0, only in reference 0, differ 0
+2026-12-17 11:13:34,655 INFO check_classify_equals_reference check 1 same outcome OK
+2026-12-17 11:14:20,780 INFO check_classify_equals_reference check 2 counts new {('new', 'DUPLICATE_EVENT'): 8242, ('new', 'OUT_OF_HISTORY'): 46, ('new', 'kept'): 1443264, ('old', 'kept'): 713521}
+2026-12-17 11:14:20,781 INFO check_classify_equals_reference check 2 counts OK
+2026-12-17 11:14:31,878 INFO check_classify_equals_reference check 4 aggregates on _h: without a stored set 2 (control, must be > 0), with it 0 OK
+2026-12-17 11:15:05,016 INFO check_classify_equals_reference check 1 rows 2165073, only in new 0, only in reference 0, differ 0
+2026-12-17 11:15:05,020 INFO check_classify_equals_reference check 1 same outcome OK
+2026-12-17 11:18:27,062 INFO check_classify_equals_reference check 5 one shuffle: exchanges 1, sorts 0, kept rows differing 0, rejected rows differing 0 OK
+2026-12-17 11:18:30,015 INFO check_classify_equals_reference PASS: 0 failure(s)

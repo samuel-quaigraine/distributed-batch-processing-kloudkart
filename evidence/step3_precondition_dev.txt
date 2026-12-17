@@ -1,0 +1,4 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+PRECONDITION dev: distinct business rows 2,156,831, distinct event_id 2,156,831
+PASS copies of an event_id are identical in every business column

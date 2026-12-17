@@ -11,3 +11,57 @@
 2026-12-17 04:18:13,259 INFO check_classify_equals_reference check 2 counts new {('new', 'DUPLICATE_EVENT'): 8242, ('new', 'OUT_OF_HISTORY'): 46, ('new', 'kept'): 1443264, ('old', 'kept'): 713521}
 2026-12-17 04:18:13,260 INFO check_classify_equals_reference check 2 counts OK
 2026-12-17 04:18:14,536 INFO check_classify_equals_reference PASS: 0 failure(s)
+2026-12-17 09:36:42,535 INFO check_classify_equals_reference check 3 plan {'BroadcastHashJoin': True, 'Window': True, 'Union': True} OK
+2026-12-17 09:38:23,470 INFO check_classify_equals_reference check 1 rows 2165073, only in new 0, only in reference 0, differ 0
+2026-12-17 09:38:23,472 INFO check_classify_equals_reference check 1 same outcome OK
+2026-12-17 09:38:53,601 INFO check_classify_equals_reference check 2 counts new {('new', 'DUPLICATE_EVENT'): 8242, ('new', 'OUT_OF_HISTORY'): 46, ('new', 'kept'): 1443264, ('old', 'kept'): 713521}
+2026-12-17 09:38:53,603 INFO check_classify_equals_reference check 2 counts OK
+2026-12-17 09:39:58,684 INFO check_classify_equals_reference check 3 plan {'BroadcastHashJoin': True, 'Window': True, 'Union': True} OK
+2026-12-17 09:41:44,105 INFO check_classify_equals_reference check 1 rows 2165073, only in new 0, only in reference 0, differ 0
+2026-12-17 09:41:44,107 INFO check_classify_equals_reference check 1 same outcome OK
+2026-12-17 09:42:17,913 INFO check_classify_equals_reference check 2 counts new {('new', 'DUPLICATE_EVENT'): 8242, ('new', 'OUT_OF_HISTORY'): 46, ('new', 'kept'): 1443264, ('old', 'kept'): 713521}
+2026-12-17 09:42:17,914 INFO check_classify_equals_reference check 2 counts OK
+2026-12-17 09:42:26,179 INFO check_classify_equals_reference check 4 plan without HashAggregate FAIL
+2026-12-17 09:42:52,881 INFO check_classify_equals_reference check 1 rows 2165073, only in new 0, only in reference 0, differ 0
+2026-12-17 09:42:52,883 INFO check_classify_equals_reference check 1 same outcome OK
+2026-12-17 09:42:54,051 ERROR check_classify_equals_reference FAIL check 4: classify with a stored repeated set still aggregates
+2026-12-17 09:42:54,053 INFO check_classify_equals_reference FAIL: 1 failure(s)
+2026-12-17 09:43:31,350 INFO check_classify_equals_reference check 3 plan {'BroadcastHashJoin': True, 'Window': True, 'Union': True} OK
+2026-12-17 09:45:16,863 INFO check_classify_equals_reference check 1 rows 2165073, only in new 0, only in reference 0, differ 0
+2026-12-17 09:45:16,865 INFO check_classify_equals_reference check 1 same outcome OK
+2026-12-17 09:45:47,134 INFO check_classify_equals_reference check 2 counts new {('new', 'DUPLICATE_EVENT'): 8242, ('new', 'OUT_OF_HISTORY'): 46, ('new', 'kept'): 1443264, ('old', 'kept'): 713521}
+2026-12-17 09:45:47,137 INFO check_classify_equals_reference check 2 counts OK
+2026-12-17 09:45:53,293 INFO check_classify_equals_reference check 4 plan without HashAggregate FAIL
+2026-12-17 09:46:18,477 INFO check_classify_equals_reference check 1 rows 2165073, only in new 0, only in reference 0, differ 0
+2026-12-17 09:46:18,478 INFO check_classify_equals_reference check 1 same outcome OK
+2026-12-17 09:46:19,466 ERROR check_classify_equals_reference FAIL check 4: classify with a stored repeated set still aggregates
+2026-12-17 09:46:19,468 INFO check_classify_equals_reference FAIL: 1 failure(s)
+2026-12-17 09:46:52,108 INFO check_classify_equals_reference check 3 plan {'BroadcastHashJoin': True, 'Window': True, 'Union': True} OK
+2026-12-17 09:48:46,959 INFO check_classify_equals_reference check 1 rows 2165073, only in new 0, only in reference 0, differ 0
+2026-12-17 09:48:46,960 INFO check_classify_equals_reference check 1 same outcome OK
+2026-12-17 09:49:21,234 INFO check_classify_equals_reference check 2 counts new {('new', 'DUPLICATE_EVENT'): 8242, ('new', 'OUT_OF_HISTORY'): 46, ('new', 'kept'): 1443264, ('old', 'kept'): 713521}
+2026-12-17 09:49:21,236 INFO check_classify_equals_reference check 2 counts OK
+2026-12-17 09:49:30,343 INFO check_classify_equals_reference check 4 aggregates on _h: without a stored set 0 (control, must be > 0), with it 0 FAIL
+2026-12-17 09:49:58,190 INFO check_classify_equals_reference check 1 rows 2165073, only in new 0, only in reference 0, differ 0
+2026-12-17 09:49:58,191 INFO check_classify_equals_reference check 1 same outcome OK
+2026-12-17 09:49:59,001 ERROR check_classify_equals_reference FAIL check 4: aggregates on _h control=0 stored=0
+2026-12-17 09:49:59,002 INFO check_classify_equals_reference FAIL: 1 failure(s)
+2026-12-17 09:51:46,817 INFO check_classify_equals_reference check 3 plan {'BroadcastHashJoin': True, 'Window': True, 'Union': True} OK
+2026-12-17 09:53:25,492 INFO check_classify_equals_reference check 1 rows 2165073, only in new 0, only in reference 0, differ 0
+2026-12-17 09:53:25,494 INFO check_classify_equals_reference check 1 same outcome OK
+2026-12-17 09:53:56,840 INFO check_classify_equals_reference check 2 counts new {('new', 'DUPLICATE_EVENT'): 8242, ('new', 'OUT_OF_HISTORY'): 46, ('new', 'kept'): 1443264, ('old', 'kept'): 713521}
+2026-12-17 09:53:56,841 INFO check_classify_equals_reference check 2 counts OK
+2026-12-17 09:54:05,384 INFO check_classify_equals_reference check 4 aggregates on _h: without a stored set 2 (control, must be > 0), with it 0 OK
+2026-12-17 09:54:29,140 INFO check_classify_equals_reference check 1 rows 2165073, only in new 0, only in reference 0, differ 0
+2026-12-17 09:54:29,142 INFO check_classify_equals_reference check 1 same outcome OK
+2026-12-17 09:54:29,995 INFO check_classify_equals_reference PASS: 0 failure(s)
+2026-12-17 11:11:25,840 INFO check_classify_equals_reference check 3 plan {'BroadcastHashJoin': True, 'Window': True, 'Union': True} OK
+2026-12-17 11:13:34,654 INFO check_classify_equals_reference check 1 rows 2165073, only in new 0, only in reference 0, differ 0
+2026-12-17 11:13:34,655 INFO check_classify_equals_reference check 1 same outcome OK
+2026-12-17 11:14:20,780 INFO check_classify_equals_reference check 2 counts new {('new', 'DUPLICATE_EVENT'): 8242, ('new', 'OUT_OF_HISTORY'): 46, ('new', 'kept'): 1443264, ('old', 'kept'): 713521}
+2026-12-17 11:14:20,781 INFO check_classify_equals_reference check 2 counts OK
+2026-12-17 11:14:31,878 INFO check_classify_equals_reference check 4 aggregates on _h: without a stored set 2 (control, must be > 0), with it 0 OK
+2026-12-17 11:15:05,016 INFO check_classify_equals_reference check 1 rows 2165073, only in new 0, only in reference 0, differ 0
+2026-12-17 11:15:05,020 INFO check_classify_equals_reference check 1 same outcome OK
+2026-12-17 11:18:27,062 INFO check_classify_equals_reference check 5 one shuffle: exchanges 1, sorts 0, kept rows differing 0, rejected rows differing 0 OK
+2026-12-17 11:18:30,015 INFO check_classify_equals_reference PASS: 0 failure(s)
