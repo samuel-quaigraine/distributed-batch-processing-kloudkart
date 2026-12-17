@@ -1,0 +1,53 @@
+{
+  "dataset": "history",
+  "base": "lake.kk.events",
+  "cpus": 4,
+  "mem_gb": 6,
+  "tables": {
+    "base": {
+      "table": "lake.kk.events",
+      "files": 33,
+      "bytes": 2335467522,
+      "median_bytes": 81012251
+    },
+    "day": {
+      "table": "lake.kk_layout.events_day",
+      "partition": "days(event_ts)",
+      "properties": {
+        "write.parquet.compression-codec": "zstd"
+      },
+      "files": 730,
+      "bytes": 2025028039,
+      "median_bytes": 2671189,
+      "same_rows": true
+    },
+    "snappy": {
+      "table": "lake.kk_layout.events_snappy",
+      "partition": "months(event_ts)",
+      "properties": {
+        "write.parquet.compression-codec": "snappy"
+      },
+      "files": 32,
+      "bytes": 3308419943,
+      "median_bytes": 117709019,
+      "same_rows": true
+    },
+    "small": {
+      "table": "lake.kk_layout.events_small",
+      "partition": "months(event_ts)",
+      "properties": {
+        "write.parquet.compression-codec": "zstd",
+        "write.target-file-size-bytes": "6751020"
+      },
+      "files": 626,
+      "bytes": 2418079964,
+      "median_bytes": 4026773,
+      "same_rows": true
+    }
+  },
+  "snapshot": 3111447944107726912,
+  "rows_hash": [
+    107493310,
+    "-28798175956169720409474"
+  ]
+}

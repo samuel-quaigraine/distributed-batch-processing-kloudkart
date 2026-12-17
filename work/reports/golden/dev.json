@@ -1,0 +1,599 @@
+{
+ "dataset": "dev",
+ "fingerprints": {
+  "corrections_applied": {
+   "2026-03": {
+    "business": "-28387132710986277296",
+    "detail": "None",
+    "lineage": "45950991510782050879",
+    "n": 28
+   }
+  },
+  "events": {
+   "2024-10": {
+    "business": "21888528984385265395",
+    "detail": "None",
+    "lineage": "-54659990214414097931",
+    "n": 65105
+   },
+   "2024-11": {
+    "business": "1537871353003563229969",
+    "detail": "None",
+    "lineage": "1532318621501415726250",
+    "n": 69379
+   },
+   "2024-12": {
+    "business": "1102972065548231944684",
+    "detail": "None",
+    "lineage": "310853050456109276870",
+    "n": 99500
+   },
+   "2025-01": {
+    "business": "1578532489320050881400",
+    "detail": "None",
+    "lineage": "773737037786613935028",
+    "n": 66927
+   },
+   "2025-02": {
+    "business": "761267902659218929268",
+    "detail": "None",
+    "lineage": "1462557446379528102557",
+    "n": 67682
+   },
+   "2025-03": {
+    "business": "889073896045494876583",
+    "detail": "None",
+    "lineage": "2823509625259745661345",
+    "n": 75008
+   },
+   "2025-04": {
+    "business": "-434427347975886284229",
+    "detail": "None",
+    "lineage": "-1767321596841098293898",
+    "n": 76400
+   },
+   "2025-05": {
+    "business": "656073773028818542150",
+    "detail": "None",
+    "lineage": "838294930958716424512",
+    "n": 80625
+   },
+   "2025-06": {
+    "business": "-199275611395288751404",
+    "detail": "None",
+    "lineage": "-1191900308408531200253",
+    "n": 78220
+   },
+   "2025-07": {
+    "business": "1135421706073695250819",
+    "detail": "None",
+    "lineage": "3062733463948735144944",
+    "n": 80018
+   },
+   "2025-08": {
+    "business": "1968549759154190344810",
+    "detail": "None",
+    "lineage": "-433760611559980894035",
+    "n": 83750
+   },
+   "2025-09": {
+    "business": "2954235557555077250839",
+    "detail": "None",
+    "lineage": "95474584094771725310",
+    "n": 83265
+   },
+   "2025-10": {
+    "business": "-641449330162131753619",
+    "detail": "None",
+    "lineage": "1443615408003490023730",
+    "n": 90342
+   },
+   "2025-11": {
+    "business": "-691923819532551315048",
+    "detail": "None",
+    "lineage": "-191139565933446301813",
+    "n": 93531
+   },
+   "2025-12": {
+    "business": "2072891691134405509982",
+    "detail": "None",
+    "lineage": "-998651711641381863026",
+    "n": 136291
+   },
+   "2026-01": {
+    "business": "-1608814913544328621277",
+    "detail": "None",
+    "lineage": "-1064091271446935662558",
+    "n": 90302
+   },
+   "2026-02": {
+    "business": "1489318232725567658797",
+    "detail": "None",
+    "lineage": "-987411487211332688710",
+    "n": 88361
+   },
+   "2026-03": {
+    "business": "1447138266882235665426",
+    "detail": "None",
+    "lineage": "451880020340127095209",
+    "n": 99302
+   },
+   "2026-04": {
+    "business": "1313768718946135787332",
+    "detail": "None",
+    "lineage": "1900536209286303706910",
+    "n": 100495
+   },
+   "2026-05": {
+    "business": "629087463086842985694",
+    "detail": "None",
+    "lineage": "-180342458109578665477",
+    "n": 104270
+   },
+   "2026-06": {
+    "business": "-1077622849628161101879",
+    "detail": "None",
+    "lineage": "2045858344743721021223",
+    "n": 102320
+   },
+   "2026-07": {
+    "business": "-729585469096381572499",
+    "detail": "None",
+    "lineage": "1643778354818693448699",
+    "n": 107420
+   },
+   "2026-08": {
+    "business": "-113624897339512502528",
+    "detail": "None",
+    "lineage": "3331026703851292425419",
+    "n": 111326
+   },
+   "2026-09": {
+    "business": "67494138104420873233",
+    "detail": "None",
+    "lineage": "1364795465303936176073",
+    "n": 106946
+   }
+  },
+  "order_lines": {
+   "2024-10": {
+    "business": "200960630385878498344",
+    "detail": "None",
+    "lineage": "-153397966900141123770",
+    "n": 2890
+   },
+   "2024-11": {
+    "business": "278267278625212650779",
+    "detail": "None",
+    "lineage": "-217334130062295624551",
+    "n": 3228
+   },
+   "2024-12": {
+    "business": "-541466536256829245917",
+    "detail": "None",
+    "lineage": "-573576851657201984487",
+    "n": 4717
+   },
+   "2025-01": {
+    "business": "-650586439700554411452",
+    "detail": "None",
+    "lineage": "-1246649426747070182",
+    "n": 3114
+   },
+   "2025-02": {
+    "business": "290829219314177194302",
+    "detail": "None",
+    "lineage": "-380064597621952848242",
+    "n": 3226
+   },
+   "2025-03": {
+    "business": "-329471133073582720718",
+    "detail": "None",
+    "lineage": "-95144421363257970759",
+    "n": 3534
+   },
+   "2025-04": {
+    "business": "473494492210206865581",
+    "detail": "None",
+    "lineage": "-155028687848975807130",
+    "n": 3597
+   },
+   "2025-05": {
+    "business": "761232787720035673190",
+    "detail": "None",
+    "lineage": "208285370511458088440",
+    "n": 3920
+   },
+   "2025-06": {
+    "business": "250877687454441051182",
+    "detail": "None",
+    "lineage": "425561905572389582058",
+    "n": 3735
+   },
+   "2025-07": {
+    "business": "335699455188016706492",
+    "detail": "None",
+    "lineage": "74900497151848282009",
+    "n": 3668
+   },
+   "2025-08": {
+    "business": "-120796782637139378790",
+    "detail": "None",
+    "lineage": "-62397810409554220299",
+    "n": 3984
+   },
+   "2025-09": {
+    "business": "120152007652884070900",
+    "detail": "None",
+    "lineage": "129521820885457789561",
+    "n": 3937
+   },
+   "2025-10": {
+    "business": "-180938536392313276708",
+    "detail": "None",
+    "lineage": "-394958377555037504100",
+    "n": 4195
+   },
+   "2025-11": {
+    "business": "-409671236098237566205",
+    "detail": "None",
+    "lineage": "-291052819809395062374",
+    "n": 4296
+   },
+   "2025-12": {
+    "business": "-84231942473393113752",
+    "detail": "None",
+    "lineage": "69701274972448012002",
+    "n": 6523
+   },
+   "2026-01": {
+    "business": "-364376416965808102629",
+    "detail": "None",
+    "lineage": "-395851892724160043724",
+    "n": 4198
+   },
+   "2026-02": {
+    "business": "-26030416332276892209",
+    "detail": "None",
+    "lineage": "-424832822275129071660",
+    "n": 4287
+   },
+   "2026-03": {
+    "business": "-365425574478416721787",
+    "detail": "None",
+    "lineage": "-32649129663269986286",
+    "n": 4520
+   },
+   "2026-04": {
+    "business": "-48356408217002355862",
+    "detail": "None",
+    "lineage": "-775527330916572282765",
+    "n": 4809
+   },
+   "2026-05": {
+    "business": "-11823832209607074863",
+    "detail": "None",
+    "lineage": "302012093917189652005",
+    "n": 4931
+   },
+   "2026-06": {
+    "business": "-386503454178029120438",
+    "detail": "None",
+    "lineage": "251081771945877670252",
+    "n": 4829
+   },
+   "2026-07": {
+    "business": "-66504882282547666998",
+    "detail": "None",
+    "lineage": "520048421031787060296",
+    "n": 5073
+   },
+   "2026-08": {
+    "business": "-318499485302964870340",
+    "detail": "None",
+    "lineage": "219513461112005652637",
+    "n": 5283
+   },
+   "2026-09": {
+    "business": "127704727097954334892",
+    "detail": "None",
+    "lineage": "482855843506049054622",
+    "n": 5233
+   }
+  },
+  "orders": {
+   "2024-10": {
+    "n": 1662
+   },
+   "2024-11": {
+    "n": 1855
+   },
+   "2024-12": {
+    "n": 2665
+   },
+   "2025-01": {
+    "n": 1769
+   },
+   "2025-02": {
+    "n": 1766
+   },
+   "2025-03": {
+    "n": 2020
+   },
+   "2025-04": {
+    "n": 2066
+   },
+   "2025-05": {
+    "n": 2203
+   },
+   "2025-06": {
+    "n": 2115
+   },
+   "2025-07": {
+    "n": 2093
+   },
+   "2025-08": {
+    "n": 2290
+   },
+   "2025-09": {
+    "n": 2242
+   },
+   "2025-10": {
+    "n": 2366
+   },
+   "2025-11": {
+    "n": 2480
+   },
+   "2025-12": {
+    "n": 3690
+   },
+   "2026-01": {
+    "n": 2406
+   },
+   "2026-02": {
+    "n": 2418
+   },
+   "2026-03": {
+    "n": 2587
+   },
+   "2026-04": {
+    "n": 2738
+   },
+   "2026-05": {
+    "n": 2821
+   },
+   "2026-06": {
+    "n": 2775
+   },
+   "2026-07": {
+    "n": 2909
+   },
+   "2026-08": {
+    "n": 3037
+   },
+   "2026-09": {
+    "n": 2936
+   }
+  },
+  "products": {
+   "all": {
+    "business": "-119569403528450079515",
+    "detail": "None",
+    "lineage": "-6751415371544118388800",
+    "n": 1200
+   }
+  },
+  "promo_windows": {
+   "all": {
+    "business": "58279570260014759842",
+    "detail": "None",
+    "lineage": "27972",
+    "n": 666
+   }
+  },
+  "promotions": {
+   "all": {
+    "business": "10452994572319869032",
+    "detail": "None",
+    "lineage": "9579790667240342612",
+    "n": 74
+   }
+  },
+  "rejects": {
+   "corrections|NO_MATCHING_LINE|none": {
+    "business": "-14934474250924798446",
+    "detail": "10239700478278282560",
+    "lineage": "10988121396399353115",
+    "n": 5
+   },
+   "corrections|REPEATED_CORRECTION|none": {
+    "business": "-5383867695875883916",
+    "detail": "8040914695778187267",
+    "lineage": "-5826491389982011218",
+    "n": 2
+   },
+   "events_new|DUPLICATE_EVENT|2026-02": {
+    "business": "486307449187023783678",
+    "detail": "-824016579967572055113",
+    "lineage": "989518924045809865464",
+    "n": 8242
+   },
+   "events_new|OUT_OF_HISTORY|2026-10": {
+    "business": "16933778383810851211",
+    "detail": "72015228688859168629",
+    "lineage": "-6129332787780916783",
+    "n": 46
+   },
+   "order_lines|REEXPORT_DUPLICATE|2025-11": {
+    "business": "234561413851383172976",
+    "detail": "-568822517264115794357",
+    "lineage": "-34456250309491628801",
+    "n": 4296
+   }
+  }
+ },
+ "namespace": "lake.kk_dev",
+ "schemas": {
+  "corrections_applied": [
+   "order_id:string",
+   "line_no:int",
+   "discount_before_ghs:decimal(12,2)",
+   "discount_after_ghs:decimal(12,2)",
+   "discount_change_ghs:decimal(12,2)",
+   "reason:string",
+   "raised_on:date",
+   "source_file:string",
+   "source_row:bigint",
+   "before_snapshot_id:bigint",
+   "after_snapshot_id:bigint",
+   "applied_run_id:string"
+  ],
+  "events": [
+   "event_id:string",
+   "session_id:string",
+   "customer_id:string",
+   "product_id:int",
+   "event_type:string",
+   "event_type_raw:string",
+   "event_ts:timestamp",
+   "price_pesewas:bigint",
+   "device:string",
+   "city:string",
+   "referrer:string",
+   "order_id:string",
+   "app_version:string",
+   "platform:string",
+   "source_file:string",
+   "source_row:bigint",
+   "loaded_run_id:string"
+  ],
+  "order_lines": [
+   "order_id:string",
+   "line_no:int",
+   "customer_id:string",
+   "product_id:int",
+   "quantity:int",
+   "unit_price_ghs:decimal(12,2)",
+   "discount_ghs:decimal(12,2)",
+   "promo_code:string",
+   "order_ts:timestamp",
+   "order_ts_raw:timestamp",
+   "order_ts_rule:string",
+   "channel:string",
+   "city:string",
+   "status:string",
+   "exported_at:timestamp",
+   "schema_version:int",
+   "source_file:string",
+   "source_row:bigint",
+   "loaded_run_id:string",
+   "correction_reason:string"
+  ],
+  "products": [
+   "product_id:int",
+   "product_name:string",
+   "category:string",
+   "subcategory:string",
+   "brand:string",
+   "list_price_ghs:decimal(12,2)",
+   "launched_on:date",
+   "source_file:string",
+   "loaded_run_id:string"
+  ],
+  "promo_performance": [
+   "promo_code:string",
+   "promo_name:string",
+   "category:string",
+   "starts_at:timestamp",
+   "ends_at:timestamp",
+   "window_minutes:int",
+   "baseline_windows:int",
+   "views:bigint",
+   "base_views:decimal(14,1)",
+   "lift_views:decimal(14,1)",
+   "lift_views_pct:decimal(10,1)",
+   "cart_adds:bigint",
+   "base_cart_adds:decimal(14,1)",
+   "lift_cart_adds:decimal(14,1)",
+   "lift_cart_adds_pct:decimal(10,1)",
+   "purchases:bigint",
+   "base_purchases:decimal(14,1)",
+   "lift_purchases:decimal(14,1)",
+   "lift_purchases_pct:decimal(10,1)",
+   "orders:bigint",
+   "base_orders:decimal(14,1)",
+   "lift_orders:decimal(14,1)",
+   "lift_orders_pct:decimal(10,1)",
+   "net_revenue_ghs:decimal(16,2)",
+   "base_net_revenue_ghs:decimal(16,2)",
+   "lift_net_revenue_ghs:decimal(16,2)",
+   "lift_net_revenue_ghs_pct:decimal(10,1)",
+   "net_revenue_incl_returns_ghs:decimal(16,2)",
+   "pending_net_revenue_ghs:decimal(16,2)",
+   "discount_ghs:decimal(16,2)",
+   "coded_lines:bigint",
+   "coded_net_revenue_ghs:decimal(16,2)",
+   "coded_discount_ghs:decimal(16,2)",
+   "coded_lines_outside_window:bigint",
+   "events_snapshot_id:bigint",
+   "order_lines_snapshot_id:bigint",
+   "loaded_run_id:string"
+  ],
+  "promo_windows": [
+   "promo_code:string",
+   "window_kind:string",
+   "weeks_before:int",
+   "window_start:timestamp",
+   "window_end:timestamp",
+   "used:boolean",
+   "skip_reason:string",
+   "day_events:bigint",
+   "day_median_15d:bigint",
+   "views:bigint",
+   "cart_adds:bigint",
+   "purchases:bigint",
+   "orders:bigint",
+   "net_revenue_ghs:decimal(16,2)",
+   "net_revenue_incl_returns_ghs:decimal(16,2)",
+   "pending_net_revenue_ghs:decimal(16,2)",
+   "discount_ghs:decimal(16,2)",
+   "events_snapshot_id:bigint",
+   "order_lines_snapshot_id:bigint",
+   "loaded_run_id:string"
+  ],
+  "promotions": [
+   "promo_code:string",
+   "promo_name:string",
+   "category:string",
+   "hero_product_id:int",
+   "discount_pct:int",
+   "starts_at:timestamp",
+   "ends_at:timestamp",
+   "window_minutes:int",
+   "source_file:string",
+   "source_row:bigint",
+   "loaded_run_id:string"
+  ],
+  "rejects": [
+   "source:string",
+   "source_file:string",
+   "source_row:bigint",
+   "reason_code:string",
+   "reason_detail:string",
+   "data_month:string",
+   "payload:string",
+   "run_id:string",
+   "rejected_at:timestamp"
+  ]
+ },
+ "snapshots": {
+  "corrections_applied": 4964654070109733540,
+  "events": 7563023818286441113,
+  "order_lines": 3862423592364693846,
+  "products": 7896201548324717827,
+  "promo_performance": 5237564612833091975,
+  "promo_windows": 1103078233702487972,
+  "promotions": 8173035431140221220,
+  "rejects": 7596733774584659653
+ }
+}

@@ -1,0 +1,14 @@
+2026-12-16 16:34:47,684 INFO check_read_lists_on_driver check 1 jobs started while creating the read: [0] FAIL
+2026-12-16 16:34:47,686 INFO check_read_lists_on_driver check 2 threshold 32, event paths 9198 FAIL
+2026-12-16 16:36:40,215 INFO check_read_lists_on_driver check 3 rows/hash session (2165073, '17195079856624529175059'), default (2165073, '17195079856624529175059') OK
+2026-12-16 16:36:40,503 ERROR check_read_lists_on_driver FAIL check 1: 1 job(s) started by the read
+2026-12-16 16:36:40,505 ERROR check_read_lists_on_driver FAIL check 2: threshold 32 <= 9198 paths
+2026-12-16 16:36:40,506 INFO check_read_lists_on_driver FAIL: 2 failure(s)
+2026-12-16 16:37:12,541 INFO check_read_lists_on_driver check 1 jobs started while creating the read: [] OK
+2026-12-16 16:37:12,542 INFO check_read_lists_on_driver check 2 threshold 100000, event paths 9198 OK
+2026-12-16 16:38:41,847 INFO check_read_lists_on_driver check 3 rows/hash session (2165073, '17195079856624529175059'), default (2165073, '17195079856624529175059') OK
+2026-12-16 16:38:42,240 INFO check_read_lists_on_driver PASS: 0 failure(s)
+2026-12-16 17:23:49,638 INFO check_read_lists_on_driver check 1 jobs started while creating the read: [] OK
+2026-12-16 17:23:49,640 INFO check_read_lists_on_driver check 2 threshold 100000, event paths 9198 OK
+2026-12-16 17:25:24,939 INFO check_read_lists_on_driver check 3 rows/hash session (2165073, '17195079856624529175059'), default (2165073, '17195079856624529175059') OK
+2026-12-16 17:25:25,214 INFO check_read_lists_on_driver PASS: 0 failure(s)

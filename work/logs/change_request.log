@@ -1,0 +1,8 @@
+2026-12-16 19:52:58,467 INFO change_request START events partition by day
+2026-12-16 19:53:01,746 INFO change_request END events partition by day ok in 3.3s changed=True partitioning=days(event_ts)
+2026-12-16 19:53:01,747 INFO change_request START order_lines correction_reason
+2026-12-16 19:53:02,077 INFO change_request END order_lines correction_reason ok in 0.3s changed=True
+2026-12-16 20:17:57,409 INFO change_request START events partition by day
+2026-12-16 20:18:00,337 INFO change_request END events partition by day ok in 2.9s changed=True partitioning=days(event_ts)
+2026-12-16 20:18:00,340 INFO change_request START order_lines correction_reason
+2026-12-16 20:18:00,601 INFO change_request END order_lines correction_reason ok in 0.3s changed=True
