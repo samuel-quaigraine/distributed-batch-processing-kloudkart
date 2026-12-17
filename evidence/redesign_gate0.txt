@@ -1,0 +1,38 @@
+# Redesign Gate 0: golden snapshot (2026-12-17, read only, 4 CPU / 6 GB, concurrent_load: none; no 5B containers exist on this machine)
+# Taken from the tables built by the code at tag pre-redesign (commit 1ad387d).
+# Capture: work/tests/golden_snapshot.py; check: work/tests/check_golden.py (PASS on both datasets, history check 125 s);
+# negative test: work/tests/check_golden_detects_changes.py (every injected change detected, both datasets).
+
+## dev (lake.kk_dev), main snapshots {'corrections_applied': 4964654070109733540, 'events': 7563023818286441113, 'order_lines': 3862423592364693846, 'products': 7896201548324717827, 'promo_performance': 5237564612833091975, 'promo_windows': 1103078233702487972, 'promotions': 8173035431140221220, 'rejects': 7596733774584659653}
+corrections_applied: 1 groups, 28 rows
+events: 24 groups, 2,156,785 rows
+order_lines: 24 groups, 101,727 rows
+orders: 24 groups, 57,909 rows
+products: 1 groups, 1,200 rows
+promo_windows: 1 groups, 666 rows
+promotions: 1 groups, 74 rows
+rejects: 5 groups, 12,591 rows
+  rejects corrections|NO_MATCHING_LINE|none: 5
+  rejects corrections|REPEATED_CORRECTION|none: 2
+  rejects events_new|DUPLICATE_EVENT|2026-02: 8,242
+  rejects events_new|OUT_OF_HISTORY|2026-10: 46
+  rejects order_lines|REEXPORT_DUPLICATE|2025-11: 4,296
+promo_performance: 74 rows (every row kept)
+
+## history (lake.kk), main snapshots {'corrections_applied': 8241210185959153826, 'events': 1816914477525244588, 'order_lines': 6929039424609135890, 'products': 2871496581915601506, 'promo_performance': 600042387404938254, 'promo_windows': 8164546545684405672, 'promotions': 4789859375049998814, 'rejects': 2106432098900855418}
+corrections_applied: 1 groups, 1,884 rows
+events: 24 groups, 107,493,310 rows
+order_lines: 24 groups, 5,089,479 rows
+orders: 24 groups, 2,894,210 rows
+products: 1 groups, 1,200 rows
+promo_windows: 1 groups, 666 rows
+promotions: 1 groups, 74 rows
+rejects: 7 groups, 650,896 rows
+  rejects corrections|NO_MATCHING_LINE|none: 5
+  rejects corrections|REPEATED_CORRECTION|none: 2
+  rejects events_new|DUPLICATE_EVENT|2026-02: 429,495
+  rejects events_new|OUT_OF_HISTORY|2026-10: 470
+  rejects events_old|OUT_OF_HISTORY|2024-09: 113
+  rejects order_lines|REEXPORT_DUPLICATE|2025-10: 2
+  rejects order_lines|REEXPORT_DUPLICATE|2025-11: 220,809
+promo_performance: 74 rows (every row kept)
