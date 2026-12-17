@@ -1,0 +1,6 @@
+2026-12-17 13:43:14,883 INFO check_reconcile_fingerprints check 1 same answer new {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0, 'files_unbalanced': 0} old {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0} OK
+2026-12-17 13:43:19,261 INFO check_reconcile_fingerprints check 2 same month counts 25 (source, month) keys, 2156785 rows new, 2156785 old OK
+2026-12-17 13:44:39,524 INFO check_reconcile_fingerprints check 3 deep mode {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0, 'files_unbalanced': 0} OK
+2026-12-17 13:44:51,509 INFO check_reconcile_fingerprints check 4 dropped row file 9191: [9191] {'missing': 1, 'written_twice': 0, 'no_raw_ancestor': 0} OK
+2026-12-17 13:45:02,773 INFO check_reconcile_fingerprints check 5 doubled row file 9191: [9191] {'missing': 0, 'written_twice': 1, 'no_raw_ancestor': 0} OK
+2026-12-17 13:45:03,737 INFO check_reconcile_fingerprints PASS: 0 failure(s)

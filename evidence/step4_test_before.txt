@@ -1,0 +1,5 @@
+# STEP 4 unit test before the code exists (4 CPU / 6 GB container)
+    from steps import file_fingerprints as fp  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'file_fingerprints' from 'steps' (/home/jovyan/work/jobs/steps/__init__.py)
+exit=1
