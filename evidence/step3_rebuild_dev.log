@@ -1,0 +1,127 @@
+2026-12-17 11:22:06,610 INFO build_history run 20261217T112206Z-6dc0647d dataset=dev namespace=lake.kk_dev from_step=reference
+2026-12-17 11:22:06,611 INFO build_history START schema gate
+2026-12-17 11:22:08,755 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev.json
+2026-12-17 11:22:08,759 INFO build_history END schema gate ok in 2.1s files=9226 skipped_hidden=1 events_new=1451552 events_old=713521 corrections=35 order_lines=106023 products=1200 promotions=74
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/17 11:22:09 INFO SparkContext: Running Spark version 4.1.2
+26/12/17 11:22:09 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/17 11:22:09 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/17 11:22:09 INFO ResourceUtils: ==============================================================
+26/12/17 11:22:09 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/17 11:22:09 INFO ResourceUtils: ==============================================================
+26/12/17 11:22:09 INFO SparkContext: Submitted application: build_history_dev
+26/12/17 11:22:09 INFO SecurityManager: Changing view acls to: jovyan
+26/12/17 11:22:09 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/17 11:22:09 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/17 11:22:09 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/17 11:22:09 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/17 11:22:09 INFO Utils: Successfully started service 'sparkDriver' on port 43161.
+26/12/17 11:22:09 INFO SparkEnv: Registering MapOutputTracker
+26/12/17 11:22:09 INFO SparkEnv: Registering BlockManagerMaster
+26/12/17 11:22:09 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/17 11:22:09 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/17 11:22:09 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/17 11:22:09 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-4db5e56c-920b-487d-8512-cc154cabce0b
+26/12/17 11:22:09 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/17 11:22:09 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/17 11:22:09 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/17 11:22:10 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:43161/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797506529244
+26/12/17 11:22:10 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/17 11:22:10 INFO ResourceProfile: Limiting resource is cpu
+26/12/17 11:22:10 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/17 11:22:10 INFO SecurityManager: Changing view acls to: jovyan
+26/12/17 11:22:10 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/17 11:22:10 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/17 11:22:10 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/17 11:22:10 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/17 11:22:10 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/17 11:22:10 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/17 11:22:10 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/17 11:22:10 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/17 11:22:10 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@27d97b78 for default.
+26/12/17 11:22:10 INFO Executor: Fetching spark://65bd0999553a:43161/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797506529244
+26/12/17 11:22:10 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:43161 after 25 ms (0 ms spent in bootstraps)
+26/12/17 11:22:10 INFO Utils: Fetching spark://65bd0999553a:43161/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-9e4f151f-0e99-4468-9c96-1ccbbc967b31/userFiles-3179d407-9fc8-41fb-864f-ada30a630392/fetchFileTemp10505245476405297064.tmp
+26/12/17 11:22:10 INFO Executor: Adding file:/tmp/spark-9e4f151f-0e99-4468-9c96-1ccbbc967b31/userFiles-3179d407-9fc8-41fb-864f-ada30a630392/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/17 11:22:10 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 37489.
+26/12/17 11:22:10 INFO NettyBlockTransferService: Server created on 65bd0999553a:37489
+26/12/17 11:22:10 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/17 11:22:10 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 37489, None)
+26/12/17 11:22:10 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:37489 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 37489, None)
+26/12/17 11:22:10 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 37489, None)
+26/12/17 11:22:10 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 37489, None)
+26/12/17 11:22:10 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797506530099/events_1_local-1797506530099.zstd
+2026-12-17 11:22:12,926 INFO build_history START source files
+2026-12-17 11:22:17,517 INFO build_history END source files ok in 4.6s source_files.known=9226 source_files.added=0 rejects.migrated=False
+2026-12-17 11:22:17,518 INFO build_history START reference
+2026-12-17 11:22:23,796 INFO build_history END reference ok in 6.3s products=1200 promotions=74
+2026-12-17 11:22:23,799 INFO build_history START events
+2026-12-17 11:24:25,652 INFO build_history END events ok in 121.9s events_old.kept=713521 events_new.kept=1443264 events_new.DUPLICATE_EVENT=8242 events_new.OUT_OF_HISTORY=46
+2026-12-17 11:24:25,814 INFO build_history lineage {'from_step': 'reference', 'full_rebuild': True, 'reused_snapshots': {}, 'order_lines_from_events_snapshot': 5827423805227168401}
+2026-12-17 11:24:25,816 INFO build_history START order lines
+2026-12-17 11:25:01,728 INFO build_history END order lines ok in 35.9s order_lines.kept=101727 order_lines.REEXPORT_DUPLICATE=4296 rule.ORDER_TS_APP_PLUS_1H=25469 rule.PURCHASE_EVENT=76258 orders=57909 product_not_in_catalogue=0
+2026-12-17 11:25:01,729 INFO build_history START corrections
+2026-12-17 11:25:15,510 INFO build_history corrections verify {'rows_only_one_side': 0, 'other_columns_changed': 0, 'lines_changed': 28, 'discount_added': '2209.00', 'applied_rows': 28, 'applied_change_sum': '2209.00', 'changed_not_in_applied': 0, 'per_line_mismatches': 0, 'reason_mismatches': 0, 'duplicate_keys': 0, 'promo_lines_zero_discount_after': 0}
+2026-12-17 11:25:15,511 INFO build_history corrections before {'lines': 101727, 'discount_ghs': '2575744.09', 'net_ghs': '117984455.60'} after {'lines': 101727, 'discount_ghs': '2577953.09', 'net_ghs': '117982246.60'}
+2026-12-17 11:25:15,512 INFO build_history END corrections ok in 13.8s corrections.applied=28 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=5 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=2
+2026-12-17 11:25:15,513 INFO build_history START reconcile
+2026-12-17 11:26:15,936 INFO build_history balance events_new 2025-07 raw=45343 curated=45343 rejected=0 {} OK
+2026-12-17 11:26:15,937 INFO build_history balance events_new 2025-08 raw=83750 curated=83750 rejected=0 {} OK
+2026-12-17 11:26:15,939 INFO build_history balance events_new 2025-09 raw=83265 curated=83265 rejected=0 {} OK
+2026-12-17 11:26:15,940 INFO build_history balance events_new 2025-10 raw=90342 curated=90342 rejected=0 {} OK
+2026-12-17 11:26:15,941 INFO build_history balance events_new 2025-11 raw=93531 curated=93531 rejected=0 {} OK
+2026-12-17 11:26:15,942 INFO build_history balance events_new 2025-12 raw=136291 curated=136291 rejected=0 {} OK
+2026-12-17 11:26:15,943 INFO build_history balance events_new 2026-01 raw=90302 curated=90302 rejected=0 {} OK
+2026-12-17 11:26:15,944 INFO build_history balance events_new 2026-02 raw=96603 curated=88361 rejected=8242 {"DUPLICATE_EVENT": 8242} OK
+2026-12-17 11:26:15,945 INFO build_history balance events_new 2026-03 raw=99302 curated=99302 rejected=0 {} OK
+2026-12-17 11:26:15,945 INFO build_history balance events_new 2026-04 raw=100495 curated=100495 rejected=0 {} OK
+2026-12-17 11:26:15,946 INFO build_history balance events_new 2026-05 raw=104270 curated=104270 rejected=0 {} OK
+2026-12-17 11:26:15,947 INFO build_history balance events_new 2026-06 raw=102320 curated=102320 rejected=0 {} OK
+2026-12-17 11:26:15,949 INFO build_history balance events_new 2026-07 raw=107420 curated=107420 rejected=0 {} OK
+2026-12-17 11:26:15,950 INFO build_history balance events_new 2026-08 raw=111326 curated=111326 rejected=0 {} OK
+2026-12-17 11:26:15,951 INFO build_history balance events_new 2026-09 raw=106946 curated=106946 rejected=0 {} OK
+2026-12-17 11:26:15,952 INFO build_history balance events_new 2026-10 raw=46 curated=0 rejected=46 {"OUT_OF_HISTORY": 46} OK
+2026-12-17 11:26:15,953 INFO build_history balance events_old 2024-10 raw=65105 curated=65105 rejected=0 {} OK
+2026-12-17 11:26:15,954 INFO build_history balance events_old 2024-11 raw=69379 curated=69379 rejected=0 {} OK
+2026-12-17 11:26:15,955 INFO build_history balance events_old 2024-12 raw=99500 curated=99500 rejected=0 {} OK
+2026-12-17 11:26:15,955 INFO build_history balance events_old 2025-01 raw=66927 curated=66927 rejected=0 {} OK
+2026-12-17 11:26:15,956 INFO build_history balance events_old 2025-02 raw=67682 curated=67682 rejected=0 {} OK
+2026-12-17 11:26:15,957 INFO build_history balance events_old 2025-03 raw=75008 curated=75008 rejected=0 {} OK
+2026-12-17 11:26:15,958 INFO build_history balance events_old 2025-04 raw=76400 curated=76400 rejected=0 {} OK
+2026-12-17 11:26:15,959 INFO build_history balance events_old 2025-05 raw=80625 curated=80625 rejected=0 {} OK
+2026-12-17 11:26:15,960 INFO build_history balance events_old 2025-06 raw=78220 curated=78220 rejected=0 {} OK
+2026-12-17 11:26:15,961 INFO build_history balance events_old 2025-07 raw=34675 curated=34675 rejected=0 {} OK
+2026-12-17 11:26:15,962 INFO build_history balance products None raw=1200 curated=1200 rejected=0 {} OK
+2026-12-17 11:26:15,963 INFO build_history balance promotions None raw=74 curated=74 rejected=0 {} OK
+2026-12-17 11:26:15,965 INFO build_history balance order_lines export_date=2024-11-02 raw=2890 curated=2890 rejected=0 {} OK
+2026-12-17 11:26:15,966 INFO build_history balance order_lines export_date=2024-12-02 raw=3228 curated=3228 rejected=0 {} OK
+2026-12-17 11:26:15,967 INFO build_history balance order_lines export_date=2025-01-02 raw=4717 curated=4717 rejected=0 {} OK
+2026-12-17 11:26:15,968 INFO build_history balance order_lines export_date=2025-02-02 raw=3114 curated=3114 rejected=0 {} OK
+2026-12-17 11:26:15,969 INFO build_history balance order_lines export_date=2025-03-02 raw=3226 curated=3226 rejected=0 {} OK
+2026-12-17 11:26:15,970 INFO build_history balance order_lines export_date=2025-04-02 raw=3534 curated=3534 rejected=0 {} OK
+2026-12-17 11:26:15,971 INFO build_history balance order_lines export_date=2025-05-02 raw=3597 curated=3597 rejected=0 {} OK
+2026-12-17 11:26:15,973 INFO build_history balance order_lines export_date=2025-06-02 raw=3920 curated=3920 rejected=0 {} OK
+2026-12-17 11:26:15,974 INFO build_history balance order_lines export_date=2025-07-02 raw=3735 curated=3735 rejected=0 {} OK
+2026-12-17 11:26:15,975 INFO build_history balance order_lines export_date=2025-08-02 raw=3668 curated=3668 rejected=0 {} OK
+2026-12-17 11:26:15,976 INFO build_history balance order_lines export_date=2025-09-02 raw=3984 curated=3984 rejected=0 {} OK
+2026-12-17 11:26:15,976 INFO build_history balance order_lines export_date=2025-10-02 raw=3937 curated=3937 rejected=0 {} OK
+2026-12-17 11:26:15,977 INFO build_history balance order_lines export_date=2025-11-02 raw=4195 curated=4195 rejected=0 {} OK
+2026-12-17 11:26:15,978 INFO build_history balance order_lines export_date=2025-12-02 raw=4296 curated=0 rejected=4296 {"REEXPORT_DUPLICATE": 4296} OK
+2026-12-17 11:26:15,979 INFO build_history balance order_lines export_date=2026-01-02 raw=6523 curated=6523 rejected=0 {} OK
+2026-12-17 11:26:15,980 INFO build_history balance order_lines export_date=2026-01-05 raw=4296 curated=4296 rejected=0 {} OK
+2026-12-17 11:26:15,981 INFO build_history balance order_lines export_date=2026-02-02 raw=4198 curated=4198 rejected=0 {} OK
+2026-12-17 11:26:15,982 INFO build_history balance order_lines export_date=2026-03-02 raw=4287 curated=4287 rejected=0 {} OK
+2026-12-17 11:26:15,983 INFO build_history balance order_lines export_date=2026-04-02 raw=4520 curated=4520 rejected=0 {} OK
+2026-12-17 11:26:15,984 INFO build_history balance order_lines export_date=2026-05-02 raw=4809 curated=4809 rejected=0 {} OK
+2026-12-17 11:26:15,985 INFO build_history balance order_lines export_date=2026-06-02 raw=4931 curated=4931 rejected=0 {} OK
+2026-12-17 11:26:15,986 INFO build_history balance order_lines export_date=2026-07-02 raw=4829 curated=4829 rejected=0 {} OK
+2026-12-17 11:26:15,987 INFO build_history balance order_lines export_date=2026-08-02 raw=5073 curated=5073 rejected=0 {} OK
+2026-12-17 11:26:15,988 INFO build_history balance order_lines export_date=2026-09-02 raw=5283 curated=5283 rejected=0 {} OK
+2026-12-17 11:26:15,989 INFO build_history balance order_lines export_date=2026-10-02 raw=5233 curated=5233 rejected=0 {} OK
+2026-12-17 11:26:15,990 INFO build_history balance corrections None raw=35 curated=28 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-17 11:26:15,991 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}
+2026-12-17 11:26:15,991 INFO build_history order lines per corrected month {'2024-10': 2890, '2024-11': 3228, '2024-12': 4717, '2025-01': 3114, '2025-02': 3226, '2025-03': 3534, '2025-04': 3597, '2025-05': 3920, '2025-06': 3735, '2025-07': 3668, '2025-08': 3984, '2025-09': 3937, '2025-10': 4195, '2025-11': 4296, '2025-12': 6523, '2026-01': 4198, '2026-02': 4287, '2026-03': 4520, '2026-04': 4809, '2026-05': 4931, '2026-06': 4829, '2026-07': 5073, '2026-08': 5283, '2026-09': 5233}; lines moved month 23
+2026-12-17 11:26:16,512 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-17 11:26:16,514 INFO build_history END reconcile ok in 61.0s 
+2026-12-17 11:26:16,515 INFO build_history START promo performance
+2026-12-17 11:26:29,322 INFO build_history END promo performance ok in 12.8s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=5655 coded_lines_outside_window=38 snapshots={'events': 5827423805227168401, 'order_lines': 2007316417919905413}
