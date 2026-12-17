@@ -37,3 +37,6 @@ utc,phase,scenario,engine,dataset,scale,cpus,mem_gb,run_type,run_n,seconds,cgrou
 2026-12-16T12:25:39Z,4,promo_report,duckdb,scale_3.0x,3.0,2,2,repeat,3,818.3,2048,1768,0,0,evidence/phase4_duckdb_scale_3.0x_r3.log,launcher_rss_mib=12
 2026-12-16T12:38:03Z,4,promo_report,duckdb,scale_3.0x,3.0,2,2,repeat,4,736.7,2048,1785,0,0,evidence/phase4_duckdb_scale_3.0x_r4.log,launcher_rss_mib=12
 2026-12-16T12:54:10Z,4,promo_report,duckdb,scale_3.0x,3.0,2,2,repeat,5,958.5,2048,1791,0,0,evidence/phase4_duckdb_scale_3.0x_r5.log,launcher_rss_mib=12
+2026-12-17T03:48:07Z,redesign,write_floor,spark,history,1.0,4,6,probe,1,354,,,0,,evidence/probe_p1_write_floor.log,concurrent_load=none spark_cpu_idle=22.65% lake_free=893G standby_ac_s=0
+2026-12-17T03:54:10Z,redesign,month_variation,spark,history,1.0,4,6,probe,1,276,,,0,,evidence/probe_p4_month_2026-03_run1.log,concurrent_load=none spark_cpu_idle=0.00% lake_free=893G standby_ac_s=0
+2026-12-17T03:58:53Z,redesign,month_variation,spark,history,1.0,4,6,probe,2,267,,,0,,evidence/probe_p4_month_2026-03_run2.log,concurrent_load=none spark_cpu_idle=28.10% lake_free=893G standby_ac_s=0

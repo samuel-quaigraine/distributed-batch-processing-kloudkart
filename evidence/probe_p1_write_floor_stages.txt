@@ -1,0 +1,7 @@
+0
+stage | step | start UTC | wall s | tasks | task s median / max | in MB | in rows M | shuffle write MB | shuffle read MB | spill mem MB | spill disk MB | out MB | gc s | name
+0 | write probe | 03:48:21 | 96.8 | 187 | 1.9 / 5.5 | 6 | 107.5 | 9,778 | 0 | 0 | 0 | 0 | 4.5 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+2 | write probe | 03:49:58 | 241.0 | 28 | 34.8 / 41.3 | 0 | 0.0 | 0 | 9,778 | 0 | 0 | 1,752 | 47.4 | overwrite at NativeMethodAccessorImpl.java:0 | job: 
+
+per step: sum of stage wall s (stages can overlap) | executor run s | input MB | shuffle write MB | shuffle read MB | spill mem MB | spill disk MB | output MB
+write probe | 338 | 1,329 | 6 | 9,778 | 9,778 | 0 | 0 | 1,752
