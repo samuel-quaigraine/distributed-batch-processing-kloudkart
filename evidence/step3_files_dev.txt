@@ -1,0 +1,1 @@
+FILES kk_dev events after STEP 3 dev rebuild + month 2026-02: 728 data files, 728 day partitions, avg 0.05 MB, max 0.13 MB; write.distribution-mode=none, write.spark.fanout.enabled=true (work/scratch/events_files.py, 4 CPU / 6 GB)
