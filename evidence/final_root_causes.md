@@ -190,3 +190,28 @@ What this shows:
 - Reconcile fell from a median of 313.1 s to 134.1 s. Its 1,190 MB spill stage is gone; the only stage that still spills in the whole rebuild is the hash count (1,931 MB, 52–69 s).
 - The rebuild median is 54 s over the 1,200 s target; run 1 was 46 s under it.
 - Runs 1 to 3 used the same stages and task counts, yet every events stage got slower (read 86.6 → 95.3 s, shuffle 157.0 → 201.2 s, write 351.1 → 448.4 s, rejects 76.2 → 98.4 s). A uniform slowdown with an unchanged plan points at the host, not the job: heat, or the Docker disk image growing about 2 GB per run (`lake_free` 879 → 877 → 875 GB) [guess]. Gate 3's runs moved the other way (1,429 → 1,334 s), so the spread is noise of about ±10%, not a trend.
+
+
+## Final redesign series (final2, 2026-12-17): rebuild median 1,217 s, month median 278 s
+
+Run with `SERIES=final2 REBUILDS=3 MONTH_RUNS=3 work/jobs/run_final_series.sh` at commit `da08233`, history, 4 CPU / 6 GB, sleep off, 15:08–16:25 UTC. The container was restarted just before, so rebuild run 1 is the first run. Every run reconciled (0 unbalanced files). Golden check PASS on the tables left after the month runs (`evidence/final2_golden_history.txt`). Compare check PASS: the month equals the rebuild in every group, and the other 23 months kept the same snapshot content (`evidence/final2_month_check.log`).
+
+| Rebuild run | Wall | Events step | Group-and-write stage | Reconcile |
+|---|---|---|---|---|
+| 1 (first) | 1,217 s | 837.8 s | 386.1 s | 128.8 s |
+| 2 | 1,145 s | 788.4 s | 377.9 s | 121.1 s |
+| 3 | 1,240 s | 877.4 s | 441.2 s | 123.4 s |
+| **Median** | **1,217 s** | **837.8 s** | **386.1 s** | **123.4 s** |
+
+| Month 2026-03 run | Wall | Events | Order lines | Corrections | Reconcile | Promotion lift |
+|---|---|---|---|---|---|---|
+| 1 (first) | 277 s | 66.5 s | 34.8 s | 72.5 s | 44.4 s | 41.8 s |
+| 2 | 282 s | 65.0 s | 39.0 s | 71.9 s | 42.2 s | 45.8 s |
+| 3 | 278 s | 64.7 s | 38.4 s | 70.2 s | 40.9 s | 46.5 s |
+| **Median** | **278 s** | **65.0 s** | **38.4 s** | **71.9 s** | **42.2 s** | **45.8 s** |
+
+What this shows:
+- Full rebuild: median 1,217 s against the 1,200 s target, missed by 17 s (1.4%). Run 2 (1,145 s) was under it. Against the first final series (median 1,862.5 s) the redesign cut the rebuild by 34.7%.
+- The run-to-run spread is again about ±4% with the same stages and task counts; the group-and-write stage alone moved 377.9 → 441.2 s. A median 17 s over the line is inside that spread, so the honest verdict is "at the target, not under it with margin" [high for the numbers, med for the reading].
+- The only spill left in the rebuild is the hash-count stage (stage 32, 20 tasks, 1,931 MB to disk, 52.7–56.2 s). The month runs spill 0 MB in the events step.
+- One month: median 278 s against 180 s, missed by 98 s; the first series' median was 294 s (−5.4%). STEP 5 (month speed-up) was skipped by decision. Two whole-history steps take 117.7 s of the median: corrections re-applies and verifies all 1,884 corrections over every order line (71.9 s), and promotion lift reads all 107.5 M events rows to rebuild the 74-promotion table (45.8 s, stage 363 reads 107.5 M rows). Both are kept in the month run on purpose: a corrected month must leave the correction audit and the promotion table consistent with the rebuild. Scoping both to the month is the next step; the month-scoped steps alone (events, order lines, reconcile) take 145.6 s at the median [high for the step times; that scoping would reach the target is a guess].

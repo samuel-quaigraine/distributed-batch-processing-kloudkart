@@ -1,0 +1,24 @@
+2026-12-17T16:08:20Z CHECK capture-baseline
+BASELINE saved from full rebuild 20261217T154744Z-2a2ac551: events 24 keys, order_lines 24 keys, rejects 6 keys, corrections_applied 1 keys, promo_performance 1 keys, promo_windows 1 keys
+PASS
+2026-12-17T16:10:07Z CHECK capture-pre
+PRE saved: main {'events': 4368687859328745383, 'order_lines': 5798748319464493846, 'rejects': 5382653483049853218, 'corrections_applied': 8729868684203410848}, tag 7338878584703108089, events 730 files, order_lines 24 files
+PASS
+2026-12-17T16:24:22Z CHECK compare --month 2026-03
+COMPARE history month 2026-03 against full rebuild 20261217T154744Z-2a2ac551
+GROUPS events: 24 of 24 equal to the full rebuild
+OK   [1 month M equals rebuild] events 2026-03: rebuild [4951418, '10118974472596859252848'] now [4951418, '10118974472596859252848']
+GROUPS order_lines: 24 of 24 equal to the full rebuild
+OK   [1 month M equals rebuild] order_lines 2026-03: rebuild [233851, '-234915107308384991490'] now [233851, '-234915107308384991490']
+GROUPS rejects: 6 of 6 equal to the full rebuild
+GROUPS corrections_applied: 1 of 1 equal to the full rebuild
+OK   [1 month M equals rebuild] corrections_applied 2026-03: rebuild [1884, '50869293637513261350'] now [1884, '50869293637513261350']
+GROUPS promo_performance: 1 of 1 equal to the full rebuild
+GROUPS promo_windows: 1 of 1 equal to the full rebuild
+FILES events: 24 months compared, M 2026-03 31 -> 31 files
+FILES order_lines: 24 months compared, M 2026-03 1 -> 1 files
+MAIN events: 4368687859328745383 -> 849766790082929998
+MAIN order_lines: 5798748319464493846 -> 7487725243245877611
+TAG before_corrections: 7338878584703108089 -> 7338878584703108089
+RECONCILE 20261217T161947Z-e0e575c5: rows 2, unbalanced 0, events rows for 2026-03 1
+PASS
