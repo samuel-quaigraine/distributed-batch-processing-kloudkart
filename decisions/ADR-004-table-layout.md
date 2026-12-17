@@ -1,6 +1,6 @@
-# ADR-004: The two large tables are partitioned by calendar month of their business time, stored as zstd Parquet, one file per month after compaction
+# ADR-004: The two large tables are partitioned by calendar month of their business time, stored as zstd Parquet and compacted; since the mid-lab change, events are partitioned by day for new writes
 
-- **Status:** Accepted for the first build (approved by the student, 2026-12-16, on the basis that a measured result may update it). The layout experiments of Phase 4 (file counts, bytes scanned, runtime on Adwoa's queries) are still to run, and will confirm or supersede this ADR.
+- **Status:** Accepted (approved by the student, 2026-12-16). Confirmed by the Phase 4 layout experiments, which measured file counts, bytes scanned and runtime on four queries (`runtime_report.md`, "Layout experiments"). Amended by the mid-lab change (Phase 5, decisions 5.3 and 5.5): `events` is partitioned by day for new writes.
 - **Date:** 2026-12-16
 - **Decision owner:** the data engineer. The student approved `months(order_ts)` (decision 3.9) on 2026-12-15 and the month-scoped overwrite (6.2) on 2026-12-16. The decision numbers refer to `PHASES.md`.
 
@@ -32,7 +32,15 @@ Neither `events` nor `order_lines` has a category column. Category comes from `p
 - **Format:** Parquet with zstd, the table default in Iceberg 1.11.0 (`write.parquet.compression-codec = zstd`, checked on `lake.kk.events`).
 - **File size:** one file per month after compaction (`maintain_tables.py`, decision 7.1). That is under Iceberg's 512 MB target, which is a ceiling, not a goal.
 
-The month is the unit of everything else: the month reprocess replaces exactly one partition per table (6.2), the reconciliation balances per month, and maintenance compacts per month.
+The month is the unit of everything else: the month reprocess replaces exactly one month per table (6.2), the reconciliation balances per month, and maintenance compacts per partition.
+
+**Amendment, the mid-lab change (Phase 5, 2026-12-16):**
+- `events`: `REPLACE PARTITION FIELD months(event_ts) WITH days(event_ts)`. This is metadata only: the files already written keep the month spec, and new writes are by day (5.3). On the history the change rewrote no file: 33 files and the main snapshot were unchanged (`evidence/phase5_history_run.log`, checks A3 and A4).
+- The existing two years and the hot 90 days are **not** rewritten for the change, because the measurement shows no gain (alternative A below).
+- `order_lines` stays by month (5.2): by day its files would be about 0.16 MB.
+- Category stays a join to `products` (alternative C).
+- **The final timed rebuilds write every event by day (5.5).** A rebuild from raw rewrites everything anyway, and it writes in the current spec. The submitted `events` table therefore holds day files only; the change from months stays visible in its snapshot and spec history. The cost is measured below (alternative A, the `day` layout).
+- The month is still the unit of the reprocess. A month of `events` is now about 28–31 day partitions, replaced together in one commit, and the other months are untouched (`evidence/phase5_history_run.log`, check R1).
 
 ## Alternatives considered
 
@@ -40,13 +48,20 @@ The month is the unit of everything else: the month reprocess replaces exactly o
 
 - **How it would work:** `days(event_ts)` and `days(order_ts)`: 730 partitions per table.
 - **Why it is attractive:** Adwoa's new "by day" questions read only the days they need, and a 2-hour promotion window reads one partition.
-- **Why rejected (for the two years already built):** the files become tiny.
-  - `events`: 2,333.1 MB / 730 ≈ 3.2 MB a day.
-  - `order_lines`: 115.0 MB / 730 ≈ 0.16 MB a day.
-  - That is 1,460 files where there are now 48, so every query plans 30 times more files.
-  - A month reprocess would replace about 30 partitions instead of 1.
-  - The saving in data read is small. A 90-day query spans 3 or 4 calendar months, so with months it reads about 4 × 96.4 ≈ 390 MB of events. Reading exactly 90 days would read 90/730 × 2,333.1 ≈ 288 MB, about 100 MB less `[med: derived from the median file, to be measured in Phase 4]`.
-- **Kept for later:** the mid-lab change is met by partition evolution (`ADD PARTITION FIELD`), which applies day partitioning to new data only, without rewriting two years (Phase 5).
+- **Why rejected for the first build, measured in Phase 4** (full history, a copy of `events` by day against the monthly base, same rows; 4 CPU / 6 GB; warm median of 3 runs after 1 cold run; `evidence/phase4_layout_queries_history.{log,json}`):
+
+| Query | By month (base, 33 files) | By day (730 files) |
+|---|---|---|
+| q1 Adwoa's last 90 days by day and category | 2.55 s; 7 files, 340.6 MB | 2.60 s; 91 files, 294.7 MB |
+| q2 one promotion's 9 windows | 0.44 s; 6 files, 340.6 MB | 0.23 s; 9 files, 25.9 MB |
+| q3 one month | 0.56 s; 1 file, 102.5 MB | 0.40 s; 31 files, 90.6 MB |
+| q4 the full history by month (Module 5B) | 14.22 s | 16.27 s (worst 26.09 s) |
+
+  - **Adwoa's 90-day question gains nothing** (2.55 against 2.60 s). This is why the change does not rewrite the hot 90 days.
+  - Narrow windows read 13 times less data, but that saves 0.21 s.
+  - The full read is 2.05 s slower and less steady.
+  - `order_lines` by day would be about 0.16 MB a file (115.0 MB / 730), so it stays monthly.
+- **Taken, for new writes, by the mid-lab change.** Partition evolution (`REPLACE PARTITION FIELD`) applies days to new data without rewriting the two years (Phase 5).
 
 ### Alternative B: no partitioning
 
@@ -58,30 +73,38 @@ The month is the unit of everything else: the month reprocess replaces exactly o
 
 - **How it would work:** add a category column, copied from `products` at load, and partition by it.
 - **Why it is attractive:** Adwoa's "by category" questions would read one category's files.
-- **Why rejected (now):** there is no category column today. Adding one means storing a product attribute on every event, which goes stale if a product changes category. It would also multiply the file count by the number of categories. Category is better served inside each file (a sort order by category or `product_id`) than as a partition `[guess]`. That is decided in Phase 5, with the mid-lab change, and measured.
+- **Why rejected (now):** there is no category column today. Adding one means storing a product attribute on every event, which goes stale if a product changes category. It would also multiply the file count by the number of categories. Category is better served inside each file than as a partition `[guess]`. Decided in Phase 5: category stays a join to `products` (1,200 rows). The 90-day query by day and category, with that join, takes 2.55 s on the history (q1 above).
 
 ### Alternative D: Snappy or uncompressed Parquet
 
 - **Why it is attractive:** less CPU spent compressing. The events write, including its shuffle, takes 368 s of the rebuild (`evidence/phase4_why_slow_rebuild_523e3555_stages.txt`).
-- **Why not decided yet:** zstd usually trades some CPU for smaller files `[med]`. Neither side is measured here. It is a Phase 4 layout experiment (bytes on disk, write time, read time). Until then the default is kept.
+- **Why rejected, measured in Phase 4:** a snappy copy of `events` is 42% larger (3,155.2 against 2,227.3 MB) and no faster on any query: the 90-day query 2.54 against 2.55 s, and the full read 14.52 against 14.22 s (`evidence/phase4_layout_queries_history.json`). zstd stays.
+
+### Alternative E: never compact (leave the files each write produces)
+
+- **How it would work:** skip `rewrite_data_files` in maintenance.
+- **Why it is attractive:** maintenance is cheaper, and nothing is rewritten.
+- **Why rejected, measured in Phase 4:** a copy with a ~6.4 MB file target, the state of a table that is never compacted (626 files), was slower on the full read (15.06 against 14.22 s) and on a promotion's windows (0.61 against 0.44 s). It was faster on a single month (0.35 against 0.56 s), because 28 files spread over 4 cores. Compaction stays.
 
 ## Consequences
 
 - **What this buys:**
   - A month is one partition, so a month reprocess replaces it in one commit and leaves the other 23 months' files untouched (proved 8 of 8).
   - Every time-range query skips the months it doesn't need.
-  - 48 files hold the two large tables, so planning is cheap.
+  - Before the change, 48 files held the two large tables, so planning was cheap. By day, `events` alone has about 730.
 - **What this costs:**
   - `order_lines` files are small (3.3–7.2 MB), because one month of order lines is small. That is accepted: 24 small files cost little to plan, and coarser partitions would break the month reprocess.
   - Queries by day or by category read a whole month's file and filter inside it.
-- **What it costs the client if I am wrong:** Adwoa's 90-day queries read about 390 MB instead of about 288 MB `[med]`. That costs seconds, not minutes, at today's volume, and about three times that at 3× `[guess]`. The figures are wrong, never the numbers: layout changes only speed.
+- **What day partitions cost (the submitted table, decision 5.5):** Module 5B's full read is about 2 s slower (16.27 against 14.22 s), and the table has about 730 files instead of 24–33. A promotion's windows get faster (0.23 against 0.44 s).
+- **Maintenance while a table holds two specs (known limit, not fixed):** on the history, compaction rewrote all 32 month-spec event files into 27, and took 613.8 s instead of 213.3 s. It moved no month to days and changed no row (`runtime_report.md`, "Mid-lab change: maintenance with two partition specs"). After a full rebuild the table has one spec again.
+- **What it costs the client if I am wrong:** seconds, not minutes, at today's volume. The worst measured difference between layouts is 2.05 s on a full read. Layout changes only speed, never the numbers: every layout returned identical answers to all four queries.
 - **What would make me revisit this:**
-  - Phase 4 measurements showing that Adwoa's 90-day by-day-and-category queries are slow on this layout.
+  - Adwoa's 90-day queries growing much slower than the measured 2.55–2.60 s.
   - Module 5B's actual read pattern, once known.
   - Volume at 3× pushing a month's events file past the 512 MB target: today's largest is 148.5 MB, so about 446 MB at 3×, which is close.
 
 ## What this survives
 
-- **The mid-lab change:** Iceberg partition evolution adds a day field for new data; the two years already written keep their monthly files, and queries span both layouts without a rewrite (Phase 5).
+- **The mid-lab change:** done on the history without rewriting a file. After it, a month run wrote 2026-02 by day (28 files) and left the other 23 months' files untouched. Every month's content and the 90-day answer were unchanged, and maintenance moved no old month to days (`evidence/phase5_history_run.log`, all checks PASS).
 - **3× volume:** the month stays the unit, and files grow from about 96 MB to about 290 MB (median), still under the target `[guess]`.
 - **Maintenance:** compaction brings each month back to one file after reprocesses (events: 33 → 24 current files, `evidence/phase3_step7_effect.md`).
