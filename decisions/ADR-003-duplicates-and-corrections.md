@@ -1,6 +1,6 @@
 # ADR-003: Duplicates are removed by business key with a recorded reason, and Finance's corrections are merged once, on a tagged snapshot, with fixed rules for every awkward row
 
-- **Status:** Accepted (approved by the student, 2026-12-16)
+- **Status:** Accepted (approved by the student, 2026-12-16). Amended by the mid-lab change (Phase 5, decision 5.1): the corrections `MERGE` also sets `correction_reason`.
 - **Date:** 2026-12-16
 - **Decision owner:** the data engineer. The student approved the duplicate rules (decisions 2.4–2.6) and the order-line rules (3.1–3.2) on 2026-12-15, and the correction rules (4.1–4.10) on 2026-12-15, with the review fixes (4.11) on 2026-12-16. The decision numbers refer to `PHASES.md`.
 
@@ -22,7 +22,7 @@ The brief asks "how duplicates and corrections are applied" (`context/lab_brief.
 2. **Order lines:** keep one row per (`order_id`, `line_no`): the copy from the latest `exported_at` (3.1). The older copy goes to `rejects` as `REEXPORT_DUPLICATE`, with the superseding row and the status change in the detail. A tie on `exported_at` between two valid copies stops the run, because nothing says which copy is current. NULL keys are rejected before ranking (3.2).
 3. **Corrections:**
    - Tag the order-lines snapshot just written as `before_corrections` (4.1). A tag survives snapshot expiry, so the "before" view stays queryable after maintenance.
-   - Apply every valid correction in **one `MERGE`** on (`order_id`, `line_no`) that sets only `discount_ghs` (4.7). The correction replaces the old discount, rather than adding to it (4.6).
+   - Apply every valid correction in **one `MERGE`** on (`order_id`, `line_no`) that sets only `discount_ghs` (4.7) and, since the mid-lab change, `correction_reason`: Finance's own reason text, exactly as written (5.1). The correction replaces the old discount, rather than adding to it (4.6).
    - Corrections always run straight after the order lines, in the same run (4.2).
    - Record one `corrections_applied` row per corrected line, with the discount before and after, Finance's reason and the raw row (4.8).
 4. **Every awkward row has a fixed rule** (4.5, 4.11):
@@ -41,7 +41,8 @@ The brief asks "how duplicates and corrections are applied" (`context/lab_brief.
 5. **Checks that fail the run** (4.9, 4.11):
    - 1,891 = applied + rejected, by reason.
    - By time travel from the tag, exactly the applied lines differ, and each one matches its `corrections_applied` row.
-   - Only `discount_ghs` changed; a hash of every other column is unchanged.
+   - Only `discount_ghs` and `correction_reason` changed; a hash of every other column is unchanged.
+   - Every corrected line's `correction_reason` equals its `corrections_applied.reason`; every other line keeps the reason it had (`reason_mismatches` = 0, added in Phase 5).
    - The row count is unchanged, and the total discount rises by exactly the applied sum.
    - Afterwards, no promotion line except FREEGIFT has a discount of 0.
 
@@ -85,6 +86,12 @@ Both versions can be read with `VERSION AS OF 'before_corrections'`.
 - **Why it is attractive:** the run never stops on Finance's data.
 - **Why rejected:** all 1,891 rows were raised on 2026-09-18, so "later" means nothing. Either choice would change revenue silently, in the direction that suits one side of the argument. There are 0 conflicts in the data. If one appears, a stop that names the line costs one conversation with Finance.
 
+### Alternative G: no `correction_reason` column; read the reason from `corrections_applied`
+
+- **How it would work:** Adwoa joins `order_lines` to `corrections_applied` on (`order_id`, `line_no`) when she needs the reason.
+- **Why it is attractive:** no schema change and no write at all; the reason is already stored there.
+- **Why rejected (5.1):** the brief asks that "every corrected line … say why it was corrected" (`context/lab_brief.md`, line 30). A column added with `ALTER TABLE … ADD COLUMNS` is metadata only, and the `MERGE` already rewrites the files that hold the corrected lines, so the column costs nothing beyond today's write.
+
 ### Alternative F: add the correction to the existing discount, rather than replace it
 
 - **Why rejected, for now:** every matched line has a discount of 0, so the two give the same total today (A8). The run stops on a line with a non-zero discount, so the choice is made by a person when it starts to matter, not silently.
@@ -96,7 +103,8 @@ Both versions can be read with `VERSION AS OF 'before_corrections'`.
   - Finance's change can be shown line by line, before and after, from the table itself.
   - A rerun gives the same tables: the tag moves to the new step-3 snapshot, and `corrections_applied` is rebuilt (proved by dev runs 1–3, `evidence/phase3_step4_fp_dev_run{1,2}.txt`).
 - **What this costs:**
-  - The duplicate check sorts all 107.9 million events, which is 934 s of the 34-minute rebuild (`evidence/phase4_why_slow_rebuild_523e3555_stages.txt`, stages 28 and 30). A narrower check is the first big fix to test in Phase 4.
+  - Before tuning, the duplicate check sorted all 107.9 million events, which was 934 s of the 34-minute rebuild (`evidence/phase4_why_slow_rebuild_523e3555_stages.txt`, stages 28 and 30). Tuning fix 2a now ranks only the events whose id hash repeats. On dev its shuffle fell from 231 MB to 30 MB and the events step from 202.6 s to 152.2 s, with every raw event's outcome unchanged (`runtime_report.md`, fix 2a).
+  - Known limit of fix 2a: the repeated hashes are broadcast to every task. At 0.4% repeats that is small. A bulk re-delivery, for example half a month sent twice, could exhaust memory and fail the run loudly; it cannot give a wrong answer (`work/jobs/steps/load_events.py`, `classify`).
   - The corrections are written as several commits (tag, `MERGE`, `corrections_applied`, rejects). A crash between them is repaired by a rerun from `order_lines` (`runbooks/recovery.md`, section 3).
   - Two stop rules can block the corrections on one bad row. That is deliberate.
 - **What it costs the client if I am wrong:**
@@ -114,4 +122,4 @@ Both versions can be read with `VERSION AS OF 'before_corrections'`.
 - **The next re-export of any month:** the rule is by key, whatever the file name.
 - **A single-month reprocess:** only that month's corrections are re-applied, and the month equals the full rebuild (8 of 8 months, `work/tests/check_month_equals_rebuild.py`).
 - **Maintenance:** `expire_snapshots` keeps tagged snapshots, so `before_corrections` stays readable (`evidence/phase3_step7_effect.md`, tag unchanged).
-- **The mid-lab change** ("every corrected line says why"): Finance's reason is already stored per line in `corrections_applied`. Phase 5 adds `correction_reason` to `order_lines` without a backfill.
+- **The mid-lab change** ("every corrected line says why"): done without a backfill. `ADD COLUMNS (correction_reason STRING)` rewrote no file (24 files and the main snapshot unchanged). The next corrections run filled 1,884 lines, equal to the 1,884 corrections applied, with 0 mismatches against `corrections_applied.reason` (`evidence/phase5_history_run.log`, checks A2–A4 and R3). Lines never corrected read NULL.

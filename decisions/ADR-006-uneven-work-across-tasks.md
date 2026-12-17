@@ -36,8 +36,9 @@ Two things are absent `[high]`:
 - **No salting** (adding a random suffix to a key to split it). There is no hot key to split.
 - **Adaptive query execution stays at Spark 4.1.2's default (on)** `[high]`. It merges small shuffle partitions and splits skewed join partitions on its own. The Spark 4.1.2 documentation gives `spark.sql.adaptive.enabled`, `spark.sql.adaptive.coalescePartitions.enabled` and `spark.sql.adaptive.skewJoin.enabled` all the default `true`, and `spark.sql.shuffle.partitions` the default 200 (spark.apache.org/docs/4.1.2/sql-performance-tuning.html). Nothing in our code or configuration sets them: `spark-defaults.conf` leaves performance settings at Spark's defaults on purpose (its lines 5–7), and no job under `work/jobs/` sets an `adaptive`, `shuffle.partitions` or `maxPartitionBytes` value (searched 2026-12-16). The 200 tasks of the shuffle stages match that default.
 - **Fix the two measured causes in the tuning work**, one change at a time, each with before and after numbers:
-  - **The uneven raw reads** come with fix 3 (read the folders instead of 9,199 listed paths). Its effect on the longest read task is measured, with the read split size as a second experiment if the gap stays.
-  - **The single-task month write** comes with fix 4 (how the write distributes rows). The trade-off with ADR-004's one file per month is written down when it is measured.
+  - **The uneven raw reads** come with fix 3 (list the raw files on the driver). On dev, fix 3 removed two 9,188-task listing jobs (49.0 s and 40.9 s) and the events step fell from 163.9 s to 109.0 s (`runtime_report.md`, fixes 3 and 3b). Its effect on the longest read task at full size is checked in the final timed series.
+  - **The single-task month write** was the target of fix 4 (write without a shuffle by month, then compact). Measured on dev, it was slower: the events step went from 111.3 s to 138.6 s, and it was not kept (`runtime_report.md`, fix 4).
+  - Since the mid-lab change (ADR-004 amendment), a month of `events` is written as 28–31 day partitions, not one. That spreads the month write over more tasks without fix 4 `[med]`. The final series' event logs measure it.
 - **Watch the one place where skew is predictable.** Fix 2 runs the repeat check only on rows whose `event_id` may repeat. Those rows are all from 9–13 February 2026 (F-05), so they could land on few tasks. Its stage gets the same median-against-longest check.
 
 ## Alternatives considered
@@ -73,5 +74,5 @@ Two things are absent `[high]`:
 ## What this survives
 
 - **Triple volume:** measured. The keyed stages stay even (1.3–1.5×), and the longest raw-read task stays at about 38 s, so it does not grow with the data `[high]`.
-- **The mid-lab change** to day and category partitions: not measured yet. Smaller partitions spread writes over more tasks, which would ease the single-task month write `[guess]`; it is re-checked in Phase 5.
+- **The mid-lab change** to day partitions: done (ADR-004 amendment). Category stays a join, not a partition. The day partitions should ease the single-task month write `[med]`; the final series' event logs show whether they do.
 - **A rerun:** the figures come from single untuned runs; the repeats running now are checked the same way.
