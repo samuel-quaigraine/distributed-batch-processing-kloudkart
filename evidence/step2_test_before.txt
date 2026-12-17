@@ -1,0 +1,6 @@
+2026-12-17 09:36:42,535 INFO check_classify_equals_reference check 3 plan {'BroadcastHashJoin': True, 'Window': True, 'Union': True} OK
+2026-12-17 09:38:23,470 INFO check_classify_equals_reference check 1 rows 2165073, only in new 0, only in reference 0, differ 0
+2026-12-17 09:38:23,472 INFO check_classify_equals_reference check 1 same outcome OK
+2026-12-17 09:38:53,601 INFO check_classify_equals_reference check 2 counts new {('new', 'DUPLICATE_EVENT'): 8242, ('new', 'OUT_OF_HISTORY'): 46, ('new', 'kept'): 1443264, ('old', 'kept'): 713521}
+2026-12-17 09:38:53,603 INFO check_classify_equals_reference check 2 counts OK
+AttributeError: module 'steps.load_events' has no attribute 'repeated_hashes'

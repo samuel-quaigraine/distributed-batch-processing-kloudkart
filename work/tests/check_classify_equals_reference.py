@@ -19,12 +19,19 @@ Checks, each printed OK or FAIL:
     Window and a Union (ranked candidates + the rest). The BroadcastHashJoin is what tells the two
     apart: before the fix the plan already has a Union (the two platforms' reads) and a Window. Check 3 runs first, so the run before the fix
     logs it as FAIL before classify(..., id_hash=...) stops the test with a TypeError.
+  4 repeated ids computed once (redesign STEP 2): classify(events, paths, repeated=R), with R =
+    repeated_hashes(events) stored by localCheckpoint as load_events does, has no HashAggregate keyed
+    on the id hash _h in its physical plan (the count over every id is not run again), while the plan
+    without R has at least one (control: the pattern does match) and the same outcome as the
+    reference (check 1's comparison). The code before STEP 2 has no repeated_hashes, so the test
+    stops there with an AttributeError (evidence/step2_test_before.txt).
 Edge cases: a NULL event_id or event_ts is never a candidate (INVALID_VALUE, copy 1), as before;
 the raw files are the schema gate's list, as in a build. Dev only by default: on the history the
 reference is the old full sort (~15 min), so the history is covered by the build's reconciliation.
 """
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -57,6 +64,9 @@ def numbered(raw: DataFrame) -> tuple[DataFrame, DataFrame]:
     paths = (raw.select("source_file").distinct()
              .withColumn("file_id", F.row_number().over(Window.orderBy("source_file")).cast("int")))
     return row_identity.identify(raw, paths), paths.select("file_id", "source_file")
+
+
+HASH_AGG = re.compile(r"HashAggregate\(keys=\[[^]]*\], functions=\[count\(1\)\], output=\[_h#")   # check 4: final count by id hash
 
 
 def same_outcome(new: DataFrame, ref: DataFrame) -> list[str]:
@@ -96,6 +106,20 @@ def ranks_only_candidates(new: DataFrame) -> list[str]:
     return [] if ok else [f"check 3: plan lacks {[n for n, v in has.items() if not v]}"]
 
 
+def aggregates_once(events: DataFrame, paths: DataFrame, ref: DataFrame) -> list[str]:
+    def hash_aggregates(df: DataFrame) -> int:
+        return len(HASH_AGG.findall(df._jdf.queryExecution().executedPlan().toString()))
+    control = hash_aggregates(load_events.classify(events, paths))
+    repeated = load_events.repeated_hashes(events).localCheckpoint(eager=True)
+    new = load_events.classify(events, paths, repeated=repeated)
+    stored = hash_aggregates(new)
+    ok = control > 0 and stored == 0
+    log.info("check 4 aggregates on _h: without a stored set %d (control, must be > 0), with it %d %s",
+             control, stored, "OK" if ok else "FAIL")
+    failures = [] if ok else [f"check 4: aggregates on _h control={control} stored={stored}"]
+    return failures + [f.replace("check 1", "check 4") for f in same_outcome(new, ref)]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset", default="dev", choices=["dev"])
@@ -107,7 +131,7 @@ def main() -> int:
         new = load_events.classify(events, paths)
         failures = ranks_only_candidates(new)   # first: runs on the code before the fix too
         ref = load_events.classify(events, paths, id_hash=F.lit(0).cast("bigint"))
-        failures += same_outcome(new, ref) + same_counts(new, ref)
+        failures += same_outcome(new, ref) + same_counts(new, ref) + aggregates_once(events, paths, ref)
         events.unpersist()
     finally:
         spark.stop()

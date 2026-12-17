@@ -6,7 +6,8 @@
 #   export MSYS2_ARG_CONV_EXCL='*'; export MSYS_NO_PATHCONV=1
 #   bash work/jobs/run_probes.sh p1     # WRITES lake.scratch.write_probe, then drops it
 #   bash work/jobs/run_probes.sh p4     # WRITES month 2026-03 of lake.kk twice (same content each time)
-#   bash work/jobs/run_probes.sh gate N # WRITES lake.kk: 3 full rebuilds (1 cold + 2 warm) for redesign gate N
+#   bash work/jobs/run_probes.sh gate N [RUNS] # WRITES lake.kk: RUNS full rebuilds (default 3: 1 cold + 2 warm)
+#                                       # for redesign gate N; RUNS=1 gives one attribution run
 #   bash work/jobs/run_probes.sh check  # prints the run checklist only (read only)
 #
 # Run checklist, checked before every run and recorded in evidence/measurements.csv (notes column):
@@ -81,11 +82,11 @@ case "${1:-}" in
   p4) for n in 1 2; do
         timed "probe_p4_month_${TEST_MONTH}_run$n" "$n" month_variation probe "$J/build_history.py" --dataset "$DS" --month "$TEST_MONTH"
       done ;;
-  gate) [[ "${2:-}" =~ ^[1-6]$ ]] || { echo "usage: $0 gate 1-6" >&2; exit 2; }
-        for n in 1 2 3; do
+  gate) [[ "${2:-}" =~ ^[1-6]$ && "${3:-3}" =~ ^[1-3]$ ]] || { echo "usage: $0 gate 1-6 [1-3]" >&2; exit 2; }
+        for n in $(seq 1 "${3:-3}"); do
           kind=repeat; [[ $n -eq 1 ]] && kind=first
           timed "gate$2_rebuild_history_run$n" "$n" "rebuild_gate$2" "$kind" "$J/build_history.py" --dataset "$DS"
         done ;;
-  *) echo "usage: $0 check|p1|p4|gate N" >&2; exit 2 ;;
+  *) echo "usage: $0 check|p1|p4|gate N [RUNS]" >&2; exit 2 ;;
 esac
 log "done $1"
