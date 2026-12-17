@@ -111,3 +111,30 @@ Stage evidence, run 2 against final-series run 2 (`evidence/gate1_rebuild_histor
   row and do not compress. The table on disk grew 6% for the same reason.
 - Correctness is unchanged: `check_golden --dataset history` PASS (`evidence/gate1_golden_history.txt`), all balances OK, row ids 0/0/0.
 - Kept anyway: `raw_key` is the integer STEP 4 needs for per-file fingerprints (count plus sum of raw_key), which replace the 287–300 s raw re-read in reconcile.
+
+## Gate 2 result (redesign STEP 2 plus read splits, 2026-12-17): no gain
+
+Two changes since gate 1:
+- STEP 2: the repeated id hashes are aggregated once and kept with `localCheckpoint`.
+- Read splits as session config: `spark.sql.files.maxPartitionBytes=16m` and `spark.sql.files.openCostInBytes=1m` (`work/jobs/config.py`).
+
+Timed with `work/jobs/run_probes.sh gate 2 1` (history, 4 CPU / 6 GB, sleep off, one run).
+Wall time 1,909 s, against the gate 1 median 1,871 s. Golden check PASS (`evidence/gate2_golden_history.txt`).
+
+| Stage (events step unless noted) | Gate 1 run 2 | Gate 2 run 1 |
+|---|---|---|
+| Raw read: tasks, slowest task, wall | 303, 19.2 s, 86.5 s | 689, 4.7 s, 86.2 s |
+| Hash count: stages, wall, disk spill | 2 stages, 46.0 + 95.0 s, 1,931 MB each | 1 stage, 62.9 s, 1,931 MB |
+| Cache build: wall, slowest task, GC | 542.9 s, 98.0 s, 104.6 s | 552.7 s, 24.0 s, 99.0 s |
+| Write shuffle: MB, wall | 10,357 MB, 161.0 s | 10,357 MB, 154.4 s |
+| Write tasks: wall, GC | 266.8 s, 108.8 s | 266.6 s, 87.8 s |
+| Events step | 1,311.5 s | 1,308.2 s |
+| Reconcile step | 287.3 s | 328.9 s |
+| Reconcile spill stage: wall, disk spill | 93.3 s, 1,190 MB | 118.4 s, 1,190 MB |
+
+What this shows:
+- STEP 2 worked as designed: the hash count runs once, not twice. That saved about 78 s of stage time.
+- The read splits removed the slow read tasks (19.2 s → 4.7 s), but the read stage was not the limit: its wall time did not move.
+- The saved time did not reach the wall clock. The cache build (about 550 s) and the write (about 420 s) still dominate the events step. STEP 3 removes the cache and one of the two shuffles.
+- Reconcile was 41.6 s slower, with 689 instead of 303 read tasks in its scans [med]. STEP 4 replaces those scans.
+- Decision: keep the read settings for gate 3, so that gate 3 differs from gate 2 by STEP 3 alone.
