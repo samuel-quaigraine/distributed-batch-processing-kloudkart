@@ -97,7 +97,20 @@ def read_platform(spark: SparkSession, files: list[str], platform: str) -> DataF
         F.col(price_raw).cast("string").alias("_price_raw"))
 
 
-def classify(events: DataFrame, paths: DataFrame, id_hash: Column | None = None) -> DataFrame:
+def repeated_hashes(events: DataFrame, id_hash: Column | None = None) -> DataFrame:
+    """(_h): every id hash seen more than once among valid rows (event_id and event_ts not NULL).
+
+    Redesign STEP 2: load_events computes this once and stores it with localCheckpoint, so the
+    aggregation over all 107.9M ids runs once; before, the plan ran it twice (final series stages 29
+    and 30, each spilling 1,931 MB). About 0.4% of ids repeat, so the result is small (P3: 429,495).
+    """
+    valid = F.col("event_id").isNotNull() & F.col("event_ts").isNotNull()
+    h = F.xxhash64("event_id") if id_hash is None else id_hash
+    return events.where(valid).groupBy(h.alias("_h")).count().where(F.col("count") > 1).select("_h")
+
+
+def classify(events: DataFrame, paths: DataFrame, id_hash: Column | None = None,
+             repeated: DataFrame | None = None) -> DataFrame:
     """Add _reason (NULL = kept), _detail and data_month; see the module docstring.
 
     events carry file_id/row_index (row_identity.identify); paths is (file_id, source_file). Only the
@@ -108,8 +121,7 @@ def classify(events: DataFrame, paths: DataFrame, id_hash: Column | None = None)
     ids have equal hashes, so every copy of a repeated id is ranked with all its copies; a hash shared
     by different ids only adds candidates, and the window still compares the real event_id. All other
     rows are copy 1 without a sort. id_hash: default xxhash64(event_id); tests pass a colliding one.
-    events should be cached by the caller: the plan reads it three times (the hash count, the
-    candidates and the single copies). Known limit: the repeated hashes are broadcast; at 0.4%
+    repeated: repeated_hashes(events, id_hash), already computed (STEP 2); computed here if None. Known limit: the repeated hashes are broadcast; at 0.4%
     repeats that is small, but a bulk re-delivery (say half a month repeated) could exhaust memory
     and fail the run loudly, never give a wrong answer (code review 2026-12-16).
     """
@@ -121,9 +133,9 @@ def classify(events: DataFrame, paths: DataFrame, id_hash: Column | None = None)
     invalid = F.col("_invalid")
     base = (events.withColumn("_invalid", F.col("event_id").isNull() | F.col("event_ts").isNull())
             .withColumn("_h", F.when(~invalid, F.xxhash64("event_id") if id_hash is None else id_hash)))
-    repeated = (base.where(~invalid).groupBy("_h").count().where(F.col("count") > 1)
-                .select("_h", F.lit(True).alias("_cand")))
-    tagged = base.join(F.broadcast(repeated), "_h", "left")
+    if repeated is None:
+        repeated = repeated_hashes(events, id_hash)
+    tagged = base.join(F.broadcast(repeated.withColumn("_cand", F.lit(True))), "_h", "left")
     ranked = (tagged.where(F.col("_cand")).join(F.broadcast(paths), "file_id", "left")
               .withColumn("_copy", F.row_number().over(first))
               .withColumn("_kept_at", F.concat_ws(":", F.first("source_file").over(first),
@@ -180,7 +192,8 @@ def load_events(spark: SparkSession, files: dict[str, list[str]], ns: str, run_i
     paths = source_files.paths(spark, ns)
     raw = reduce(DataFrame.unionByName, [read_platform(spark, files[p], p) for p in present(files)])
     events = row_identity.identify(raw, source_files.ids(spark, ns))
-    classified = classify(events, paths).persist()
+    repeated = repeated_hashes(events).localCheckpoint(eager=True)    # STEP 2: aggregated once
+    classified = classify(events, paths, repeated=repeated).persist()
     try:
         require_known_event_types(classified)
         table = ensure_table(spark, ns, "events")
