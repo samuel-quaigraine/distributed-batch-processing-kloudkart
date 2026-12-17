@@ -83,3 +83,31 @@ small Spark jobs each add ~2 s of fixed cost.
 - The brief's "margin for 3x growth": not reachable on 4 CPU / 6 GB [med].
   At the untuned 3x ratio (2.83x), even 1,100 s becomes ~3,100 s.
 - Cost: ~12-15 h of changes and tests, plus ~3 h of timed reruns.
+
+## Gate 1 result (redesign STEP 1, 2026-12-17): root cause 2 was misread
+
+STEP 1 replaced the path text in every event row by `file_id` (int), `row_index` and `raw_key` (bigint).
+Timed with `work/jobs/run_probes.sh gate 1` (history, 4 CPU / 6 GB, sleep off, 1 cold + 2 warm):
+
+| | run 1 (cold) | run 2 | run 3 | median | final series median |
+|---|---|---|---|---|---|
+| whole rebuild, host wall s | 1,877 | 1,854 | 1,871 | 1,871 | 1,862.5 |
+| events step s | 1,320.9 | 1,311.5 | 1,306.5 | 1,311.5 | 1,303.7 |
+| reconcile step s | 299.6 | 287.3 | 297.8 | 297.8 | 305.0 |
+
+Stage evidence, run 2 against final-series run 2 (`evidence/gate1_rebuild_history_run2_stages.txt`,
+`evidence/final_rebuild_history_run2_stages.txt`):
+
+| stage (same role) | final series | gate 1 |
+|---|---|---|
+| write shuffle, map side (37 → 41): shuffle write MB | 9,780 | 10,357 |
+| write tasks (40 → 44): wall s / tasks / GC s | 278.4 / 28 / 83.6 | 266.8 / 30 / 108.8 |
+| cache build (33 → 37): wall s / GC s | 566.8 / 125.3 | 542.9 / 104.6 |
+| data written to events MB | 1,750 | 1,856 |
+
+- The write shuffle did not shrink; it grew 5.9%. The root-cause claim that it was "mostly source_file text" is wrong `[high]`.
+- Likely reason `[med]`: Spark compresses shuffle blocks (`spark.shuffle.compress`, default true). One path repeats
+  across thousands of adjacent rows, so it compressed to almost nothing; `row_index` and `raw_key` are distinct on every
+  row and do not compress. The table on disk grew 6% for the same reason.
+- Correctness is unchanged: `check_golden --dataset history` PASS (`evidence/gate1_golden_history.txt`), all balances OK, row ids 0/0/0.
+- Kept anyway: `raw_key` is the integer STEP 4 needs for per-file fingerprints (count plus sum of raw_key), which replace the 287–300 s raw re-read in reconcile.

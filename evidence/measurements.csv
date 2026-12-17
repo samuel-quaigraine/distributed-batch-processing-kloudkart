@@ -40,3 +40,6 @@ utc,phase,scenario,engine,dataset,scale,cpus,mem_gb,run_type,run_n,seconds,cgrou
 2026-12-17T03:48:07Z,redesign,write_floor,spark,history,1.0,4,6,probe,1,354,,,0,,evidence/probe_p1_write_floor.log,concurrent_load=none spark_cpu_idle=22.65% lake_free=893G standby_ac_s=0
 2026-12-17T03:54:10Z,redesign,month_variation,spark,history,1.0,4,6,probe,1,276,,,0,,evidence/probe_p4_month_2026-03_run1.log,concurrent_load=none spark_cpu_idle=0.00% lake_free=893G standby_ac_s=0
 2026-12-17T03:58:53Z,redesign,month_variation,spark,history,1.0,4,6,probe,2,267,,,0,,evidence/probe_p4_month_2026-03_run2.log,concurrent_load=none spark_cpu_idle=28.10% lake_free=893G standby_ac_s=0
+2026-12-17T07:53:30Z,redesign,rebuild_gate1,spark,history,1.0,4,6,first,1,1877,,,0,,evidence/gate1_rebuild_history_run1.log,concurrent_load=none spark_cpu_idle=22.89% lake_free=893G standby_ac_s=0
+2026-12-17T08:25:34Z,redesign,rebuild_gate1,spark,history,1.0,4,6,repeat,2,1854,,,0,,evidence/gate1_rebuild_history_run2.log,concurrent_load=none spark_cpu_idle=0.00% lake_free=891G standby_ac_s=0
+2026-12-17T08:57:06Z,redesign,rebuild_gate1,spark,history,1.0,4,6,repeat,3,1871,,,0,,evidence/gate1_rebuild_history_run3.log,concurrent_load=none spark_cpu_idle=0.00% lake_free=889G standby_ac_s=0

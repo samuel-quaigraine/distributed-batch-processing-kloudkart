@@ -1,0 +1,1450 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/17 08:57:10 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-12-17 08:57:12,244 INFO build_history run 20261217T085712Z-0c4e134e dataset=history namespace=lake.kk from_step=reference
+2026-12-17 08:57:12,246 INFO build_history START schema gate
+2026-12-17 08:57:17,819 INFO build_history gate report /home/jovyan/work/reports/schema_gate_history.json
+2026-12-17 08:57:17,821 WARNING build_history skipped hidden path (not an export): corrections/.ipynb_checkpoints/finance_corrections-checkpoint.csv
+2026-12-17 08:57:17,822 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-17 08:57:17,823 INFO build_history END schema gate ok in 5.6s files=9257 skipped_hidden=2 events_new=72585144 events_old=35338244 corrections=1891 order_lines=5310290 products=1200 promotions=74
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/17 08:57:18 INFO SparkContext: Running Spark version 4.1.2
+26/12/17 08:57:18 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/17 08:57:18 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/17 08:57:18 INFO ResourceUtils: ==============================================================
+26/12/17 08:57:18 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/17 08:57:18 INFO ResourceUtils: ==============================================================
+26/12/17 08:57:18 INFO SparkContext: Submitted application: build_history_history
+26/12/17 08:57:18 INFO SecurityManager: Changing view acls to: jovyan
+26/12/17 08:57:18 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/17 08:57:18 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/17 08:57:18 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/17 08:57:18 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/17 08:57:18 INFO Utils: Successfully started service 'sparkDriver' on port 38711.
+26/12/17 08:57:18 INFO SparkEnv: Registering MapOutputTracker
+26/12/17 08:57:18 INFO SparkEnv: Registering BlockManagerMaster
+26/12/17 08:57:18 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/17 08:57:18 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/17 08:57:18 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/17 08:57:18 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-83ccbb4f-fba0-4b16-ba29-13f73b3311c4
+26/12/17 08:57:18 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/17 08:57:19 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/17 08:57:19 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/17 08:57:19 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:38711/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797497838331
+26/12/17 08:57:19 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/17 08:57:19 INFO ResourceProfile: Limiting resource is cpu
+26/12/17 08:57:19 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/17 08:57:19 INFO SecurityManager: Changing view acls to: jovyan
+26/12/17 08:57:19 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/17 08:57:19 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/17 08:57:19 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/17 08:57:19 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/17 08:57:19 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/17 08:57:19 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/17 08:57:19 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/17 08:57:19 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/17 08:57:19 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@27d97b78 for default.
+26/12/17 08:57:19 INFO Executor: Fetching spark://65bd0999553a:38711/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797497838331
+26/12/17 08:57:19 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:38711 after 35 ms (0 ms spent in bootstraps)
+26/12/17 08:57:19 INFO Utils: Fetching spark://65bd0999553a:38711/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-828cc82b-12ba-408f-bc8b-48346ffc006c/userFiles-bf1af4ee-520e-46e6-a6c5-6a7a56dde44c/fetchFileTemp18082345387230492044.tmp
+26/12/17 08:57:19 INFO Executor: Adding file:/tmp/spark-828cc82b-12ba-408f-bc8b-48346ffc006c/userFiles-bf1af4ee-520e-46e6-a6c5-6a7a56dde44c/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/17 08:57:20 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 36767.
+26/12/17 08:57:20 INFO NettyBlockTransferService: Server created on 65bd0999553a:36767
+26/12/17 08:57:20 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/17 08:57:20 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 36767, None)
+26/12/17 08:57:20 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:36767 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 36767, None)
+26/12/17 08:57:20 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 36767, None)
+26/12/17 08:57:20 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 36767, None)
+26/12/17 08:57:20 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797497839336/events_1_local-1797497839336.zstd
+2026-12-17 08:57:23,179 INFO build_history START source files
+2026-12-17 08:57:28,095 INFO build_history END source files ok in 4.9s source_files.known=9257 source_files.added=0 rejects.migrated=False
+2026-12-17 08:57:28,097 INFO build_history START reference
+2026-12-17 08:57:35,205 INFO build_history END reference ok in 7.1s products=1200 promotions=74
+2026-12-17 08:57:35,208 INFO build_history START events
+26/12/17 09:05:03 WARN MemoryStore: Not enough space to cache rdd_130_205 in memory! (computed 208.2 MiB so far)
+26/12/17 09:05:03 WARN BlockManager: Persisting block rdd_130_205 to disk instead.
+26/12/17 09:05:26 WARN MemoryStore: Not enough space to cache rdd_130_206 in memory! (computed 276.3 MiB so far)
+26/12/17 09:05:26 WARN BlockManager: Persisting block rdd_130_206 to disk instead.
+26/12/17 09:05:45 WARN MemoryStore: Not enough space to cache rdd_130_209 in memory! (computed 45.4 MiB so far)
+26/12/17 09:05:45 WARN BlockManager: Persisting block rdd_130_209 to disk instead.
+26/12/17 09:05:50 WARN MemoryStore: Not enough space to cache rdd_130_206 in memory! (computed 43.6 MiB so far)
+26/12/17 09:05:53 WARN MemoryStore: Not enough space to cache rdd_130_211 in memory! (computed 11.6 MiB so far)
+26/12/17 09:05:53 WARN BlockManager: Persisting block rdd_130_211 to disk instead.
+26/12/17 09:05:59 WARN MemoryStore: Not enough space to cache rdd_130_210 in memory! (computed 88.8 MiB so far)
+26/12/17 09:05:59 WARN BlockManager: Persisting block rdd_130_210 to disk instead.
+26/12/17 09:06:27 WARN MemoryStore: Not enough space to cache rdd_130_212 in memory! (computed 87.9 MiB so far)
+26/12/17 09:06:27 WARN BlockManager: Persisting block rdd_130_212 to disk instead.
+26/12/17 09:06:50 WARN MemoryStore: Not enough space to cache rdd_130_210 in memory! (computed 88.8 MiB so far)
+26/12/17 09:06:51 WARN MemoryStore: Not enough space to cache rdd_130_209 in memory! (computed 78.3 MiB so far)
+26/12/17 09:07:03 WARN MemoryStore: Not enough space to cache rdd_130_211 in memory! (computed 44.4 MiB so far)
+26/12/17 09:07:10 WARN MemoryStore: Not enough space to cache rdd_130_215 in memory! (computed 22.4 MiB so far)
+26/12/17 09:07:10 WARN BlockManager: Persisting block rdd_130_215 to disk instead.
+26/12/17 09:07:11 WARN MemoryStore: Not enough space to cache rdd_130_212 in memory! (computed 22.4 MiB so far)
+26/12/17 09:07:15 WARN MemoryStore: Not enough space to cache rdd_130_216 in memory! (computed 11.4 MiB so far)
+26/12/17 09:07:15 WARN BlockManager: Persisting block rdd_130_216 to disk instead.
+26/12/17 09:07:15 WARN MemoryStore: Not enough space to cache rdd_130_213 in memory! (computed 76.2 MiB so far)
+26/12/17 09:07:15 WARN BlockManager: Persisting block rdd_130_213 to disk instead.
+26/12/17 09:07:28 WARN MemoryStore: Not enough space to cache rdd_130_214 in memory! (computed 119.5 MiB so far)
+26/12/17 09:07:28 WARN BlockManager: Persisting block rdd_130_214 to disk instead.
+26/12/17 09:07:56 WARN MemoryStore: Not enough space to cache rdd_130_214 in memory! (computed 119.5 MiB so far)
+26/12/17 09:07:58 WARN MemoryStore: Not enough space to cache rdd_130_213 in memory! (computed 119.2 MiB so far)
+26/12/17 09:08:05 WARN MemoryStore: Not enough space to cache rdd_130_215 in memory! (computed 76.5 MiB so far)
+26/12/17 09:08:09 WARN MemoryStore: Not enough space to cache rdd_130_216 in memory! (computed 22.3 MiB so far)
+26/12/17 09:08:17 WARN MemoryStore: Not enough space to cache rdd_130_219 in memory! (computed 43.5 MiB so far)
+26/12/17 09:08:17 WARN BlockManager: Persisting block rdd_130_219 to disk instead.
+26/12/17 09:08:17 WARN MemoryStore: Not enough space to cache rdd_130_217 in memory! (computed 75.9 MiB so far)
+26/12/17 09:08:17 WARN BlockManager: Persisting block rdd_130_217 to disk instead.
+26/12/17 09:08:28 WARN MemoryStore: Not enough space to cache rdd_130_220 in memory! (computed 65.1 MiB so far)
+26/12/17 09:08:28 WARN BlockManager: Persisting block rdd_130_220 to disk instead.
+26/12/17 09:08:54 WARN MemoryStore: Not enough space to cache rdd_130_217 in memory! (computed 22.2 MiB so far)
+26/12/17 09:08:57 WARN MemoryStore: Not enough space to cache rdd_130_218 in memory! (computed 183.3 MiB so far)
+26/12/17 09:08:57 WARN BlockManager: Persisting block rdd_130_218 to disk instead.
+26/12/17 09:08:58 WARN MemoryStore: Not enough space to cache rdd_130_221 in memory! (computed 11.5 MiB so far)
+26/12/17 09:08:58 WARN BlockManager: Persisting block rdd_130_221 to disk instead.
+26/12/17 09:09:00 WARN MemoryStore: Not enough space to cache rdd_130_218 in memory! (computed 183.3 MiB so far)
+26/12/17 09:09:05 WARN MemoryStore: Not enough space to cache rdd_130_219 in memory! (computed 118.8 MiB so far)
+26/12/17 09:09:09 WARN MemoryStore: Not enough space to cache rdd_130_220 in memory! (computed 107.9 MiB so far)
+26/12/17 09:09:21 WARN MemoryStore: Not enough space to cache rdd_130_224 in memory! (computed 43.1 MiB so far)
+26/12/17 09:09:21 WARN BlockManager: Persisting block rdd_130_224 to disk instead.
+26/12/17 09:09:27 WARN MemoryStore: Not enough space to cache rdd_130_223 in memory! (computed 75.3 MiB so far)
+26/12/17 09:09:27 WARN BlockManager: Persisting block rdd_130_223 to disk instead.
+26/12/17 09:09:54 WARN MemoryStore: Not enough space to cache rdd_130_221 in memory! (computed 11.5 MiB so far)
+26/12/17 09:09:55 WARN MemoryStore: Not enough space to cache rdd_130_223 in memory! (computed 75.3 MiB so far)
+26/12/17 09:10:01 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_229 in memory.
+26/12/17 09:10:01 WARN MemoryStore: Not enough space to cache rdd_130_229 in memory! (computed 504.0 B so far)
+26/12/17 09:10:01 WARN BlockManager: Persisting block rdd_130_229 to disk instead.
+26/12/17 09:10:02 WARN MemoryStore: Not enough space to cache rdd_130_226 in memory! (computed 21.8 MiB so far)
+26/12/17 09:10:02 WARN BlockManager: Persisting block rdd_130_226 to disk instead.
+26/12/17 09:10:06 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_224 in memory.
+26/12/17 09:10:06 WARN MemoryStore: Not enough space to cache rdd_130_224 in memory! (computed 504.0 B so far)
+26/12/17 09:10:06 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_232 in memory.
+26/12/17 09:10:06 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_233 in memory.
+26/12/17 09:10:06 WARN MemoryStore: Not enough space to cache rdd_130_232 in memory! (computed 504.0 B so far)
+26/12/17 09:10:06 WARN MemoryStore: Not enough space to cache rdd_130_233 in memory! (computed 504.0 B so far)
+26/12/17 09:10:06 WARN BlockManager: Persisting block rdd_130_233 to disk instead.
+26/12/17 09:10:06 WARN BlockManager: Persisting block rdd_130_232 to disk instead.
+26/12/17 09:10:07 WARN MemoryStore: Not enough space to cache rdd_130_225 in memory! (computed 43.1 MiB so far)
+26/12/17 09:10:07 WARN BlockManager: Persisting block rdd_130_225 to disk instead.
+26/12/17 09:10:11 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_239 in memory.
+26/12/17 09:10:11 WARN MemoryStore: Not enough space to cache rdd_130_239 in memory! (computed 504.0 B so far)
+26/12/17 09:10:11 WARN BlockManager: Persisting block rdd_130_239 to disk instead.
+26/12/17 09:10:12 WARN MemoryStore: Not enough space to cache rdd_130_238 in memory! (computed 4.8 MiB so far)
+26/12/17 09:10:12 WARN BlockManager: Persisting block rdd_130_238 to disk instead.
+26/12/17 09:10:13 WARN MemoryStore: Not enough space to cache rdd_130_238 in memory! (computed 4.8 MiB so far)
+26/12/17 09:10:13 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_240 in memory.
+26/12/17 09:10:13 WARN MemoryStore: Not enough space to cache rdd_130_239 in memory! (computed 4.6 MiB so far)
+26/12/17 09:10:13 WARN MemoryStore: Not enough space to cache rdd_130_240 in memory! (computed 504.0 B so far)
+26/12/17 09:10:13 WARN BlockManager: Persisting block rdd_130_240 to disk instead.
+26/12/17 09:10:14 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_240 in memory.
+26/12/17 09:10:14 WARN MemoryStore: Not enough space to cache rdd_130_240 in memory! (computed 504.0 B so far)
+26/12/17 09:10:14 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_242 in memory.
+26/12/17 09:10:14 WARN MemoryStore: Not enough space to cache rdd_130_242 in memory! (computed 504.0 B so far)
+26/12/17 09:10:14 WARN BlockManager: Persisting block rdd_130_242 to disk instead.
+26/12/17 09:10:14 WARN MemoryStore: Not enough space to cache rdd_130_241 in memory! (computed 4.6 MiB so far)
+26/12/17 09:10:14 WARN BlockManager: Persisting block rdd_130_241 to disk instead.
+26/12/17 09:10:14 WARN MemoryStore: Not enough space to cache rdd_130_241 in memory! (computed 4.6 MiB so far)
+26/12/17 09:10:15 WARN MemoryStore: Not enough space to cache rdd_130_243 in memory! (computed 4.6 MiB so far)
+26/12/17 09:10:15 WARN BlockManager: Persisting block rdd_130_243 to disk instead.
+26/12/17 09:10:16 WARN MemoryStore: Not enough space to cache rdd_130_243 in memory! (computed 4.6 MiB so far)
+26/12/17 09:10:16 WARN MemoryStore: Not enough space to cache rdd_130_242 in memory! (computed 4.5 MiB so far)
+26/12/17 09:10:16 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_245 in memory.
+26/12/17 09:10:16 WARN MemoryStore: Not enough space to cache rdd_130_245 in memory! (computed 504.0 B so far)
+26/12/17 09:10:16 WARN BlockManager: Persisting block rdd_130_245 to disk instead.
+26/12/17 09:10:17 WARN MemoryStore: Not enough space to cache rdd_130_244 in memory! (computed 4.5 MiB so far)
+26/12/17 09:10:17 WARN BlockManager: Persisting block rdd_130_244 to disk instead.
+26/12/17 09:10:17 WARN MemoryStore: Not enough space to cache rdd_130_244 in memory! (computed 4.5 MiB so far)
+26/12/17 09:10:17 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_245 in memory.
+26/12/17 09:10:17 WARN MemoryStore: Not enough space to cache rdd_130_245 in memory! (computed 504.0 B so far)
+26/12/17 09:10:17 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_247 in memory.
+26/12/17 09:10:17 WARN MemoryStore: Not enough space to cache rdd_130_247 in memory! (computed 504.0 B so far)
+26/12/17 09:10:17 WARN BlockManager: Persisting block rdd_130_247 to disk instead.
+26/12/17 09:10:18 WARN MemoryStore: Not enough space to cache rdd_130_246 in memory! (computed 4.3 MiB so far)
+26/12/17 09:10:18 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_247 in memory.
+26/12/17 09:10:18 WARN BlockManager: Persisting block rdd_130_246 to disk instead.
+26/12/17 09:10:18 WARN MemoryStore: Not enough space to cache rdd_130_247 in memory! (computed 504.0 B so far)
+26/12/17 09:10:18 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_248 in memory.
+26/12/17 09:10:18 WARN MemoryStore: Not enough space to cache rdd_130_248 in memory! (computed 504.0 B so far)
+26/12/17 09:10:18 WARN BlockManager: Persisting block rdd_130_248 to disk instead.
+26/12/17 09:10:18 WARN MemoryStore: Not enough space to cache rdd_130_246 in memory! (computed 4.3 MiB so far)
+26/12/17 09:10:19 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_248 in memory.
+26/12/17 09:10:19 WARN MemoryStore: Not enough space to cache rdd_130_248 in memory! (computed 504.0 B so far)
+26/12/17 09:10:19 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_250 in memory.
+26/12/17 09:10:19 WARN MemoryStore: Not enough space to cache rdd_130_249 in memory! (computed 4.1 MiB so far)
+26/12/17 09:10:19 WARN BlockManager: Persisting block rdd_130_249 to disk instead.
+26/12/17 09:10:19 WARN MemoryStore: Not enough space to cache rdd_130_250 in memory! (computed 504.0 B so far)
+26/12/17 09:10:19 WARN BlockManager: Persisting block rdd_130_250 to disk instead.
+26/12/17 09:10:19 WARN MemoryStore: Not enough space to cache rdd_130_249 in memory! (computed 4.1 MiB so far)
+26/12/17 09:10:21 WARN MemoryStore: Not enough space to cache rdd_130_251 in memory! (computed 3.9 MiB so far)
+26/12/17 09:10:21 WARN BlockManager: Persisting block rdd_130_251 to disk instead.
+26/12/17 09:10:21 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_250 in memory.
+26/12/17 09:10:21 WARN MemoryStore: Not enough space to cache rdd_130_250 in memory! (computed 504.0 B so far)
+26/12/17 09:10:21 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_252 in memory.
+26/12/17 09:10:21 WARN MemoryStore: Not enough space to cache rdd_130_251 in memory! (computed 3.9 MiB so far)
+26/12/17 09:10:21 WARN MemoryStore: Not enough space to cache rdd_130_252 in memory! (computed 504.0 B so far)
+26/12/17 09:10:21 WARN BlockManager: Persisting block rdd_130_252 to disk instead.
+26/12/17 09:10:22 WARN MemoryStore: Not enough space to cache rdd_130_253 in memory! (computed 3.9 MiB so far)
+26/12/17 09:10:22 WARN BlockManager: Persisting block rdd_130_253 to disk instead.
+26/12/17 09:10:22 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_252 in memory.
+26/12/17 09:10:22 WARN MemoryStore: Not enough space to cache rdd_130_252 in memory! (computed 504.0 B so far)
+26/12/17 09:10:22 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_254 in memory.
+26/12/17 09:10:22 WARN MemoryStore: Not enough space to cache rdd_130_253 in memory! (computed 3.9 MiB so far)
+26/12/17 09:10:22 WARN MemoryStore: Not enough space to cache rdd_130_254 in memory! (computed 504.0 B so far)
+26/12/17 09:10:22 WARN BlockManager: Persisting block rdd_130_254 to disk instead.
+26/12/17 09:10:23 WARN MemoryStore: Not enough space to cache rdd_130_255 in memory! (computed 3.9 MiB so far)
+26/12/17 09:10:23 WARN BlockManager: Persisting block rdd_130_255 to disk instead.
+26/12/17 09:10:23 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_254 in memory.
+26/12/17 09:10:23 WARN MemoryStore: Not enough space to cache rdd_130_254 in memory! (computed 504.0 B so far)
+26/12/17 09:10:23 WARN MemoryStore: Not enough space to cache rdd_130_255 in memory! (computed 3.9 MiB so far)
+26/12/17 09:10:23 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_257 in memory.
+26/12/17 09:10:23 WARN MemoryStore: Not enough space to cache rdd_130_257 in memory! (computed 504.0 B so far)
+26/12/17 09:10:23 WARN BlockManager: Persisting block rdd_130_257 to disk instead.
+26/12/17 09:10:24 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_257 in memory.
+26/12/17 09:10:24 WARN MemoryStore: Not enough space to cache rdd_130_257 in memory! (computed 504.0 B so far)
+26/12/17 09:10:24 WARN MemoryStore: Not enough space to cache rdd_130_256 in memory! (computed 3.9 MiB so far)
+26/12/17 09:10:24 WARN BlockManager: Persisting block rdd_130_256 to disk instead.
+26/12/17 09:10:24 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_258 in memory.
+26/12/17 09:10:24 WARN MemoryStore: Not enough space to cache rdd_130_258 in memory! (computed 504.0 B so far)
+26/12/17 09:10:24 WARN BlockManager: Persisting block rdd_130_258 to disk instead.
+26/12/17 09:10:24 WARN MemoryStore: Not enough space to cache rdd_130_256 in memory! (computed 3.9 MiB so far)
+26/12/17 09:10:25 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_226 in memory.
+26/12/17 09:10:25 WARN MemoryStore: Not enough space to cache rdd_130_226 in memory! (computed 504.0 B so far)
+26/12/17 09:10:25 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_260 in memory.
+26/12/17 09:10:25 WARN MemoryStore: Not enough space to cache rdd_130_260 in memory! (computed 504.0 B so far)
+26/12/17 09:10:25 WARN BlockManager: Persisting block rdd_130_260 to disk instead.
+26/12/17 09:10:25 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_258 in memory.
+26/12/17 09:10:25 WARN MemoryStore: Not enough space to cache rdd_130_258 in memory! (computed 504.0 B so far)
+26/12/17 09:10:25 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_261 in memory.
+26/12/17 09:10:25 WARN MemoryStore: Not enough space to cache rdd_130_261 in memory! (computed 504.0 B so far)
+26/12/17 09:10:25 WARN BlockManager: Persisting block rdd_130_261 to disk instead.
+26/12/17 09:10:25 WARN MemoryStore: Not enough space to cache rdd_130_259 in memory! (computed 3.8 MiB so far)
+26/12/17 09:10:25 WARN BlockManager: Persisting block rdd_130_259 to disk instead.
+26/12/17 09:10:25 WARN MemoryStore: Not enough space to cache rdd_130_259 in memory! (computed 3.8 MiB so far)
+26/12/17 09:10:26 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_260 in memory.
+26/12/17 09:10:26 WARN MemoryStore: Not enough space to cache rdd_130_260 in memory! (computed 504.0 B so far)
+26/12/17 09:10:26 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_263 in memory.
+26/12/17 09:10:26 WARN MemoryStore: Not enough space to cache rdd_130_263 in memory! (computed 504.0 B so far)
+26/12/17 09:10:26 WARN BlockManager: Persisting block rdd_130_263 to disk instead.
+26/12/17 09:10:26 WARN MemoryStore: Not enough space to cache rdd_130_262 in memory! (computed 3.8 MiB so far)
+26/12/17 09:10:26 WARN BlockManager: Persisting block rdd_130_262 to disk instead.
+26/12/17 09:10:26 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_261 in memory.
+26/12/17 09:10:26 WARN MemoryStore: Not enough space to cache rdd_130_261 in memory! (computed 504.0 B so far)
+26/12/17 09:10:26 WARN MemoryStore: Not enough space to cache rdd_130_262 in memory! (computed 3.8 MiB so far)
+26/12/17 09:10:26 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_264 in memory.
+26/12/17 09:10:26 WARN MemoryStore: Not enough space to cache rdd_130_264 in memory! (computed 504.0 B so far)
+26/12/17 09:10:26 WARN BlockManager: Persisting block rdd_130_264 to disk instead.
+26/12/17 09:10:27 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_263 in memory.
+26/12/17 09:10:27 WARN MemoryStore: Not enough space to cache rdd_130_263 in memory! (computed 504.0 B so far)
+26/12/17 09:10:27 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_266 in memory.
+26/12/17 09:10:27 WARN MemoryStore: Not enough space to cache rdd_130_266 in memory! (computed 504.0 B so far)
+26/12/17 09:10:27 WARN BlockManager: Persisting block rdd_130_266 to disk instead.
+26/12/17 09:10:27 WARN MemoryStore: Not enough space to cache rdd_130_265 in memory! (computed 3.8 MiB so far)
+26/12/17 09:10:27 WARN BlockManager: Persisting block rdd_130_265 to disk instead.
+26/12/17 09:10:27 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_264 in memory.
+26/12/17 09:10:27 WARN MemoryStore: Not enough space to cache rdd_130_264 in memory! (computed 504.0 B so far)
+26/12/17 09:10:27 WARN MemoryStore: Not enough space to cache rdd_130_265 in memory! (computed 3.8 MiB so far)
+26/12/17 09:10:27 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_268 in memory.
+26/12/17 09:10:27 WARN MemoryStore: Not enough space to cache rdd_130_268 in memory! (computed 504.0 B so far)
+26/12/17 09:10:27 WARN BlockManager: Persisting block rdd_130_268 to disk instead.
+26/12/17 09:10:29 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_266 in memory.
+26/12/17 09:10:29 WARN MemoryStore: Not enough space to cache rdd_130_266 in memory! (computed 504.0 B so far)
+26/12/17 09:10:29 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_268 in memory.
+26/12/17 09:10:29 WARN MemoryStore: Not enough space to cache rdd_130_268 in memory! (computed 504.0 B so far)
+26/12/17 09:10:29 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_269 in memory.
+26/12/17 09:10:29 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_270 in memory.
+26/12/17 09:10:29 WARN MemoryStore: Not enough space to cache rdd_130_269 in memory! (computed 504.0 B so far)
+26/12/17 09:10:29 WARN BlockManager: Persisting block rdd_130_269 to disk instead.
+26/12/17 09:10:29 WARN MemoryStore: Not enough space to cache rdd_130_270 in memory! (computed 504.0 B so far)
+26/12/17 09:10:29 WARN BlockManager: Persisting block rdd_130_270 to disk instead.
+26/12/17 09:10:29 WARN MemoryStore: Not enough space to cache rdd_130_267 in memory! (computed 3.8 MiB so far)
+26/12/17 09:10:29 WARN BlockManager: Persisting block rdd_130_267 to disk instead.
+26/12/17 09:10:29 WARN MemoryStore: Not enough space to cache rdd_130_267 in memory! (computed 3.8 MiB so far)
+26/12/17 09:10:30 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_269 in memory.
+26/12/17 09:10:30 WARN MemoryStore: Not enough space to cache rdd_130_269 in memory! (computed 504.0 B so far)
+26/12/17 09:10:30 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_272 in memory.
+26/12/17 09:10:30 WARN MemoryStore: Not enough space to cache rdd_130_272 in memory! (computed 504.0 B so far)
+26/12/17 09:10:30 WARN BlockManager: Persisting block rdd_130_272 to disk instead.
+26/12/17 09:10:30 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_270 in memory.
+26/12/17 09:10:30 WARN MemoryStore: Not enough space to cache rdd_130_270 in memory! (computed 504.0 B so far)
+26/12/17 09:10:30 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_273 in memory.
+26/12/17 09:10:30 WARN MemoryStore: Not enough space to cache rdd_130_273 in memory! (computed 504.0 B so far)
+26/12/17 09:10:30 WARN BlockManager: Persisting block rdd_130_273 to disk instead.
+26/12/17 09:10:30 WARN MemoryStore: Not enough space to cache rdd_130_271 in memory! (computed 3.8 MiB so far)
+26/12/17 09:10:30 WARN BlockManager: Persisting block rdd_130_271 to disk instead.
+26/12/17 09:10:30 WARN MemoryStore: Not enough space to cache rdd_130_271 in memory! (computed 3.8 MiB so far)
+26/12/17 09:10:31 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_272 in memory.
+26/12/17 09:10:31 WARN MemoryStore: Not enough space to cache rdd_130_272 in memory! (computed 504.0 B so far)
+26/12/17 09:10:31 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_275 in memory.
+26/12/17 09:10:31 WARN MemoryStore: Not enough space to cache rdd_130_275 in memory! (computed 504.0 B so far)
+26/12/17 09:10:31 WARN BlockManager: Persisting block rdd_130_275 to disk instead.
+26/12/17 09:10:31 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_273 in memory.
+26/12/17 09:10:31 WARN MemoryStore: Not enough space to cache rdd_130_273 in memory! (computed 504.0 B so far)
+26/12/17 09:10:31 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_276 in memory.
+26/12/17 09:10:31 WARN MemoryStore: Not enough space to cache rdd_130_276 in memory! (computed 504.0 B so far)
+26/12/17 09:10:31 WARN BlockManager: Persisting block rdd_130_276 to disk instead.
+26/12/17 09:10:31 WARN MemoryStore: Not enough space to cache rdd_130_274 in memory! (computed 3.7 MiB so far)
+26/12/17 09:10:31 WARN BlockManager: Persisting block rdd_130_274 to disk instead.
+26/12/17 09:10:31 WARN MemoryStore: Not enough space to cache rdd_130_274 in memory! (computed 3.7 MiB so far)
+26/12/17 09:10:32 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_275 in memory.
+26/12/17 09:10:32 WARN MemoryStore: Not enough space to cache rdd_130_275 in memory! (computed 504.0 B so far)
+26/12/17 09:10:32 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_278 in memory.
+26/12/17 09:10:32 WARN MemoryStore: Not enough space to cache rdd_130_278 in memory! (computed 504.0 B so far)
+26/12/17 09:10:32 WARN BlockManager: Persisting block rdd_130_278 to disk instead.
+26/12/17 09:10:32 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_276 in memory.
+26/12/17 09:10:32 WARN MemoryStore: Not enough space to cache rdd_130_276 in memory! (computed 504.0 B so far)
+26/12/17 09:10:32 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_279 in memory.
+26/12/17 09:10:32 WARN MemoryStore: Not enough space to cache rdd_130_279 in memory! (computed 504.0 B so far)
+26/12/17 09:10:32 WARN BlockManager: Persisting block rdd_130_279 to disk instead.
+26/12/17 09:10:32 WARN MemoryStore: Not enough space to cache rdd_130_277 in memory! (computed 3.7 MiB so far)
+26/12/17 09:10:32 WARN BlockManager: Persisting block rdd_130_277 to disk instead.
+26/12/17 09:10:32 WARN MemoryStore: Not enough space to cache rdd_130_277 in memory! (computed 3.7 MiB so far)
+26/12/17 09:10:33 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_278 in memory.
+26/12/17 09:10:33 WARN MemoryStore: Not enough space to cache rdd_130_278 in memory! (computed 504.0 B so far)
+26/12/17 09:10:33 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_281 in memory.
+26/12/17 09:10:33 WARN MemoryStore: Not enough space to cache rdd_130_281 in memory! (computed 504.0 B so far)
+26/12/17 09:10:33 WARN BlockManager: Persisting block rdd_130_281 to disk instead.
+26/12/17 09:10:33 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_279 in memory.
+26/12/17 09:10:33 WARN MemoryStore: Not enough space to cache rdd_130_280 in memory! (computed 3.7 MiB so far)
+26/12/17 09:10:33 WARN BlockManager: Persisting block rdd_130_280 to disk instead.
+26/12/17 09:10:33 WARN MemoryStore: Not enough space to cache rdd_130_279 in memory! (computed 504.0 B so far)
+26/12/17 09:10:33 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_282 in memory.
+26/12/17 09:10:33 WARN MemoryStore: Not enough space to cache rdd_130_280 in memory! (computed 3.7 MiB so far)
+26/12/17 09:10:33 WARN MemoryStore: Not enough space to cache rdd_130_282 in memory! (computed 504.0 B so far)
+26/12/17 09:10:33 WARN BlockManager: Persisting block rdd_130_282 to disk instead.
+26/12/17 09:10:34 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_281 in memory.
+26/12/17 09:10:34 WARN MemoryStore: Not enough space to cache rdd_130_281 in memory! (computed 504.0 B so far)
+26/12/17 09:10:34 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_284 in memory.
+26/12/17 09:10:34 WARN MemoryStore: Not enough space to cache rdd_130_284 in memory! (computed 504.0 B so far)
+26/12/17 09:10:34 WARN BlockManager: Persisting block rdd_130_284 to disk instead.
+26/12/17 09:10:34 WARN MemoryStore: Not enough space to cache rdd_130_283 in memory! (computed 3.7 MiB so far)
+26/12/17 09:10:34 WARN BlockManager: Persisting block rdd_130_283 to disk instead.
+26/12/17 09:10:34 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_282 in memory.
+26/12/17 09:10:34 WARN MemoryStore: Not enough space to cache rdd_130_282 in memory! (computed 504.0 B so far)
+26/12/17 09:10:34 WARN MemoryStore: Not enough space to cache rdd_130_283 in memory! (computed 3.7 MiB so far)
+26/12/17 09:10:34 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_286 in memory.
+26/12/17 09:10:34 WARN MemoryStore: Not enough space to cache rdd_130_286 in memory! (computed 504.0 B so far)
+26/12/17 09:10:34 WARN BlockManager: Persisting block rdd_130_286 to disk instead.
+26/12/17 09:10:35 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_284 in memory.
+26/12/17 09:10:35 WARN MemoryStore: Not enough space to cache rdd_130_284 in memory! (computed 504.0 B so far)
+26/12/17 09:10:35 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_287 in memory.
+26/12/17 09:10:35 WARN MemoryStore: Not enough space to cache rdd_130_287 in memory! (computed 504.0 B so far)
+26/12/17 09:10:35 WARN BlockManager: Persisting block rdd_130_287 to disk instead.
+26/12/17 09:10:35 WARN MemoryStore: Not enough space to cache rdd_130_285 in memory! (computed 3.6 MiB so far)
+26/12/17 09:10:35 WARN BlockManager: Persisting block rdd_130_285 to disk instead.
+26/12/17 09:10:35 WARN MemoryStore: Not enough space to cache rdd_130_285 in memory! (computed 3.6 MiB so far)
+26/12/17 09:10:35 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_286 in memory.
+26/12/17 09:10:35 WARN MemoryStore: Not enough space to cache rdd_130_286 in memory! (computed 504.0 B so far)
+26/12/17 09:10:35 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_289 in memory.
+26/12/17 09:10:35 WARN MemoryStore: Not enough space to cache rdd_130_289 in memory! (computed 504.0 B so far)
+26/12/17 09:10:35 WARN BlockManager: Persisting block rdd_130_289 to disk instead.
+26/12/17 09:10:36 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_287 in memory.
+26/12/17 09:10:36 WARN MemoryStore: Not enough space to cache rdd_130_287 in memory! (computed 504.0 B so far)
+26/12/17 09:10:36 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_290 in memory.
+26/12/17 09:10:36 WARN MemoryStore: Not enough space to cache rdd_130_290 in memory! (computed 504.0 B so far)
+26/12/17 09:10:36 WARN BlockManager: Persisting block rdd_130_290 to disk instead.
+26/12/17 09:10:36 WARN MemoryStore: Not enough space to cache rdd_130_288 in memory! (computed 3.6 MiB so far)
+26/12/17 09:10:36 WARN BlockManager: Persisting block rdd_130_288 to disk instead.
+26/12/17 09:10:36 WARN MemoryStore: Not enough space to cache rdd_130_288 in memory! (computed 3.6 MiB so far)
+26/12/17 09:10:36 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_289 in memory.
+26/12/17 09:10:36 WARN MemoryStore: Not enough space to cache rdd_130_289 in memory! (computed 504.0 B so far)
+26/12/17 09:10:36 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_292 in memory.
+26/12/17 09:10:36 WARN MemoryStore: Not enough space to cache rdd_130_292 in memory! (computed 504.0 B so far)
+26/12/17 09:10:36 WARN BlockManager: Persisting block rdd_130_292 to disk instead.
+26/12/17 09:10:37 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_290 in memory.
+26/12/17 09:10:37 WARN MemoryStore: Not enough space to cache rdd_130_290 in memory! (computed 504.0 B so far)
+26/12/17 09:10:37 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_293 in memory.
+26/12/17 09:10:37 WARN MemoryStore: Not enough space to cache rdd_130_293 in memory! (computed 504.0 B so far)
+26/12/17 09:10:37 WARN BlockManager: Persisting block rdd_130_293 to disk instead.
+26/12/17 09:10:37 WARN MemoryStore: Not enough space to cache rdd_130_291 in memory! (computed 3.6 MiB so far)
+26/12/17 09:10:37 WARN BlockManager: Persisting block rdd_130_291 to disk instead.
+26/12/17 09:10:37 WARN MemoryStore: Not enough space to cache rdd_130_291 in memory! (computed 3.6 MiB so far)
+26/12/17 09:10:38 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_292 in memory.
+26/12/17 09:10:38 WARN MemoryStore: Not enough space to cache rdd_130_292 in memory! (computed 504.0 B so far)
+26/12/17 09:10:38 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_295 in memory.
+26/12/17 09:10:38 WARN MemoryStore: Not enough space to cache rdd_130_295 in memory! (computed 504.0 B so far)
+26/12/17 09:10:38 WARN BlockManager: Persisting block rdd_130_295 to disk instead.
+26/12/17 09:10:39 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_293 in memory.
+26/12/17 09:10:39 WARN MemoryStore: Not enough space to cache rdd_130_293 in memory! (computed 504.0 B so far)
+26/12/17 09:10:39 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_296 in memory.
+26/12/17 09:10:39 WARN MemoryStore: Not enough space to cache rdd_130_296 in memory! (computed 504.0 B so far)
+26/12/17 09:10:39 WARN BlockManager: Persisting block rdd_130_296 to disk instead.
+26/12/17 09:10:39 WARN MemoryStore: Not enough space to cache rdd_130_294 in memory! (computed 3.6 MiB so far)
+26/12/17 09:10:39 WARN BlockManager: Persisting block rdd_130_294 to disk instead.
+26/12/17 09:10:39 WARN MemoryStore: Not enough space to cache rdd_130_294 in memory! (computed 3.6 MiB so far)
+26/12/17 09:10:39 WARN MemoryStore: Not enough space to cache rdd_130_295 in memory! (computed 3.6 MiB so far)
+26/12/17 09:10:39 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_298 in memory.
+26/12/17 09:10:39 WARN MemoryStore: Not enough space to cache rdd_130_298 in memory! (computed 504.0 B so far)
+26/12/17 09:10:39 WARN BlockManager: Persisting block rdd_130_298 to disk instead.
+26/12/17 09:10:40 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_296 in memory.
+26/12/17 09:10:40 WARN MemoryStore: Not enough space to cache rdd_130_296 in memory! (computed 504.0 B so far)
+26/12/17 09:10:40 WARN MemoryStore: Not enough space to cache rdd_130_297 in memory! (computed 3.6 MiB so far)
+26/12/17 09:10:40 WARN BlockManager: Persisting block rdd_130_297 to disk instead.
+26/12/17 09:10:40 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_299 in memory.
+26/12/17 09:10:40 WARN MemoryStore: Not enough space to cache rdd_130_299 in memory! (computed 504.0 B so far)
+26/12/17 09:10:40 WARN BlockManager: Persisting block rdd_130_299 to disk instead.
+26/12/17 09:10:40 WARN MemoryStore: Not enough space to cache rdd_130_297 in memory! (computed 3.6 MiB so far)
+26/12/17 09:10:40 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_298 in memory.
+26/12/17 09:10:40 WARN MemoryStore: Not enough space to cache rdd_130_298 in memory! (computed 504.0 B so far)
+26/12/17 09:10:40 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_301 in memory.
+26/12/17 09:10:40 WARN MemoryStore: Not enough space to cache rdd_130_301 in memory! (computed 504.0 B so far)
+26/12/17 09:10:40 WARN BlockManager: Persisting block rdd_130_301 to disk instead.
+26/12/17 09:10:41 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_299 in memory.
+26/12/17 09:10:41 WARN MemoryStore: Not enough space to cache rdd_130_299 in memory! (computed 504.0 B so far)
+26/12/17 09:10:41 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_302 in memory.
+26/12/17 09:10:41 WARN MemoryStore: Not enough space to cache rdd_130_302 in memory! (computed 504.0 B so far)
+26/12/17 09:10:41 WARN BlockManager: Persisting block rdd_130_302 to disk instead.
+26/12/17 09:10:41 WARN MemoryStore: Not enough space to cache rdd_130_300 in memory! (computed 3.5 MiB so far)
+26/12/17 09:10:41 WARN BlockManager: Persisting block rdd_130_300 to disk instead.
+26/12/17 09:10:41 WARN MemoryStore: Not enough space to cache rdd_130_300 in memory! (computed 3.5 MiB so far)
+26/12/17 09:10:41 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_301 in memory.
+26/12/17 09:10:41 WARN MemoryStore: Not enough space to cache rdd_130_301 in memory! (computed 504.0 B so far)
+26/12/17 09:10:41 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_304 in memory.
+26/12/17 09:10:41 WARN MemoryStore: Not enough space to cache rdd_130_304 in memory! (computed 504.0 B so far)
+26/12/17 09:10:41 WARN BlockManager: Persisting block rdd_130_304 to disk instead.
+26/12/17 09:10:42 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_302 in memory.
+26/12/17 09:10:42 WARN MemoryStore: Not enough space to cache rdd_130_302 in memory! (computed 504.0 B so far)
+26/12/17 09:10:42 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_305 in memory.
+26/12/17 09:10:42 WARN MemoryStore: Not enough space to cache rdd_130_305 in memory! (computed 504.0 B so far)
+26/12/17 09:10:42 WARN BlockManager: Persisting block rdd_130_305 to disk instead.
+26/12/17 09:10:42 WARN MemoryStore: Not enough space to cache rdd_130_303 in memory! (computed 3.5 MiB so far)
+26/12/17 09:10:42 WARN BlockManager: Persisting block rdd_130_303 to disk instead.
+26/12/17 09:10:42 WARN MemoryStore: Not enough space to cache rdd_130_303 in memory! (computed 3.5 MiB so far)
+26/12/17 09:10:42 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_304 in memory.
+26/12/17 09:10:42 WARN MemoryStore: Not enough space to cache rdd_130_304 in memory! (computed 504.0 B so far)
+26/12/17 09:10:42 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_307 in memory.
+26/12/17 09:10:42 WARN MemoryStore: Not enough space to cache rdd_130_307 in memory! (computed 504.0 B so far)
+26/12/17 09:10:42 WARN BlockManager: Persisting block rdd_130_307 to disk instead.
+26/12/17 09:10:43 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_305 in memory.
+26/12/17 09:10:43 WARN MemoryStore: Not enough space to cache rdd_130_305 in memory! (computed 504.0 B so far)
+26/12/17 09:10:43 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_308 in memory.
+26/12/17 09:10:43 WARN MemoryStore: Not enough space to cache rdd_130_306 in memory! (computed 3.5 MiB so far)
+26/12/17 09:10:43 WARN BlockManager: Persisting block rdd_130_306 to disk instead.
+26/12/17 09:10:43 WARN MemoryStore: Not enough space to cache rdd_130_308 in memory! (computed 504.0 B so far)
+26/12/17 09:10:43 WARN BlockManager: Persisting block rdd_130_308 to disk instead.
+26/12/17 09:10:43 WARN MemoryStore: Not enough space to cache rdd_130_306 in memory! (computed 3.5 MiB so far)
+26/12/17 09:10:43 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_307 in memory.
+26/12/17 09:10:43 WARN MemoryStore: Not enough space to cache rdd_130_307 in memory! (computed 504.0 B so far)
+26/12/17 09:10:43 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_310 in memory.
+26/12/17 09:10:43 WARN MemoryStore: Not enough space to cache rdd_130_310 in memory! (computed 504.0 B so far)
+26/12/17 09:10:43 WARN BlockManager: Persisting block rdd_130_310 to disk instead.
+26/12/17 09:10:44 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_308 in memory.
+26/12/17 09:10:44 WARN MemoryStore: Not enough space to cache rdd_130_308 in memory! (computed 504.0 B so far)
+26/12/17 09:10:44 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_311 in memory.
+26/12/17 09:10:44 WARN MemoryStore: Not enough space to cache rdd_130_311 in memory! (computed 504.0 B so far)
+26/12/17 09:10:44 WARN BlockManager: Persisting block rdd_130_311 to disk instead.
+26/12/17 09:10:44 WARN MemoryStore: Not enough space to cache rdd_130_309 in memory! (computed 3.4 MiB so far)
+26/12/17 09:10:44 WARN BlockManager: Persisting block rdd_130_309 to disk instead.
+26/12/17 09:10:44 WARN MemoryStore: Not enough space to cache rdd_130_309 in memory! (computed 3.4 MiB so far)
+26/12/17 09:10:44 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_310 in memory.
+26/12/17 09:10:44 WARN MemoryStore: Not enough space to cache rdd_130_310 in memory! (computed 504.0 B so far)
+26/12/17 09:10:44 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_313 in memory.
+26/12/17 09:10:44 WARN MemoryStore: Not enough space to cache rdd_130_313 in memory! (computed 504.0 B so far)
+26/12/17 09:10:44 WARN BlockManager: Persisting block rdd_130_313 to disk instead.
+26/12/17 09:10:45 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_311 in memory.
+26/12/17 09:10:45 WARN MemoryStore: Not enough space to cache rdd_130_311 in memory! (computed 504.0 B so far)
+26/12/17 09:10:45 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_314 in memory.
+26/12/17 09:10:45 WARN MemoryStore: Not enough space to cache rdd_130_314 in memory! (computed 504.0 B so far)
+26/12/17 09:10:45 WARN BlockManager: Persisting block rdd_130_314 to disk instead.
+26/12/17 09:10:45 WARN MemoryStore: Not enough space to cache rdd_130_312 in memory! (computed 3.4 MiB so far)
+26/12/17 09:10:45 WARN BlockManager: Persisting block rdd_130_312 to disk instead.
+26/12/17 09:10:45 WARN MemoryStore: Not enough space to cache rdd_130_312 in memory! (computed 3.4 MiB so far)
+26/12/17 09:10:45 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_313 in memory.
+26/12/17 09:10:45 WARN MemoryStore: Not enough space to cache rdd_130_313 in memory! (computed 504.0 B so far)
+26/12/17 09:10:45 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_316 in memory.
+26/12/17 09:10:45 WARN MemoryStore: Not enough space to cache rdd_130_316 in memory! (computed 504.0 B so far)
+26/12/17 09:10:45 WARN BlockManager: Persisting block rdd_130_316 to disk instead.
+26/12/17 09:10:46 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_314 in memory.
+26/12/17 09:10:46 WARN MemoryStore: Not enough space to cache rdd_130_314 in memory! (computed 504.0 B so far)
+26/12/17 09:10:46 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_317 in memory.
+26/12/17 09:10:46 WARN MemoryStore: Not enough space to cache rdd_130_317 in memory! (computed 504.0 B so far)
+26/12/17 09:10:46 WARN BlockManager: Persisting block rdd_130_317 to disk instead.
+26/12/17 09:10:46 WARN MemoryStore: Not enough space to cache rdd_130_315 in memory! (computed 3.4 MiB so far)
+26/12/17 09:10:46 WARN BlockManager: Persisting block rdd_130_315 to disk instead.
+26/12/17 09:10:46 WARN MemoryStore: Not enough space to cache rdd_130_315 in memory! (computed 3.4 MiB so far)
+26/12/17 09:10:46 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_316 in memory.
+26/12/17 09:10:46 WARN MemoryStore: Not enough space to cache rdd_130_316 in memory! (computed 504.0 B so far)
+26/12/17 09:10:46 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_319 in memory.
+26/12/17 09:10:46 WARN MemoryStore: Not enough space to cache rdd_130_319 in memory! (computed 504.0 B so far)
+26/12/17 09:10:46 WARN BlockManager: Persisting block rdd_130_319 to disk instead.
+26/12/17 09:10:47 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_317 in memory.
+26/12/17 09:10:47 WARN MemoryStore: Not enough space to cache rdd_130_317 in memory! (computed 504.0 B so far)
+26/12/17 09:10:47 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_320 in memory.
+26/12/17 09:10:47 WARN MemoryStore: Not enough space to cache rdd_130_320 in memory! (computed 504.0 B so far)
+26/12/17 09:10:47 WARN BlockManager: Persisting block rdd_130_320 to disk instead.
+26/12/17 09:10:47 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_319 in memory.
+26/12/17 09:10:47 WARN MemoryStore: Not enough space to cache rdd_130_319 in memory! (computed 504.0 B so far)
+26/12/17 09:10:47 WARN MemoryStore: Not enough space to cache rdd_130_318 in memory! (computed 3.4 MiB so far)
+26/12/17 09:10:47 WARN BlockManager: Persisting block rdd_130_318 to disk instead.
+26/12/17 09:10:47 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_321 in memory.
+26/12/17 09:10:47 WARN MemoryStore: Not enough space to cache rdd_130_321 in memory! (computed 504.0 B so far)
+26/12/17 09:10:47 WARN BlockManager: Persisting block rdd_130_321 to disk instead.
+26/12/17 09:10:47 WARN MemoryStore: Not enough space to cache rdd_130_318 in memory! (computed 3.4 MiB so far)
+26/12/17 09:10:48 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_320 in memory.
+26/12/17 09:10:48 WARN MemoryStore: Not enough space to cache rdd_130_320 in memory! (computed 504.0 B so far)
+26/12/17 09:10:48 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_321 in memory.
+26/12/17 09:10:48 WARN MemoryStore: Not enough space to cache rdd_130_321 in memory! (computed 504.0 B so far)
+26/12/17 09:10:48 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_323 in memory.
+26/12/17 09:10:48 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_324 in memory.
+26/12/17 09:10:48 WARN MemoryStore: Not enough space to cache rdd_130_323 in memory! (computed 504.0 B so far)
+26/12/17 09:10:48 WARN BlockManager: Persisting block rdd_130_323 to disk instead.
+26/12/17 09:10:48 WARN MemoryStore: Not enough space to cache rdd_130_324 in memory! (computed 504.0 B so far)
+26/12/17 09:10:48 WARN BlockManager: Persisting block rdd_130_324 to disk instead.
+26/12/17 09:10:48 WARN MemoryStore: Not enough space to cache rdd_130_322 in memory! (computed 3.3 MiB so far)
+26/12/17 09:10:48 WARN BlockManager: Persisting block rdd_130_322 to disk instead.
+26/12/17 09:10:48 WARN MemoryStore: Not enough space to cache rdd_130_322 in memory! (computed 3.3 MiB so far)
+26/12/17 09:10:49 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_225 in memory.
+26/12/17 09:10:49 WARN MemoryStore: Not enough space to cache rdd_130_225 in memory! (computed 504.0 B so far)
+26/12/17 09:10:49 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_326 in memory.
+26/12/17 09:10:49 WARN MemoryStore: Not enough space to cache rdd_130_326 in memory! (computed 504.0 B so far)
+26/12/17 09:10:49 WARN BlockManager: Persisting block rdd_130_326 to disk instead.
+26/12/17 09:10:49 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_324 in memory.
+26/12/17 09:10:49 WARN MemoryStore: Not enough space to cache rdd_130_324 in memory! (computed 504.0 B so far)
+26/12/17 09:10:49 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_323 in memory.
+26/12/17 09:10:49 WARN MemoryStore: Not enough space to cache rdd_130_323 in memory! (computed 504.0 B so far)
+26/12/17 09:10:49 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_327 in memory.
+26/12/17 09:10:49 WARN MemoryStore: Not enough space to cache rdd_130_325 in memory! (computed 3.4 MiB so far)
+26/12/17 09:10:49 WARN BlockManager: Persisting block rdd_130_325 to disk instead.
+26/12/17 09:10:49 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_328 in memory.
+26/12/17 09:10:49 WARN MemoryStore: Not enough space to cache rdd_130_327 in memory! (computed 504.0 B so far)
+26/12/17 09:10:49 WARN BlockManager: Persisting block rdd_130_327 to disk instead.
+26/12/17 09:10:49 WARN MemoryStore: Not enough space to cache rdd_130_328 in memory! (computed 504.0 B so far)
+26/12/17 09:10:49 WARN BlockManager: Persisting block rdd_130_328 to disk instead.
+26/12/17 09:10:49 WARN MemoryStore: Not enough space to cache rdd_130_325 in memory! (computed 3.4 MiB so far)
+26/12/17 09:10:50 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_326 in memory.
+26/12/17 09:10:50 WARN MemoryStore: Not enough space to cache rdd_130_326 in memory! (computed 504.0 B so far)
+26/12/17 09:10:50 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_330 in memory.
+26/12/17 09:10:50 WARN MemoryStore: Not enough space to cache rdd_130_330 in memory! (computed 504.0 B so far)
+26/12/17 09:10:50 WARN BlockManager: Persisting block rdd_130_330 to disk instead.
+26/12/17 09:10:50 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_328 in memory.
+26/12/17 09:10:50 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_327 in memory.
+26/12/17 09:10:50 WARN MemoryStore: Not enough space to cache rdd_130_328 in memory! (computed 504.0 B so far)
+26/12/17 09:10:50 WARN MemoryStore: Not enough space to cache rdd_130_327 in memory! (computed 504.0 B so far)
+26/12/17 09:10:50 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_331 in memory.
+26/12/17 09:10:50 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_332 in memory.
+26/12/17 09:10:50 WARN MemoryStore: Not enough space to cache rdd_130_331 in memory! (computed 504.0 B so far)
+26/12/17 09:10:50 WARN BlockManager: Persisting block rdd_130_331 to disk instead.
+26/12/17 09:10:50 WARN MemoryStore: Not enough space to cache rdd_130_332 in memory! (computed 504.0 B so far)
+26/12/17 09:10:50 WARN BlockManager: Persisting block rdd_130_332 to disk instead.
+26/12/17 09:10:50 WARN MemoryStore: Not enough space to cache rdd_130_329 in memory! (computed 3.3 MiB so far)
+26/12/17 09:10:50 WARN BlockManager: Persisting block rdd_130_329 to disk instead.
+26/12/17 09:10:50 WARN MemoryStore: Not enough space to cache rdd_130_329 in memory! (computed 3.3 MiB so far)
+26/12/17 09:10:51 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_330 in memory.
+26/12/17 09:10:51 WARN MemoryStore: Not enough space to cache rdd_130_330 in memory! (computed 504.0 B so far)
+26/12/17 09:10:51 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_334 in memory.
+26/12/17 09:10:51 WARN MemoryStore: Not enough space to cache rdd_130_334 in memory! (computed 504.0 B so far)
+26/12/17 09:10:51 WARN BlockManager: Persisting block rdd_130_334 to disk instead.
+26/12/17 09:10:51 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_332 in memory.
+26/12/17 09:10:51 WARN MemoryStore: Not enough space to cache rdd_130_332 in memory! (computed 504.0 B so far)
+26/12/17 09:10:51 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_331 in memory.
+26/12/17 09:10:51 WARN MemoryStore: Not enough space to cache rdd_130_331 in memory! (computed 504.0 B so far)
+26/12/17 09:10:51 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_335 in memory.
+26/12/17 09:10:51 WARN MemoryStore: Not enough space to cache rdd_130_335 in memory! (computed 504.0 B so far)
+26/12/17 09:10:51 WARN BlockManager: Persisting block rdd_130_335 to disk instead.
+26/12/17 09:10:51 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_336 in memory.
+26/12/17 09:10:51 WARN MemoryStore: Not enough space to cache rdd_130_336 in memory! (computed 504.0 B so far)
+26/12/17 09:10:51 WARN BlockManager: Persisting block rdd_130_336 to disk instead.
+26/12/17 09:10:51 WARN MemoryStore: Not enough space to cache rdd_130_333 in memory! (computed 3.3 MiB so far)
+26/12/17 09:10:51 WARN BlockManager: Persisting block rdd_130_333 to disk instead.
+26/12/17 09:10:51 WARN MemoryStore: Not enough space to cache rdd_130_333 in memory! (computed 3.3 MiB so far)
+26/12/17 09:10:52 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_334 in memory.
+26/12/17 09:10:52 WARN MemoryStore: Not enough space to cache rdd_130_334 in memory! (computed 504.0 B so far)
+26/12/17 09:10:52 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_338 in memory.
+26/12/17 09:10:52 WARN MemoryStore: Not enough space to cache rdd_130_338 in memory! (computed 504.0 B so far)
+26/12/17 09:10:52 WARN BlockManager: Persisting block rdd_130_338 to disk instead.
+26/12/17 09:10:52 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_336 in memory.
+26/12/17 09:10:52 WARN MemoryStore: Not enough space to cache rdd_130_336 in memory! (computed 504.0 B so far)
+26/12/17 09:10:52 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_335 in memory.
+26/12/17 09:10:52 WARN MemoryStore: Not enough space to cache rdd_130_335 in memory! (computed 504.0 B so far)
+26/12/17 09:10:52 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_339 in memory.
+26/12/17 09:10:52 WARN MemoryStore: Not enough space to cache rdd_130_339 in memory! (computed 504.0 B so far)
+26/12/17 09:10:52 WARN BlockManager: Persisting block rdd_130_339 to disk instead.
+26/12/17 09:10:52 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_340 in memory.
+26/12/17 09:10:52 WARN MemoryStore: Not enough space to cache rdd_130_340 in memory! (computed 504.0 B so far)
+26/12/17 09:10:52 WARN BlockManager: Persisting block rdd_130_340 to disk instead.
+26/12/17 09:10:52 WARN MemoryStore: Not enough space to cache rdd_130_337 in memory! (computed 3.3 MiB so far)
+26/12/17 09:10:52 WARN BlockManager: Persisting block rdd_130_337 to disk instead.
+26/12/17 09:10:52 WARN MemoryStore: Not enough space to cache rdd_130_337 in memory! (computed 3.3 MiB so far)
+26/12/17 09:10:53 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_338 in memory.
+26/12/17 09:10:53 WARN MemoryStore: Not enough space to cache rdd_130_338 in memory! (computed 504.0 B so far)
+26/12/17 09:10:53 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_342 in memory.
+26/12/17 09:10:53 WARN MemoryStore: Not enough space to cache rdd_130_342 in memory! (computed 504.0 B so far)
+26/12/17 09:10:53 WARN BlockManager: Persisting block rdd_130_342 to disk instead.
+26/12/17 09:10:53 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_340 in memory.
+26/12/17 09:10:53 WARN MemoryStore: Not enough space to cache rdd_130_340 in memory! (computed 504.0 B so far)
+26/12/17 09:10:53 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_339 in memory.
+26/12/17 09:10:53 WARN MemoryStore: Not enough space to cache rdd_130_339 in memory! (computed 504.0 B so far)
+26/12/17 09:10:53 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_343 in memory.
+26/12/17 09:10:53 WARN MemoryStore: Not enough space to cache rdd_130_343 in memory! (computed 504.0 B so far)
+26/12/17 09:10:53 WARN BlockManager: Persisting block rdd_130_343 to disk instead.
+26/12/17 09:10:53 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_344 in memory.
+26/12/17 09:10:53 WARN MemoryStore: Not enough space to cache rdd_130_344 in memory! (computed 504.0 B so far)
+26/12/17 09:10:53 WARN BlockManager: Persisting block rdd_130_344 to disk instead.
+26/12/17 09:10:53 WARN MemoryStore: Not enough space to cache rdd_130_341 in memory! (computed 3.3 MiB so far)
+26/12/17 09:10:53 WARN BlockManager: Persisting block rdd_130_341 to disk instead.
+26/12/17 09:10:53 WARN MemoryStore: Not enough space to cache rdd_130_341 in memory! (computed 3.3 MiB so far)
+26/12/17 09:10:54 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_342 in memory.
+26/12/17 09:10:54 WARN MemoryStore: Not enough space to cache rdd_130_342 in memory! (computed 504.0 B so far)
+26/12/17 09:10:54 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_344 in memory.
+26/12/17 09:10:54 WARN MemoryStore: Not enough space to cache rdd_130_344 in memory! (computed 504.0 B so far)
+26/12/17 09:10:54 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_346 in memory.
+26/12/17 09:10:54 WARN MemoryStore: Not enough space to cache rdd_130_346 in memory! (computed 504.0 B so far)
+26/12/17 09:10:54 WARN BlockManager: Persisting block rdd_130_346 to disk instead.
+26/12/17 09:10:54 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_347 in memory.
+26/12/17 09:10:54 WARN MemoryStore: Not enough space to cache rdd_130_347 in memory! (computed 504.0 B so far)
+26/12/17 09:10:54 WARN BlockManager: Persisting block rdd_130_347 to disk instead.
+26/12/17 09:10:54 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_343 in memory.
+26/12/17 09:10:54 WARN MemoryStore: Not enough space to cache rdd_130_343 in memory! (computed 504.0 B so far)
+26/12/17 09:10:54 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_348 in memory.
+26/12/17 09:10:54 WARN MemoryStore: Not enough space to cache rdd_130_348 in memory! (computed 504.0 B so far)
+26/12/17 09:10:54 WARN BlockManager: Persisting block rdd_130_348 to disk instead.
+26/12/17 09:10:54 WARN MemoryStore: Not enough space to cache rdd_130_345 in memory! (computed 3.3 MiB so far)
+26/12/17 09:10:54 WARN BlockManager: Persisting block rdd_130_345 to disk instead.
+26/12/17 09:10:54 WARN MemoryStore: Not enough space to cache rdd_130_345 in memory! (computed 3.3 MiB so far)
+26/12/17 09:10:55 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_346 in memory.
+26/12/17 09:10:55 WARN MemoryStore: Not enough space to cache rdd_130_346 in memory! (computed 504.0 B so far)
+26/12/17 09:10:55 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_347 in memory.
+26/12/17 09:10:55 WARN MemoryStore: Not enough space to cache rdd_130_347 in memory! (computed 504.0 B so far)
+26/12/17 09:10:55 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_350 in memory.
+26/12/17 09:10:55 WARN MemoryStore: Not enough space to cache rdd_130_350 in memory! (computed 504.0 B so far)
+26/12/17 09:10:55 WARN BlockManager: Persisting block rdd_130_350 to disk instead.
+26/12/17 09:10:55 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_351 in memory.
+26/12/17 09:10:55 WARN MemoryStore: Not enough space to cache rdd_130_351 in memory! (computed 504.0 B so far)
+26/12/17 09:10:55 WARN BlockManager: Persisting block rdd_130_351 to disk instead.
+26/12/17 09:10:55 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_348 in memory.
+26/12/17 09:10:55 WARN MemoryStore: Not enough space to cache rdd_130_348 in memory! (computed 504.0 B so far)
+26/12/17 09:10:55 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_352 in memory.
+26/12/17 09:10:55 WARN MemoryStore: Not enough space to cache rdd_130_352 in memory! (computed 504.0 B so far)
+26/12/17 09:10:55 WARN BlockManager: Persisting block rdd_130_352 to disk instead.
+26/12/17 09:10:55 WARN MemoryStore: Not enough space to cache rdd_130_349 in memory! (computed 3.3 MiB so far)
+26/12/17 09:10:55 WARN BlockManager: Persisting block rdd_130_349 to disk instead.
+26/12/17 09:10:55 WARN MemoryStore: Not enough space to cache rdd_130_349 in memory! (computed 3.3 MiB so far)
+26/12/17 09:10:56 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_350 in memory.
+26/12/17 09:10:56 WARN MemoryStore: Not enough space to cache rdd_130_350 in memory! (computed 504.0 B so far)
+26/12/17 09:10:56 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_354 in memory.
+26/12/17 09:10:56 WARN MemoryStore: Not enough space to cache rdd_130_354 in memory! (computed 504.0 B so far)
+26/12/17 09:10:56 WARN BlockManager: Persisting block rdd_130_354 to disk instead.
+26/12/17 09:10:56 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_351 in memory.
+26/12/17 09:10:56 WARN MemoryStore: Not enough space to cache rdd_130_351 in memory! (computed 504.0 B so far)
+26/12/17 09:10:56 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_355 in memory.
+26/12/17 09:10:56 WARN MemoryStore: Not enough space to cache rdd_130_355 in memory! (computed 504.0 B so far)
+26/12/17 09:10:56 WARN BlockManager: Persisting block rdd_130_355 to disk instead.
+26/12/17 09:10:56 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_352 in memory.
+26/12/17 09:10:56 WARN MemoryStore: Not enough space to cache rdd_130_352 in memory! (computed 504.0 B so far)
+26/12/17 09:10:56 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_356 in memory.
+26/12/17 09:10:56 WARN MemoryStore: Not enough space to cache rdd_130_356 in memory! (computed 504.0 B so far)
+26/12/17 09:10:56 WARN BlockManager: Persisting block rdd_130_356 to disk instead.
+26/12/17 09:10:56 WARN MemoryStore: Not enough space to cache rdd_130_353 in memory! (computed 3.2 MiB so far)
+26/12/17 09:10:56 WARN BlockManager: Persisting block rdd_130_353 to disk instead.
+26/12/17 09:10:56 WARN MemoryStore: Not enough space to cache rdd_130_353 in memory! (computed 3.2 MiB so far)
+26/12/17 09:10:57 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_354 in memory.
+26/12/17 09:10:57 WARN MemoryStore: Not enough space to cache rdd_130_354 in memory! (computed 504.0 B so far)
+26/12/17 09:10:57 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_358 in memory.
+26/12/17 09:10:57 WARN MemoryStore: Not enough space to cache rdd_130_358 in memory! (computed 504.0 B so far)
+26/12/17 09:10:57 WARN BlockManager: Persisting block rdd_130_358 to disk instead.
+26/12/17 09:10:57 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_355 in memory.
+26/12/17 09:10:57 WARN MemoryStore: Not enough space to cache rdd_130_355 in memory! (computed 504.0 B so far)
+26/12/17 09:10:57 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_359 in memory.
+26/12/17 09:10:57 WARN MemoryStore: Not enough space to cache rdd_130_359 in memory! (computed 504.0 B so far)
+26/12/17 09:10:57 WARN BlockManager: Persisting block rdd_130_359 to disk instead.
+26/12/17 09:10:57 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_356 in memory.
+26/12/17 09:10:57 WARN MemoryStore: Not enough space to cache rdd_130_356 in memory! (computed 504.0 B so far)
+26/12/17 09:10:57 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_360 in memory.
+26/12/17 09:10:57 WARN MemoryStore: Not enough space to cache rdd_130_360 in memory! (computed 504.0 B so far)
+26/12/17 09:10:57 WARN BlockManager: Persisting block rdd_130_360 to disk instead.
+26/12/17 09:10:57 WARN MemoryStore: Not enough space to cache rdd_130_357 in memory! (computed 3.2 MiB so far)
+26/12/17 09:10:57 WARN BlockManager: Persisting block rdd_130_357 to disk instead.
+26/12/17 09:10:57 WARN MemoryStore: Not enough space to cache rdd_130_357 in memory! (computed 3.2 MiB so far)
+26/12/17 09:10:58 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_358 in memory.
+26/12/17 09:10:58 WARN MemoryStore: Not enough space to cache rdd_130_358 in memory! (computed 504.0 B so far)
+26/12/17 09:10:58 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_362 in memory.
+26/12/17 09:10:58 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_359 in memory.
+26/12/17 09:10:58 WARN MemoryStore: Not enough space to cache rdd_130_359 in memory! (computed 504.0 B so far)
+26/12/17 09:10:58 WARN MemoryStore: Not enough space to cache rdd_130_362 in memory! (computed 504.0 B so far)
+26/12/17 09:10:58 WARN BlockManager: Persisting block rdd_130_362 to disk instead.
+26/12/17 09:10:58 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_363 in memory.
+26/12/17 09:10:58 WARN MemoryStore: Not enough space to cache rdd_130_363 in memory! (computed 504.0 B so far)
+26/12/17 09:10:58 WARN BlockManager: Persisting block rdd_130_363 to disk instead.
+26/12/17 09:10:58 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_360 in memory.
+26/12/17 09:10:58 WARN MemoryStore: Not enough space to cache rdd_130_360 in memory! (computed 504.0 B so far)
+26/12/17 09:10:58 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_364 in memory.
+26/12/17 09:10:58 WARN MemoryStore: Not enough space to cache rdd_130_364 in memory! (computed 504.0 B so far)
+26/12/17 09:10:58 WARN BlockManager: Persisting block rdd_130_364 to disk instead.
+26/12/17 09:10:58 WARN MemoryStore: Not enough space to cache rdd_130_361 in memory! (computed 3.2 MiB so far)
+26/12/17 09:10:58 WARN BlockManager: Persisting block rdd_130_361 to disk instead.
+26/12/17 09:10:58 WARN MemoryStore: Not enough space to cache rdd_130_361 in memory! (computed 3.2 MiB so far)
+26/12/17 09:10:59 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_362 in memory.
+26/12/17 09:10:59 WARN MemoryStore: Not enough space to cache rdd_130_362 in memory! (computed 504.0 B so far)
+26/12/17 09:10:59 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_366 in memory.
+26/12/17 09:10:59 WARN MemoryStore: Not enough space to cache rdd_130_366 in memory! (computed 504.0 B so far)
+26/12/17 09:10:59 WARN BlockManager: Persisting block rdd_130_366 to disk instead.
+26/12/17 09:10:59 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_363 in memory.
+26/12/17 09:10:59 WARN MemoryStore: Not enough space to cache rdd_130_363 in memory! (computed 504.0 B so far)
+26/12/17 09:10:59 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_364 in memory.
+26/12/17 09:10:59 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_367 in memory.
+26/12/17 09:10:59 WARN MemoryStore: Not enough space to cache rdd_130_364 in memory! (computed 504.0 B so far)
+26/12/17 09:10:59 WARN MemoryStore: Not enough space to cache rdd_130_367 in memory! (computed 504.0 B so far)
+26/12/17 09:10:59 WARN BlockManager: Persisting block rdd_130_367 to disk instead.
+26/12/17 09:10:59 WARN MemoryStore: Not enough space to cache rdd_130_365 in memory! (computed 3.2 MiB so far)
+26/12/17 09:10:59 WARN BlockManager: Persisting block rdd_130_365 to disk instead.
+26/12/17 09:10:59 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_368 in memory.
+26/12/17 09:10:59 WARN MemoryStore: Not enough space to cache rdd_130_368 in memory! (computed 504.0 B so far)
+26/12/17 09:10:59 WARN BlockManager: Persisting block rdd_130_368 to disk instead.
+26/12/17 09:10:59 WARN MemoryStore: Not enough space to cache rdd_130_365 in memory! (computed 3.2 MiB so far)
+26/12/17 09:11:00 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_366 in memory.
+26/12/17 09:11:00 WARN MemoryStore: Not enough space to cache rdd_130_366 in memory! (computed 504.0 B so far)
+26/12/17 09:11:00 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_370 in memory.
+26/12/17 09:11:00 WARN MemoryStore: Not enough space to cache rdd_130_370 in memory! (computed 504.0 B so far)
+26/12/17 09:11:00 WARN BlockManager: Persisting block rdd_130_370 to disk instead.
+26/12/17 09:11:00 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_367 in memory.
+26/12/17 09:11:00 WARN MemoryStore: Not enough space to cache rdd_130_367 in memory! (computed 504.0 B so far)
+26/12/17 09:11:00 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_368 in memory.
+26/12/17 09:11:00 WARN MemoryStore: Not enough space to cache rdd_130_368 in memory! (computed 504.0 B so far)
+26/12/17 09:11:00 WARN MemoryStore: Not enough space to cache rdd_130_369 in memory! (computed 3.2 MiB so far)
+26/12/17 09:11:00 WARN BlockManager: Persisting block rdd_130_369 to disk instead.
+26/12/17 09:11:00 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_371 in memory.
+26/12/17 09:11:00 WARN MemoryStore: Not enough space to cache rdd_130_371 in memory! (computed 504.0 B so far)
+26/12/17 09:11:00 WARN BlockManager: Persisting block rdd_130_371 to disk instead.
+26/12/17 09:11:00 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_372 in memory.
+26/12/17 09:11:00 WARN MemoryStore: Not enough space to cache rdd_130_372 in memory! (computed 504.0 B so far)
+26/12/17 09:11:00 WARN BlockManager: Persisting block rdd_130_372 to disk instead.
+26/12/17 09:11:00 WARN MemoryStore: Not enough space to cache rdd_130_369 in memory! (computed 3.2 MiB so far)
+26/12/17 09:11:01 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_370 in memory.
+26/12/17 09:11:01 WARN MemoryStore: Not enough space to cache rdd_130_370 in memory! (computed 504.0 B so far)
+26/12/17 09:11:01 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_372 in memory.
+26/12/17 09:11:01 WARN MemoryStore: Not enough space to cache rdd_130_372 in memory! (computed 504.0 B so far)
+26/12/17 09:11:01 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_374 in memory.
+26/12/17 09:11:01 WARN MemoryStore: Not enough space to cache rdd_130_374 in memory! (computed 504.0 B so far)
+26/12/17 09:11:01 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_375 in memory.
+26/12/17 09:11:01 WARN BlockManager: Persisting block rdd_130_374 to disk instead.
+26/12/17 09:11:01 WARN MemoryStore: Not enough space to cache rdd_130_375 in memory! (computed 504.0 B so far)
+26/12/17 09:11:01 WARN BlockManager: Persisting block rdd_130_375 to disk instead.
+26/12/17 09:11:01 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_371 in memory.
+26/12/17 09:11:01 WARN MemoryStore: Not enough space to cache rdd_130_371 in memory! (computed 504.0 B so far)
+26/12/17 09:11:01 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_376 in memory.
+26/12/17 09:11:01 WARN MemoryStore: Not enough space to cache rdd_130_376 in memory! (computed 504.0 B so far)
+26/12/17 09:11:01 WARN BlockManager: Persisting block rdd_130_376 to disk instead.
+26/12/17 09:11:01 WARN MemoryStore: Not enough space to cache rdd_130_373 in memory! (computed 3.2 MiB so far)
+26/12/17 09:11:01 WARN BlockManager: Persisting block rdd_130_373 to disk instead.
+26/12/17 09:11:01 WARN MemoryStore: Not enough space to cache rdd_130_373 in memory! (computed 3.2 MiB so far)
+26/12/17 09:11:02 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_374 in memory.
+26/12/17 09:11:02 WARN MemoryStore: Not enough space to cache rdd_130_374 in memory! (computed 504.0 B so far)
+26/12/17 09:11:02 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_376 in memory.
+26/12/17 09:11:02 WARN MemoryStore: Not enough space to cache rdd_130_376 in memory! (computed 504.0 B so far)
+26/12/17 09:11:02 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_378 in memory.
+26/12/17 09:11:02 WARN MemoryStore: Not enough space to cache rdd_130_378 in memory! (computed 504.0 B so far)
+26/12/17 09:11:02 WARN BlockManager: Persisting block rdd_130_378 to disk instead.
+26/12/17 09:11:02 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_379 in memory.
+26/12/17 09:11:02 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_375 in memory.
+26/12/17 09:11:02 WARN MemoryStore: Not enough space to cache rdd_130_375 in memory! (computed 504.0 B so far)
+26/12/17 09:11:02 WARN MemoryStore: Not enough space to cache rdd_130_379 in memory! (computed 504.0 B so far)
+26/12/17 09:11:02 WARN BlockManager: Persisting block rdd_130_379 to disk instead.
+26/12/17 09:11:02 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_380 in memory.
+26/12/17 09:11:02 WARN MemoryStore: Not enough space to cache rdd_130_380 in memory! (computed 504.0 B so far)
+26/12/17 09:11:02 WARN BlockManager: Persisting block rdd_130_380 to disk instead.
+26/12/17 09:11:02 WARN MemoryStore: Not enough space to cache rdd_130_377 in memory! (computed 3.2 MiB so far)
+26/12/17 09:11:02 WARN BlockManager: Persisting block rdd_130_377 to disk instead.
+26/12/17 09:11:02 WARN MemoryStore: Not enough space to cache rdd_130_377 in memory! (computed 3.2 MiB so far)
+26/12/17 09:11:03 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_378 in memory.
+26/12/17 09:11:03 WARN MemoryStore: Not enough space to cache rdd_130_378 in memory! (computed 504.0 B so far)
+26/12/17 09:11:03 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_382 in memory.
+26/12/17 09:11:03 WARN MemoryStore: Not enough space to cache rdd_130_382 in memory! (computed 504.0 B so far)
+26/12/17 09:11:03 WARN BlockManager: Persisting block rdd_130_382 to disk instead.
+26/12/17 09:11:03 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_380 in memory.
+26/12/17 09:11:03 WARN MemoryStore: Not enough space to cache rdd_130_380 in memory! (computed 504.0 B so far)
+26/12/17 09:11:03 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_379 in memory.
+26/12/17 09:11:03 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_383 in memory.
+26/12/17 09:11:03 WARN MemoryStore: Not enough space to cache rdd_130_379 in memory! (computed 504.0 B so far)
+26/12/17 09:11:03 WARN MemoryStore: Not enough space to cache rdd_130_383 in memory! (computed 504.0 B so far)
+26/12/17 09:11:03 WARN BlockManager: Persisting block rdd_130_383 to disk instead.
+26/12/17 09:11:03 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_384 in memory.
+26/12/17 09:11:03 WARN MemoryStore: Not enough space to cache rdd_130_384 in memory! (computed 504.0 B so far)
+26/12/17 09:11:03 WARN BlockManager: Persisting block rdd_130_384 to disk instead.
+26/12/17 09:11:03 WARN MemoryStore: Not enough space to cache rdd_130_381 in memory! (computed 3.2 MiB so far)
+26/12/17 09:11:03 WARN BlockManager: Persisting block rdd_130_381 to disk instead.
+26/12/17 09:11:03 WARN MemoryStore: Not enough space to cache rdd_130_381 in memory! (computed 3.2 MiB so far)
+26/12/17 09:11:04 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_382 in memory.
+26/12/17 09:11:04 WARN MemoryStore: Not enough space to cache rdd_130_382 in memory! (computed 504.0 B so far)
+26/12/17 09:11:04 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_386 in memory.
+26/12/17 09:11:04 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_383 in memory.
+26/12/17 09:11:04 WARN MemoryStore: Not enough space to cache rdd_130_383 in memory! (computed 504.0 B so far)
+26/12/17 09:11:04 WARN MemoryStore: Not enough space to cache rdd_130_386 in memory! (computed 504.0 B so far)
+26/12/17 09:11:04 WARN BlockManager: Persisting block rdd_130_386 to disk instead.
+26/12/17 09:11:04 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_387 in memory.
+26/12/17 09:11:04 WARN MemoryStore: Not enough space to cache rdd_130_387 in memory! (computed 504.0 B so far)
+26/12/17 09:11:04 WARN BlockManager: Persisting block rdd_130_387 to disk instead.
+26/12/17 09:11:04 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_384 in memory.
+26/12/17 09:11:04 WARN MemoryStore: Not enough space to cache rdd_130_384 in memory! (computed 504.0 B so far)
+26/12/17 09:11:04 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_388 in memory.
+26/12/17 09:11:04 WARN MemoryStore: Not enough space to cache rdd_130_388 in memory! (computed 504.0 B so far)
+26/12/17 09:11:04 WARN BlockManager: Persisting block rdd_130_388 to disk instead.
+26/12/17 09:11:04 WARN MemoryStore: Not enough space to cache rdd_130_385 in memory! (computed 3.2 MiB so far)
+26/12/17 09:11:04 WARN BlockManager: Persisting block rdd_130_385 to disk instead.
+26/12/17 09:11:04 WARN MemoryStore: Not enough space to cache rdd_130_385 in memory! (computed 3.2 MiB so far)
+26/12/17 09:11:05 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_386 in memory.
+26/12/17 09:11:05 WARN MemoryStore: Not enough space to cache rdd_130_386 in memory! (computed 504.0 B so far)
+26/12/17 09:11:05 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_390 in memory.
+26/12/17 09:11:05 WARN MemoryStore: Not enough space to cache rdd_130_390 in memory! (computed 504.0 B so far)
+26/12/17 09:11:05 WARN BlockManager: Persisting block rdd_130_390 to disk instead.
+26/12/17 09:11:05 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_387 in memory.
+26/12/17 09:11:05 WARN MemoryStore: Not enough space to cache rdd_130_387 in memory! (computed 504.0 B so far)
+26/12/17 09:11:05 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_391 in memory.
+26/12/17 09:11:05 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_388 in memory.
+26/12/17 09:11:05 WARN MemoryStore: Not enough space to cache rdd_130_388 in memory! (computed 504.0 B so far)
+26/12/17 09:11:05 WARN MemoryStore: Not enough space to cache rdd_130_391 in memory! (computed 504.0 B so far)
+26/12/17 09:11:05 WARN BlockManager: Persisting block rdd_130_391 to disk instead.
+26/12/17 09:11:05 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_392 in memory.
+26/12/17 09:11:05 WARN MemoryStore: Not enough space to cache rdd_130_392 in memory! (computed 504.0 B so far)
+26/12/17 09:11:05 WARN BlockManager: Persisting block rdd_130_392 to disk instead.
+26/12/17 09:11:05 WARN MemoryStore: Not enough space to cache rdd_130_389 in memory! (computed 3.2 MiB so far)
+26/12/17 09:11:05 WARN BlockManager: Persisting block rdd_130_389 to disk instead.
+26/12/17 09:11:05 WARN MemoryStore: Not enough space to cache rdd_130_389 in memory! (computed 3.2 MiB so far)
+26/12/17 09:11:06 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_390 in memory.
+26/12/17 09:11:06 WARN MemoryStore: Not enough space to cache rdd_130_390 in memory! (computed 504.0 B so far)
+26/12/17 09:11:06 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_391 in memory.
+26/12/17 09:11:06 WARN MemoryStore: Not enough space to cache rdd_130_391 in memory! (computed 504.0 B so far)
+26/12/17 09:11:06 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_394 in memory.
+26/12/17 09:11:06 WARN MemoryStore: Not enough space to cache rdd_130_394 in memory! (computed 504.0 B so far)
+26/12/17 09:11:06 WARN BlockManager: Persisting block rdd_130_394 to disk instead.
+26/12/17 09:11:06 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_395 in memory.
+26/12/17 09:11:06 WARN MemoryStore: Not enough space to cache rdd_130_395 in memory! (computed 504.0 B so far)
+26/12/17 09:11:06 WARN BlockManager: Persisting block rdd_130_395 to disk instead.
+26/12/17 09:11:06 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_392 in memory.
+26/12/17 09:11:06 WARN MemoryStore: Not enough space to cache rdd_130_392 in memory! (computed 504.0 B so far)
+26/12/17 09:11:06 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_396 in memory.
+26/12/17 09:11:06 WARN MemoryStore: Not enough space to cache rdd_130_396 in memory! (computed 504.0 B so far)
+26/12/17 09:11:06 WARN BlockManager: Persisting block rdd_130_396 to disk instead.
+26/12/17 09:11:06 WARN MemoryStore: Not enough space to cache rdd_130_393 in memory! (computed 3.2 MiB so far)
+26/12/17 09:11:06 WARN BlockManager: Persisting block rdd_130_393 to disk instead.
+26/12/17 09:11:06 WARN MemoryStore: Not enough space to cache rdd_130_393 in memory! (computed 3.2 MiB so far)
+26/12/17 09:11:07 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_395 in memory.
+26/12/17 09:11:07 WARN MemoryStore: Not enough space to cache rdd_130_395 in memory! (computed 504.0 B so far)
+26/12/17 09:11:07 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_398 in memory.
+26/12/17 09:11:07 WARN MemoryStore: Not enough space to cache rdd_130_398 in memory! (computed 504.0 B so far)
+26/12/17 09:11:07 WARN BlockManager: Persisting block rdd_130_398 to disk instead.
+26/12/17 09:11:07 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_394 in memory.
+26/12/17 09:11:07 WARN MemoryStore: Not enough space to cache rdd_130_394 in memory! (computed 504.0 B so far)
+26/12/17 09:11:07 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_399 in memory.
+26/12/17 09:11:07 WARN MemoryStore: Not enough space to cache rdd_130_399 in memory! (computed 504.0 B so far)
+26/12/17 09:11:07 WARN BlockManager: Persisting block rdd_130_399 to disk instead.
+26/12/17 09:11:07 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_396 in memory.
+26/12/17 09:11:07 WARN MemoryStore: Not enough space to cache rdd_130_396 in memory! (computed 504.0 B so far)
+26/12/17 09:11:07 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_400 in memory.
+26/12/17 09:11:07 WARN MemoryStore: Not enough space to cache rdd_130_400 in memory! (computed 504.0 B so far)
+26/12/17 09:11:07 WARN BlockManager: Persisting block rdd_130_400 to disk instead.
+26/12/17 09:11:07 WARN MemoryStore: Not enough space to cache rdd_130_397 in memory! (computed 3.2 MiB so far)
+26/12/17 09:11:07 WARN BlockManager: Persisting block rdd_130_397 to disk instead.
+26/12/17 09:11:07 WARN MemoryStore: Not enough space to cache rdd_130_397 in memory! (computed 3.2 MiB so far)
+26/12/17 09:11:08 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_400 in memory.
+26/12/17 09:11:08 WARN MemoryStore: Not enough space to cache rdd_130_400 in memory! (computed 504.0 B so far)
+26/12/17 09:11:08 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_402 in memory.
+26/12/17 09:11:08 WARN MemoryStore: Not enough space to cache rdd_130_402 in memory! (computed 504.0 B so far)
+26/12/17 09:11:08 WARN BlockManager: Persisting block rdd_130_402 to disk instead.
+26/12/17 09:11:08 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_398 in memory.
+26/12/17 09:11:08 WARN MemoryStore: Not enough space to cache rdd_130_398 in memory! (computed 504.0 B so far)
+26/12/17 09:11:08 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_403 in memory.
+26/12/17 09:11:08 WARN MemoryStore: Not enough space to cache rdd_130_403 in memory! (computed 504.0 B so far)
+26/12/17 09:11:08 WARN BlockManager: Persisting block rdd_130_403 to disk instead.
+26/12/17 09:11:08 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_399 in memory.
+26/12/17 09:11:08 WARN MemoryStore: Not enough space to cache rdd_130_399 in memory! (computed 504.0 B so far)
+26/12/17 09:11:08 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_404 in memory.
+26/12/17 09:11:08 WARN MemoryStore: Not enough space to cache rdd_130_404 in memory! (computed 504.0 B so far)
+26/12/17 09:11:08 WARN BlockManager: Persisting block rdd_130_404 to disk instead.
+26/12/17 09:11:08 WARN MemoryStore: Not enough space to cache rdd_130_401 in memory! (computed 3.2 MiB so far)
+26/12/17 09:11:08 WARN BlockManager: Persisting block rdd_130_401 to disk instead.
+26/12/17 09:11:08 WARN MemoryStore: Not enough space to cache rdd_130_401 in memory! (computed 3.2 MiB so far)
+26/12/17 09:11:09 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_402 in memory.
+26/12/17 09:11:09 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_403 in memory.
+26/12/17 09:11:09 WARN MemoryStore: Not enough space to cache rdd_130_403 in memory! (computed 504.0 B so far)
+26/12/17 09:11:09 WARN MemoryStore: Not enough space to cache rdd_130_402 in memory! (computed 504.0 B so far)
+26/12/17 09:11:09 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_406 in memory.
+26/12/17 09:11:09 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_407 in memory.
+26/12/17 09:11:09 WARN MemoryStore: Not enough space to cache rdd_130_406 in memory! (computed 504.0 B so far)
+26/12/17 09:11:09 WARN BlockManager: Persisting block rdd_130_406 to disk instead.
+26/12/17 09:11:09 WARN MemoryStore: Not enough space to cache rdd_130_407 in memory! (computed 504.0 B so far)
+26/12/17 09:11:09 WARN BlockManager: Persisting block rdd_130_407 to disk instead.
+26/12/17 09:11:09 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_404 in memory.
+26/12/17 09:11:09 WARN MemoryStore: Not enough space to cache rdd_130_404 in memory! (computed 504.0 B so far)
+26/12/17 09:11:09 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_408 in memory.
+26/12/17 09:11:09 WARN MemoryStore: Not enough space to cache rdd_130_408 in memory! (computed 504.0 B so far)
+26/12/17 09:11:09 WARN BlockManager: Persisting block rdd_130_408 to disk instead.
+26/12/17 09:11:09 WARN MemoryStore: Not enough space to cache rdd_130_405 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:09 WARN BlockManager: Persisting block rdd_130_405 to disk instead.
+26/12/17 09:11:09 WARN MemoryStore: Not enough space to cache rdd_130_405 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:10 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_406 in memory.
+26/12/17 09:11:10 WARN MemoryStore: Not enough space to cache rdd_130_406 in memory! (computed 504.0 B so far)
+26/12/17 09:11:10 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_410 in memory.
+26/12/17 09:11:10 WARN MemoryStore: Not enough space to cache rdd_130_410 in memory! (computed 504.0 B so far)
+26/12/17 09:11:10 WARN BlockManager: Persisting block rdd_130_410 to disk instead.
+26/12/17 09:11:10 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_407 in memory.
+26/12/17 09:11:10 WARN MemoryStore: Not enough space to cache rdd_130_407 in memory! (computed 504.0 B so far)
+26/12/17 09:11:10 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_411 in memory.
+26/12/17 09:11:10 WARN MemoryStore: Not enough space to cache rdd_130_411 in memory! (computed 504.0 B so far)
+26/12/17 09:11:10 WARN BlockManager: Persisting block rdd_130_411 to disk instead.
+26/12/17 09:11:10 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_408 in memory.
+26/12/17 09:11:10 WARN MemoryStore: Not enough space to cache rdd_130_408 in memory! (computed 504.0 B so far)
+26/12/17 09:11:10 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_412 in memory.
+26/12/17 09:11:10 WARN MemoryStore: Not enough space to cache rdd_130_409 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:10 WARN BlockManager: Persisting block rdd_130_409 to disk instead.
+26/12/17 09:11:10 WARN MemoryStore: Not enough space to cache rdd_130_412 in memory! (computed 504.0 B so far)
+26/12/17 09:11:10 WARN BlockManager: Persisting block rdd_130_412 to disk instead.
+26/12/17 09:11:10 WARN MemoryStore: Not enough space to cache rdd_130_409 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:11 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_410 in memory.
+26/12/17 09:11:11 WARN MemoryStore: Not enough space to cache rdd_130_410 in memory! (computed 504.0 B so far)
+26/12/17 09:11:11 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_414 in memory.
+26/12/17 09:11:11 WARN MemoryStore: Not enough space to cache rdd_130_414 in memory! (computed 504.0 B so far)
+26/12/17 09:11:11 WARN BlockManager: Persisting block rdd_130_414 to disk instead.
+26/12/17 09:11:11 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_412 in memory.
+26/12/17 09:11:11 WARN MemoryStore: Not enough space to cache rdd_130_412 in memory! (computed 504.0 B so far)
+26/12/17 09:11:11 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_415 in memory.
+26/12/17 09:11:11 WARN MemoryStore: Not enough space to cache rdd_130_415 in memory! (computed 504.0 B so far)
+26/12/17 09:11:11 WARN BlockManager: Persisting block rdd_130_415 to disk instead.
+26/12/17 09:11:11 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_411 in memory.
+26/12/17 09:11:11 WARN MemoryStore: Not enough space to cache rdd_130_411 in memory! (computed 504.0 B so far)
+26/12/17 09:11:11 WARN MemoryStore: Not enough space to cache rdd_130_413 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:11 WARN BlockManager: Persisting block rdd_130_413 to disk instead.
+26/12/17 09:11:11 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_416 in memory.
+26/12/17 09:11:11 WARN MemoryStore: Not enough space to cache rdd_130_416 in memory! (computed 504.0 B so far)
+26/12/17 09:11:11 WARN BlockManager: Persisting block rdd_130_416 to disk instead.
+26/12/17 09:11:11 WARN MemoryStore: Not enough space to cache rdd_130_413 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:12 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_414 in memory.
+26/12/17 09:11:12 WARN MemoryStore: Not enough space to cache rdd_130_414 in memory! (computed 504.0 B so far)
+26/12/17 09:11:12 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_418 in memory.
+26/12/17 09:11:12 WARN MemoryStore: Not enough space to cache rdd_130_418 in memory! (computed 504.0 B so far)
+26/12/17 09:11:12 WARN BlockManager: Persisting block rdd_130_418 to disk instead.
+26/12/17 09:11:12 WARN MemoryStore: Not enough space to cache rdd_130_417 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:12 WARN BlockManager: Persisting block rdd_130_417 to disk instead.
+26/12/17 09:11:12 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_415 in memory.
+26/12/17 09:11:12 WARN MemoryStore: Not enough space to cache rdd_130_415 in memory! (computed 504.0 B so far)
+26/12/17 09:11:12 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_416 in memory.
+26/12/17 09:11:12 WARN MemoryStore: Not enough space to cache rdd_130_416 in memory! (computed 504.0 B so far)
+26/12/17 09:11:12 WARN MemoryStore: Not enough space to cache rdd_130_417 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:12 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_419 in memory.
+26/12/17 09:11:12 WARN MemoryStore: Not enough space to cache rdd_130_419 in memory! (computed 504.0 B so far)
+26/12/17 09:11:12 WARN BlockManager: Persisting block rdd_130_419 to disk instead.
+26/12/17 09:11:12 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_421 in memory.
+26/12/17 09:11:12 WARN MemoryStore: Not enough space to cache rdd_130_421 in memory! (computed 504.0 B so far)
+26/12/17 09:11:12 WARN BlockManager: Persisting block rdd_130_421 to disk instead.
+26/12/17 09:11:13 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_418 in memory.
+26/12/17 09:11:13 WARN MemoryStore: Not enough space to cache rdd_130_418 in memory! (computed 504.0 B so far)
+26/12/17 09:11:13 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_422 in memory.
+26/12/17 09:11:13 WARN MemoryStore: Not enough space to cache rdd_130_422 in memory! (computed 504.0 B so far)
+26/12/17 09:11:13 WARN BlockManager: Persisting block rdd_130_422 to disk instead.
+26/12/17 09:11:13 WARN MemoryStore: Not enough space to cache rdd_130_420 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:13 WARN BlockManager: Persisting block rdd_130_420 to disk instead.
+26/12/17 09:11:13 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_419 in memory.
+26/12/17 09:11:13 WARN MemoryStore: Not enough space to cache rdd_130_419 in memory! (computed 504.0 B so far)
+26/12/17 09:11:13 WARN MemoryStore: Not enough space to cache rdd_130_420 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:13 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_421 in memory.
+26/12/17 09:11:13 WARN MemoryStore: Not enough space to cache rdd_130_421 in memory! (computed 504.0 B so far)
+26/12/17 09:11:13 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_424 in memory.
+26/12/17 09:11:13 WARN MemoryStore: Not enough space to cache rdd_130_424 in memory! (computed 504.0 B so far)
+26/12/17 09:11:13 WARN BlockManager: Persisting block rdd_130_424 to disk instead.
+26/12/17 09:11:13 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_425 in memory.
+26/12/17 09:11:13 WARN MemoryStore: Not enough space to cache rdd_130_425 in memory! (computed 504.0 B so far)
+26/12/17 09:11:13 WARN BlockManager: Persisting block rdd_130_425 to disk instead.
+26/12/17 09:11:14 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_422 in memory.
+26/12/17 09:11:14 WARN MemoryStore: Not enough space to cache rdd_130_422 in memory! (computed 504.0 B so far)
+26/12/17 09:11:14 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_426 in memory.
+26/12/17 09:11:14 WARN MemoryStore: Not enough space to cache rdd_130_426 in memory! (computed 504.0 B so far)
+26/12/17 09:11:14 WARN BlockManager: Persisting block rdd_130_426 to disk instead.
+26/12/17 09:11:14 WARN MemoryStore: Not enough space to cache rdd_130_423 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:14 WARN BlockManager: Persisting block rdd_130_423 to disk instead.
+26/12/17 09:11:14 WARN MemoryStore: Not enough space to cache rdd_130_423 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:14 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_427 in memory.
+26/12/17 09:11:14 WARN MemoryStore: Not enough space to cache rdd_130_425 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:14 WARN MemoryStore: Not enough space to cache rdd_130_427 in memory! (computed 504.0 B so far)
+26/12/17 09:11:14 WARN BlockManager: Persisting block rdd_130_427 to disk instead.
+26/12/17 09:11:14 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_428 in memory.
+26/12/17 09:11:14 WARN MemoryStore: Not enough space to cache rdd_130_424 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:14 WARN MemoryStore: Not enough space to cache rdd_130_428 in memory! (computed 504.0 B so far)
+26/12/17 09:11:14 WARN BlockManager: Persisting block rdd_130_428 to disk instead.
+26/12/17 09:11:14 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_426 in memory.
+26/12/17 09:11:14 WARN MemoryStore: Not enough space to cache rdd_130_426 in memory! (computed 504.0 B so far)
+26/12/17 09:11:15 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_430 in memory.
+26/12/17 09:11:15 WARN MemoryStore: Not enough space to cache rdd_130_430 in memory! (computed 504.0 B so far)
+26/12/17 09:11:15 WARN BlockManager: Persisting block rdd_130_430 to disk instead.
+26/12/17 09:11:15 WARN MemoryStore: Not enough space to cache rdd_130_429 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:15 WARN BlockManager: Persisting block rdd_130_429 to disk instead.
+26/12/17 09:11:15 WARN MemoryStore: Not enough space to cache rdd_130_429 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:15 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_427 in memory.
+26/12/17 09:11:15 WARN MemoryStore: Not enough space to cache rdd_130_427 in memory! (computed 504.0 B so far)
+26/12/17 09:11:15 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_432 in memory.
+26/12/17 09:11:15 WARN MemoryStore: Not enough space to cache rdd_130_432 in memory! (computed 504.0 B so far)
+26/12/17 09:11:15 WARN BlockManager: Persisting block rdd_130_432 to disk instead.
+26/12/17 09:11:15 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_428 in memory.
+26/12/17 09:11:15 WARN MemoryStore: Not enough space to cache rdd_130_428 in memory! (computed 504.0 B so far)
+26/12/17 09:11:15 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_433 in memory.
+26/12/17 09:11:15 WARN MemoryStore: Not enough space to cache rdd_130_433 in memory! (computed 504.0 B so far)
+26/12/17 09:11:15 WARN BlockManager: Persisting block rdd_130_433 to disk instead.
+26/12/17 09:11:15 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_430 in memory.
+26/12/17 09:11:15 WARN MemoryStore: Not enough space to cache rdd_130_430 in memory! (computed 504.0 B so far)
+26/12/17 09:11:16 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_434 in memory.
+26/12/17 09:11:16 WARN MemoryStore: Not enough space to cache rdd_130_434 in memory! (computed 504.0 B so far)
+26/12/17 09:11:16 WARN BlockManager: Persisting block rdd_130_434 to disk instead.
+26/12/17 09:11:16 WARN MemoryStore: Not enough space to cache rdd_130_431 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:16 WARN BlockManager: Persisting block rdd_130_431 to disk instead.
+26/12/17 09:11:16 WARN MemoryStore: Not enough space to cache rdd_130_431 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:16 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_432 in memory.
+26/12/17 09:11:16 WARN MemoryStore: Not enough space to cache rdd_130_432 in memory! (computed 504.0 B so far)
+26/12/17 09:11:16 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_436 in memory.
+26/12/17 09:11:16 WARN MemoryStore: Not enough space to cache rdd_130_436 in memory! (computed 504.0 B so far)
+26/12/17 09:11:16 WARN BlockManager: Persisting block rdd_130_436 to disk instead.
+26/12/17 09:11:16 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_433 in memory.
+26/12/17 09:11:16 WARN MemoryStore: Not enough space to cache rdd_130_433 in memory! (computed 504.0 B so far)
+26/12/17 09:11:16 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_437 in memory.
+26/12/17 09:11:16 WARN MemoryStore: Not enough space to cache rdd_130_437 in memory! (computed 504.0 B so far)
+26/12/17 09:11:16 WARN BlockManager: Persisting block rdd_130_437 to disk instead.
+26/12/17 09:11:17 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_434 in memory.
+26/12/17 09:11:17 WARN MemoryStore: Not enough space to cache rdd_130_434 in memory! (computed 504.0 B so far)
+26/12/17 09:11:17 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_438 in memory.
+26/12/17 09:11:17 WARN MemoryStore: Not enough space to cache rdd_130_438 in memory! (computed 504.0 B so far)
+26/12/17 09:11:17 WARN BlockManager: Persisting block rdd_130_438 to disk instead.
+26/12/17 09:11:17 WARN MemoryStore: Not enough space to cache rdd_130_435 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:17 WARN BlockManager: Persisting block rdd_130_435 to disk instead.
+26/12/17 09:11:17 WARN MemoryStore: Not enough space to cache rdd_130_435 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:17 WARN MemoryStore: Not enough space to cache rdd_130_436 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:17 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_440 in memory.
+26/12/17 09:11:17 WARN MemoryStore: Not enough space to cache rdd_130_440 in memory! (computed 504.0 B so far)
+26/12/17 09:11:17 WARN BlockManager: Persisting block rdd_130_440 to disk instead.
+26/12/17 09:11:17 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_437 in memory.
+26/12/17 09:11:17 WARN MemoryStore: Not enough space to cache rdd_130_437 in memory! (computed 504.0 B so far)
+26/12/17 09:11:17 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_441 in memory.
+26/12/17 09:11:17 WARN MemoryStore: Not enough space to cache rdd_130_441 in memory! (computed 504.0 B so far)
+26/12/17 09:11:17 WARN BlockManager: Persisting block rdd_130_441 to disk instead.
+26/12/17 09:11:17 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_438 in memory.
+26/12/17 09:11:17 WARN MemoryStore: Not enough space to cache rdd_130_438 in memory! (computed 504.0 B so far)
+26/12/17 09:11:17 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_442 in memory.
+26/12/17 09:11:17 WARN MemoryStore: Not enough space to cache rdd_130_442 in memory! (computed 504.0 B so far)
+26/12/17 09:11:17 WARN BlockManager: Persisting block rdd_130_442 to disk instead.
+26/12/17 09:11:18 WARN MemoryStore: Not enough space to cache rdd_130_439 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:18 WARN BlockManager: Persisting block rdd_130_439 to disk instead.
+26/12/17 09:11:18 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_439 in memory.
+26/12/17 09:11:18 WARN MemoryStore: Not enough space to cache rdd_130_439 in memory! (computed 504.0 B so far)
+26/12/17 09:11:18 WARN MemoryStore: Not enough space to cache rdd_130_440 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:18 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_443 in memory.
+26/12/17 09:11:18 WARN MemoryStore: Not enough space to cache rdd_130_443 in memory! (computed 504.0 B so far)
+26/12/17 09:11:18 WARN BlockManager: Persisting block rdd_130_443 to disk instead.
+26/12/17 09:11:18 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_441 in memory.
+26/12/17 09:11:18 WARN MemoryStore: Not enough space to cache rdd_130_441 in memory! (computed 504.0 B so far)
+26/12/17 09:11:18 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_445 in memory.
+26/12/17 09:11:18 WARN MemoryStore: Not enough space to cache rdd_130_445 in memory! (computed 504.0 B so far)
+26/12/17 09:11:18 WARN BlockManager: Persisting block rdd_130_445 to disk instead.
+26/12/17 09:11:18 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_442 in memory.
+26/12/17 09:11:18 WARN MemoryStore: Not enough space to cache rdd_130_442 in memory! (computed 504.0 B so far)
+26/12/17 09:11:18 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_446 in memory.
+26/12/17 09:11:18 WARN MemoryStore: Not enough space to cache rdd_130_446 in memory! (computed 504.0 B so far)
+26/12/17 09:11:18 WARN BlockManager: Persisting block rdd_130_446 to disk instead.
+26/12/17 09:11:19 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_443 in memory.
+26/12/17 09:11:19 WARN MemoryStore: Not enough space to cache rdd_130_443 in memory! (computed 504.0 B so far)
+26/12/17 09:11:19 WARN MemoryStore: Not enough space to cache rdd_130_444 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:19 WARN BlockManager: Persisting block rdd_130_444 to disk instead.
+26/12/17 09:11:19 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_447 in memory.
+26/12/17 09:11:19 WARN MemoryStore: Not enough space to cache rdd_130_447 in memory! (computed 504.0 B so far)
+26/12/17 09:11:19 WARN BlockManager: Persisting block rdd_130_447 to disk instead.
+26/12/17 09:11:19 WARN MemoryStore: Not enough space to cache rdd_130_444 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:19 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_445 in memory.
+26/12/17 09:11:19 WARN MemoryStore: Not enough space to cache rdd_130_445 in memory! (computed 504.0 B so far)
+26/12/17 09:11:19 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_449 in memory.
+26/12/17 09:11:19 WARN MemoryStore: Not enough space to cache rdd_130_449 in memory! (computed 504.0 B so far)
+26/12/17 09:11:19 WARN BlockManager: Persisting block rdd_130_449 to disk instead.
+26/12/17 09:11:19 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_446 in memory.
+26/12/17 09:11:19 WARN MemoryStore: Not enough space to cache rdd_130_446 in memory! (computed 504.0 B so far)
+26/12/17 09:11:19 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_450 in memory.
+26/12/17 09:11:19 WARN MemoryStore: Not enough space to cache rdd_130_450 in memory! (computed 504.0 B so far)
+26/12/17 09:11:19 WARN BlockManager: Persisting block rdd_130_450 to disk instead.
+26/12/17 09:11:19 WARN MemoryStore: Not enough space to cache rdd_130_448 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:19 WARN BlockManager: Persisting block rdd_130_448 to disk instead.
+26/12/17 09:11:19 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_447 in memory.
+26/12/17 09:11:19 WARN MemoryStore: Not enough space to cache rdd_130_447 in memory! (computed 504.0 B so far)
+26/12/17 09:11:19 WARN MemoryStore: Not enough space to cache rdd_130_448 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:19 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_452 in memory.
+26/12/17 09:11:19 WARN MemoryStore: Not enough space to cache rdd_130_452 in memory! (computed 504.0 B so far)
+26/12/17 09:11:19 WARN BlockManager: Persisting block rdd_130_452 to disk instead.
+26/12/17 09:11:20 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_449 in memory.
+26/12/17 09:11:20 WARN MemoryStore: Not enough space to cache rdd_130_449 in memory! (computed 504.0 B so far)
+26/12/17 09:11:20 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_453 in memory.
+26/12/17 09:11:20 WARN MemoryStore: Not enough space to cache rdd_130_453 in memory! (computed 504.0 B so far)
+26/12/17 09:11:20 WARN BlockManager: Persisting block rdd_130_453 to disk instead.
+26/12/17 09:11:20 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_450 in memory.
+26/12/17 09:11:20 WARN MemoryStore: Not enough space to cache rdd_130_450 in memory! (computed 504.0 B so far)
+26/12/17 09:11:20 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_454 in memory.
+26/12/17 09:11:20 WARN MemoryStore: Not enough space to cache rdd_130_454 in memory! (computed 504.0 B so far)
+26/12/17 09:11:20 WARN BlockManager: Persisting block rdd_130_454 to disk instead.
+26/12/17 09:11:21 WARN MemoryStore: Not enough space to cache rdd_130_451 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:21 WARN BlockManager: Persisting block rdd_130_451 to disk instead.
+26/12/17 09:11:21 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_452 in memory.
+26/12/17 09:11:21 WARN MemoryStore: Not enough space to cache rdd_130_451 in memory! (computed 3.1 MiB so far)
+26/12/17 09:11:21 WARN MemoryStore: Not enough space to cache rdd_130_452 in memory! (computed 504.0 B so far)
+26/12/17 09:11:21 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_456 in memory.
+26/12/17 09:11:21 WARN MemoryStore: Not enough space to cache rdd_130_456 in memory! (computed 504.0 B so far)
+26/12/17 09:11:21 WARN BlockManager: Persisting block rdd_130_456 to disk instead.
+26/12/17 09:11:21 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_453 in memory.
+26/12/17 09:11:21 WARN MemoryStore: Not enough space to cache rdd_130_453 in memory! (computed 504.0 B so far)
+26/12/17 09:11:21 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_457 in memory.
+26/12/17 09:11:21 WARN MemoryStore: Not enough space to cache rdd_130_457 in memory! (computed 504.0 B so far)
+26/12/17 09:11:21 WARN BlockManager: Persisting block rdd_130_457 to disk instead.
+26/12/17 09:11:21 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_454 in memory.
+26/12/17 09:11:21 WARN MemoryStore: Not enough space to cache rdd_130_454 in memory! (computed 504.0 B so far)
+26/12/17 09:11:21 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_458 in memory.
+26/12/17 09:11:21 WARN MemoryStore: Not enough space to cache rdd_130_458 in memory! (computed 504.0 B so far)
+26/12/17 09:11:21 WARN BlockManager: Persisting block rdd_130_458 to disk instead.
+26/12/17 09:11:21 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_456 in memory.
+26/12/17 09:11:21 WARN MemoryStore: Not enough space to cache rdd_130_456 in memory! (computed 504.0 B so far)
+26/12/17 09:11:21 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_459 in memory.
+26/12/17 09:11:21 WARN MemoryStore: Not enough space to cache rdd_130_459 in memory! (computed 504.0 B so far)
+26/12/17 09:11:21 WARN BlockManager: Persisting block rdd_130_459 to disk instead.
+26/12/17 09:11:21 WARN MemoryStore: Not enough space to cache rdd_130_455 in memory! (computed 3.0 MiB so far)
+26/12/17 09:11:21 WARN BlockManager: Persisting block rdd_130_455 to disk instead.
+26/12/17 09:11:21 WARN MemoryStore: Not enough space to cache rdd_130_455 in memory! (computed 3.0 MiB so far)
+26/12/17 09:11:22 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_457 in memory.
+26/12/17 09:11:22 WARN MemoryStore: Not enough space to cache rdd_130_457 in memory! (computed 504.0 B so far)
+26/12/17 09:11:22 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_461 in memory.
+26/12/17 09:11:22 WARN MemoryStore: Not enough space to cache rdd_130_461 in memory! (computed 504.0 B so far)
+26/12/17 09:11:22 WARN BlockManager: Persisting block rdd_130_461 to disk instead.
+26/12/17 09:11:22 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_458 in memory.
+26/12/17 09:11:22 WARN MemoryStore: Not enough space to cache rdd_130_458 in memory! (computed 504.0 B so far)
+26/12/17 09:11:22 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_462 in memory.
+26/12/17 09:11:22 WARN MemoryStore: Not enough space to cache rdd_130_462 in memory! (computed 504.0 B so far)
+26/12/17 09:11:22 WARN BlockManager: Persisting block rdd_130_462 to disk instead.
+26/12/17 09:11:22 WARN MemoryStore: Not enough space to cache rdd_130_460 in memory! (computed 3.0 MiB so far)
+26/12/17 09:11:22 WARN BlockManager: Persisting block rdd_130_460 to disk instead.
+26/12/17 09:11:22 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_459 in memory.
+26/12/17 09:11:22 WARN MemoryStore: Not enough space to cache rdd_130_459 in memory! (computed 504.0 B so far)
+26/12/17 09:11:22 WARN MemoryStore: Not enough space to cache rdd_130_460 in memory! (computed 3.0 MiB so far)
+26/12/17 09:11:22 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_463 in memory.
+26/12/17 09:11:22 WARN MemoryStore: Not enough space to cache rdd_130_463 in memory! (computed 504.0 B so far)
+26/12/17 09:11:22 WARN BlockManager: Persisting block rdd_130_463 to disk instead.
+26/12/17 09:11:22 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_461 in memory.
+26/12/17 09:11:22 WARN MemoryStore: Not enough space to cache rdd_130_461 in memory! (computed 504.0 B so far)
+26/12/17 09:11:22 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_465 in memory.
+26/12/17 09:11:22 WARN MemoryStore: Not enough space to cache rdd_130_465 in memory! (computed 504.0 B so far)
+26/12/17 09:11:22 WARN BlockManager: Persisting block rdd_130_465 to disk instead.
+26/12/17 09:11:23 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_462 in memory.
+26/12/17 09:11:23 WARN MemoryStore: Not enough space to cache rdd_130_462 in memory! (computed 504.0 B so far)
+26/12/17 09:11:23 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_466 in memory.
+26/12/17 09:11:23 WARN MemoryStore: Not enough space to cache rdd_130_466 in memory! (computed 504.0 B so far)
+26/12/17 09:11:23 WARN BlockManager: Persisting block rdd_130_466 to disk instead.
+26/12/17 09:11:23 WARN MemoryStore: Not enough space to cache rdd_130_464 in memory! (computed 3.0 MiB so far)
+26/12/17 09:11:23 WARN BlockManager: Persisting block rdd_130_464 to disk instead.
+26/12/17 09:11:23 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_463 in memory.
+26/12/17 09:11:23 WARN MemoryStore: Not enough space to cache rdd_130_463 in memory! (computed 504.0 B so far)
+26/12/17 09:11:23 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_467 in memory.
+26/12/17 09:11:23 WARN MemoryStore: Not enough space to cache rdd_130_467 in memory! (computed 504.0 B so far)
+26/12/17 09:11:23 WARN BlockManager: Persisting block rdd_130_467 to disk instead.
+26/12/17 09:11:23 WARN MemoryStore: Not enough space to cache rdd_130_464 in memory! (computed 3.0 MiB so far)
+26/12/17 09:11:23 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_465 in memory.
+26/12/17 09:11:23 WARN MemoryStore: Not enough space to cache rdd_130_465 in memory! (computed 504.0 B so far)
+26/12/17 09:11:24 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_469 in memory.
+26/12/17 09:11:24 WARN MemoryStore: Not enough space to cache rdd_130_469 in memory! (computed 504.0 B so far)
+26/12/17 09:11:24 WARN BlockManager: Persisting block rdd_130_469 to disk instead.
+26/12/17 09:11:24 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_466 in memory.
+26/12/17 09:11:24 WARN MemoryStore: Not enough space to cache rdd_130_466 in memory! (computed 504.0 B so far)
+26/12/17 09:11:24 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_470 in memory.
+26/12/17 09:11:24 WARN MemoryStore: Not enough space to cache rdd_130_470 in memory! (computed 504.0 B so far)
+26/12/17 09:11:24 WARN BlockManager: Persisting block rdd_130_470 to disk instead.
+26/12/17 09:11:24 WARN MemoryStore: Not enough space to cache rdd_130_468 in memory! (computed 3.0 MiB so far)
+26/12/17 09:11:24 WARN BlockManager: Persisting block rdd_130_468 to disk instead.
+26/12/17 09:11:24 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_467 in memory.
+26/12/17 09:11:24 WARN MemoryStore: Not enough space to cache rdd_130_467 in memory! (computed 504.0 B so far)
+26/12/17 09:11:24 WARN MemoryStore: Not enough space to cache rdd_130_468 in memory! (computed 3.0 MiB so far)
+26/12/17 09:11:24 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_472 in memory.
+26/12/17 09:11:24 WARN MemoryStore: Not enough space to cache rdd_130_472 in memory! (computed 504.0 B so far)
+26/12/17 09:11:24 WARN BlockManager: Persisting block rdd_130_472 to disk instead.
+26/12/17 09:11:25 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_469 in memory.
+26/12/17 09:11:25 WARN MemoryStore: Not enough space to cache rdd_130_469 in memory! (computed 504.0 B so far)
+26/12/17 09:11:25 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_473 in memory.
+26/12/17 09:11:25 WARN MemoryStore: Not enough space to cache rdd_130_473 in memory! (computed 504.0 B so far)
+26/12/17 09:11:25 WARN BlockManager: Persisting block rdd_130_473 to disk instead.
+26/12/17 09:11:25 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_470 in memory.
+26/12/17 09:11:25 WARN MemoryStore: Not enough space to cache rdd_130_470 in memory! (computed 504.0 B so far)
+26/12/17 09:11:25 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_474 in memory.
+26/12/17 09:11:25 WARN MemoryStore: Not enough space to cache rdd_130_474 in memory! (computed 504.0 B so far)
+26/12/17 09:11:25 WARN BlockManager: Persisting block rdd_130_474 to disk instead.
+26/12/17 09:11:25 WARN MemoryStore: Not enough space to cache rdd_130_471 in memory! (computed 3.0 MiB so far)
+26/12/17 09:11:25 WARN BlockManager: Persisting block rdd_130_471 to disk instead.
+26/12/17 09:11:25 WARN MemoryStore: Not enough space to cache rdd_130_471 in memory! (computed 3.0 MiB so far)
+26/12/17 09:11:26 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_472 in memory.
+26/12/17 09:11:26 WARN MemoryStore: Not enough space to cache rdd_130_472 in memory! (computed 504.0 B so far)
+26/12/17 09:11:26 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_476 in memory.
+26/12/17 09:11:26 WARN MemoryStore: Not enough space to cache rdd_130_476 in memory! (computed 504.0 B so far)
+26/12/17 09:11:26 WARN BlockManager: Persisting block rdd_130_476 to disk instead.
+26/12/17 09:11:26 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_473 in memory.
+26/12/17 09:11:26 WARN MemoryStore: Not enough space to cache rdd_130_473 in memory! (computed 504.0 B so far)
+26/12/17 09:11:26 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_477 in memory.
+26/12/17 09:11:26 WARN MemoryStore: Not enough space to cache rdd_130_477 in memory! (computed 504.0 B so far)
+26/12/17 09:11:26 WARN BlockManager: Persisting block rdd_130_477 to disk instead.
+26/12/17 09:11:26 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_474 in memory.
+26/12/17 09:11:26 WARN MemoryStore: Not enough space to cache rdd_130_474 in memory! (computed 504.0 B so far)
+26/12/17 09:11:26 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_478 in memory.
+26/12/17 09:11:26 WARN MemoryStore: Not enough space to cache rdd_130_478 in memory! (computed 504.0 B so far)
+26/12/17 09:11:26 WARN BlockManager: Persisting block rdd_130_478 to disk instead.
+26/12/17 09:11:26 WARN MemoryStore: Not enough space to cache rdd_130_475 in memory! (computed 2.9 MiB so far)
+26/12/17 09:11:26 WARN BlockManager: Persisting block rdd_130_475 to disk instead.
+26/12/17 09:11:26 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_476 in memory.
+26/12/17 09:11:26 WARN MemoryStore: Not enough space to cache rdd_130_476 in memory! (computed 504.0 B so far)
+26/12/17 09:11:26 WARN MemoryStore: Not enough space to cache rdd_130_475 in memory! (computed 2.9 MiB so far)
+26/12/17 09:11:26 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_480 in memory.
+26/12/17 09:11:26 WARN MemoryStore: Not enough space to cache rdd_130_480 in memory! (computed 504.0 B so far)
+26/12/17 09:11:26 WARN BlockManager: Persisting block rdd_130_480 to disk instead.
+26/12/17 09:11:27 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_477 in memory.
+26/12/17 09:11:27 WARN MemoryStore: Not enough space to cache rdd_130_477 in memory! (computed 504.0 B so far)
+26/12/17 09:11:27 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_481 in memory.
+26/12/17 09:11:27 WARN MemoryStore: Not enough space to cache rdd_130_481 in memory! (computed 504.0 B so far)
+26/12/17 09:11:27 WARN BlockManager: Persisting block rdd_130_481 to disk instead.
+26/12/17 09:11:27 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_478 in memory.
+26/12/17 09:11:27 WARN MemoryStore: Not enough space to cache rdd_130_478 in memory! (computed 504.0 B so far)
+26/12/17 09:11:27 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_482 in memory.
+26/12/17 09:11:27 WARN MemoryStore: Not enough space to cache rdd_130_482 in memory! (computed 504.0 B so far)
+26/12/17 09:11:27 WARN BlockManager: Persisting block rdd_130_482 to disk instead.
+26/12/17 09:11:28 WARN MemoryStore: Not enough space to cache rdd_130_479 in memory! (computed 2.9 MiB so far)
+26/12/17 09:11:28 WARN BlockManager: Persisting block rdd_130_479 to disk instead.
+26/12/17 09:11:28 WARN MemoryStore: Not enough space to cache rdd_130_479 in memory! (computed 2.9 MiB so far)
+26/12/17 09:11:28 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_480 in memory.
+26/12/17 09:11:28 WARN MemoryStore: Not enough space to cache rdd_130_480 in memory! (computed 504.0 B so far)
+26/12/17 09:11:28 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_484 in memory.
+26/12/17 09:11:28 WARN MemoryStore: Not enough space to cache rdd_130_484 in memory! (computed 504.0 B so far)
+26/12/17 09:11:28 WARN BlockManager: Persisting block rdd_130_484 to disk instead.
+26/12/17 09:11:28 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_481 in memory.
+26/12/17 09:11:28 WARN MemoryStore: Not enough space to cache rdd_130_481 in memory! (computed 504.0 B so far)
+26/12/17 09:11:28 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_485 in memory.
+26/12/17 09:11:28 WARN MemoryStore: Not enough space to cache rdd_130_485 in memory! (computed 504.0 B so far)
+26/12/17 09:11:28 WARN BlockManager: Persisting block rdd_130_485 to disk instead.
+26/12/17 09:11:28 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_482 in memory.
+26/12/17 09:11:28 WARN MemoryStore: Not enough space to cache rdd_130_482 in memory! (computed 504.0 B so far)
+26/12/17 09:11:28 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_486 in memory.
+26/12/17 09:11:28 WARN MemoryStore: Not enough space to cache rdd_130_486 in memory! (computed 504.0 B so far)
+26/12/17 09:11:28 WARN BlockManager: Persisting block rdd_130_486 to disk instead.
+26/12/17 09:11:28 WARN MemoryStore: Not enough space to cache rdd_130_483 in memory! (computed 2.8 MiB so far)
+26/12/17 09:11:28 WARN BlockManager: Persisting block rdd_130_483 to disk instead.
+26/12/17 09:11:29 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_484 in memory.
+26/12/17 09:11:29 WARN MemoryStore: Not enough space to cache rdd_130_483 in memory! (computed 2.8 MiB so far)
+26/12/17 09:11:29 WARN MemoryStore: Not enough space to cache rdd_130_484 in memory! (computed 504.0 B so far)
+26/12/17 09:11:29 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_487 in memory.
+26/12/17 09:11:29 WARN MemoryStore: Not enough space to cache rdd_130_487 in memory! (computed 504.0 B so far)
+26/12/17 09:11:29 WARN BlockManager: Persisting block rdd_130_487 to disk instead.
+26/12/17 09:11:29 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_485 in memory.
+26/12/17 09:11:29 WARN MemoryStore: Not enough space to cache rdd_130_485 in memory! (computed 504.0 B so far)
+26/12/17 09:11:29 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_489 in memory.
+26/12/17 09:11:29 WARN MemoryStore: Not enough space to cache rdd_130_489 in memory! (computed 504.0 B so far)
+26/12/17 09:11:29 WARN BlockManager: Persisting block rdd_130_489 to disk instead.
+26/12/17 09:11:29 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_486 in memory.
+26/12/17 09:11:29 WARN MemoryStore: Not enough space to cache rdd_130_486 in memory! (computed 504.0 B so far)
+26/12/17 09:11:29 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_490 in memory.
+26/12/17 09:11:29 WARN MemoryStore: Not enough space to cache rdd_130_490 in memory! (computed 504.0 B so far)
+26/12/17 09:11:29 WARN BlockManager: Persisting block rdd_130_490 to disk instead.
+26/12/17 09:11:30 WARN MemoryStore: Not enough space to cache rdd_130_488 in memory! (computed 2.8 MiB so far)
+26/12/17 09:11:30 WARN BlockManager: Persisting block rdd_130_488 to disk instead.
+26/12/17 09:11:30 WARN MemoryStore: Not enough space to cache rdd_130_488 in memory! (computed 2.8 MiB so far)
+26/12/17 09:11:30 WARN MemoryStore: Not enough space to cache rdd_130_487 in memory! (computed 2.8 MiB so far)
+26/12/17 09:11:30 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_492 in memory.
+26/12/17 09:11:30 WARN MemoryStore: Not enough space to cache rdd_130_492 in memory! (computed 504.0 B so far)
+26/12/17 09:11:30 WARN BlockManager: Persisting block rdd_130_492 to disk instead.
+26/12/17 09:11:30 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_489 in memory.
+26/12/17 09:11:30 WARN MemoryStore: Not enough space to cache rdd_130_489 in memory! (computed 504.0 B so far)
+26/12/17 09:11:30 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_493 in memory.
+26/12/17 09:11:30 WARN MemoryStore: Not enough space to cache rdd_130_493 in memory! (computed 504.0 B so far)
+26/12/17 09:11:30 WARN BlockManager: Persisting block rdd_130_493 to disk instead.
+26/12/17 09:11:30 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_490 in memory.
+26/12/17 09:11:30 WARN MemoryStore: Not enough space to cache rdd_130_490 in memory! (computed 504.0 B so far)
+26/12/17 09:11:30 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_494 in memory.
+26/12/17 09:11:30 WARN MemoryStore: Not enough space to cache rdd_130_494 in memory! (computed 504.0 B so far)
+26/12/17 09:11:31 WARN BlockManager: Persisting block rdd_130_494 to disk instead.
+26/12/17 09:11:31 WARN MemoryStore: Not enough space to cache rdd_130_491 in memory! (computed 2.8 MiB so far)
+26/12/17 09:11:31 WARN BlockManager: Persisting block rdd_130_491 to disk instead.
+26/12/17 09:11:31 WARN MemoryStore: Not enough space to cache rdd_130_491 in memory! (computed 2.8 MiB so far)
+26/12/17 09:11:31 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_492 in memory.
+26/12/17 09:11:31 WARN MemoryStore: Not enough space to cache rdd_130_492 in memory! (computed 504.0 B so far)
+26/12/17 09:11:31 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_496 in memory.
+26/12/17 09:11:31 WARN MemoryStore: Not enough space to cache rdd_130_496 in memory! (computed 504.0 B so far)
+26/12/17 09:11:31 WARN BlockManager: Persisting block rdd_130_496 to disk instead.
+26/12/17 09:11:31 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_493 in memory.
+26/12/17 09:11:31 WARN MemoryStore: Not enough space to cache rdd_130_493 in memory! (computed 504.0 B so far)
+26/12/17 09:11:31 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_497 in memory.
+26/12/17 09:11:31 WARN MemoryStore: Not enough space to cache rdd_130_497 in memory! (computed 504.0 B so far)
+26/12/17 09:11:31 WARN BlockManager: Persisting block rdd_130_497 to disk instead.
+26/12/17 09:11:32 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_494 in memory.
+26/12/17 09:11:32 WARN MemoryStore: Not enough space to cache rdd_130_494 in memory! (computed 504.0 B so far)
+26/12/17 09:11:32 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_498 in memory.
+26/12/17 09:11:32 WARN MemoryStore: Not enough space to cache rdd_130_498 in memory! (computed 504.0 B so far)
+26/12/17 09:11:32 WARN BlockManager: Persisting block rdd_130_498 to disk instead.
+26/12/17 09:11:32 WARN MemoryStore: Not enough space to cache rdd_130_495 in memory! (computed 2.7 MiB so far)
+26/12/17 09:11:32 WARN BlockManager: Persisting block rdd_130_495 to disk instead.
+26/12/17 09:11:32 WARN MemoryStore: Not enough space to cache rdd_130_495 in memory! (computed 2.7 MiB so far)
+26/12/17 09:11:32 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_496 in memory.
+26/12/17 09:11:32 WARN MemoryStore: Not enough space to cache rdd_130_496 in memory! (computed 504.0 B so far)
+26/12/17 09:11:32 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_500 in memory.
+26/12/17 09:11:32 WARN MemoryStore: Not enough space to cache rdd_130_500 in memory! (computed 504.0 B so far)
+26/12/17 09:11:32 WARN BlockManager: Persisting block rdd_130_500 to disk instead.
+26/12/17 09:11:32 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_497 in memory.
+26/12/17 09:11:32 WARN MemoryStore: Not enough space to cache rdd_130_497 in memory! (computed 504.0 B so far)
+26/12/17 09:11:32 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_501 in memory.
+26/12/17 09:11:32 WARN MemoryStore: Not enough space to cache rdd_130_501 in memory! (computed 504.0 B so far)
+26/12/17 09:11:32 WARN BlockManager: Persisting block rdd_130_501 to disk instead.
+26/12/17 09:11:32 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_498 in memory.
+26/12/17 09:11:32 WARN MemoryStore: Not enough space to cache rdd_130_498 in memory! (computed 504.0 B so far)
+26/12/17 09:11:33 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_502 in memory.
+26/12/17 09:11:33 WARN MemoryStore: Not enough space to cache rdd_130_502 in memory! (computed 504.0 B so far)
+26/12/17 09:11:33 WARN BlockManager: Persisting block rdd_130_502 to disk instead.
+26/12/17 09:11:33 WARN MemoryStore: Not enough space to cache rdd_130_499 in memory! (computed 2.6 MiB so far)
+26/12/17 09:11:33 WARN BlockManager: Persisting block rdd_130_499 to disk instead.
+26/12/17 09:11:33 WARN MemoryStore: Not enough space to cache rdd_130_499 in memory! (computed 2.6 MiB so far)
+26/12/17 09:11:33 WARN MemoryStore: Not enough space to cache rdd_130_500 in memory! (computed 2.6 MiB so far)
+26/12/17 09:11:33 WARN MemoryStore: Not enough space to cache rdd_130_501 in memory! (computed 2.5 MiB so far)
+26/12/17 09:11:33 WARN MemoryStore: Not enough space to cache rdd_130_502 in memory! (computed 1564.7 KiB so far)
+26/12/17 09:11:33 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_3 in memory.
+26/12/17 09:11:33 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_2 in memory.
+26/12/17 09:11:33 WARN MemoryStore: Failed to reserve initial memory threshold of 1024.0 KiB for computing block rdd_130_0 in memory.
+26/12/17 09:11:33 WARN MemoryStore: Not enough space to cache rdd_130_3 in memory! (computed 504.0 B so far)
+26/12/17 09:11:33 WARN MemoryStore: Not enough space to cache rdd_130_2 in memory! (computed 504.0 B so far)
+26/12/17 09:11:33 WARN MemoryStore: Not enough space to cache rdd_130_0 in memory! (computed 504.0 B so far)
+26/12/17 09:11:38 WARN MemoryStore: Not enough space to cache rdd_130_210 in memory! (computed 33.8 MiB so far)
+26/12/17 09:11:38 WARN MemoryStore: Not enough space to cache rdd_130_206 in memory! (computed 43.6 MiB so far)
+26/12/17 09:11:39 WARN MemoryStore: Not enough space to cache rdd_130_202 in memory! (computed 144.8 MiB so far)
+26/12/17 09:11:39 WARN MemoryStore: Not enough space to cache rdd_130_209 in memory! (computed 122.4 MiB so far)
+26/12/17 09:11:40 WARN MemoryStore: Not enough space to cache rdd_130_211 in memory! (computed 120.8 MiB so far)
+26/12/17 09:11:40 WARN MemoryStore: Not enough space to cache rdd_130_213 in memory! (computed 76.2 MiB so far)
+26/12/17 09:11:40 WARN MemoryStore: Not enough space to cache rdd_130_214 in memory! (computed 75.9 MiB so far)
+26/12/17 09:11:41 WARN MemoryStore: Not enough space to cache rdd_130_216 in memory! (computed 43.9 MiB so far)
+26/12/17 09:11:41 WARN MemoryStore: Not enough space to cache rdd_130_218 in memory! (computed 22.2 MiB so far)
+26/12/17 09:11:41 WARN MemoryStore: Not enough space to cache rdd_130_215 in memory! (computed 76.5 MiB so far)
+26/12/17 09:11:41 WARN MemoryStore: Not enough space to cache rdd_130_217 in memory! (computed 75.9 MiB so far)
+26/12/17 09:11:42 WARN MemoryStore: Not enough space to cache rdd_130_222 in memory! (computed 43.4 MiB so far)
+26/12/17 09:11:42 WARN MemoryStore: Not enough space to cache rdd_130_221 in memory! (computed 43.5 MiB so far)
+26/12/17 09:11:42 WARN MemoryStore: Not enough space to cache rdd_130_220 in memory! (computed 65.1 MiB so far)
+26/12/17 09:11:42 WARN MemoryStore: Not enough space to cache rdd_130_225 in memory! (computed 21.9 MiB so far)
+26/12/17 09:11:42 WARN MemoryStore: Not enough space to cache rdd_130_223 in memory! (computed 43.4 MiB so far)
+26/12/17 09:11:45 WARN MemoryStore: Not enough space to cache rdd_130_252 in memory! (computed 3.9 MiB so far)
+26/12/17 09:11:45 WARN MemoryStore: Not enough space to cache rdd_130_251 in memory! (computed 3.9 MiB so far)
+26/12/17 09:11:55 WARN MemoryStore: Not enough space to cache rdd_130_201 in memory! (computed 42.6 MiB so far)
+26/12/17 09:11:55 WARN MemoryStore: Not enough space to cache rdd_130_200 in memory! (computed 42.1 MiB so far)
+26/12/17 09:11:55 WARN MemoryStore: Not enough space to cache rdd_130_202 in memory! (computed 41.0 MiB so far)
+26/12/17 09:11:55 WARN MemoryStore: Not enough space to cache rdd_130_203 in memory! (computed 54.0 MiB so far)
+26/12/17 09:12:22 WARN MemoryStore: Not enough space to cache rdd_130_204 in memory! (computed 74.6 MiB so far)
+26/12/17 09:12:22 WARN MemoryStore: Not enough space to cache rdd_130_205 in memory! (computed 85.3 MiB so far)
+26/12/17 09:12:22 WARN MemoryStore: Not enough space to cache rdd_130_206 in memory! (computed 11.2 MiB so far)
+26/12/17 09:12:47 WARN MemoryStore: Not enough space to cache rdd_130_210 in memory! (computed 22.5 MiB so far)
+26/12/17 09:12:47 WARN MemoryStore: Not enough space to cache rdd_130_209 in memory! (computed 122.4 MiB so far)
+26/12/17 09:12:50 WARN MemoryStore: Not enough space to cache rdd_130_211 in memory! (computed 22.5 MiB so far)
+26/12/17 09:13:06 WARN MemoryStore: Not enough space to cache rdd_130_213 in memory! (computed 119.2 MiB so far)
+26/12/17 09:13:06 WARN MemoryStore: Not enough space to cache rdd_130_214 in memory! (computed 43.7 MiB so far)
+26/12/17 09:13:09 WARN MemoryStore: Not enough space to cache rdd_130_215 in memory! (computed 11.6 MiB so far)
+26/12/17 09:13:11 WARN MemoryStore: Not enough space to cache rdd_130_216 in memory! (computed 11.4 MiB so far)
+26/12/17 09:13:29 WARN MemoryStore: Not enough space to cache rdd_130_217 in memory! (computed 75.9 MiB so far)
+26/12/17 09:13:29 WARN MemoryStore: Not enough space to cache rdd_130_218 in memory! (computed 75.7 MiB so far)
+26/12/17 09:13:31 WARN MemoryStore: Not enough space to cache rdd_130_220 in memory! (computed 22.1 MiB so far)
+26/12/17 09:13:46 WARN MemoryStore: Not enough space to cache rdd_130_221 in memory! (computed 118.2 MiB so far)
+26/12/17 09:13:47 WARN MemoryStore: Not enough space to cache rdd_130_222 in memory! (computed 22.1 MiB so far)
+26/12/17 09:13:47 WARN MemoryStore: Not enough space to cache rdd_130_223 in memory! (computed 22.0 MiB so far)
+26/12/17 09:14:03 WARN MemoryStore: Not enough space to cache rdd_130_225 in memory! (computed 117.6 MiB so far)
+26/12/17 09:18:48 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+26/12/17 09:18:52 WARN MemoryStore: Not enough space to cache rdd_130_200 in memory! (computed 42.1 MiB so far)
+26/12/17 09:18:52 WARN MemoryStore: Not enough space to cache rdd_130_203 in memory! (computed 32.9 MiB so far)
+26/12/17 09:18:52 WARN MemoryStore: Not enough space to cache rdd_130_201 in memory! (computed 74.3 MiB so far)
+26/12/17 09:18:53 WARN MemoryStore: Not enough space to cache rdd_130_202 in memory! (computed 144.8 MiB so far)
+26/12/17 09:18:53 WARN MemoryStore: Not enough space to cache rdd_130_204 in memory! (computed 43.0 MiB so far)
+26/12/17 09:18:53 WARN MemoryStore: Not enough space to cache rdd_130_205 in memory! (computed 53.7 MiB so far)
+26/12/17 09:18:54 WARN MemoryStore: Not enough space to cache rdd_130_209 in memory! (computed 23.2 MiB so far)
+26/12/17 09:18:54 WARN MemoryStore: Not enough space to cache rdd_130_206 in memory! (computed 118.2 MiB so far)
+26/12/17 09:18:54 WARN MemoryStore: Not enough space to cache rdd_130_210 in memory! (computed 55.6 MiB so far)
+26/12/17 09:18:55 WARN MemoryStore: Not enough space to cache rdd_130_213 in memory! (computed 22.2 MiB so far)
+26/12/17 09:18:55 WARN MemoryStore: Not enough space to cache rdd_130_214 in memory! (computed 22.1 MiB so far)
+26/12/17 09:18:55 WARN MemoryStore: Not enough space to cache rdd_130_211 in memory! (computed 120.8 MiB so far)
+26/12/17 09:18:55 WARN MemoryStore: Not enough space to cache rdd_130_216 in memory! (computed 43.9 MiB so far)
+26/12/17 09:18:55 WARN MemoryStore: Not enough space to cache rdd_130_215 in memory! (computed 76.5 MiB so far)
+26/12/17 09:18:56 WARN MemoryStore: Not enough space to cache rdd_130_217 in memory! (computed 75.9 MiB so far)
+26/12/17 09:18:56 WARN MemoryStore: Not enough space to cache rdd_130_220 in memory! (computed 11.4 MiB so far)
+26/12/17 09:18:56 WARN MemoryStore: Not enough space to cache rdd_130_221 in memory! (computed 22.2 MiB so far)
+26/12/17 09:18:56 WARN MemoryStore: Not enough space to cache rdd_130_218 in memory! (computed 118.7 MiB so far)
+26/12/17 09:18:57 WARN MemoryStore: Not enough space to cache rdd_130_223 in memory! (computed 22.0 MiB so far)
+26/12/17 09:18:57 WARN MemoryStore: Not enough space to cache rdd_130_225 in memory! (computed 21.9 MiB so far)
+26/12/17 09:18:57 WARN MemoryStore: Not enough space to cache rdd_130_222 in memory! (computed 118.2 MiB so far)
+26/12/17 09:19:03 WARN MemoryStore: Not enough space to cache rdd_130_203 in memory! (computed 32.9 MiB so far)
+26/12/17 09:19:03 WARN MemoryStore: Not enough space to cache rdd_130_201 in memory! (computed 42.6 MiB so far)
+26/12/17 09:19:05 WARN MemoryStore: Not enough space to cache rdd_130_200 in memory! (computed 180.1 MiB so far)
+26/12/17 09:19:05 WARN MemoryStore: Not enough space to cache rdd_130_202 in memory! (computed 231.7 MiB so far)
+26/12/17 09:19:07 WARN MemoryStore: Not enough space to cache rdd_130_206 in memory! (computed 118.2 MiB so far)
+26/12/17 09:19:08 WARN MemoryStore: Not enough space to cache rdd_130_204 in memory! (computed 276.8 MiB so far)
+26/12/17 09:19:09 WARN MemoryStore: Not enough space to cache rdd_130_208 in memory! (computed 191.7 MiB so far)
+26/12/17 09:19:10 WARN MemoryStore: Not enough space to cache rdd_130_209 in memory! (computed 189.2 MiB so far)
+26/12/17 09:19:10 WARN MemoryStore: Not enough space to cache rdd_130_211 in memory! (computed 120.8 MiB so far)
+26/12/17 09:19:11 WARN MemoryStore: Not enough space to cache rdd_130_212 in memory! (computed 87.9 MiB so far)
+26/12/17 09:19:12 WARN MemoryStore: Not enough space to cache rdd_130_214 in memory! (computed 119.5 MiB so far)
+26/12/17 09:19:12 WARN MemoryStore: Not enough space to cache rdd_130_215 in memory! (computed 119.6 MiB so far)
+26/12/17 09:19:12 WARN MemoryStore: Not enough space to cache rdd_130_216 in memory! (computed 119.4 MiB so far)
+26/12/17 09:19:12 WARN MemoryStore: Not enough space to cache rdd_130_213 in memory! (computed 183.0 MiB so far)
+26/12/17 09:19:14 WARN MemoryStore: Not enough space to cache rdd_130_219 in memory! (computed 118.8 MiB so far)
+26/12/17 09:19:14 WARN MemoryStore: Not enough space to cache rdd_130_217 in memory! (computed 200.5 MiB so far)
+26/12/17 09:19:14 WARN MemoryStore: Not enough space to cache rdd_130_218 in memory! (computed 183.3 MiB so far)
+26/12/17 09:19:14 WARN MemoryStore: Not enough space to cache rdd_130_220 in memory! (computed 172.4 MiB so far)
+26/12/17 09:19:16 WARN MemoryStore: Not enough space to cache rdd_130_221 in memory! (computed 198.1 MiB so far)
+26/12/17 09:19:16 WARN MemoryStore: Not enough space to cache rdd_130_224 in memory! (computed 190.5 MiB so far)
+26/12/17 09:19:17 WARN MemoryStore: Not enough space to cache rdd_130_225 in memory! (computed 43.1 MiB so far)
+2026-12-17 09:19:21,614 INFO build_history END events ok in 1306.5s events_new.kept=72155179 events_new.DUPLICATE_EVENT=429495 events_old.kept=35338131 events_old.OUT_OF_HISTORY=113 events_new.OUT_OF_HISTORY=470
+2026-12-17 09:19:21,772 INFO build_history lineage {'from_step': 'reference', 'full_rebuild': True, 'reused_snapshots': {}, 'order_lines_from_events_snapshot': 7080504826244570962}
+2026-12-17 09:19:21,774 INFO build_history START order lines
+2026-12-17 09:21:15,241 INFO build_history END order lines ok in 113.5s order_lines.kept=5089479 order_lines.REEXPORT_DUPLICATE=220811 rule.ORDER_TS_APP_PLUS_1H=1274179 rule.PURCHASE_EVENT=3815300 orders=2894210 product_not_in_catalogue=0
+2026-12-17 09:21:15,242 INFO build_history START corrections
+2026-12-17 09:22:29,227 INFO build_history corrections verify {'rows_only_one_side': 0, 'other_columns_changed': 0, 'lines_changed': 1884, 'discount_added': '347582.51', 'applied_rows': 1884, 'applied_change_sum': '347582.51', 'changed_not_in_applied': 0, 'per_line_mismatches': 0, 'reason_mismatches': 0, 'duplicate_keys': 0, 'promo_lines_zero_discount_after': 0}
+2026-12-17 09:22:29,228 INFO build_history corrections before {'lines': 5089479, 'discount_ghs': '113329123.69', 'net_ghs': '6359239344.68'} after {'lines': 5089479, 'discount_ghs': '113676706.20', 'net_ghs': '6358891762.17'}
+2026-12-17 09:22:29,228 INFO build_history END corrections ok in 74.0s corrections.applied=1884 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=5 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=2
+2026-12-17 09:22:29,229 INFO build_history START reconcile
+2026-12-17 09:27:26,108 INFO build_history balance events_new 2025-07 raw=2253511 curated=2253511 rejected=0 {} OK
+2026-12-17 09:27:26,109 INFO build_history balance events_new 2025-08 raw=4302035 curated=4302035 rejected=0 {} OK
+2026-12-17 09:27:26,110 INFO build_history balance events_new 2025-09 raw=4199033 curated=4199033 rejected=0 {} OK
+2026-12-17 09:27:26,111 INFO build_history balance events_new 2025-10 raw=4473788 curated=4473788 rejected=0 {} OK
+2026-12-17 09:27:26,112 INFO build_history balance events_new 2025-11 raw=4670547 curated=4670547 rejected=0 {} OK
+2026-12-17 09:27:26,113 INFO build_history balance events_new 2025-12 raw=6785351 curated=6785351 rejected=0 {} OK
+2026-12-17 09:27:26,114 INFO build_history balance events_new 2026-01 raw=4500584 curated=4500584 rejected=0 {} OK
+2026-12-17 09:27:26,115 INFO build_history balance events_new 2026-02 raw=4849196 curated=4419701 rejected=429495 {"DUPLICATE_EVENT": 429495} OK
+2026-12-17 09:27:26,116 INFO build_history balance events_new 2026-03 raw=4951418 curated=4951418 rejected=0 {} OK
+2026-12-17 09:27:26,116 INFO build_history balance events_new 2026-04 raw=4948750 curated=4948750 rejected=0 {} OK
+2026-12-17 09:27:26,117 INFO build_history balance events_new 2026-05 raw=5216165 curated=5216165 rejected=0 {} OK
+2026-12-17 09:27:26,118 INFO build_history balance events_new 2026-06 raw=5082715 curated=5082715 rejected=0 {} OK
+2026-12-17 09:27:26,119 INFO build_history balance events_new 2026-07 raw=5404456 curated=5404456 rejected=0 {} OK
+2026-12-17 09:27:26,120 INFO build_history balance events_new 2026-08 raw=5517841 curated=5517841 rejected=0 {} OK
+2026-12-17 09:27:26,121 INFO build_history balance events_new 2026-09 raw=5429284 curated=5429284 rejected=0 {} OK
+2026-12-17 09:27:26,122 INFO build_history balance events_new 2026-10 raw=470 curated=0 rejected=470 {"OUT_OF_HISTORY": 470} OK
+2026-12-17 09:27:26,122 INFO build_history balance events_old 2024-09 raw=113 curated=0 rejected=113 {"OUT_OF_HISTORY": 113} OK
+2026-12-17 09:27:26,123 INFO build_history balance events_old 2024-10 raw=3224330 curated=3224330 rejected=0 {} OK
+2026-12-17 09:27:26,124 INFO build_history balance events_old 2024-11 raw=3439383 curated=3439383 rejected=0 {} OK
+2026-12-17 09:27:26,125 INFO build_history balance events_old 2024-12 raw=5007523 curated=5007523 rejected=0 {} OK
+2026-12-17 09:27:26,126 INFO build_history balance events_old 2025-01 raw=3331274 curated=3331274 rejected=0 {} OK
+2026-12-17 09:27:26,127 INFO build_history balance events_old 2025-02 raw=3313561 curated=3313561 rejected=0 {} OK
+2026-12-17 09:27:26,128 INFO build_history balance events_old 2025-03 raw=3747659 curated=3747659 rejected=0 {} OK
+2026-12-17 09:27:26,129 INFO build_history balance events_old 2025-04 raw=3737189 curated=3737189 rejected=0 {} OK
+2026-12-17 09:27:26,130 INFO build_history balance events_old 2025-05 raw=3976915 curated=3976915 rejected=0 {} OK
+2026-12-17 09:27:26,131 INFO build_history balance events_old 2025-06 raw=3905278 curated=3905278 rejected=0 {} OK
+2026-12-17 09:27:26,132 INFO build_history balance events_old 2025-07 raw=1655019 curated=1655019 rejected=0 {} OK
+2026-12-17 09:27:26,132 INFO build_history balance products None raw=1200 curated=1200 rejected=0 {} OK
+2026-12-17 09:27:26,133 INFO build_history balance promotions None raw=74 curated=74 rejected=0 {} OK
+2026-12-17 09:27:26,135 INFO build_history balance order_lines export_date=2024-11-02 raw=152021 curated=152021 rejected=0 {} OK
+2026-12-17 09:27:26,136 INFO build_history balance order_lines export_date=2024-12-02 raw=162997 curated=162997 rejected=0 {} OK
+2026-12-17 09:27:26,137 INFO build_history balance order_lines export_date=2025-01-02 raw=237261 curated=237261 rejected=0 {} OK
+2026-12-17 09:27:26,139 INFO build_history balance order_lines export_date=2025-02-02 raw=156542 curated=156542 rejected=0 {} OK
+2026-12-17 09:27:26,140 INFO build_history balance order_lines export_date=2025-03-02 raw=156374 curated=156374 rejected=0 {} OK
+2026-12-17 09:27:26,142 INFO build_history balance order_lines export_date=2025-04-02 raw=178108 curated=178108 rejected=0 {} OK
+2026-12-17 09:27:26,143 INFO build_history balance order_lines export_date=2025-05-02 raw=177483 curated=177483 rejected=0 {} OK
+2026-12-17 09:27:26,144 INFO build_history balance order_lines export_date=2025-06-02 raw=188637 curated=188637 rejected=0 {} OK
+2026-12-17 09:27:26,145 INFO build_history balance order_lines export_date=2025-07-02 raw=185349 curated=185349 rejected=0 {} OK
+2026-12-17 09:27:26,146 INFO build_history balance order_lines export_date=2025-08-02 raw=184916 curated=184916 rejected=0 {} OK
+2026-12-17 09:27:26,147 INFO build_history balance order_lines export_date=2025-09-02 raw=203609 curated=203609 rejected=0 {} OK
+2026-12-17 09:27:26,148 INFO build_history balance order_lines export_date=2025-10-02 raw=198930 curated=198930 rejected=0 {} OK
+2026-12-17 09:27:26,149 INFO build_history balance order_lines export_date=2025-11-02 raw=211854 curated=211854 rejected=0 {} OK
+2026-12-17 09:27:26,150 INFO build_history balance order_lines export_date=2025-12-02 raw=220811 curated=0 rejected=220811 {"REEXPORT_DUPLICATE": 220811} OK
+2026-12-17 09:27:26,151 INFO build_history balance order_lines export_date=2026-01-02 raw=321352 curated=321352 rejected=0 {} OK
+2026-12-17 09:27:26,152 INFO build_history balance order_lines export_date=2026-01-05 raw=220811 curated=220811 rejected=0 {} OK
+2026-12-17 09:27:26,153 INFO build_history balance order_lines export_date=2026-02-02 raw=212315 curated=212315 rejected=0 {} OK
+2026-12-17 09:27:26,155 INFO build_history balance order_lines export_date=2026-03-02 raw=209168 curated=209168 rejected=0 {} OK
+2026-12-17 09:27:26,157 INFO build_history balance order_lines export_date=2026-04-02 raw=233853 curated=233853 rejected=0 {} OK
+2026-12-17 09:27:26,158 INFO build_history balance order_lines export_date=2026-05-02 raw=234760 curated=234760 rejected=0 {} OK
+2026-12-17 09:27:26,159 INFO build_history balance order_lines export_date=2026-06-02 raw=247538 curated=247538 rejected=0 {} OK
+2026-12-17 09:27:26,160 INFO build_history balance order_lines export_date=2026-07-02 raw=240917 curated=240917 rejected=0 {} OK
+2026-12-17 09:27:26,161 INFO build_history balance order_lines export_date=2026-08-02 raw=256796 curated=256796 rejected=0 {} OK
+2026-12-17 09:27:26,162 INFO build_history balance order_lines export_date=2026-09-02 raw=261216 curated=261216 rejected=0 {} OK
+2026-12-17 09:27:26,163 INFO build_history balance order_lines export_date=2026-10-02 raw=256672 curated=256672 rejected=0 {} OK
+2026-12-17 09:27:26,164 INFO build_history balance corrections None raw=1891 curated=1884 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-17 09:27:26,165 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}
+2026-12-17 09:27:26,166 INFO build_history order lines per corrected month {'2024-10': 152022, '2024-11': 162996, '2024-12': 237264, '2025-01': 156543, '2025-02': 156370, '2025-03': 178108, '2025-04': 177483, '2025-05': 188637, '2025-06': 185349, '2025-07': 184920, '2025-08': 203607, '2025-09': 198931, '2025-10': 211853, '2025-11': 220809, '2025-12': 321352, '2026-01': 212318, '2026-02': 209167, '2026-03': 233851, '2026-04': 234763, '2026-05': 247535, '2026-06': 240917, '2026-07': 256796, '2026-08': 261216, '2026-09': 256672}; lines moved month 1127
+2026-12-17 09:27:26,982 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_history.json
+2026-12-17 09:27:26,983 INFO build_history END reconcile ok in 297.8s 
+2026-12-17 09:27:26,984 INFO build_history START promo performance
+2026-12-17 09:28:16,164 INFO build_history END promo performance ok in 49.2s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=288257 coded_lines_outside_window=1502 snapshots={'events': 7080504826244570962, 'order_lines': 8305657809745656662}
+HOST exit=0 wall_seconds=1871 start_utc=2026-12-17T08:57:06Z cpus=4 mem_gb=6 concurrent_load=none spark_cpu_idle=0.00% lake_free=889G standby_ac_s=0
