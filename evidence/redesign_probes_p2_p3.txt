@@ -1,0 +1,13 @@
+# Redesign probes P2 and P3 (2026-12-17, read only, 4 CPU / 6 GB, concurrent_load: none): work/tests/probe_row_identity.py
+P2 PASS old dev/clickstream/year=2024/month=12/part-00000.parquet: rows 99610 (gate 99610), distinct row_index 99610, min 0, max 99609, rows differing between reads 0
+P2 PASS new dev/clickstream/ingest_date=2026-02-16/part-00001-resend.parquet: rows 8242 (gate 8242), distinct row_index 8242, min 0, max 8241, rows differing between reads 0
+P2 PASS new dev/clickstream/ingest_date=2026-10-03/part-00000.parquet: rows 12 (gate 12), distinct row_index 12, min 0, max 11, rows differing between reads 0
+P3 PASS: 9198 event files numbered; candidates 16,484 rows of 8,242 event_ids; kept 8,242; rows kept by one rule and not the other 0; candidate rows without a file_id 0
+PASS
+dev exit=0 seconds=104
+P2 PASS old history/clickstream/year=2024/month=11/part-00001.parquet: rows 1768825 (gate 1768825), distinct row_index 1768825, min 0, max 1768824, rows differing between reads 0
+P2 PASS new history/clickstream/ingest_date=2026-02-16/part-00001-resend.parquet: rows 429495 (gate 429495), distinct row_index 429495, min 0, max 429494, rows differing between reads 0
+P2 PASS new history/clickstream/ingest_date=2025-07-13/mb-00008.parquet: rows 1 (gate 1), distinct row_index 1, min 0, max 0, rows differing between reads 0
+P3 PASS: 9229 event files numbered; candidates 858,990 rows of 429,495 event_ids; kept 429,495; rows kept by one rule and not the other 0; candidate rows without a file_id 0
+PASS
+history exit=0 seconds=478
