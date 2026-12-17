@@ -1,0 +1,79 @@
+stage | step | start UTC | wall s | tasks | task s median / max | in MB | in rows M | shuffle write MB | shuffle read MB | spill mem MB | spill disk MB | out MB | gc s | name
+0 | source files | 16:15:14 | 1.2 | 1 | 1.2 / 1.2 | 0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.0 | collect at /home/jovyan/work/jobs/steps/source_files.py:77 | job: collect at /home/jovyan/work/jobs/steps/source_files.py:77
+5 | events | 16:15:19 | 6.8 | 10 | 2.4 / 3.6 | 0 | 6.0 | 69 | 0 | 0 | 0 | 0 | 1.1 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+7 | events | 16:15:26 | 1.5 | 4 | 1.5 / 1.5 | 0 | 0.0 | 0 | 69 | 0 | 0 | 0 | 0.0 | localCheckpoint at NativeMethodAccessorImpl.java:0 | job: 
+9 | events | 16:15:29 | 9.4 | 10 | 3.4 / 6.3 | 14 | 5.4 | 377 | 0 | 0 | 0 | 0 | 1.6 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+11 | events | 16:15:39 | 8.4 | 7 | 4.6 / 5.8 | 0 | 0.0 | 0 | 377 | 0 | 0 | 0 | 0.5 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+19 | events | 16:15:48 | 8.4 | 10 | 3.2 / 5.2 | 14 | 5.4 | 395 | 0 | 0 | 0 | 0 | 1.3 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+21 | events | 16:15:57 | 20.6 | 7 | 12.4 / 13.5 | 0 | 0.0 | 0 | 395 | 0 | 0 | 89 | 2.1 | overwrite at NativeMethodAccessorImpl.java:0 | job: 
+29 | events | 16:16:19 | 1.9 | 10 | 0.6 / 1.0 | 0 | 6.0 | 0 | 0 | 0 | 0 | 0 | 0.8 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+34 | order lines | 16:16:22 | 2.9 | 9 | 0.9 / 1.3 | 3 | 5.3 | 3 | 0 | 0 | 0 | 0 | 0.0 | collect at /home/jovyan/work/jobs/steps/load_order_lines.py:157 | job: collect at /home/jovyan/work/jobs/steps/load_order_lines.py:
+35 | order lines | 16:16:22 | 5.0 | 11 | 0.9 / 1.9 | 0 | 5.3 | 10 | 0 | 0 | 0 | 0 | 0.2 | collect at /home/jovyan/work/jobs/steps/load_order_lines.py:157 | job: collect at /home/jovyan/work/jobs/steps/load_order_lines.py:
+37 | order lines | 16:16:25 | 1.5 | 3 | 0.3 / 0.3 | 0 | 0.0 | 0 | 3 | 0 | 0 | 0 | 0.0 | collect at /home/jovyan/work/jobs/steps/load_order_lines.py:157 | job: collect at /home/jovyan/work/jobs/steps/load_order_lines.py:
+39 | order lines | 16:16:28 | 11.3 | 200 | 0.2 / 0.9 | 0 | 0.0 | 0 | 10 | 0 | 0 | 0 | 0.7 | collect at /home/jovyan/work/jobs/steps/load_order_lines.py:157 | job: collect at /home/jovyan/work/jobs/steps/load_order_lines.py:
+61 | order lines | 16:16:42 | 1.5 | 200 | 0.0 / 0.1 | 22 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.0 | collect at /home/jovyan/work/jobs/steps/load_order_lines.py:157 | job: collect at /home/jovyan/work/jobs/steps/load_order_lines.py:
+63 | order lines | 16:16:44 | 1.5 | 200 | 0.0 / 0.1 | 22 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.1 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+71 | order lines | 16:16:46 | 2.6 | 200 | 0.0 / 0.3 | 22 | 0.0 | 13 | 0 | 0 | 0 | 0 | 0.5 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+74 | order lines | 16:16:49 | 1.3 | 1 | 1.3 / 1.3 | 0 | 0.0 | 0 | 13 | 0 | 0 | 5 | 0.0 | overwrite at NativeMethodAccessorImpl.java:0 | job: 
+77 | order lines | 16:16:51 | 1.1 | 200 | 0.0 / 0.1 | 22 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+82 | order lines | 16:16:52 | 2.3 | 200 | 0.0 / 0.1 | 22 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.2 | collect at /home/jovyan/work/jobs/steps/load_order_lines.py:185 | job: collect at /home/jovyan/work/jobs/steps/load_order_lines.py:
+87 | order lines | 16:16:54 | 2.3 | 200 | 0.0 / 0.2 | 22 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.4 | collect at /home/jovyan/work/jobs/steps/load_order_lines.py:186 | job: collect at /home/jovyan/work/jobs/steps/load_order_lines.py:
+92 | order lines | 16:16:57 | 1.6 | 200 | 0.0 / 0.1 | 22 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.3 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+98 | order lines | 16:16:59 | 1.3 | 200 | 0.0 / 0.1 | 22 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+105 | corrections | 16:17:01 | 4.6 | 8 | 2.0 / 3.4 | 0 | 5.1 | 99 | 0 | 0 | 0 | 0 | 0.7 | collect at /home/jovyan/work/jobs/steps/apply_corrections.py:137 | job: collect at /home/jovyan/work/jobs/steps/apply_corrections.py
+106 | corrections | 16:17:01 | 4.6 | 1 | 0.3 / 0.3 | 0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.0 | collect at /home/jovyan/work/jobs/steps/apply_corrections.py:137 | job: collect at /home/jovyan/work/jobs/steps/apply_corrections.py
+109 | corrections | 16:17:06 | 2.1 | 1 | 2.1 / 2.1 | 0 | 0.0 | 0 | 24 | 0 | 0 | 0 | 0.0 | collect at /home/jovyan/work/jobs/steps/apply_corrections.py:137 | job: collect at /home/jovyan/work/jobs/steps/apply_corrections.py
+112 | corrections | 16:17:08 | 2.2 | 4 | 2.1 / 2.2 | 0 | 0.0 | 0 | 75 | 0 | 0 | 0 | 0.1 | collect at /home/jovyan/work/jobs/steps/apply_corrections.py:137 | job: collect at /home/jovyan/work/jobs/steps/apply_corrections.py
+113 | corrections | 16:17:10 | 1.1 | 4 | 1.1 / 1.1 | 0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.0 | collect at /home/jovyan/work/jobs/steps/month_corrections.py:54 | job: collect at /home/jovyan/work/jobs/steps/month_corrections.py
+130 | corrections | 16:17:13 | 3.0 | 8 | 1.4 / 1.8 | 0 | 5.1 | 58 | 0 | 0 | 0 | 0 | 0.4 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+132 | corrections | 16:17:13 | 2.8 | 1 | 0.0 / 0.0 | 0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+134 | corrections | 16:17:13 | 2.6 | 1 | 0.0 / 0.0 | 0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+142 | corrections | 16:17:17 | 1.5 | 4 | 1.4 / 1.5 | 0 | 0.0 | 20 | 21 | 0 | 0 | 0 | 0.1 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+151 | corrections | 16:17:20 | 2.8 | 8 | 1.4 / 1.8 | 0 | 5.1 | 48 | 0 | 0 | 0 | 0 | 0.6 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+153 | corrections | 16:17:23 | 1.4 | 4 | 1.3 / 1.4 | 0 | 0.0 | 0 | 48 | 0 | 0 | 0 | 0.0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+160 | corrections | 16:17:25 | 2.6 | 8 | 1.3 / 1.7 | 0 | 5.1 | 48 | 0 | 0 | 0 | 0 | 0.3 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+162 | corrections | 16:17:27 | 1.3 | 4 | 1.2 / 1.3 | 0 | 0.0 | 0 | 48 | 0 | 0 | 0 | 0.0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+169 | corrections | 16:17:29 | 4.7 | 8 | 2.3 / 3.0 | 0 | 5.1 | 110 | 0 | 0 | 0 | 0 | 1.0 | first at /home/jovyan/work/jobs/steps/apply_corrections.py:228 | job: first at /home/jovyan/work/jobs/steps/apply_corrections.py:2
+170 | corrections | 16:17:29 | 8.6 | 8 | 1.9 / 2.5 | 0 | 5.1 | 110 | 0 | 0 | 0 | 0 | 0.9 | first at /home/jovyan/work/jobs/steps/apply_corrections.py:228 | job: first at /home/jovyan/work/jobs/steps/apply_corrections.py:2
+173 | corrections | 16:17:38 | 5.5 | 5 | 5.3 / 5.5 | 0 | 0.0 | 0 | 219 | 0 | 0 | 0 | 0.8 | first at /home/jovyan/work/jobs/steps/apply_corrections.py:228 | job: first at /home/jovyan/work/jobs/steps/apply_corrections.py:2
+184 | corrections | 16:17:44 | 1.9 | 8 | 0.9 / 1.1 | 0 | 5.1 | 54 | 0 | 0 | 0 | 0 | 0.3 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+185 | corrections | 16:17:44 | 1.9 | 1 | 0.0 / 0.0 | 0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+186 | corrections | 16:17:46 | 2.6 | 8 | 1.3 / 1.9 | 0 | 5.1 | 53 | 0 | 0 | 0 | 0 | 0.8 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+189 | corrections | 16:17:49 | 4.6 | 5 | 4.5 / 4.6 | 0 | 0.0 | 0 | 107 | 0 | 0 | 0 | 0.5 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+194 | corrections | 16:17:54 | 1.3 | 8 | 0.6 / 0.8 | 0 | 5.1 | 53 | 0 | 0 | 0 | 0 | 0.1 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+195 | corrections | 16:17:54 | 1.3 | 1 | 0.1 / 0.1 | 0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+196 | corrections | 16:17:54 | 3.1 | 8 | 0.9 / 1.2 | 0 | 5.1 | 53 | 0 | 0 | 0 | 0 | 0.6 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+200 | corrections | 16:17:57 | 3.9 | 5 | 3.8 / 3.9 | 0 | 0.0 | 0 | 107 | 0 | 0 | 0 | 0.3 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+206 | corrections | 16:18:01 | 2.0 | 8 | 1.0 / 1.5 | 0 | 5.1 | 50 | 0 | 0 | 0 | 0 | 0.9 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+207 | corrections | 16:18:01 | 1.9 | 1 | 0.0 / 0.0 | 0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+208 | corrections | 16:18:03 | 2.0 | 8 | 1.0 / 1.6 | 0 | 5.1 | 50 | 0 | 0 | 0 | 0 | 0.7 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+211 | corrections | 16:18:05 | 4.8 | 5 | 4.7 / 4.8 | 0 | 0.0 | 0 | 100 | 0 | 0 | 0 | 0.4 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+216 | corrections | 16:18:10 | 1.2 | 8 | 0.6 / 0.6 | 0 | 5.1 | 0 | 0 | 0 | 0 | 0 | 0.4 | first at /home/jovyan/work/jobs/steps/apply_corrections.py:217 | job: first at /home/jovyan/work/jobs/steps/apply_corrections.py:2
+222 | reconcile | 16:18:12 | 1.6 | 10 | 0.7 / 0.7 | 0 | 6.0 | 0 | 0 | 0 | 0 | 0 | 0.3 | collect at /home/jovyan/work/jobs/steps/reconcile.py:49 | job: collect at /home/jovyan/work/jobs/steps/reconcile.py:49
+229 | reconcile | 16:18:15 | 1.6 | 9 | 0.7 / 1.1 | 0 | 5.0 | 0 | 0 | 0 | 0 | 0 | 0.4 | collect at /home/jovyan/work/jobs/steps/reconcile.py:49 | job: collect at /home/jovyan/work/jobs/steps/reconcile.py:49
+247 | reconcile | 16:18:19 | 1.5 | 200 | 0.0 / 0.1 | 0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.3 | first at /home/jovyan/work/jobs/steps/reconcile.py:156 | job: first at /home/jovyan/work/jobs/steps/reconcile.py:156
+248 | reconcile | 16:18:20 | 4.5 | 27 | 0.5 / 1.4 | 1 | 14.7 | 47 | 0 | 0 | 0 | 0 | 0.5 | first at /home/jovyan/work/jobs/steps/reconcile.py:156 | job: first at /home/jovyan/work/jobs/steps/reconcile.py:156
+249 | reconcile | 16:18:21 | 5.0 | 10 | 0.5 / 0.7 | 0 | 6.0 | 40 | 0 | 0 | 0 | 0 | 0.1 | first at /home/jovyan/work/jobs/steps/reconcile.py:156 | job: first at /home/jovyan/work/jobs/steps/reconcile.py:156
+252 | reconcile | 16:18:26 | 4.4 | 4 | 4.4 / 4.4 | 0 | 0.0 | 0 | 87 | 0 | 0 | 0 | 0.2 | first at /home/jovyan/work/jobs/steps/reconcile.py:156 | job: first at /home/jovyan/work/jobs/steps/reconcile.py:156
+260 | reconcile | 16:18:31 | 1.1 | 200 | 0.0 / 0.1 | 0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.1 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+261 | reconcile | 16:18:31 | 2.2 | 10 | 0.7 / 1.1 | 0 | 5.0 | 30 | 0 | 0 | 0 | 0 | 0.3 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+262 | reconcile | 16:18:32 | 3.0 | 10 | 0.5 / 0.7 | 0 | 6.0 | 40 | 0 | 0 | 0 | 0 | 0.3 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+265 | reconcile | 16:18:35 | 3.2 | 4 | 3.1 / 3.2 | 0 | 0.0 | 0 | 69 | 0 | 0 | 0 | 0.2 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+283 | reconcile | 16:18:41 | 1.3 | 200 | 0.0 / 0.1 | 0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.1 | first at /home/jovyan/work/jobs/steps/reconcile.py:156 | job: first at /home/jovyan/work/jobs/steps/reconcile.py:156
+285 | reconcile | 16:18:42 | 2.5 | 11 | 0.5 / 1.3 | 0 | 5.3 | 2 | 0 | 0 | 0 | 0 | 0.4 | first at /home/jovyan/work/jobs/steps/reconcile.py:156 | job: first at /home/jovyan/work/jobs/steps/reconcile.py:156
+286 | reconcile | 16:18:43 | 3.2 | 9 | 0.7 / 2.3 | 0 | 5.3 | 5 | 0 | 0 | 0 | 0 | 0.0 | first at /home/jovyan/work/jobs/steps/reconcile.py:156 | job: first at /home/jovyan/work/jobs/steps/reconcile.py:156
+328 | reconcile | 16:18:52 | 1.4 | 200 | 0.0 / 0.1 | 0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.3 | first at /home/jovyan/work/jobs/steps/reconcile.py:125 | job: first at /home/jovyan/work/jobs/steps/reconcile.py:125
+347 | promo performance | 16:18:55 | 5.8 | 191 | 0.1 / 0.3 | 57 | 107.5 | 0 | 0 | 0 | 0 | 0 | 0.4 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+354 | promo performance | 16:19:01 | 8.1 | 191 | 0.2 / 0.3 | 6 | 107.5 | 0 | 0 | 0 | 0 | 0 | 1.8 | collect at /home/jovyan/work/jobs/steps/promo_performance.py:195 | job: collect at /home/jovyan/work/jobs/steps/promo_performance.py
+363 | promo performance | 16:19:10 | 20.8 | 191 | 0.4 / 1.5 | 57 | 107.5 | 0 | 0 | 0 | 0 | 0 | 4.4 | collect at /home/jovyan/work/jobs/steps/promo_performance.py:157 | job: collect at /home/jovyan/work/jobs/steps/promo_performance.py
+364 | promo performance | 16:19:10 | 24.7 | 8 | 2.0 / 2.7 | 0 | 5.1 | 10 | 0 | 0 | 0 | 0 | 1.2 | collect at /home/jovyan/work/jobs/steps/promo_performance.py:157 | job: collect at /home/jovyan/work/jobs/steps/promo_performance.py
+366 | promo performance | 16:19:31 | 3.7 | 1 | 0.1 / 0.1 | 0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.0 | collect at /home/jovyan/work/jobs/steps/promo_performance.py:157 | job: collect at /home/jovyan/work/jobs/steps/promo_performance.py
+368 | promo performance | 16:19:35 | 1.3 | 4 | 1.2 / 1.3 | 0 | 0.0 | 0 | 10 | 0 | 0 | 0 | 0.1 | collect at /home/jovyan/work/jobs/steps/promo_performance.py:157 | job: collect at /home/jovyan/work/jobs/steps/promo_performance.py
+
+per step: sum of stage wall s (stages can overlap) | executor run s | input MB | shuffle write MB | shuffle read MB | spill mem MB | spill disk MB | output MB
+source files | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0
+events | 58 | 208 | 28 | 841 | 841 | 0 | 0 | 89
+order lines | 40 | 82 | 225 | 27 | 27 | 0 | 0 | 5
+corrections | 89 | 247 | 5 | 828 | 828 | 0 | 0 | 6
+reconcile | 50 | 109 | 3 | 166 | 166 | 0 | 0 | 0
+promo performance | 68 | 164 | 124 | 11 | 11 | 0 | 0 | 0
