@@ -1,0 +1,85 @@
+# Why the targets are missed: root causes (final series, 4 CPU / 6 GB)
+
+Evidence: evidence/final_rebuild_history_run2_tasks.txt (per task),
+evidence/final_rebuild_history_run2_stages.txt and
+evidence/final_month_history_2026-03_run2_stages.txt (per stage).
+All 8 runs missed. The runs differ by <2%, so one run of each explains all of them.
+
+## Full rebuild: 1,871 s (run 2) against 1,200 s
+
+Where the time goes: events 1,307 s (70%), reconcile 306 s, everything else 258 s.
+The CPU is not idle: every big stage uses the 4 cores ~100% of the time.
+The job does too much work. Uneven tasks are not the problem.
+
+### Root cause 1: caching all 107.9M classified events costs ~480 s (largest)
+- load_events.py:175 persists the classified events: 22 columns,
+  including the full source_file path on every row.
+- The cache needs about 5.4 GB. Spark has 2.2 GiB for storage, so most of
+  it is encoded, fails to fit, and is written to disk.
+- Proof: the same 27 large raw partitions (same rows) go through two stages.
+  - Stage 31 reads and classifies them for the duplicate check:
+    328 CPU-s, longest task 17.3 s.
+  - Stage 33 does the same, then fills the cache: 2,258 CPU-s,
+    longest task 107.0 s, 125 s of garbage collection.
+  - The difference, ~1,930 CPU-s (~480 s at 4 cores), is the cost of
+    building the cache [high]. How it splits between building wide rows
+    and encoding/disk writing is not measured [med].
+- The cache is then read back 4 times (~5.4 GB each). Those reads are cheap
+  (10-147 s); building the cache is the cost.
+
+### Root cause 2: the write shuffles every column, 9.8 GB, to group rows by day: ~425 s
+- Stage 37 (147 s) writes a 9,780 MB shuffle. Stage 40 (278 s, 28 tasks,
+  1,097 CPU-s, 84 s GC) reads it back and encodes 730 Parquet files.
+- About 87 bytes per row are moved, mostly the repeated source_file text.
+  The final table stores the same rows in 1.75 GB (~16 bytes per row).
+
+### Root cause 3: the raw events are read 3 times, plus the hash-count result computed twice: ~260 s
+- Read 1, stage 27 (75 s): count the id hashes.
+- Stages 29 and 30 (100 s window, 398 CPU-s): both aggregate the same
+  107.9M hashes to find the 0.4% repeated ones. The same work runs twice
+  (two broadcasts of one result), and each spills 1,931 MB to disk.
+  This is where the 4.5 GB of new spill comes from [high].
+- Read 2, stage 31 (83 s): fetch the duplicate candidates.
+- Read 3, stage 33: everything else (and fills the cache, cause 1).
+
+### Root cause 4: reconcile re-reads the raw data again: 306 s
+- Its anti-join (stage 278) shuffles 215.8M rows (94 s, spills 1,190 MB).
+  The raw files are read about 3 more times (stages 250, 259, 274/275).
+
+### Not a cause
+- Skew: the 27 large raw partitions (~3-5.3M rows each) are big because
+  Spark packs the ~9,000 small raw files together. There are 27 big tasks
+  for 4 cores, so the cores stay busy. The duplicate check (20 tasks,
+  10.9/13.8 s) and the write (28 tasks, 39.8/49.0 s) are even.
+
+## Month 2026-03: 290 s (run 2) against 180 s
+
+| Step | s | Why |
+|---|---|---|
+| Spark start-up | ~9 | fixed cost |
+| events | 68.9 | root cause 1 at month size: cache build, stage 6 (29.7 s, 4 tasks) |
+| order lines | 39.5 | 14 small stages; many run 200 tasks on tiny data, ~2 s each |
+| corrections | 75.0 | 31 sequential small jobs: classify and verify against all 5,089,479 lines, not just the month's |
+| reconcile | 41.7 | 15 small stages |
+| promotion lift | 49.3 | recomputes all 74 promotions over all 107.5M events (stages 353-354, 47 s) |
+
+Root cause: two steps redo the whole history on every month run, and many
+small Spark jobs each add ~2 s of fixed cost.
+
+## Can it be fixed to reach the targets? Estimates [guess], none measured
+
+| Fix | Saves (est.) | Effort |
+|---|---|---|
+| R1 Drop the big cache: decide duplicates first, write kept rows in one pass; rejects from the candidates plus a pruned out-of-history scan; counts from the tables | 400-480 s | 3-4 h + tests |
+| R2 Compute the repeated-hash set once (stops the double work and its spill) | ~45 s | 0.5 h |
+| R3 Write without the day shuffle (fanout writer) | 100-200 s | 1-2 h; risk of memory or many files (fix 4 failed on months) |
+| R4 Reconcile by per-file fingerprints (fix 5) | 100-150 s | 2-3 h |
+| M1 Corrections scoped to the month's lines | ~50 s | 2 h |
+| M2 Recompute only promotions touching the month (fix 6) | ~30 s | 2-3 h |
+| M3 Fewer shuffle partitions for month runs | 10-15 s | 0.5 h |
+
+- Rebuild with R1-R4: about 1,100 s. Just under 1,200 s, if every estimate holds.
+- Month with R1, M1-M3: about 180-190 s. Borderline.
+- The brief's "margin for 3x growth": not reachable on 4 CPU / 6 GB [med].
+  At the untuned 3x ratio (2.83x), even 1,100 s becomes ~3,100 s.
+- Cost: ~12-15 h of changes and tests, plus ~3 h of timed reruns.

@@ -1,0 +1,155 @@
+# work/jobs/tools/eventlog_tasks.py on eventlog_v2_local-1797468666775 (final rebuild run 2, 4 CPU / 6 GB), stages 27,29,30,31,33,35,37,40,278
+0
+== stage 27: 303 tasks, wall 75.0 s, sum run 297 s, sum gc 5 s, in 23 MB / 107.9M rows, shuffle read 0 MB / 0.0M rows, cache to disk 0 MB, cache in mem 0 MB
+   rdds: [(84, 'MapPartitionsRDD', 303), (79, 'FileScanRDD', 295), (80, 'MapPartitionsRDD', 295), (76, 'FileScanRDD', 8), (82, 'UnionRDD', 303), (81, 'MapPartitionsRDD', 295), (78, 'MapPartitionsRDD', 8), (77, 'MapPartitionsRDD', 8), (83, 'MapPartitionsRDD', 303)]
+   tasks >= 5 s run: 18, their run sum 182 s; index range 0-25
+   core use: 300 task-s over 4 x 75 s = 100%
+   top 12 by run s: idx run gc in_MB in_rows shr_MB shr_rows cache_disk_MB cache_mem_MB
+        0   18.7   0.5     0.0    5112323     0.0          0     0.0     0.0
+        1   18.0   0.5     0.0    4826345     0.0          0     0.0     0.0
+        3   17.7   0.5     0.0    4733338     0.0          0     0.0     0.0
+        2   17.6   0.5     0.0    4718497     0.0          0     0.0     0.0
+        6   15.1   0.2     0.0    5315467     0.0          0     0.0     0.0
+        4   13.2   0.1     0.0    4672634     0.0          0     0.0     0.0
+        5   13.1   0.1     0.0    4613322     0.0          0     0.0     0.0
+        8   12.0   0.2     0.0    4721088     0.0          0     0.0     0.0
+        9    7.1   0.1     0.0    3966033     0.0          0     0.0     0.0
+       10    6.5   0.1     0.0    3775451     0.0          0     0.0     0.0
+       11    5.8   0.0     0.0    3566556     0.0          0     0.0     0.0
+       25    5.7   0.1     0.1    2752265     0.0          0     0.0     0.0
+== stage 29: 20 tasks, wall 56.4 s, sum run 225 s, sum gc 1 s, in 0 MB / 0.0M rows, shuffle read 1159 MB / 107.9M rows, cache to disk 0 MB, cache in mem 0 MB
+   rdds: [(88, 'MapPartitionsRDD', 20), (85, 'ShuffledRowRDD', 20), (87, 'MapPartitionsRDD', 20)]
+   tasks >= 5 s run: 20, their run sum 225 s; index range 0-19
+   core use: 225 task-s over 4 x 56 s = 100%
+   top 12 by run s: idx run gc in_MB in_rows shr_MB shr_rows cache_disk_MB cache_mem_MB
+        6   13.7   0.2     0.0          0    58.0    5394851     0.0     0.0
+        5   13.5   0.1     0.0          0    58.0    5399589     0.0     0.0
+        4   13.4   0.1     0.0          0    58.0    5394222     0.0     0.0
+        7   13.3   0.1     0.0          0    58.0    5396530     0.0     0.0
+       15   11.3   0.1     0.0          0    58.0    5396960     0.0     0.0
+       12   11.3   0.1     0.0          0    58.0    5395176     0.0     0.0
+       13   11.3   0.1     0.0          0    58.0    5397912     0.0     0.0
+       14   11.2   0.1     0.0          0    57.9    5393456     0.0     0.0
+        1   11.1   0.0     0.0          0    58.0    5396087     0.0     0.0
+        3   10.9   0.0     0.0          0    58.0    5396899     0.0     0.0
+        0   10.8   0.0     0.0          0    58.0    5399283     0.0     0.0
+       17   10.8   0.0     0.0          0    58.0    5397067     0.0     0.0
+== stage 30: 20 tasks, wall 43.9 s, sum run 173 s, sum gc 1 s, in 0 MB / 0.0M rows, shuffle read 1159 MB / 107.9M rows, cache to disk 0 MB, cache in mem 0 MB
+   rdds: [(90, 'MapPartitionsRDD', 20), (89, 'MapPartitionsRDD', 20), (86, 'ShuffledRowRDD', 20)]
+   tasks >= 5 s run: 20, their run sum 173 s; index range 0-19
+   core use: 174 task-s over 4 x 44 s = 99%
+   top 12 by run s: idx run gc in_MB in_rows shr_MB shr_rows cache_disk_MB cache_mem_MB
+        1   11.3   0.1     0.0          0    58.0    5396087     0.0     0.0
+        3   11.2   0.1     0.0          0    58.0    5396899     0.0     0.0
+        0   11.1   0.1     0.0          0    58.0    5399283     0.0     0.0
+        2   10.8   0.1     0.0          0    58.0    5396628     0.0     0.0
+       17    8.4   0.1     0.0          0    58.0    5397067     0.0     0.0
+       19    8.3   0.1     0.0          0    58.0    5396831     0.0     0.0
+       18    8.2   0.1     0.0          0    58.0    5398540     0.0     0.0
+        8    8.2   0.0     0.0          0    57.9    5391521     0.0     0.0
+       15    8.2   0.0     0.0          0    58.0    5396960     0.0     0.0
+        5    8.1   0.1     0.0          0    58.0    5399589     0.0     0.0
+        7    8.1   0.1     0.0          0    58.0    5396530     0.0     0.0
+       10    8.1   0.0     0.0          0    58.0    5397778     0.0     0.0
+== stage 31: 303 tasks, wall 83.0 s, sum run 328 s, sum gc 14 s, in 23 MB / 107.9M rows, shuffle read 0 MB / 0.0M rows, cache to disk 0 MB, cache in mem 0 MB
+   rdds: [(99, 'MapPartitionsRDD', 303), (97, 'UnionRDD', 303), (98, 'MapPartitionsRDD', 303), (93, 'MapPartitionsRDD', 8), (92, 'MapPartitionsRDD', 8), (94, 'FileScanRDD', 295), (96, 'MapPartitionsRDD', 295), (91, 'FileScanRDD', 8), (95, 'MapPartitionsRDD', 295)]
+   tasks >= 5 s run: 26, their run sum 260 s; index range 0-26
+   core use: 330 task-s over 4 x 83 s = 99%
+   top 12 by run s: idx run gc in_MB in_rows shr_MB shr_rows cache_disk_MB cache_mem_MB
+        0   17.3   0.8     0.0    5112323     0.0          0     0.0     0.0
+        6   16.7   1.2     0.0    5315467     0.0          0     0.0     0.0
+        4   15.9   1.1     0.0    4672634     0.0          0     0.0     0.0
+        1   15.8   0.7     0.0    4826345     0.0          0     0.0     0.0
+        5   15.5   1.0     0.0    4613322     0.0          0     0.0     0.0
+        8   14.9   1.0     0.0    4721088     0.0          0     0.0     0.0
+        2   14.6   0.7     0.0    4718497     0.0          0     0.0     0.0
+        3   14.3   0.7     0.0    4733338     0.0          0     0.0     0.0
+        9   10.9   0.6     0.0    3966033     0.0          0     0.0     0.0
+       10    9.8   0.6     0.0    3775451     0.0          0     0.0     0.0
+       11    9.0   0.5     0.0    3566556     0.0          0     0.0     0.0
+       25    8.4   0.2     0.1    2752265     0.0          0     0.0     0.0
+== stage 33: 503 tasks, wall 566.8 s, sum run 2258 s, sum gc 125 s, in 23 MB / 107.9M rows, shuffle read 82 MB / 0.9M rows, cache to disk 0 MB, cache in mem 0 MB
+   rdds: [(114, 'AdaptiveSparkPlan isFinalPlan=false\n+- Union\n   :- Project [event_id#1457, session_id#1458, customer_id#1468, product_id#1460, event_type#1469, event_type_raw#1470, event_ts#1471, price_pesewas#1472L, device#1464, city#1465, referrer#1466, order_id#1467, app_version#1473, platform#1474, source_file#1475, source_row#1476L, _price_raw#1477, _invalid#1508, _copy#1581, _reason#1690, CASE WHEN (_reason#1690 = INVALID_VALUE) THEN event_id or event_ts is NULL WHEN (_reason#1690 = DUPLICATE_EVENT) THEN concat(repeat of the copy kept at , _kept_at#1583) WHEN (_reason#1690 = OUT_OF_HISTORY) THEN concat(event_ts , cast(event_ts#1471 as string),  outside the history) END AS _detail#1691, date_format(event_ts#1471, yyyy-MM, Some(UTC)) AS data_month#1692]\n   :  +- Project [event_id#1457, session_id#1458, customer_id#1468, product_id#1460, event_type#1469, event_type_raw#1470, event_ts#1471, price_pesewas#1472L, device#1464, city#1465, referrer#1466, order_id#1467, app_version#1473, platform#1474, source_file#1475, sourc...', 503), (109, 'MapPartitionsRDD', 295), (112, 'UnionRDD', 503), (106, 'MapPartitionsRDD', 8), (113, 'MapPartitionsRDD', 503), (104, 'FileScanRDD', 8), (107, 'FileScanRDD', 295), (103, 'MapPartitionsRDD', 200), (101, 'MapPartitionsRDD', 200), (108, 'MapPartitionsRDD', 295), (100, 'ShuffledRowRDD', 200), (102, 'MapPartitionsRDD', 200)]
+   tasks >= 5 s run: 27, their run sum 1916 s; index range 200-226
+   core use: 2268 task-s over 4 x 567 s = 100%
+   top 12 by run s: idx run gc in_MB in_rows shr_MB shr_rows cache_disk_MB cache_mem_MB
+      206  107.0   5.2     0.0    5315467     0.0          0     0.0     0.0
+      200   98.0   4.8     0.0    5112323     0.0          0     0.0     0.0
+      204   97.2   4.6     0.0    4672634     0.0          0     0.0     0.0
+      205   93.0   4.4     0.0    4613322     0.0          0     0.0     0.0
+      201   92.3   4.5     0.0    4826345     0.0          0     0.0     0.0
+      203   90.8   4.4     0.0    4733338     0.0          0     0.0     0.0
+      208   90.6   4.6     0.0    4721088     0.0          0     0.0     0.0
+      202   89.6   4.4     0.0    4718497     0.0          0     0.0     0.0
+      209   80.7   4.8     0.0    3966033     0.0          0     0.0     0.0
+      210   76.3   4.5     0.0    3775451     0.0          0     0.0     0.0
+      211   71.6   4.4     0.0    3566556     0.0          0     0.0     0.0
+      213   68.5   4.5     0.0    3331476     0.0          0     0.0     0.0
+== stage 35: 503 tasks, wall 15.3 s, sum run 51 s, sum gc 4 s, in 5433 MB / 0.0M rows, shuffle read 0 MB / 0.0M rows, cache to disk 0 MB, cache in mem 0 MB
+   rdds: [(119, 'MapPartitionsRDD', 503), (109, 'MapPartitionsRDD', 295), (112, 'UnionRDD', 503), (114, 'AdaptiveSparkPlan isFinalPlan=false\n+- Union\n   :- Project [event_id#1457, session_id#1458, customer_id#1468, product_id#1460, event_type#1469, event_type_raw#1470, event_ts#1471, price_pesewas#1472L, device#1464, city#1465, referrer#1466, order_id#1467, app_version#1473, platform#1474, source_file#1475, source_row#1476L, _price_raw#1477, _invalid#1508, _copy#1581, _reason#1690, CASE WHEN (_reason#1690 = INVALID_VALUE) THEN event_id or event_ts is NULL WHEN (_reason#1690 = DUPLICATE_EVENT) THEN concat(repeat of the copy kept at , _kept_at#1583) WHEN (_reason#1690 = OUT_OF_HISTORY) THEN concat(event_ts , cast(event_ts#1471 as string),  outside the history) END AS _detail#1691, date_format(event_ts#1471, yyyy-MM, Some(UTC)) AS data_month#1692]\n   :  +- Project [event_id#1457, session_id#1458, customer_id#1468, product_id#1460, event_type#1469, event_type_raw#1470, event_ts#1471, price_pesewas#1472L, device#1464, city#1465, referrer#1466, order_id#1467, app_version#1473, platform#1474, source_file#1475, sourc...', 503), (106, 'MapPartitionsRDD', 8), (117, 'MapPartitionsRDD', 503), (113, 'MapPartitionsRDD', 503), (115, 'MapPartitionsRDD', 503), (118, 'MapPartitionsRDD', 503), (104, 'FileScanRDD', 8), (107, 'FileScanRDD', 295), (103, 'MapPartitionsRDD', 200)]
+   tasks >= 5 s run: 0, their run sum 0 s; index range None-None
+   core use: 62 task-s over 4 x 15 s = 101%
+   top 12 by run s: idx run gc in_MB in_rows shr_MB shr_rows cache_disk_MB cache_mem_MB
+      221    2.2   0.2   130.6        297     0.0          0     0.0     0.0
+      202    2.1   0.4   255.9        472     0.0          0     0.0     0.0
+      225    2.0   0.1   120.5        276     0.0          0     0.0     0.0
+      204    2.0   0.4   213.0        468     0.0          0     0.0     0.0
+      208    1.9   0.4   193.8        430     0.0          0     0.0     0.0
+      209    1.8   0.4   178.4        397     0.0          0     0.0     0.0
+      224    1.8   0.1   125.7        287     0.0          0     0.0     0.0
+      217    1.4   0.1   131.7        299     0.0          0     0.0     0.0
+      218    1.2   0.1   137.7        312     0.0          0     0.0     0.0
+      226    1.2   0.1    64.7        149     0.0          0     0.0     0.0
+      332    1.2   0.0     2.0          5     0.0          0     0.0     0.0
+      333    1.2   0.0     2.0          5     0.0          0     0.0     0.0
+== stage 37: 503 tasks, wall 147.0 s, sum run 581 s, sum gc 6 s, in 5433 MB / 0.0M rows, shuffle read 0 MB / 0.0M rows, cache to disk 0 MB, cache in mem 0 MB
+   rdds: [(125, 'MapPartitionsRDD', 503), (109, 'MapPartitionsRDD', 295), (112, 'UnionRDD', 503), (114, 'AdaptiveSparkPlan isFinalPlan=false\n+- Union\n   :- Project [event_id#1457, session_id#1458, customer_id#1468, product_id#1460, event_type#1469, event_type_raw#1470, event_ts#1471, price_pesewas#1472L, device#1464, city#1465, referrer#1466, order_id#1467, app_version#1473, platform#1474, source_file#1475, source_row#1476L, _price_raw#1477, _invalid#1508, _copy#1581, _reason#1690, CASE WHEN (_reason#1690 = INVALID_VALUE) THEN event_id or event_ts is NULL WHEN (_reason#1690 = DUPLICATE_EVENT) THEN concat(repeat of the copy kept at , _kept_at#1583) WHEN (_reason#1690 = OUT_OF_HISTORY) THEN concat(event_ts , cast(event_ts#1471 as string),  outside the history) END AS _detail#1691, date_format(event_ts#1471, yyyy-MM, Some(UTC)) AS data_month#1692]\n   :  +- Project [event_id#1457, session_id#1458, customer_id#1468, product_id#1460, event_type#1469, event_type_raw#1470, event_ts#1471, price_pesewas#1472L, device#1464, city#1465, referrer#1466, order_id#1467, app_version#1473, platform#1474, source_file#1475, sourc...', 503), (122, 'MapPartitionsRDD', 503), (106, 'MapPartitionsRDD', 8), (113, 'MapPartitionsRDD', 503), (104, 'FileScanRDD', 8), (107, 'FileScanRDD', 295), (103, 'MapPartitionsRDD', 200), (123, 'MapPartitionsRDD', 503), (101, 'MapPartitionsRDD', 200)]
+   tasks >= 5 s run: 27, their run sum 502 s; index range 200-226
+   core use: 588 task-s over 4 x 147 s = 100%
+   top 12 by run s: idx run gc in_MB in_rows shr_MB shr_rows cache_disk_MB cache_mem_MB
+      206   26.6   0.2   327.0        532     0.0          0     0.0     0.0
+      204   25.4   0.2   213.0        468     0.0          0     0.0     0.0
+      208   24.1   0.2   193.8        430     0.0          0     0.0     0.0
+      200   23.7   0.4   325.5        512     0.0          0     0.0     0.0
+      205   22.9   0.2   258.0        462     0.0          0     0.0     0.0
+      209   22.6   0.2   178.4        397     0.0          0     0.0     0.0
+      201   22.1   0.3   258.8        483     0.0          0     0.0     0.0
+      210   21.5   0.2   169.0        378     0.0          0     0.0     0.0
+      213   20.7   0.2   147.9        334     0.0          0     0.0     0.0
+      203   20.4   0.3   259.8        474     0.0          0     0.0     0.0
+      211   20.2   0.3   240.1        357     0.0          0     0.0     0.0
+      214   19.9   0.2   141.0        319     0.0          0     0.0     0.0
+== stage 40: 28 tasks, wall 278.4 s, sum run 1097 s, sum gc 84 s, in 0 MB / 0.0M rows, shuffle read 9327 MB / 107.5M rows, cache to disk 0 MB, cache in mem 0 MB
+   rdds: [(126, 'ShuffledRowRDD', 28)]
+   tasks >= 5 s run: 28, their run sum 1097 s; index range 0-27
+   core use: 1098 task-s over 4 x 278 s = 99%
+   top 12 by run s: idx run gc in_MB in_rows shr_MB shr_rows cache_disk_MB cache_mem_MB
+        1   49.0   3.7     0.0          0   361.4    4195270     0.0     0.0
+        5   47.9   3.7     0.0          0   367.2    4213230     0.0     0.0
+        4   47.7   3.7     0.0          0   367.5    4234331     0.0     0.0
+        0   45.7   3.7     0.0          0   351.7    4065320     0.0     0.0
+        7   45.3   3.3     0.0          0   365.9    4206992     0.0     0.0
+        2   44.8   3.3     0.0          0   346.6    3967030     0.0     0.0
+        3   43.3   3.3     0.0          0   334.9    3844819     0.0     0.0
+       11   43.1   4.5     0.0          0   354.8    4134295     0.0     0.0
+        8   42.7   4.3     0.0          0   352.9    4086691     0.0     0.0
+        9   42.6   4.3     0.0          0   351.5    4046380     0.0     0.0
+       18   41.6   3.0     0.0          0   359.8    4138110     0.0     0.0
+       24   40.6   2.8     0.0          0   366.5    4202505     0.0     0.0
+== stage 278: 25 tasks, wall 93.6 s, sum run 356 s, sum gc 4 s, in 0 MB / 0.0M rows, shuffle read 1515 MB / 215.8M rows, cache to disk 0 MB, cache in mem 0 MB
+   rdds: [(555, 'MapPartitionsRDD', 25), (551, 'ShuffledRowRDD', 25), (552, 'MapPartitionsRDD', 25), (553, 'ZippedPartitionsRDD2', 25), (554, 'MapPartitionsRDD', 25), (550, 'MapPartitionsRDD', 25), (549, 'ShuffledRowRDD', 25)]
+   tasks >= 5 s run: 25, their run sum 356 s; index range 0-24
+   core use: 356 task-s over 4 x 94 s = 95%
+   top 12 by run s: idx run gc in_MB in_rows shr_MB shr_rows cache_disk_MB cache_mem_MB
+        1   17.4   0.3     0.0          0    60.6    8633714     0.0     0.0
+        3   17.2   0.2     0.0          0    60.6    8631250     0.0     0.0
+        0   17.1   0.2     0.0          0    60.6    8636056     0.0     0.0
+        2   17.0   0.2     0.0          0    60.6    8635488     0.0     0.0
+        4   14.8   0.1     0.0          0    60.6    8636096     0.0     0.0
+        7   14.8   0.1     0.0          0    60.6    8638188     0.0     0.0
+        6   14.7   0.1     0.0          0    60.6    8629204     0.0     0.0
+       12   14.5   0.3     0.0          0    60.6    8626500     0.0     0.0
+        5   14.5   0.1     0.0          0    60.6    8629988     0.0     0.0
+       13   14.5   0.3     0.0          0    60.7    8637144     0.0     0.0
+       15   14.4   0.3     0.0          0    60.7    8639782     0.0     0.0
+       14   14.3   0.3     0.0          0    60.6    8632474     0.0     0.0
