@@ -1,5 +1,5 @@
 {
- "run_id": "20261216T155028Z-b0bc274d",
+ "run_id": "20261217T024105Z-9dacab0f",
  "dataset": "history",
  "gate_mismatches": {},
  "row_ids": {
@@ -21,7 +21,7 @@
  },
  "balance": [
   {
-   "run_id": "20261216T155028Z-b0bc274d",
+   "run_id": "20261217T024105Z-9dacab0f",
    "source": "events_new",
    "data_month": "2026-03",
    "source_file": null,
@@ -32,7 +32,7 @@
    "balance_ok": true
   },
   {
-   "run_id": "20261216T155028Z-b0bc274d",
+   "run_id": "20261217T024105Z-9dacab0f",
    "source": "corrections",
    "data_month": null,
    "source_file": null,
@@ -61,6 +61,7 @@
    "applied_change_sum": "347582.51",
    "changed_not_in_applied": 0,
    "per_line_mismatches": 0,
+   "reason_mismatches": 0,
    "duplicate_keys": 0,
    "promo_lines_zero_discount_after": 0
   },
@@ -78,8 +79,8 @@
  "from_step": null,
  "full_rebuild": false,
  "reused_snapshots": {
-  "products": 8582215950871763056,
-  "promotions": 1832811251618103364
+  "products": 2871496581915601506,
+  "promotions": 4789859375049998814
  },
- "order_lines_from_events_snapshot": 3111447944107726912
+ "order_lines_from_events_snapshot": 1816914477525244588
 }

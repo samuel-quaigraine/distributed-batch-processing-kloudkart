@@ -142,3 +142,61 @@ pyspark.errors.exceptions.captured.IllegalArgumentException: Cannot remove orpha
 2026-12-16 05:55:31,302 INFO maintain_tables rejects snapshots=26->5 current_data_files=5->4 all_data_files=11->7 manifests=4->1 disk_files=80->54 disk_bytes=60136300->36561704 unreferenced_files=0->0 orphans=0
 2026-12-16 05:55:31,303 INFO maintain_tables END maintain rejects ok in 9.8s orphans=0
 2026-12-16 05:55:31,846 INFO maintain_tables report /home/jovyan/work/reports/maintenance_history.json
+2026-12-16 20:01:21,942 INFO maintain_tables dataset=dev namespace=lake.kk_dev dry_run=False tables=['corrections_applied', 'events', 'order_lines', 'products', 'promo_performance', 'promo_windows', 'promotions', 'reconciliation', 'rejects'] keep=5 orphan_age=1 day, 0:00:00
+2026-12-16 20:01:21,945 INFO maintain_tables START maintain corrections_applied
+2026-12-16 20:01:49,208 INFO maintain_tables corrections_applied snapshots=23->5 current_data_files=4->1 all_data_files=45->9 manifests=1->1 disk_files=126->57 disk_bytes=1082347->696021 unreferenced_files=0->0 orphans=0
+2026-12-16 20:01:49,209 INFO maintain_tables END maintain corrections_applied ok in 27.3s orphans=0
+2026-12-16 20:01:49,210 INFO maintain_tables START maintain events
+2026-12-16 20:02:19,820 INFO maintain_tables events snapshots=19->5 current_data_files=51->51 all_data_files=1590->1461 manifests=2->3 disk_files=1682->1508 disk_bytes=319343070->115810174 unreferenced_files=0->0 orphans=0
+2026-12-16 20:02:19,821 INFO maintain_tables END maintain events ok in 30.6s orphans=0
+2026-12-16 20:02:19,822 INFO maintain_tables START maintain order_lines
+2026-12-16 20:02:32,797 INFO maintain_tables order_lines snapshots=29->5 current_data_files=24->24 all_data_files=214->50 manifests=3->1 disk_files=377->132 disk_bytes=24715751->7050730 unreferenced_files=0->0 orphans=0
+2026-12-16 20:02:32,798 INFO maintain_tables END maintain order_lines ok in 13.0s orphans=0
+2026-12-16 20:02:32,799 INFO maintain_tables START maintain products
+2026-12-16 20:02:41,473 INFO maintain_tables products snapshots=11->5 current_data_files=1->1 all_data_files=10->4 manifests=2->1 disk_files=57->35 disk_bytes=554059->324579 unreferenced_files=0->0 orphans=0
+2026-12-16 20:02:41,474 INFO maintain_tables END maintain products ok in 8.7s orphans=0
+2026-12-16 20:02:41,475 INFO maintain_tables START maintain promo_performance
+2026-12-16 20:02:49,969 INFO maintain_tables promo_performance snapshots=19->5 current_data_files=4->1 all_data_files=69->13 manifests=2->1 disk_files=159->64 disk_bytes=3355602->2210429 unreferenced_files=0->0 orphans=0
+2026-12-16 20:02:49,970 INFO maintain_tables END maintain promo_performance ok in 8.5s orphans=0
+2026-12-16 20:02:49,971 INFO maintain_tables START maintain promo_windows
+2026-12-16 20:02:57,646 INFO maintain_tables promo_windows snapshots=19->5 current_data_files=1->1 all_data_files=18->4 manifests=2->1 disk_files=102->48 disk_bytes=1377926->692185 unreferenced_files=0->0 orphans=0
+2026-12-16 20:02:57,647 INFO maintain_tables END maintain promo_windows ok in 7.7s orphans=0
+2026-12-16 20:02:57,648 INFO maintain_tables START maintain promotions
+2026-12-16 20:03:05,068 INFO maintain_tables promotions snapshots=11->5 current_data_files=1->1 all_data_files=10->4 manifests=2->1 disk_files=57->35 disk_bytes=409046->269044 unreferenced_files=0->0 orphans=0
+2026-12-16 20:03:05,069 INFO maintain_tables END maintain promotions ok in 7.4s orphans=0
+2026-12-16 20:03:05,070 INFO maintain_tables START maintain reconciliation
+2026-12-16 20:03:14,022 INFO maintain_tables reconciliation snapshots=19->5 current_data_files=44->1 all_data_files=97->45 manifests=15->1 disk_files=202->123 disk_bytes=1471093->1161954 unreferenced_files=0->0 orphans=0
+2026-12-16 20:03:14,023 INFO maintain_tables END maintain reconciliation ok in 9.0s orphans=0
+2026-12-16 20:03:14,024 INFO maintain_tables START maintain rejects
+2026-12-16 20:03:22,896 INFO maintain_tables rejects snapshots=86->5 current_data_files=4->3 all_data_files=32->5 manifests=4->1 disk_files=334->157 disk_bytes=12943835->8288705 unreferenced_files=53->37 orphans=19
+2026-12-16 20:03:22,897 INFO maintain_tables END maintain rejects ok in 8.9s orphans=19
+2026-12-16 20:03:23,543 INFO maintain_tables report /home/jovyan/work/reports/maintenance_dev.json
+2026-12-16 20:36:56,230 INFO maintain_tables dataset=history namespace=lake.kk dry_run=False tables=['corrections_applied', 'events', 'order_lines', 'products', 'promo_performance', 'promo_windows', 'promotions', 'reconciliation', 'rejects'] keep=5 orphan_age=1 day, 0:00:00
+2026-12-16 20:36:56,232 INFO maintain_tables START maintain corrections_applied
+2026-12-16 20:37:47,605 INFO maintain_tables corrections_applied snapshots=21->5 current_data_files=4->1 all_data_files=41->9 manifests=1->1 disk_files=111->50 disk_bytes=1071770->601585 unreferenced_files=0->0 orphans=0
+2026-12-16 20:37:47,607 INFO maintain_tables END maintain corrections_applied ok in 51.4s orphans=0
+2026-12-16 20:37:47,609 INFO maintain_tables START maintain events
+2026-12-16 20:48:43,360 INFO maintain_tables events snapshots=13->5 current_data_files=60->55 all_data_files=109->90 manifests=2->3 disk_files=166->127 disk_bytes=6413366572->4863970815 unreferenced_files=0->0 orphans=0
+2026-12-16 20:48:43,363 INFO maintain_tables END maintain events ok in 613.8s orphans=0
+2026-12-16 20:48:43,365 INFO maintain_tables START maintain order_lines
+2026-12-16 20:49:26,748 INFO maintain_tables order_lines snapshots=23->5 current_data_files=24->24 all_data_files=91->50 manifests=3->1 disk_files=196->103 disk_bytes=450722520->241129167 unreferenced_files=0->0 orphans=0
+2026-12-16 20:49:26,750 INFO maintain_tables END maintain order_lines ok in 43.4s orphans=0
+2026-12-16 20:49:26,752 INFO maintain_tables START maintain products
+2026-12-16 20:49:34,654 INFO maintain_tables products snapshots=4->5 current_data_files=1->1 all_data_files=3->3 manifests=2->1 disk_files=19->22 disk_bytes=152742->173003 unreferenced_files=0->0 orphans=0
+2026-12-16 20:49:34,655 INFO maintain_tables END maintain products ok in 7.9s orphans=0
+2026-12-16 20:49:34,657 INFO maintain_tables START maintain promo_performance
+2026-12-16 20:49:50,622 INFO maintain_tables promo_performance snapshots=14->5 current_data_files=4->1 all_data_files=49->13 manifests=2->1 disk_files=114->54 disk_bytes=2287754->1602791 unreferenced_files=0->0 orphans=0
+2026-12-16 20:49:50,623 INFO maintain_tables END maintain promo_performance ok in 16.0s orphans=0
+2026-12-16 20:49:50,625 INFO maintain_tables START maintain promo_windows
+2026-12-16 20:50:10,195 INFO maintain_tables promo_windows snapshots=14->5 current_data_files=1->1 all_data_files=13->4 manifests=2->1 disk_files=72->38 disk_bytes=943230->485807 unreferenced_files=0->0 orphans=0
+2026-12-16 20:50:10,196 INFO maintain_tables END maintain promo_windows ok in 19.6s orphans=0
+2026-12-16 20:50:10,198 INFO maintain_tables START maintain promotions
+2026-12-16 20:50:20,892 INFO maintain_tables promotions snapshots=4->5 current_data_files=1->1 all_data_files=3->3 manifests=2->1 disk_files=19->22 disk_bytes=109381->130133 unreferenced_files=0->0 orphans=0
+2026-12-16 20:50:20,894 INFO maintain_tables END maintain promotions ok in 10.7s orphans=0
+2026-12-16 20:50:20,896 INFO maintain_tables START maintain reconciliation
+2026-12-16 20:50:37,571 INFO maintain_tables reconciliation snapshots=14->5 current_data_files=23->1 all_data_files=43->24 manifests=10->1 disk_files=103->77 disk_bytes=686204->631038 unreferenced_files=0->0 orphans=0
+2026-12-16 20:50:37,573 INFO maintain_tables END maintain reconciliation ok in 16.7s orphans=0
+2026-12-16 20:50:37,574 INFO maintain_tables START maintain rejects
+2026-12-16 20:50:59,424 INFO maintain_tables rejects snapshots=46->5 current_data_files=5->4 all_data_files=15->6 manifests=5->1 disk_files=157->96 disk_bytes=85259249->42958588 unreferenced_files=0->0 orphans=0
+2026-12-16 20:50:59,426 INFO maintain_tables END maintain rejects ok in 21.9s orphans=0
+2026-12-16 20:51:00,352 INFO maintain_tables report /home/jovyan/work/reports/maintenance_history.json
