@@ -1,6 +1,6 @@
 # Recovery runbook: Kloud Kart curated history
 
-**Status:** draft, 2026-12-16. Built from the Phase 3 code and from incident INC-001; updated for the Phase 5 change (section 8). Not yet rehearsed: the Phase 6 drills test it, and the changelog at the end records every fix.
+**Status:** draft, 2026-12-16. Built from the Phase 3 code and from incident INC-001; updated for the Phase 5 change (section 8) and for the redesign of 2026-12-17 (per-file reconcile, `--deep-reconcile`, current timings). Not yet rehearsed: the Phase 6 drills test it, and the changelog at the end records every fix.
 
 **Who this is for:** whoever is on call when a `build_history.py` or `maintain_tables.py` run fails or is stopped. It assumes no knowledge of the code.
 
@@ -22,7 +22,7 @@ sql() { docker compose exec -T spark spark-sql -S -e "$1" 2>/dev/null; }   # rea
 
 **The curated tables** (all in `lake.$NS`): `products`, `promotions`, `events`, `order_lines`, `corrections_applied`, `rejects`, `reconciliation`, `promo_windows`, `promo_performance`.
 
-**Since the Phase 5 change (2026-12-16):** `events` writes new data partitioned by **day**; files written before stay by month until their month is rerun. `order_lines` has a column `correction_reason`, set on the lines Finance corrected. Section 8 explains what this changes for recovery.
+**Since the Phase 5 change (2026-12-16):** `events` writes new data partitioned by **day**; files written before stay by month until their month is rerun. Since the final rebuilds of 2026-12-17, every `events` file is by day: 730 files, one per day (`evidence/gate3_files_history.txt`). `order_lines` has a column `correction_reason`, set on the lines Finance corrected. Section 8 explains what this changes for recovery.
 
 **What a full rebuild writes, in order** (each line is one or more separate commits; there is no transaction across tables):
 
@@ -30,7 +30,7 @@ sql() { docker compose exec -T spark spark-sql -S -e "$1" 2>/dev/null; }   # rea
 |---|---|---|
 | 1 | schema gate | none (it only reads; a mismatch stops the run before any write) |
 | 2 | reference | `products`, `promotions` |
-| 3 | events | if still by month, the partition change on `events` (metadata only); then `events`, then `rejects` (delete its old rows, append the new ones) |
+| 3 | events | if still by month, the partition change on `events` (metadata only); the write properties `write.distribution-mode=none` and `write.spark.fanout.enabled=true` (metadata only, ADR-004); then `events`, then `rejects` (delete its old rows, append the new ones) |
 | 4 | order lines | if missing, the column `correction_reason` on `order_lines` (metadata only); then `order_lines`, then `rejects` |
 | 5 | corrections | tag `before_corrections` on `order_lines`, then MERGE into `order_lines` (sets `discount_ghs` and `correction_reason`), then `corrections_applied`, then `rejects` |
 | 6 | reconcile | `reconciliation` (a failed balance fails the run after it is recorded) |
@@ -86,7 +86,7 @@ Every step replaces what it owns, so a rerun repairs every case in section 2. Pr
 | What failed | Rerun |
 |---|---|
 | a month run (`--month M`) | the same month: `--month M` |
-| a full rebuild, in step 2 or 3 | the full rebuild (no `--from-step`) |
+| a full rebuild, in step 2 or 3 | the full rebuild (no `--from-step`); add `--deep-reconcile` if the events write was killed (section 7) |
 | a full rebuild, in step 4 or 5 (order lines or corrections) | `--from-step order_lines` (reuses products, promotions and events, re-checks them in the reconcile) |
 | a full rebuild, in step 6 or 7 | `--from-step order_lines` |
 
@@ -96,7 +96,7 @@ docker compose exec -T spark spark-submit $J/build_history.py --dataset $DS --fr
    Steps 4 and 5 always run together in one run (decision 4.2): never correct an order-lines table that a later step 4 has overwritten.
 5. Check section 1 again for the new run id, then reconcile (section 7).
 
-**Timings to expect** (4 CPU / 6 GB): before tuning, a full history rebuild took about 34 min and one history month about 5 min (292–326 s). After tuning and the Phase 5 change, on 2026-12-16 (single runs, not the timed series): `--from-step order_lines` on history about 10 min, one history month (2026-02) about 4 min (`evidence/phase5_history_run.log`), a dev rebuild about 4.3 min (`evidence/phase5_dev_run3.log`). The final timed series (2026-12-17, 4 runs each, `runtime_report.md`, "Final timed series") replaces these figures: **a full history rebuild takes about 31 min (median 1,862.5 s, worst 1,871 s) and one history month about 5 min (median 294 s, worst 309 s).** A run much longer than that is a sign to check the logs, not proof of a fault.
+**Timings to expect** (4 CPU / 6 GB, history; final redesign series of 2026-12-17, `runtime_report.md`, "Redesign of the events step"): **a full rebuild takes about 20 min (median 1,217 s; 1,145–1,240 s in the series, and up to 1,384 s in the gate before it), and one month about 4.6 min (median 278 s, worst 282 s).** `--from-step order_lines` skips the events step, which is about 838 s of the rebuild, so expect about 6–7 min `[guess: not timed since the redesign]`. A dev rebuild takes about 4 min. A run much longer than that is a sign to check the logs, not proof of a fault.
 
 ## 4. Re-run one month safely
 
@@ -106,7 +106,7 @@ docker compose exec -T spark spark-submit $J/build_history.py --dataset $DS --mo
 
 - It needs the tables from a full rebuild; without them it stops before writing (`MissingTableError`).
 - It changes only month M in `events`, `order_lines`, `corrections_applied` and `rejects`. Other months' files are not rewritten (proved by `work/tests/check_month_equals_rebuild.py`, 8 of 8 months, and again after the Phase 5 change on dev and history).
-- Since the Phase 5 change, month M of `events` is written by day: expect 28–31 files for it instead of 1. This is normal. Months not rerun keep their monthly file.
+- Month M of `events` is written by day: expect 28–31 files for it, one per day (2026-03: 31 files before and after, `evidence/final2_month_check.log`). A table that still holds month files from before the Phase 5 change gets day files for M only.
 - **Shrink guard:** it stops before the overwrite if month M would end with fewer rows than it has now. The raw exports never change, so fewer rows means rows of M were filed outside the month's read set. Do not add `--allow-shrink` unless you know why the month should lose rows; write the reason in `knowledge/incidents.yaml` first.
 - The month's own reconciliation runs at the end; the lift tables are rebuilt whole.
 - To prove the month equals a full rebuild: `check_month_equals_rebuild.py capture-pre` before the run and `compare --month M` after it (see the script's header).
@@ -143,7 +143,13 @@ Use this only when a run **finished** but its numbers are wrong and a rerun cann
    ```bash
    sql "SELECT source, data_month, raw_rows, curated_rows, rejected_rows, rejected_by_reason FROM lake.$NS.reconciliation WHERE run_id = '<run_id>' AND NOT balance_ok"
    ```
-   Zero rows is the pass. For a full rebuild, the HTML page is `work/jobs/reconcile_report.py --dataset $DS --log <log of the run>` (copy the result to `reports/`).
+   Zero rows is the pass. The log line `gate mismatches none; row ids {...}` must show every count 0, including `files_unbalanced` for events.
+
+   **How events are reconciled in a full build** (ADR-003, amendment): each raw file's row count from its footer is compared with five numbers of what landed from that file (row count, sum and sum of squares of row positions, minimum, maximum), in the curated table plus rejects. Only a file that does not match is checked row by row. That catches any lost or doubled row, but not three errors in one file that happen to cancel out. So **after a killed events write, or a change to the events code, rerun the rebuild with `--deep-reconcile`**: it checks every file row by row. Its run time on the history has not been measured `[guess: a few minutes more; the exact check took 313 s of a rebuild before the redesign]`. A month run always checks its month row by row.
+   ```bash
+   docker compose exec -T spark spark-submit $J/build_history.py --dataset $DS --deep-reconcile; echo "exit $?"
+   ```
+   For a full rebuild, the HTML page is `work/jobs/reconcile_report.py --dataset $DS --log <log of the run>` (copy the result to `reports/`).
 2. **Orphan files.** A killed write leaves data files no snapshot names. They are harmless (no query reads them) and cost only disk. Iceberg refuses to delete orphans younger than 24 hours, because a write still running has files no snapshot names yet. So:
    ```bash
    docker compose exec -T spark spark-submit $J/maintain_tables.py --dataset $DS --dry-run   # lists candidates, changes nothing
@@ -187,12 +193,14 @@ sql "SELECT count(*) FROM lake.$NS.order_lines WHERE correction_reason IS NOT NU
 
 - `rollback_to_snapshot` has not been run on these tables [guess that it works on the file-system catalog; the drill will show it].
 - No single command yet reports "did run X finish" across all tables; section 1 is three manual checks.
+- `--deep-reconcile` has run on dev only (`work/tests/check_reconcile_fingerprints.py`, check 3); its time on the history is not known.
 - Section 8's rollback of the Phase 5 change has not been run, and the claim that a snapshot rollback keeps the current spec and schema is `[med]`.
 
 ## Changelog
 
 | Date | Change | Why |
 |---|---|---|
+| 2026-12-17 | Redesign: new timings (final redesign series); `--deep-reconcile` and how the per-file reconcile works (section 7); every event file by day; the write properties in step 3 | STEPs 3–4 changed the events step and its reconcile; the old timings were 31 and 5 min. |
 | 2026-12-16 | Phase 5: new section 8 (check, maintenance limit, rollback of the change); day files in a month run; new timings; steps 3-5 name the migrations | The mid-lab change passed on dev and history (`evidence/phase5_history_run.log`); maintenance with two specs was slower than expected. |
 | 2026-12-16 | `spark-sql` checked; added the `refs` query (where `before_corrections` points) | The draft marked `spark-sql` untested; it works, `evidence/phase6_runbook_sparksql_check.txt`. |
 | 2026-12-16 | First draft | Phase 3 closed; drills can start any time. Includes the INC-001 lesson: a corrections failure leaves `order_lines` uncorrected but tagged; rerun from `order_lines`. |

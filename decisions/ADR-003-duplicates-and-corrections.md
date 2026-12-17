@@ -1,4 +1,4 @@
-# ADR-003: Duplicates are removed by business key with a recorded reason, and Finance's corrections are merged once, on a tagged snapshot, with fixed rules for every awkward row
+# ADR-003: Duplicates are rejected with a reason, and Finance's corrections are merged once on a tagged snapshot
 
 - **Status:** Accepted (approved by the student, 2026-12-16). Amended by the mid-lab change (Phase 5, decision 5.1): the corrections `MERGE` also sets `correction_reason`. Amended by the redesign (2026-12-17, STEPs 3 and 4): the same duplicate rule is now computed in one shuffle, and event rows are reconciled by per-file fingerprints (section "Amendment: the redesign").
 - **Date:** 2026-12-16

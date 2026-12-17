@@ -1,4 +1,4 @@
-# ADR-004: The two large tables are partitioned by calendar month of their business time, stored as zstd Parquet and compacted; since the mid-lab change, events are partitioned by day for new writes
+# ADR-004: Events are partitioned by day and order lines by month, as zstd Parquet with one file per partition
 
 - **Status:** Accepted (approved by the student, 2026-12-16). Confirmed by the Phase 4 layout experiments, which measured file counts, bytes scanned and runtime on four queries (`runtime_report.md`, "Layout experiments"). Amended by the mid-lab change (Phase 5, decisions 5.3 and 5.5): `events` is partitioned by day for new writes. Amended by the redesign (STEP 3, 2026-12-17): `events` is written with `write.distribution-mode=none` and fanout, one file per day without a second shuffle.
 - **Date:** 2026-12-16
@@ -24,6 +24,8 @@ Volumes, measured on the current tables (`evidence/phase3_layout_state_history.t
 Neither `events` nor `order_lines` has a category column. Category comes from `products`, joined on `product_id`.
 
 ## Decision
+
+**The submitted tables, in short:** `events` by day (730 files, one per day, written without a second shuffle), `order_lines` by month (24 files), both zstd Parquet. The original decision follows, then the two amendments that led to this state.
 
 - **`events`:** `PARTITIONED BY (months(event_ts))`.
 - **`order_lines`:** `PARTITIONED BY (months(order_ts))`, on the corrected order time (F-02, decision 3.9).

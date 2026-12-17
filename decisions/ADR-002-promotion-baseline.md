@@ -1,4 +1,4 @@
-# ADR-002: Each promotion is compared with the median of its 4 most recent clean same-weekday windows, in its own category
+# ADR-002: Each promotion is compared with the median of its 4 latest clean same-weekday windows
 
 - **Status:** Accepted
 - **Date:** 2026-12-16

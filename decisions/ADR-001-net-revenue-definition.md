@@ -1,4 +1,4 @@
-# ADR-001: Net revenue counts delivered and pending lines, and leaves out cancelled and returned lines
+# ADR-001: Net revenue counts delivered and pending lines, not cancelled or returned ones
 
 - **Status:** Accepted
 - **Date:** 2026-12-16

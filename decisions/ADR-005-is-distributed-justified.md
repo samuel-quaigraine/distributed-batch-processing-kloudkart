@@ -1,4 +1,4 @@
-# ADR-005: Distributed processing is not needed for Nana's answer at today's volume or at triple it; Spark is kept for the curated history, and the cheaper alternative is one small machine
+# ADR-005: One small machine is enough for Nana's answer, today and at triple; Spark is kept for the curated history
 
 - **Status:** Accepted (approved by the student, 2026-12-16, on condition that every claim is factual and provable; each figure below names its evidence). Written before tuning; re-checked on 2026-12-17 with the tuned Spark numbers (final timed series, 1 first + 3 repeats) and the DuckDB 3× repeats. **The verdict is unchanged.** The flip point moved from about 5.4× to about 4.3× today's volume, still above triple. Re-checked again after the redesign (final redesign series, 1 first + 2 repeats): Spark reaches the same table in 1,053.2 s, 4.8× DuckDB's 221.6 s; verdict and flip point unchanged.
 - **Date:** 2026-12-16
