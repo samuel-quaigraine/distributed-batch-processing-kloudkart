@@ -182,6 +182,7 @@ so any truncation is visible.
 - [evidence/final2_rebuild_history_run2_stages.txt](#evidence-final2-rebuild-history-run2-stages-txt): 73 lines
 - [evidence/final2_rebuild_history_run3.log.txt](#evidence-final2-rebuild-history-run3-log-txt): 134 lines
 - [evidence/final2_rebuild_history_run3_stages.txt](#evidence-final2-rebuild-history-run3-stages-txt): 72 lines
+- [evidence/final3_golden_history.txt](#evidence-final3-golden-history-txt): 11 lines
 - [evidence/final3_month_check.log.txt](#evidence-final3-month-check-log-txt): 24 lines
 - [evidence/final3_month_history_2026-03_run1.log.txt](#evidence-final3-month-history-2026-03-run1-log-txt): 79 lines
 - [evidence/final3_rebuild_history_run1.log.txt](#evidence-final3-rebuild-history-run1-log-txt): 134 lines
@@ -586,6 +587,12 @@ so any truncation is visible.
 - `.env.example` (518 bytes)
 - `.gitattributes` (193 bytes)
 - `.gitignore` (1,030 bytes)
+- `evidence\final3_month_history_2026-03_run2.log` (10,230 bytes)
+- `evidence\final3_month_history_2026-03_run3.log` (10,229 bytes)
+- `evidence\final3_month_history_2026-03_run4.log` (10,229 bytes)
+- `evidence\final3_rebuild_history_run2.log` (17,189 bytes)
+- `evidence\final3_rebuild_history_run3.log` (17,190 bytes)
+- `evidence\final3_rebuild_history_run4.log` (17,190 bytes)
 - `evidence\phase1_order_ts_shift_history.log` (6,099 bytes)
 - `evidence\phase3_step6_month_dev_2024-10_run.log` (3,294 bytes)
 - `evidence\phase3_step6_month_dev_2025-07_run.log` (3,478 bytes)
@@ -601,6 +608,7 @@ so any truncation is visible.
 - `evidence\phase7_audit_after_7p10.log` (18,972 bytes)
 - `evidence\phase7_audit_after_7p8.log` (18,847 bytes)
 - `evidence\phase7_audit_after_7p9.log` (18,945 bytes)
+- `evidence\phase7_audit_after_final3.log` (19,064 bytes)
 - `evidence\phase7_conf_aqe_full_A_p1_failed_no_msys_exports.log` (1,819 bytes)
 - `evidence\phase7_conf_aqe_full_A_p2.log` (16,610 bytes)
 - `evidence\phase7_conf_aqe_full_A_p3.log` (16,610 bytes)
@@ -6779,7 +6787,7 @@ Circle back further if: a fix breaks correctness (revert, keep the row); targets
 3. When the real drills happen: `/incident-drill`, then a blameless post-mortem in `postmortems/` within a day, and update the runbook. Follow-up actions must be **done**, not only listed.
 
 **Done when:** the runbook has been followed successfully in a rehearsal of both drills.
-**Status:** in progress (2026-12-18). **Drill 1 done on dev:** a full rebuild killed with SIGKILL during the events write (`work/jobs/drill_kill_midwrite.sh`); events never half-written (no snapshot from the killed run); products and promotions committed by the killed run with equal content (run id only); 312 unreferenced files (16.4 MB) left; recovered by one rerun with `--deep-reconcile` per runbook section 3, every row reconciled, golden PASS 10 of 10. Post-mortem `postmortems/2026-12-18-drill1-killed-events-write.md`, INC-003; runbook fixed (4 gaps). Open: orphan removal on or after 2026-12-19 02:24 UTC (24-hour guard). INC-002 closed. **Drill 2 done on dev:** a new order export with `discount_ghs` renamed `discount_amount_ghs` (`work/jobs/drill2_make_export.py`, dev exports linked, never copied); the schema gate stopped the run 2.7 s after start, exit 1, naming the file, the contract and the missing and unexpected columns; nothing written (9 of 9 dev snapshots unchanged). Counterfactual without the gate: 5,233 of 5,233 discounts NULL, GHS 39,191.45 hidden on 305 promotion lines (`evidence/drill2_dev_silent_read.txt`). Found: runbook section 5 pointed at a report a failed gate never writes (fixed); the drill tool added an `export_date` column to the file (fixed, `partitioning=None`; the rename alone fails the gate). Post-mortem `postmortems/2026-12-18-drill2-changed-column.md`, INC-004 closed. Decision 6.d2 (2026-12-18): a failed gate stops the whole run; alternative, quarantine the file and load the rest with a `SCHEMA_MISMATCH` reason, not adopted, because a month could then be half-loaded without anyone deciding it. Both drills done, both post-mortems written the same day. Open only: the INC-003 orphan removal, which Iceberg's 24-hour guard allows on or after 2026-12-19 02:24 UTC (student runs `maintain_tables.py --dataset dev`; expect `orphans=312`). Not rehearsed at the time: `rollback_to_snapshot` (rehearsed on dev later, 7.p8: 10 of 10 tables back to the captured state).
+**Status:** done (2026-12-18), except the clean-up of drill 1's 312 orphan files on dev (INC-003, R26), which Iceberg's 24-hour guard holds until 2026-12-19 02:24 UTC (`bash work/run/08_maintain.sh dev`). **Drill 1 done on dev:** a full rebuild killed with SIGKILL during the events write (`work/jobs/drill_kill_midwrite.sh`); events never half-written (no snapshot from the killed run); products and promotions committed by the killed run with equal content (run id only); 312 unreferenced files (16.4 MB) left; recovered by one rerun with `--deep-reconcile` per runbook section 3, every row reconciled, golden PASS 10 of 10. Post-mortem `postmortems/2026-12-18-drill1-killed-events-write.md`, INC-003; runbook fixed (4 gaps). Open: orphan removal on or after 2026-12-19 02:24 UTC (24-hour guard). INC-002 closed. **Drill 2 done on dev:** a new order export with `discount_ghs` renamed `discount_amount_ghs` (`work/jobs/drill2_make_export.py`, dev exports linked, never copied); the schema gate stopped the run 2.7 s after start, exit 1, naming the file, the contract and the missing and unexpected columns; nothing written (9 of 9 dev snapshots unchanged). Counterfactual without the gate: 5,233 of 5,233 discounts NULL, GHS 39,191.45 hidden on 305 promotion lines (`evidence/drill2_dev_silent_read.txt`). Found: runbook section 5 pointed at a report a failed gate never writes (fixed); the drill tool added an `export_date` column to the file (fixed, `partitioning=None`; the rename alone fails the gate). Post-mortem `postmortems/2026-12-18-drill2-changed-column.md`, INC-004 closed. Decision 6.d2 (2026-12-18): a failed gate stops the whole run; alternative, quarantine the file and load the rest with a `SCHEMA_MISMATCH` reason, not adopted, because a month could then be half-loaded without anyone deciding it. Both drills done, both post-mortems written the same day. Open only: the INC-003 orphan removal, which Iceberg's 24-hour guard allows on or after 2026-12-19 02:24 UTC (student runs `maintain_tables.py --dataset dev`; expect `orphans=312`). Not rehearsed at the time: `rollback_to_snapshot` (rehearsed on dev later, 7.p8: 10 of 10 tables back to the captured state).
 
 ## Phase 7: Write-up
 **Graded under:** 5 Reasoning; 6 What reaches the client; and the final check covers all seven.
@@ -6822,7 +6830,7 @@ Circle back further if: a fix breaks correctness (revert, keep the row); targets
   - **`--deep-reconcile` on the history:** reconcile 468.3 s against 121–129 s, rebuild about 24.5 min, every count 0. Runbook section 7 and the drill 1 post-mortem updated. The history tables now come from this rebuild (725e9eb); golden check PASS, 74 of 74 promotion rows equal (`evidence/phase7_golden_history_after_deep_reconcile.txt`).
 
 **Done when:** every deliverable is present and checked.
-**Status:** in progress (2026-12-18). Read-only business summary `evidence/phase7_promo_answer_history.txt` (`work/jobs/tools/promo_answer.py`). Improvement built and tested; dry run on the history `evidence/phase7_net_effect_dry_run_history.txt` (74 promotions: 67 OK, 5 another promotion near, 2 no comparison). Table written by the student (run 20261218T031654Z-85c21882, 28.5 s, 4 CPU / 6 GB, `evidence/phase7_net_effect_history_run.log`): equal to the dry run, 74 rows, 27 columns all with a COMMENT, one snapshot. `improvement.md`, `client_memo.md`, REQUIREMENTS 31 of 31 ticked; audit 62 blockers to 20, all false positives (`evidence/phase7_audit_before.log`, `evidence/phase7_audit_after.log`); bundle built from the deliverables only (context, raw run outputs and logs left out), documents first. Cold read (fresh agent, bundle and rubric only): bands full for layout and reasoning, most for the rest. Fixed after it: the bundle (anchors one section off and the END marker mid-file, both from my reordering; cited logs and report JSON now inlined; built by `work/jobs/tools/submission_bundle.py`); the memo ("new, not borrowed" softened to "mostly new", 8 of 67 kept under half; the Black Friday 2024 pending caveat; the six weak sales named by date and category; plain wording for every reference); stale RISK_REGISTER rows (D-1, F-03, F-05, F-06 now measured); data_findings (eleven decoys; 2.8 instead of 1.4 times); ADR-004 consequences (day files); runbook status and known gaps; CLAIMS ratio and 14% bases; `evidence/spark_ui/README.md` maps the rubric's Spark UI folder to the event-log stage files. The 20 audit blockers left are false positives: file names with a dot inside (`scale_3.0x`, `scale_0.03`) cut by the audit's pattern, `spark.sql` read as a file, and references inside the lab's own material, raw stack traces and git-ignored scratch (`evidence/phase7_audit_after.log`). Not done: the history-server screenshots (the event-log text stands in) and a `rollback_to_snapshot` rehearsal. Phase 7 done apart from the INC-003 orphan removal (Phase 6).
+**Status:** done (2026-12-18; final state in decisions 7.p7 to 7.p11): both time targets measured and missed (series final3, rebuild 1,240.5 s, month 259 s), independent grading 91.9 of 100 before the last fixes; open only INC-003 / R26 (Phase 6). Read-only business summary `evidence/phase7_promo_answer_history.txt` (`work/jobs/tools/promo_answer.py`). Improvement built and tested; dry run on the history `evidence/phase7_net_effect_dry_run_history.txt` (74 promotions: 67 OK, 5 another promotion near, 2 no comparison). Table written by the student (run 20261218T031654Z-85c21882, 28.5 s, 4 CPU / 6 GB, `evidence/phase7_net_effect_history_run.log`): equal to the dry run, 74 rows, 27 columns all with a COMMENT, one snapshot. `improvement.md`, `client_memo.md`, REQUIREMENTS 31 of 31 ticked; audit 62 blockers to 20, all false positives (`evidence/phase7_audit_before.log`, `evidence/phase7_audit_after.log`); bundle built from the deliverables only (context, raw run outputs and logs left out), documents first. Cold read (fresh agent, bundle and rubric only): bands full for layout and reasoning, most for the rest. Fixed after it: the bundle (anchors one section off and the END marker mid-file, both from my reordering; cited logs and report JSON now inlined; built by `work/jobs/tools/submission_bundle.py`); the memo ("new, not borrowed" softened to "mostly new", 8 of 67 kept under half; the Black Friday 2024 pending caveat; the six weak sales named by date and category; plain wording for every reference); stale RISK_REGISTER rows (D-1, F-03, F-05, F-06 now measured); data_findings (eleven decoys; 2.8 instead of 1.4 times); ADR-004 consequences (day files); runbook status and known gaps; CLAIMS ratio and 14% bases; `evidence/spark_ui/README.md` maps the rubric's Spark UI folder to the event-log stage files. The 20 audit blockers left are false positives: file names with a dot inside (`scale_3.0x`, `scale_0.03`) cut by the audit's pattern, `spark.sql` read as a file, and references inside the lab's own material, raw stack traces and git-ignored scratch (`evidence/phase7_audit_after.log`). Not done: the history-server screenshots (the event-log text stands in) and a `rollback_to_snapshot` rehearsal. Phase 7 done apart from the INC-003 orphan removal (Phase 6).
 
 *(end of `PHASES.md`, 582 lines)*
 
@@ -19810,6 +19818,27 @@ promo performance | 63 | 151 | 124 | 11 | 11 | 0 | 0 | 0
 ```
 
 *(end of `evidence/final2_rebuild_history_run3_stages.txt`, 72 lines)*
+
+---
+
+<a id="evidence-final3-golden-history-txt"></a>
+## FILE: `evidence/final3_golden_history.txt`
+
+```
+# check_golden on the history after the final3 series (64 shuffle partitions), read-only, 4 CPU / 6 GB
+PASS corrections_applied: 1 golden groups, 1 now
+PASS events: 24 golden groups, 24 now
+PASS order_lines: 24 golden groups, 24 now
+PASS orders: 24 golden groups, 24 now
+PASS products: 1 golden groups, 1 now
+PASS promo_windows: 1 golden groups, 1 now
+PASS promotions: 1 golden groups, 1 now
+PASS rejects: 7 golden groups, 7 now
+PASS promo_performance: 74 golden rows, 74 now; golden EXCEPT now = 0, now EXCEPT golden = 0
+PASS
+```
+
+*(end of `evidence/final3_golden_history.txt`, 11 lines)*
 
 ---
 
