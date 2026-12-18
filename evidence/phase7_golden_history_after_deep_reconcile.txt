@@ -1,0 +1,11 @@
+# check_golden on the history after the --deep-reconcile rebuild (run 20261218T071040Z-0784839e), read-only, 4 CPU / 6 GB
+PASS corrections_applied: 1 golden groups, 1 now
+PASS events: 24 golden groups, 24 now
+PASS order_lines: 24 golden groups, 24 now
+PASS orders: 24 golden groups, 24 now
+PASS products: 1 golden groups, 1 now
+PASS promo_windows: 1 golden groups, 1 now
+PASS promotions: 1 golden groups, 1 now
+PASS rejects: 7 golden groups, 7 now
+PASS promo_performance: 74 golden rows, 74 now; golden EXCEPT now = 0, now EXCEPT golden = 0
+PASS

@@ -158,7 +158,7 @@ Use this only when a run **finished** but its numbers are wrong and a rerun cann
    ```
    Zero rows is the pass. The log line `gate mismatches none; row ids {...}` must show every count 0, including `files_unbalanced` for events.
 
-   **How events are reconciled in a full build** (ADR-003, amendment): each raw file's row count from its footer is compared with five numbers of what landed from that file (row count, sum and sum of squares of row positions, minimum, maximum), in the curated table plus rejects. Only a file that does not match is checked row by row. That catches any lost or doubled row, but not three errors in one file that happen to cancel out. So **after a killed events write, or a change to the events code, rerun the rebuild with `--deep-reconcile`**: it checks every file row by row. On dev it made the reconcile step 115.5 s instead of 31.1 s (drill 1 recovery, `evidence/drill1_dev_recovery_run.log`; `evidence/step4_rebuild_dev.log`). On the history it has not been measured `[guess: a few minutes more; the exact check took 313 s of a rebuild before the redesign]`. A month run always checks its month row by row.
+   **How events are reconciled in a full build** (ADR-003, amendment): each raw file's row count from its footer is compared with five numbers of what landed from that file (row count, sum and sum of squares of row positions, minimum, maximum), in the curated table plus rejects. Only a file that does not match is checked row by row. That catches any lost or doubled row, but not three errors in one file that happen to cancel out. So **after a killed events write, or a change to the events code, rerun the rebuild with `--deep-reconcile`**: it checks every file row by row. On dev it made the reconcile step 115.5 s instead of 31.1 s (drill 1 recovery, `evidence/drill1_dev_recovery_run.log`; `evidence/step4_rebuild_dev.log`). On the history it made the reconcile step 468.3 s instead of 121–129 s (about 6 minutes more), and the whole rebuild about 24.5 minutes (run 20261218T071040Z-0784839e, 4 CPU / 6 GB, every count 0; `evidence/phase7_deep_reconcile_history.log`). A month run always checks its month row by row.
    ```bash
    docker compose exec -T spark spark-submit $J/build_history.py --dataset $DS --deep-reconcile; echo "exit $?"
    ```
@@ -206,13 +206,14 @@ sql "SELECT count(*) FROM lake.$NS.order_lines WHERE correction_reason IS NOT NU
 
 - Closed 2026-12-18: `rollback_to_snapshot` was rehearsed on dev across every table a month run writes (section 6). It has not been run on the history.
 - Closed by drill 1: section 1 now has one command for every table's state (`tools/table_history.py`). Whether a given run finished is still read from its log and the `reconciliation` rows (two checks).
-- `--deep-reconcile` has run on dev only (`work/tests/check_reconcile_fingerprints.py`, check 3; drill 1 recovery, reconcile 115.5 s); its time on the history is not known.
+- Closed 2026-12-18: `--deep-reconcile` measured on the history, reconcile 468.3 s (section 7).
 - Section 8's rollback of the Phase 5 change has not been run, and the claim that a snapshot rollback keeps the current spec and schema is `[med]`.
 
 ## Changelog
 
 | Date | Change | Why |
 |---|---|---|
+| 2026-12-18 | Section 7: `--deep-reconcile` time on the history (468.3 s reconcile, about 24.5 min rebuild); known gap closed | Student run B5 (`evidence/phase7_deep_reconcile_history.log`). |
 | 2026-12-18 | Section 6: rollback rehearsed on dev, 10 of 10 tables back to the captured state; known gap closed | Rehearsal B3 (`evidence/phase7_rollback_rehearsal_dev.log`). |
 | 2026-12-18 | Section 8: maintenance with two specs now compacts per spec and month (fix tested first) | The cause of the slow two-spec maintenance was confirmed in a throwaway catalog and fixed. |
 | 2026-12-18 | Section 5 step 1: a failed gate now writes `schema_gate_<dataset>_failed.json`; section 2: a full build loads events before products and promotions, so a kill in the events write leaves them untouched | Drill 1 and drill 2 follow-ups, actions taken (PHASES 7.p7) |
