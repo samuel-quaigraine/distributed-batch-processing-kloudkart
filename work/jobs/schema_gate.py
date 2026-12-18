@@ -34,7 +34,15 @@ ORDERS_V2_FROM = "2025-08-02"   # first export with customer_id as STRING (schem
 
 
 class SchemaGateError(RuntimeError):
-    """Raised when any raw file does not match its contract. Nothing has been written."""
+    """Raised when any raw file does not match its contract. Nothing has been written.
+
+    Carries what the gate found (problems, the files that did pass, hidden paths skipped), so the
+    caller can write a report of the failure (build_history.write_failed_gate_report).
+    """
+
+    def __init__(self, message: str, problems: list[str] = (), checked: list = (), skipped: list[str] = ()):
+        super().__init__(message)
+        self.problems, self.checked, self.skipped = list(problems), list(checked), list(skipped)
 
 
 @dataclass(frozen=True)
@@ -133,5 +141,6 @@ def run_gate(dataset_dir: Path, include=None) -> tuple[list[Checked], list[str]]
     if problems:
         shown = "\n  ".join(problems[:20])
         raise SchemaGateError(f"{len(problems)} raw file(s) failed the schema gate; nothing was "
-                              f"written. First {min(len(problems), 20)}:\n  {shown}")
+                              f"written. First {min(len(problems), 20)}:\n  {shown}",
+                              problems=problems, checked=checked, skipped=skipped)
     return checked, skipped

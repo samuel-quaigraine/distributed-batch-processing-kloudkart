@@ -1,0 +1,20 @@
+== check_build_order on HEAD ca878d2 (before)
+2026-12-18 05:03:19,437 INFO build_history START reconcile
+2026-12-18 05:03:19,438 INFO build_history END reconcile ok in 0.0s 
+2026-12-18 05:03:19,439 INFO build_history START promo performance
+2026-12-18 05:03:19,440 INFO build_history END promo performance ok in 0.0s 
+FAIL o1 (--from-step reference): got ['products', 'promotions', 'events', 'order_lines', 'reconcile', 'promo'], want ['events', 'products', 'promotions', 'order_lines', 'reconcile', 'promo']
+FAIL o2 (--from-step events): got ['reuse:products', 'reuse:promotions', 'events', 'order_lines', 'reconcile', 'promo'], want ['events', 'reuse:products', 'reuse:promotions', 'order_lines', 'reconcile', 'promo']
+FAIL o3 (--from-step order_lines): got ['reuse:products', 'reuse:promotions', 'reuse:events', 'order_lines', 'reconcile', 'promo'], want ['reuse:events', 'reuse:products', 'reuse:promotions', 'order_lines', 'reconcile', 'promo']
+FAILED 3 case(s)
+exit 1
+== check_gate_report_on_failure on HEAD ca878d2 (before)
+  File "/home/jovyan/work/scratch/before_7p7/work/jobs/schema_gate.py", line 135, in run_gate
+    raise SchemaGateError(f"{len(problems)} raw file(s) failed the schema gate; nothing was "
+                          f"written. First {min(len(problems), 20)}:\n  {shown}")
+schema_gate.SchemaGateError: 1 raw file(s) failed the schema gate; nothing was written. First 1:
+  orders/export_date=2025-08-02/part-00000-937f68b8-e352-4c26-a14f-52d189ce060e-c000.snappy.parquet: does not match ORDERS_V2; missing ['discount_ghs:decimal128(12, 2)'], unexpected ['discount_amount_ghs:decimal128(12, 2)']
+FAIL g1: no failed report written
+FAIL g3: a failed month gate wrote no month report
+FAILED 2 check(s)
+exit 1

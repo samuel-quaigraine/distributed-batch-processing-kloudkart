@@ -1,0 +1,2558 @@
+{
+  "dataset": "history",
+  "cpus": 4,
+  "mem_gb": 6,
+  "runs": {
+    "base": {
+      "q1_90d_day_category": [
+        {
+          "run": 1,
+          "wall_s": 15.49,
+          "input_bytes": 767266,
+          "files_read": 91,
+          "file_bytes": 287018355,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "2",
+              "total planning duration (ms)": "26",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "1",
+              "number of output rows": "1,200",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "21101",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "1",
+              "number of skipped data manifests": "1"
+            },
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "609",
+              "total data manifests": "3",
+              "total planning duration (ms)": "175",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "90",
+              "number of output rows": "16,034,761",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "286997254",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "90",
+              "number of skipped data manifests": "2"
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "wall_s": 3.98,
+          "input_bytes": 767266,
+          "files_read": 91,
+          "file_bytes": 287018355,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "2",
+              "total planning duration (ms)": "7",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "1",
+              "number of output rows": "1,200",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "21101",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "1",
+              "number of skipped data manifests": "1"
+            },
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "609",
+              "total data manifests": "3",
+              "total planning duration (ms)": "19",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "90",
+              "number of output rows": "16,034,761",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "286997254",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "90",
+              "number of skipped data manifests": "2"
+            }
+          ]
+        },
+        {
+          "run": 3,
+          "wall_s": 5.35,
+          "input_bytes": 767266,
+          "files_read": 91,
+          "file_bytes": 287018355,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "2",
+              "total planning duration (ms)": "3",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "1",
+              "number of output rows": "1,200",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "21101",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "1",
+              "number of skipped data manifests": "1"
+            },
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "609",
+              "total data manifests": "3",
+              "total planning duration (ms)": "16",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "90",
+              "number of output rows": "16,034,761",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "286997254",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "90",
+              "number of skipped data manifests": "2"
+            }
+          ]
+        },
+        {
+          "run": 4,
+          "wall_s": 2.59,
+          "input_bytes": 767266,
+          "files_read": 91,
+          "file_bytes": 287018355,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "2",
+              "total planning duration (ms)": "3",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "1",
+              "number of output rows": "1,200",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "21101",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "1",
+              "number of skipped data manifests": "1"
+            },
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "609",
+              "total data manifests": "3",
+              "total planning duration (ms)": "14",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "90",
+              "number of output rows": "16,034,761",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "286997254",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "90",
+              "number of skipped data manifests": "2"
+            }
+          ]
+        }
+      ],
+      "q2_promo_windows": [
+        {
+          "run": 1,
+          "wall_s": 2.25,
+          "input_bytes": 2730702,
+          "files_read": 9,
+          "file_bytes": 25241017,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "690",
+              "total data manifests": "3",
+              "total planning duration (ms)": "85",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "9",
+              "number of output rows": "1,417,663",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "25241017",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "9",
+              "number of skipped data manifests": "2"
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "wall_s": 0.79,
+          "input_bytes": 2730702,
+          "files_read": 9,
+          "file_bytes": 25241017,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "690",
+              "total data manifests": "3",
+              "total planning duration (ms)": "76",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "9",
+              "number of output rows": "1,417,663",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "25241017",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "9",
+              "number of skipped data manifests": "2"
+            }
+          ]
+        },
+        {
+          "run": 3,
+          "wall_s": 0.79,
+          "input_bytes": 2730702,
+          "files_read": 9,
+          "file_bytes": 25241017,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "690",
+              "total data manifests": "3",
+              "total planning duration (ms)": "39",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "9",
+              "number of output rows": "1,417,663",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "25241017",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "9",
+              "number of skipped data manifests": "2"
+            }
+          ]
+        },
+        {
+          "run": 4,
+          "wall_s": 0.3,
+          "input_bytes": 2730702,
+          "files_read": 9,
+          "file_bytes": 25241017,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "690",
+              "total data manifests": "3",
+              "total planning duration (ms)": "11",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "9",
+              "number of output rows": "1,417,663",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "25241017",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "9",
+              "number of skipped data manifests": "2"
+            }
+          ]
+        }
+      ],
+      "q3_one_month": [
+        {
+          "run": 1,
+          "wall_s": 2.22,
+          "input_bytes": 262738,
+          "files_read": 31,
+          "file_bytes": 88631775,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "699",
+              "total data manifests": "3",
+              "total planning duration (ms)": "43",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "31",
+              "number of output rows": "4,951,418",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "88631775",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "2",
+              "number of result data files": "31",
+              "number of skipped data manifests": "1"
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "wall_s": 0.93,
+          "input_bytes": 262738,
+          "files_read": 31,
+          "file_bytes": 88631775,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "699",
+              "total data manifests": "3",
+              "total planning duration (ms)": "31",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "31",
+              "number of output rows": "4,951,418",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "88631775",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "2",
+              "number of result data files": "31",
+              "number of skipped data manifests": "1"
+            }
+          ]
+        },
+        {
+          "run": 3,
+          "wall_s": 1.06,
+          "input_bytes": 262738,
+          "files_read": 31,
+          "file_bytes": 88631775,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "699",
+              "total data manifests": "3",
+              "total planning duration (ms)": "31",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "31",
+              "number of output rows": "4,951,418",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "88631775",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "2",
+              "number of result data files": "31",
+              "number of skipped data manifests": "1"
+            }
+          ]
+        },
+        {
+          "run": 4,
+          "wall_s": 0.51,
+          "input_bytes": 262738,
+          "files_read": 31,
+          "file_bytes": 88631775,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "699",
+              "total data manifests": "3",
+              "total planning duration (ms)": "21",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "31",
+              "number of output rows": "4,951,418",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "88631775",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "2",
+              "number of result data files": "31",
+              "number of skipped data manifests": "1"
+            }
+          ]
+        }
+      ],
+      "q4_full_by_month": [
+        {
+          "run": 1,
+          "wall_s": 35.22,
+          "input_bytes": 6176360,
+          "files_read": 730,
+          "file_bytes": 1884796362,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "3",
+              "total planning duration (ms)": "139",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "730",
+              "number of output rows": "107,493,310",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "1884796362",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "2",
+              "number of result data files": "730",
+              "number of skipped data manifests": "1"
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "wall_s": 37.23,
+          "input_bytes": 6176360,
+          "files_read": 730,
+          "file_bytes": 1884796362,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "3",
+              "total planning duration (ms)": "23",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "730",
+              "number of output rows": "107,493,310",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "1884796362",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "2",
+              "number of result data files": "730",
+              "number of skipped data manifests": "1"
+            }
+          ]
+        },
+        {
+          "run": 3,
+          "wall_s": 28.16,
+          "input_bytes": 6176360,
+          "files_read": 730,
+          "file_bytes": 1884796362,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "3",
+              "total planning duration (ms)": "32",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "730",
+              "number of output rows": "107,493,310",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "1884796362",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "2",
+              "number of result data files": "730",
+              "number of skipped data manifests": "1"
+            }
+          ]
+        },
+        {
+          "run": 4,
+          "wall_s": 19.49,
+          "input_bytes": 6176360,
+          "files_read": 730,
+          "file_bytes": 1884796362,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "3",
+              "total planning duration (ms)": "21",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "730",
+              "number of output rows": "107,493,310",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "1884796362",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "2",
+              "number of result data files": "730",
+              "number of skipped data manifests": "1"
+            }
+          ]
+        }
+      ]
+    },
+    "day": {
+      "q1_90d_day_category": [
+        {
+          "run": 1,
+          "wall_s": 4.36,
+          "input_bytes": 996032,
+          "files_read": 91,
+          "file_bytes": 308980938,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "2",
+              "total planning duration (ms)": "13",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "1",
+              "number of output rows": "1,200",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "21101",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "1",
+              "number of skipped data manifests": "1"
+            },
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "640",
+              "total data manifests": "1",
+              "total planning duration (ms)": "47",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "90",
+              "number of output rows": "16,034,761",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "308959837",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "90",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "wall_s": 2.85,
+          "input_bytes": 996032,
+          "files_read": 91,
+          "file_bytes": 308980938,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "2",
+              "total planning duration (ms)": "16",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "1",
+              "number of output rows": "1,200",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "21101",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "1",
+              "number of skipped data manifests": "1"
+            },
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "640",
+              "total data manifests": "1",
+              "total planning duration (ms)": "28",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "90",
+              "number of output rows": "16,034,761",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "308959837",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "90",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 3,
+          "wall_s": 4.22,
+          "input_bytes": 996032,
+          "files_read": 91,
+          "file_bytes": 308980938,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "2",
+              "total planning duration (ms)": "7",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "1",
+              "number of output rows": "1,200",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "21101",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "1",
+              "number of skipped data manifests": "1"
+            },
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "640",
+              "total data manifests": "1",
+              "total planning duration (ms)": "18",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "90",
+              "number of output rows": "16,034,761",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "308959837",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "90",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 4,
+          "wall_s": 2.84,
+          "input_bytes": 996032,
+          "files_read": 91,
+          "file_bytes": 308980938,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "2",
+              "total planning duration (ms)": "3",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "1",
+              "number of output rows": "1,200",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "21101",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "1",
+              "number of skipped data manifests": "1"
+            },
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "640",
+              "total data manifests": "1",
+              "total planning duration (ms)": "12",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "90",
+              "number of output rows": "16,034,761",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "308959837",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "90",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        }
+      ],
+      "q2_promo_windows": [
+        {
+          "run": 1,
+          "wall_s": 0.49,
+          "input_bytes": 430990,
+          "files_read": 9,
+          "file_bytes": 27182275,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "721",
+              "total data manifests": "1",
+              "total planning duration (ms)": "20",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "9",
+              "number of output rows": "1,417,663",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "27182275",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "9",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "wall_s": 0.24,
+          "input_bytes": 430990,
+          "files_read": 9,
+          "file_bytes": 27182275,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "721",
+              "total data manifests": "1",
+              "total planning duration (ms)": "10",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "9",
+              "number of output rows": "1,417,663",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "27182275",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "9",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 3,
+          "wall_s": 0.28,
+          "input_bytes": 430990,
+          "files_read": 9,
+          "file_bytes": 27182275,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "721",
+              "total data manifests": "1",
+              "total planning duration (ms)": "14",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "9",
+              "number of output rows": "1,417,663",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "27182275",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "9",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 4,
+          "wall_s": 0.21,
+          "input_bytes": 430990,
+          "files_read": 9,
+          "file_bytes": 27182275,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "721",
+              "total data manifests": "1",
+              "total planning duration (ms)": "11",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "9",
+              "number of output rows": "1,417,663",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "27182275",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "9",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        }
+      ],
+      "q3_one_month": [
+        {
+          "run": 1,
+          "wall_s": 1.0,
+          "input_bytes": 341136,
+          "files_read": 31,
+          "file_bytes": 95017930,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "699",
+              "total data manifests": "1",
+              "total planning duration (ms)": "65",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "31",
+              "number of output rows": "4,951,418",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "95017930",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "31",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "wall_s": 0.62,
+          "input_bytes": 341136,
+          "files_read": 31,
+          "file_bytes": 95017930,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "699",
+              "total data manifests": "1",
+              "total planning duration (ms)": "11",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "31",
+              "number of output rows": "4,951,418",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "95017930",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "31",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 3,
+          "wall_s": 0.45,
+          "input_bytes": 341136,
+          "files_read": 31,
+          "file_bytes": 95017930,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "699",
+              "total data manifests": "1",
+              "total planning duration (ms)": "12",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "31",
+              "number of output rows": "4,951,418",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "95017930",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "31",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 4,
+          "wall_s": 0.4,
+          "input_bytes": 341136,
+          "files_read": 31,
+          "file_bytes": 95017930,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "699",
+              "total data manifests": "1",
+              "total planning duration (ms)": "9",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "31",
+              "number of output rows": "4,951,418",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "95017930",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "31",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        }
+      ],
+      "q4_full_by_month": [
+        {
+          "run": 1,
+          "wall_s": 32.7,
+          "input_bytes": 8064366,
+          "files_read": 730,
+          "file_bytes": 2025028039,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "1",
+              "total planning duration (ms)": "15",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "730",
+              "number of output rows": "107,493,310",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "2025028039",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "730",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "wall_s": 18.75,
+          "input_bytes": 8064366,
+          "files_read": 730,
+          "file_bytes": 2025028039,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "1",
+              "total planning duration (ms)": "8",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "730",
+              "number of output rows": "107,493,310",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "2025028039",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "730",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 3,
+          "wall_s": 20.43,
+          "input_bytes": 8064366,
+          "files_read": 730,
+          "file_bytes": 2025028039,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "1",
+              "total planning duration (ms)": "9",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "730",
+              "number of output rows": "107,493,310",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "2025028039",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "730",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 4,
+          "wall_s": 17.47,
+          "input_bytes": 8064366,
+          "files_read": 730,
+          "file_bytes": 2025028039,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "1",
+              "total planning duration (ms)": "7",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "730",
+              "number of output rows": "107,493,310",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "2025028039",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "730",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        }
+      ]
+    },
+    "snappy": {
+      "q1_90d_day_category": [
+        {
+          "run": 1,
+          "wall_s": 5.11,
+          "input_bytes": 68500,
+          "files_read": 7,
+          "file_bytes": 506725814,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "2",
+              "total planning duration (ms)": "23",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "1",
+              "number of output rows": "1,200",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "21101",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "1",
+              "number of skipped data manifests": "1"
+            },
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "26",
+              "total data manifests": "1",
+              "total planning duration (ms)": "31",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "6",
+              "number of output rows": "16,351,581",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "506704713",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "6",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "wall_s": 2.72,
+          "input_bytes": 68500,
+          "files_read": 7,
+          "file_bytes": 506725814,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "2",
+              "total planning duration (ms)": "3",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "1",
+              "number of output rows": "1,200",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "21101",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "1",
+              "number of skipped data manifests": "1"
+            },
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "26",
+              "total data manifests": "1",
+              "total planning duration (ms)": "7",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "6",
+              "number of output rows": "16,351,581",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "506704713",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "6",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 3,
+          "wall_s": 7.34,
+          "input_bytes": 68500,
+          "files_read": 7,
+          "file_bytes": 506725814,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "2",
+              "total planning duration (ms)": "30",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "1",
+              "number of output rows": "1,200",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "21101",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "1",
+              "number of skipped data manifests": "1"
+            },
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "26",
+              "total data manifests": "1",
+              "total planning duration (ms)": "21",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "6",
+              "number of output rows": "16,351,581",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "506704713",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "6",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 4,
+          "wall_s": 2.92,
+          "input_bytes": 68500,
+          "files_read": 7,
+          "file_bytes": 506725814,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "2",
+              "total planning duration (ms)": "3",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "1",
+              "number of output rows": "1,200",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "21101",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "1",
+              "number of skipped data manifests": "1"
+            },
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "26",
+              "total data manifests": "1",
+              "total planning duration (ms)": "7",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "6",
+              "number of output rows": "16,351,581",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "506704713",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "6",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        }
+      ],
+      "q2_promo_windows": [
+        {
+          "run": 1,
+          "wall_s": 0.69,
+          "input_bytes": 65522,
+          "files_read": 6,
+          "file_bytes": 506704713,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "26",
+              "total data manifests": "1",
+              "total planning duration (ms)": "8",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "6",
+              "number of output rows": "16,351,581",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "506704713",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "6",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "wall_s": 0.66,
+          "input_bytes": 65522,
+          "files_read": 6,
+          "file_bytes": 506704713,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "26",
+              "total data manifests": "1",
+              "total planning duration (ms)": "4",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "6",
+              "number of output rows": "16,351,581",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "506704713",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "6",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 3,
+          "wall_s": 1.22,
+          "input_bytes": 65522,
+          "files_read": 6,
+          "file_bytes": 506704713,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "26",
+              "total data manifests": "1",
+              "total planning duration (ms)": "7",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "6",
+              "number of output rows": "16,351,581",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "506704713",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "6",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 4,
+          "wall_s": 0.51,
+          "input_bytes": 65522,
+          "files_read": 6,
+          "file_bytes": 506704713,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "26",
+              "total data manifests": "1",
+              "total planning duration (ms)": "3",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "6",
+              "number of output rows": "16,351,581",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "506704713",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "6",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        }
+      ],
+      "q3_one_month": [
+        {
+          "run": 1,
+          "wall_s": 0.93,
+          "input_bytes": 27240,
+          "files_read": 1,
+          "file_bytes": 152563572,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "31",
+              "total data manifests": "1",
+              "total planning duration (ms)": "6",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "2",
+              "number of output rows": "4,951,418",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "152563572",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "1",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "wall_s": 0.52,
+          "input_bytes": 27240,
+          "files_read": 1,
+          "file_bytes": 152563572,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "31",
+              "total data manifests": "1",
+              "total planning duration (ms)": "4",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "2",
+              "number of output rows": "4,951,418",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "152563572",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "1",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 3,
+          "wall_s": 1.63,
+          "input_bytes": 27240,
+          "files_read": 1,
+          "file_bytes": 152563572,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "31",
+              "total data manifests": "1",
+              "total planning duration (ms)": "7",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "2",
+              "number of output rows": "4,951,418",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "152563572",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "1",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 4,
+          "wall_s": 0.64,
+          "input_bytes": 27240,
+          "files_read": 1,
+          "file_bytes": 152563572,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "31",
+              "total data manifests": "1",
+              "total planning duration (ms)": "3",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "2",
+              "number of output rows": "4,951,418",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "152563572",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "1",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        }
+      ],
+      "q4_full_by_month": [
+        {
+          "run": 1,
+          "wall_s": 25.55,
+          "input_bytes": 447298,
+          "files_read": 32,
+          "file_bytes": 3308419943,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "1",
+              "total planning duration (ms)": "7",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "38",
+              "number of output rows": "107,493,310",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "3308419943",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "32",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "wall_s": 17.14,
+          "input_bytes": 447298,
+          "files_read": 32,
+          "file_bytes": 3308419943,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "1",
+              "total planning duration (ms)": "3",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "38",
+              "number of output rows": "107,493,310",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "3308419943",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "32",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 3,
+          "wall_s": 18.91,
+          "input_bytes": 447298,
+          "files_read": 32,
+          "file_bytes": 3308419943,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "1",
+              "total planning duration (ms)": "17",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "38",
+              "number of output rows": "107,493,310",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "3308419943",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "32",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 4,
+          "wall_s": 18.84,
+          "input_bytes": 447298,
+          "files_read": 32,
+          "file_bytes": 3308419943,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "1",
+              "total planning duration (ms)": "3",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "38",
+              "number of output rows": "107,493,310",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "3308419943",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "32",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        }
+      ]
+    },
+    "small": {
+      "q1_90d_day_category": [
+        {
+          "run": 1,
+          "wall_s": 4.61,
+          "input_bytes": 1056294,
+          "files_read": 97,
+          "file_bytes": 373822261,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "2",
+              "total planning duration (ms)": "14",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "1",
+              "number of output rows": "1,200",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "21101",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "1",
+              "number of skipped data manifests": "1"
+            },
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "530",
+              "total data manifests": "1",
+              "total planning duration (ms)": "26",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "96",
+              "number of output rows": "16,351,581",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "373801160",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "96",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "wall_s": 3.59,
+          "input_bytes": 1056294,
+          "files_read": 97,
+          "file_bytes": 373822261,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "2",
+              "total planning duration (ms)": "3",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "1",
+              "number of output rows": "1,200",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "21101",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "1",
+              "number of skipped data manifests": "1"
+            },
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "530",
+              "total data manifests": "1",
+              "total planning duration (ms)": "15",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "96",
+              "number of output rows": "16,351,581",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "373801160",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "96",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 3,
+          "wall_s": 3.44,
+          "input_bytes": 1056294,
+          "files_read": 97,
+          "file_bytes": 373822261,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "2",
+              "total planning duration (ms)": "3",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "1",
+              "number of output rows": "1,200",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "21101",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "1",
+              "number of skipped data manifests": "1"
+            },
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "530",
+              "total data manifests": "1",
+              "total planning duration (ms)": "13",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "96",
+              "number of output rows": "16,351,581",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "373801160",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "96",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 4,
+          "wall_s": 3.13,
+          "input_bytes": 1056294,
+          "files_read": 97,
+          "file_bytes": 373822261,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "2",
+              "total planning duration (ms)": "3",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "1",
+              "number of output rows": "1,200",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "21101",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "1",
+              "number of skipped data manifests": "1"
+            },
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "530",
+              "total data manifests": "1",
+              "total planning duration (ms)": "12",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "96",
+              "number of output rows": "16,351,581",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "373801160",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "96",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        }
+      ],
+      "q2_promo_windows": [
+        {
+          "run": 1,
+          "wall_s": 1.04,
+          "input_bytes": 1045908,
+          "files_read": 95,
+          "file_bytes": 373700090,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "531",
+              "total data manifests": "1",
+              "total planning duration (ms)": "20",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "95",
+              "number of output rows": "16,347,611",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "373700090",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "95",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "wall_s": 1.47,
+          "input_bytes": 1045908,
+          "files_read": 95,
+          "file_bytes": 373700090,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "531",
+              "total data manifests": "1",
+              "total planning duration (ms)": "14",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "95",
+              "number of output rows": "16,347,611",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "373700090",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "95",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 3,
+          "wall_s": 0.57,
+          "input_bytes": 1045908,
+          "files_read": 95,
+          "file_bytes": 373700090,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "531",
+              "total data manifests": "1",
+              "total planning duration (ms)": "10",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "95",
+              "number of output rows": "16,347,611",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "373700090",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "95",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 4,
+          "wall_s": 0.61,
+          "input_bytes": 1045908,
+          "files_read": 95,
+          "file_bytes": 373700090,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "531",
+              "total data manifests": "1",
+              "total planning duration (ms)": "10",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "95",
+              "number of output rows": "16,347,611",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "373700090",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "95",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        }
+      ],
+      "q3_one_month": [
+        {
+          "run": 1,
+          "wall_s": 0.53,
+          "input_bytes": 307998,
+          "files_read": 28,
+          "file_bytes": 112848233,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "598",
+              "total data manifests": "1",
+              "total planning duration (ms)": "16",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "28",
+              "number of output rows": "4,951,418",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "112848233",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "28",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "wall_s": 1.1,
+          "input_bytes": 307998,
+          "files_read": 28,
+          "file_bytes": 112848233,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "598",
+              "total data manifests": "1",
+              "total planning duration (ms)": "29",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "28",
+              "number of output rows": "4,951,418",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "112848233",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "28",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 3,
+          "wall_s": 0.42,
+          "input_bytes": 307998,
+          "files_read": 28,
+          "file_bytes": 112848233,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "598",
+              "total data manifests": "1",
+              "total planning duration (ms)": "9",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "28",
+              "number of output rows": "4,951,418",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "112848233",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "28",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 4,
+          "wall_s": 0.42,
+          "input_bytes": 307998,
+          "files_read": 28,
+          "file_bytes": 112848233,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "598",
+              "total data manifests": "1",
+              "total planning duration (ms)": "11",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "28",
+              "number of output rows": "4,951,418",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "112848233",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "28",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        }
+      ],
+      "q4_full_by_month": [
+        {
+          "run": 1,
+          "wall_s": 27.13,
+          "input_bytes": 6864532,
+          "files_read": 626,
+          "file_bytes": 2418079964,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "1",
+              "total planning duration (ms)": "19",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "626",
+              "number of output rows": "107,493,310",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "2418079964",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "626",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 2,
+          "wall_s": 26.17,
+          "input_bytes": 6864532,
+          "files_read": 626,
+          "file_bytes": 2418079964,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "1",
+              "total planning duration (ms)": "30",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "626",
+              "number of output rows": "107,493,310",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "2418079964",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "626",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 3,
+          "wall_s": 17.61,
+          "input_bytes": 6864532,
+          "files_read": 626,
+          "file_bytes": 2418079964,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "1",
+              "total planning duration (ms)": "9",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "626",
+              "number of output rows": "107,493,310",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "2418079964",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "626",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        },
+        {
+          "run": 4,
+          "wall_s": 17.77,
+          "input_bytes": 6864532,
+          "files_read": 626,
+          "file_bytes": 2418079964,
+          "scan_metrics": [
+            {
+              "number of row deletes applied": "0",
+              "number of skipped delete files": "0",
+              "number of skipped data files": "0",
+              "total data manifests": "1",
+              "total planning duration (ms)": "6",
+              "number of scanned delete manifests": "0",
+              "number of file splits read": "626",
+              "number of output rows": "107,493,310",
+              "number of skipped delete manifest": "0",
+              "total delete manifests": "0",
+              "number of equality delete files": "0",
+              "total data file size (bytes)": "2418079964",
+              "number of indexed delete files": "0",
+              "number of positional delete files": "0",
+              "number of result delete files": "0",
+              "total delete file size (bytes)": "0",
+              "number of scanned data manifests": "1",
+              "number of result data files": "626",
+              "number of skipped data manifests": "0"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "params": {
+    "promo_code": "FS2609C",
+    "windows": 9,
+    "start_90d": "2026-07-03 00:00:00",
+    "month": "2026-03"
+  },
+  "tables": {
+    "base": "lake.kk.events",
+    "day": "lake.kk_layout.events_day",
+    "snappy": "lake.kk_layout.events_snappy",
+    "small": "lake.kk_layout.events_small"
+  },
+  "table_files": {
+    "base": 730,
+    "day": 730,
+    "snappy": 32,
+    "small": 626
+  },
+  "summary": [
+    {
+      "layout": "base",
+      "query": "q1_90d_day_category",
+      "cold_s": 15.49,
+      "warm_median_s": 3.98,
+      "warm_max_s": 5.35,
+      "files_read": 91,
+      "file_mb": 273.7,
+      "mb_read": 0.7
+    },
+    {
+      "layout": "base",
+      "query": "q2_promo_windows",
+      "cold_s": 2.25,
+      "warm_median_s": 0.79,
+      "warm_max_s": 0.79,
+      "files_read": 9,
+      "file_mb": 24.1,
+      "mb_read": 2.6
+    },
+    {
+      "layout": "base",
+      "query": "q3_one_month",
+      "cold_s": 2.22,
+      "warm_median_s": 0.93,
+      "warm_max_s": 1.06,
+      "files_read": 31,
+      "file_mb": 84.5,
+      "mb_read": 0.3
+    },
+    {
+      "layout": "base",
+      "query": "q4_full_by_month",
+      "cold_s": 35.22,
+      "warm_median_s": 28.16,
+      "warm_max_s": 37.23,
+      "files_read": 730,
+      "file_mb": 1797.5,
+      "mb_read": 5.9
+    },
+    {
+      "layout": "day",
+      "query": "q1_90d_day_category",
+      "cold_s": 4.36,
+      "warm_median_s": 2.85,
+      "warm_max_s": 4.22,
+      "files_read": 91,
+      "file_mb": 294.7,
+      "mb_read": 0.9
+    },
+    {
+      "layout": "day",
+      "query": "q2_promo_windows",
+      "cold_s": 0.49,
+      "warm_median_s": 0.24,
+      "warm_max_s": 0.28,
+      "files_read": 9,
+      "file_mb": 25.9,
+      "mb_read": 0.4
+    },
+    {
+      "layout": "day",
+      "query": "q3_one_month",
+      "cold_s": 1.0,
+      "warm_median_s": 0.45,
+      "warm_max_s": 0.62,
+      "files_read": 31,
+      "file_mb": 90.6,
+      "mb_read": 0.3
+    },
+    {
+      "layout": "day",
+      "query": "q4_full_by_month",
+      "cold_s": 32.7,
+      "warm_median_s": 18.75,
+      "warm_max_s": 20.43,
+      "files_read": 730,
+      "file_mb": 1931.2,
+      "mb_read": 7.7
+    },
+    {
+      "layout": "snappy",
+      "query": "q1_90d_day_category",
+      "cold_s": 5.11,
+      "warm_median_s": 2.92,
+      "warm_max_s": 7.34,
+      "files_read": 7,
+      "file_mb": 483.3,
+      "mb_read": 0.1
+    },
+    {
+      "layout": "snappy",
+      "query": "q2_promo_windows",
+      "cold_s": 0.69,
+      "warm_median_s": 0.66,
+      "warm_max_s": 1.22,
+      "files_read": 6,
+      "file_mb": 483.2,
+      "mb_read": 0.1
+    },
+    {
+      "layout": "snappy",
+      "query": "q3_one_month",
+      "cold_s": 0.93,
+      "warm_median_s": 0.64,
+      "warm_max_s": 1.63,
+      "files_read": 1,
+      "file_mb": 145.5,
+      "mb_read": 0.0
+    },
+    {
+      "layout": "snappy",
+      "query": "q4_full_by_month",
+      "cold_s": 25.55,
+      "warm_median_s": 18.84,
+      "warm_max_s": 18.91,
+      "files_read": 32,
+      "file_mb": 3155.2,
+      "mb_read": 0.4
+    },
+    {
+      "layout": "small",
+      "query": "q1_90d_day_category",
+      "cold_s": 4.61,
+      "warm_median_s": 3.44,
+      "warm_max_s": 3.59,
+      "files_read": 97,
+      "file_mb": 356.5,
+      "mb_read": 1.0
+    },
+    {
+      "layout": "small",
+      "query": "q2_promo_windows",
+      "cold_s": 1.04,
+      "warm_median_s": 0.61,
+      "warm_max_s": 1.47,
+      "files_read": 95,
+      "file_mb": 356.4,
+      "mb_read": 1.0
+    },
+    {
+      "layout": "small",
+      "query": "q3_one_month",
+      "cold_s": 0.53,
+      "warm_median_s": 0.42,
+      "warm_max_s": 1.1,
+      "files_read": 28,
+      "file_mb": 107.6,
+      "mb_read": 0.3
+    },
+    {
+      "layout": "small",
+      "query": "q4_full_by_month",
+      "cold_s": 27.13,
+      "warm_median_s": 17.77,
+      "warm_max_s": 26.17,
+      "files_read": 626,
+      "file_mb": 2306.1,
+      "mb_read": 6.5
+    }
+  ],
+  "answers_differ": [],
+  "answers": {
+    "q1_90d_day_category": {
+      "base": [
+        1440,
+        -5374386613004270978
+      ],
+      "day": [
+        1440,
+        -5374386613004270978
+      ],
+      "snappy": [
+        1440,
+        -5374386613004270978
+      ],
+      "small": [
+        1440,
+        -5374386613004270978
+      ]
+    },
+    "q2_promo_windows": {
+      "base": [
+        5,
+        -781154959661805933
+      ],
+      "day": [
+        5,
+        -781154959661805933
+      ],
+      "snappy": [
+        5,
+        -781154959661805933
+      ],
+      "small": [
+        5,
+        -781154959661805933
+      ]
+    },
+    "q3_one_month": {
+      "base": [
+        5,
+        2295527660442847610
+      ],
+      "day": [
+        5,
+        2295527660442847610
+      ],
+      "snappy": [
+        5,
+        2295527660442847610
+      ],
+      "small": [
+        5,
+        2295527660442847610
+      ]
+    },
+    "q4_full_by_month": {
+      "base": [
+        24,
+        -2570567612391258275
+      ],
+      "day": [
+        24,
+        -2570567612391258275
+      ],
+      "snappy": [
+        24,
+        -2570567612391258275
+      ],
+      "small": [
+        24,
+        -2570567612391258275
+      ]
+    }
+  }
+}

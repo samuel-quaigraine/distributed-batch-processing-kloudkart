@@ -1,0 +1,4 @@
+T1 one spec, compact(): months rewritten ['2026-02']; files per month after {'2025-11': 1, '2025-12': 1, '2026-01': 1, '2026-02': 1}; specs after [0]; procedure result [{'rewritten_data_files_count': 
+T2 two specs, compact(): months rewritten ['2026-02']; files per month after {'2025-11': 1, '2025-12': 1, '2026-01': 1, '2026-02': 1}; specs after [0]; procedure result [{'rewritten_data_files_count':
+T3 two specs, one call per month: months rewritten ['2026-02']; files per month after {'2025-11': 1, '2025-12': 1, '2026-01': 1, '2026-02': 1}; specs after [0]; procedure result [{'rewritten_data_file
+T4 both specs hold files, compact(): months rewritten ['2026-02', '2026-03']; files per month after {'2025-11': 1, '2025-12': 1, '2026-01': 1, '2026-02': 1, '2026-03': 1}; specs after [0, 1]; procedur

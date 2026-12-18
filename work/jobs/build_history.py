@@ -12,6 +12,8 @@ Steps, in order (Phase 3 adds the rest one at a time, each reconciled before the
      redesign STEP 1), before any write, on every kind of run
   2. reference: products and promotions (steps/load_reference.py)
   3. events: both clickstream platforms into one table (steps/load_events.py)
+  Run order since 2026-12-18 (drill 1 follow-up): events, then reference, then order lines, so a run
+  killed during the events write leaves products and promotions untouched; the numbering is kept.
   4. order lines: both export contracts into one table, newest export wins, order time from
      the purchase event (steps/load_order_lines.py; needs step 3's events)
   5. corrections: Finance's list as one MERGE into order_lines after tagging the snapshot
@@ -49,12 +51,13 @@ import json
 import sys
 from collections import Counter
 from dataclasses import asdict
+from pathlib import Path
 
 import config
 import month_reprocess
 from common.lake import current_snapshot, new_run_id
 from common.logs import get_logger, step
-from schema_gate import run_gate
+from schema_gate import SchemaGateError, run_gate
 from steps import (apply_corrections, load_events, load_order_lines, month_scope, promo_performance, reconcile,
                    reconcile_events, source_files)
 from steps.load_reference import load_products, load_promotions
@@ -91,6 +94,17 @@ def write_gate_report(dataset: str, run_id: str, checked: list, skipped: list[st
                                "checked": [asdict(c) for c in checked],
                                "skipped_hidden": skipped}, indent=1))
     log.info("gate report %s", out)
+
+
+def write_failed_gate_report(dataset: str, run_id: str, err: SchemaGateError, month: str | None = None) -> Path:
+    """A failed gate's report, beside (never over) the last good one: every problem, and what did pass."""
+    config.REPORT_DIR.mkdir(parents=True, exist_ok=True)
+    out = config.REPORT_DIR / f"schema_gate_{dataset}{'_' + month if month else ''}_failed.json"
+    out.write_text(json.dumps({"status": "FAILED", "run_id": run_id, "dataset": dataset, "month": month,
+                               "problems": err.problems, "checked": [asdict(c) for c in err.checked],
+                               "skipped_hidden": err.skipped}, indent=1))
+    log.error("gate FAILED: %d problem(s); report %s", len(err.problems), out)
+    return out
 
 
 def _month_rows(spark, ns: str, run_id: str, reference: list[dict], event_files: dict, deep: bool) -> tuple:
@@ -153,7 +167,11 @@ def gate(root, dataset: str, run_id: str, month: str | None = None) -> tuple[lis
     """Schema gate over every raw file (or the month's read set); returns the checked files and gate rows per source."""
     include = (lambda rel: month_scope.in_read_set(rel, month)) if month else None
     with step(log, "schema gate") as s:
-        checked, skipped = run_gate(root, include)
+        try:
+            checked, skipped = run_gate(root, include)
+        except SchemaGateError as err:
+            write_failed_gate_report(dataset, run_id, err, month)
+            raise
         write_gate_report(dataset, run_id, checked, skipped, month)
         raw_by_source = Counter()
         for c in checked:
@@ -198,13 +216,16 @@ def full_build(spark, root, ns: str, args, run_id: str, checked: list, raw_by_so
     # order_lines is the last load step, so it always runs; reference and events may be reused.
     runs = {name: i >= LOAD_STEPS.index(args.from_step) for i, name in enumerate(LOAD_STEPS)}
     reused = {}
-    results = reference(spark, root, ns, run_id, args.from_step, raw_by_source, reused, runs["reference"])
+    # Events first, then reference (drill 1 follow-up, PHASES 7.p7): events read neither products nor
+    # promotions, so a run killed in its longest step leaves those two tables untouched. Order lines
+    # need promotions (unknown codes stop the run), so reference still comes before them.
     event_files = load_events.files_by_platform(checked)
     if runs["events"]:
         with step(log, "events") as s:
             s.update(load_events.load_events(spark, event_files, ns, run_id))
     else:
         reused["events"] = reuse(spark, ns, "events", args.from_step)
+    results = reference(spark, root, ns, run_id, args.from_step, raw_by_source, reused, runs["reference"])
     # Lineage for the audit (review 2026-12-15): which run kind, and which events snapshot
     # order_ts was taken from; a partial run must never pass for a full rebuild.
     lineage = {"from_step": args.from_step, "full_rebuild": args.from_step == LOAD_STEPS[0],

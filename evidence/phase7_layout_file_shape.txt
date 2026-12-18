@@ -1,0 +1,54 @@
+26/12/18 04:55:26 INFO SparkContext: Running Spark version 4.1.2
+26/12/18 04:55:26 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 04:55:26 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 04:55:26 INFO ResourceUtils: ==============================================================
+26/12/18 04:55:26 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/18 04:55:26 INFO ResourceUtils: ==============================================================
+26/12/18 04:55:26 INFO SparkContext: Submitted application: layout_file_shape
+26/12/18 04:55:26 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 04:55:26 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 04:55:26 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 04:55:26 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 04:55:26 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 04:55:27 INFO Utils: Successfully started service 'sparkDriver' on port 36183.
+26/12/18 04:55:27 INFO SparkEnv: Registering MapOutputTracker
+26/12/18 04:55:27 INFO SparkEnv: Registering BlockManagerMaster
+26/12/18 04:55:27 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/18 04:55:27 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/18 04:55:27 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/18 04:55:27 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-54a63fdc-7bc3-4e27-96a1-fd5deb70b988
+26/12/18 04:55:27 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/18 04:55:28 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/18 04:55:28 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/18 04:55:28 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:36183/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797569726469
+26/12/18 04:55:28 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/18 04:55:28 INFO ResourceProfile: Limiting resource is cpu
+26/12/18 04:55:28 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/18 04:55:28 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 04:55:28 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 04:55:28 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 04:55:28 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 04:55:28 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 04:55:28 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/18 04:55:28 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 04:55:28 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 04:55:28 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/18 04:55:28 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@2ef85f76 for default.
+26/12/18 04:55:28 INFO Executor: Fetching spark://65bd0999553a:36183/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797569726469
+26/12/18 04:55:28 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:36183 after 34 ms (0 ms spent in bootstraps)
+26/12/18 04:55:28 INFO Utils: Fetching spark://65bd0999553a:36183/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-b4674a07-3d19-433c-8a89-50e63eaf9f72/userFiles-f69b65d0-a792-405b-a040-64b38430731e/fetchFileTemp8651766400614658266.tmp
+26/12/18 04:55:29 INFO Executor: Adding file:/tmp/spark-b4674a07-3d19-433c-8a89-50e63eaf9f72/userFiles-f69b65d0-a792-405b-a040-64b38430731e/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/18 04:55:29 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 34517.
+26/12/18 04:55:29 INFO NettyBlockTransferService: Server created on 65bd0999553a:34517
+26/12/18 04:55:29 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/18 04:55:29 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 34517, None)
+26/12/18 04:55:29 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:34517 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 34517, None)
+26/12/18 04:55:29 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 34517, None)
+26/12/18 04:55:29 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 34517, None)
+26/12/18 04:55:29 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797569728444/events_1_local-1797569728444.zstd
+submitted (lake.kk.events): 730 files, 1,797.5 MB on disk
+  2026-03-15: size 5.9 MB uncompressed, rows 132,938, row groups 1, event_ts sorted False, row groups overlapping the next 0 of 0
+  30 sampled files: row groups per file min 1 median 1 max 1; mean file 2.17 MB
+phase4_day_copy (lake.kk_layout.events_day): 730 files, 1,931.2 MB on disk
+  2026-03-15: size 5.3 MB uncompressed, rows 132,938, row groups 1, event_ts sorted False, row groups overlapping the next 0 of 0
+  30 sampled files: row groups per file min 1 median 1 max 1; mean file 2.82 MB

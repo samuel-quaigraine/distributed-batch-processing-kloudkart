@@ -41,8 +41,17 @@ The month is the unit of everything else: the month reprocess replaces exactly o
 - The existing two years and the hot 90 days are **not** rewritten for the change, because the measurement shows no gain (alternative A below).
 - `order_lines` stays by month (5.2): by day its files would be about 0.16 MB.
 - Category stays a join to `products` (alternative C).
-- **The final timed rebuilds write every event by day (5.5).** A rebuild from raw rewrites everything anyway, and it writes in the current spec. The submitted `events` table therefore holds day files only; the change from months stays visible in its snapshot and spec history. The cost is measured below (alternative A, the `day` layout).
+- **The final timed rebuilds write every event by day (5.5).** See the next amendment.
 - The month is still the unit of the reprocess. A month of `events` is now about 28–31 day partitions, replaced together in one commit, and the other months are untouched (`evidence/phase5_history_run.log`, check R1).
+
+**Amendment, decision 5.5: the final rebuilds ran after the change, so the submitted `events` table is by day (student, 2026-12-16; costed on the final table 2026-12-18):**
+- **Why a choice was needed:** a rebuild reads the raw exports and writes every row again, and Iceberg writes new files in the table's current spec. Rebuilding after the change gives day files only; rebuilding before it leaves month files for old data.
+- **Decision:** rebuild after the change. The submitted table holds day files only; the move from months stays visible in its spec and snapshot history.
+- **Rejected, keep months for the submitted table** (undo the change before the rebuilds): the full read would be about 2–2.5 s faster, but it undoes what the client asked for, and the 90-day query is no faster by month (alternative A below).
+- **Rejected, run the timed rebuilds before Phase 5:** Phase 4 tuning was still changing the code then, and rebuilding after Phase 5 without the change would need a second code path that ignores the current spec, kept only for timing.
+- **Rejected, rewrite only the hot 90 days by day:** the table would hold two specs for good. Two-spec maintenance was measured on the history at 613.8 s against 213.3 s (now fixed, `runtime_report.md`, "Mid-lab change: maintenance with two partition specs"), and the hot window moves every day, so the rewrite would recur. The 90-day query would not get faster.
+- **Measured cost on the final table** (layout queries rerun read-only, 2026-12-18, 4 CPU / 6 GB, warm median of 3, run 2 of 2; `runtime_report.md`, "Layout queries rerun on the final table"): full read 16.86 s against 14.39 s for the month copy (2.47 s; Phase 4 measured 2.05 s). A promotion's windows 0.28 s against 0.46 s. Same answers in every layout.
+- **Cost if wrong:** seconds on Module 5B's full read at today's volume, never a different number. If 5B reads the whole history often enough for that to matter, the recommendation becomes months with zstd and compaction, as Phase 4 found; at 3× (day files of about 7.4 MB), partitioning by month and sorting by day inside it is the next option to measure.
 
 **Amendment, the redesign (STEP 3, 2026-12-17):**
 - `lake.kk.events` sets `write.distribution-mode = none` and `write.spark.fanout.enabled = true` (`work/jobs/ddl/events_write_layout.sql`, applied on every run; metadata only).
@@ -110,8 +119,8 @@ The month is the unit of everything else: the month reprocess replaces exactly o
 - **What this costs:**
   - `order_lines` files are small (3.3–7.2 MB), because one month of order lines is small. That is accepted: 24 small files cost little to plan, and coarser partitions would break the month reprocess.
   - Queries by day or by category read a whole month's file and filter inside it.
-- **What day partitions cost (the submitted table, decision 5.5):** Module 5B's full read is about 2 s slower (16.27 against 14.22 s), and the table has about 730 files instead of 24–33. A promotion's windows get faster (0.23 against 0.44 s).
-- **Maintenance while a table holds two specs (known limit, not fixed):** on the history, compaction rewrote all 32 month-spec event files into 27, and took 613.8 s instead of 213.3 s. It moved no month to days and changed no row (`runtime_report.md`, "Mid-lab change: maintenance with two partition specs"). After a full rebuild the table has one spec again.
+- **What day partitions cost (the submitted table, decision 5.5):** Module 5B's full read is about 2 s slower (16.27 against 14.22 s in Phase 4; 16.86 against 14.39 s when rerun on the final table, 2026-12-18), and the table has about 730 files instead of 24–33. A promotion's windows get faster (0.23 against 0.44 s; 0.28 against 0.46 s on the final table). Rerun: `runtime_report.md`, "Layout queries rerun on the final table".
+- **Maintenance while a table holds two specs (found on the history, fixed 2026-12-18):** on the history, compaction rewrote all 32 month-spec event files into 27, and took 613.8 s instead of 213.3 s. It moved no month to days and changed no row. The cause was one compaction call over several months; `compact()` now runs one call per spec and month, tested first (`runtime_report.md`, "Mid-lab change: maintenance with two partition specs"). After a full rebuild the table has one spec again.
 - **What it costs the client if I am wrong:** seconds, not minutes, at today's volume. The worst measured difference between layouts is 2.05 s on a full read. Layout changes only speed, never the numbers: every layout returned identical answers to all four queries.
 - **What would make me revisit this:**
   - Adwoa's 90-day queries growing much slower than the measured 2.55–2.60 s.

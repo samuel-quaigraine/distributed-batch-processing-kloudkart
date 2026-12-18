@@ -50,8 +50,10 @@
 | Scale | Events | Runs | Finished | Time | Peak memory |
 |---|---|---|---|---|---|
 | 0.02 (dev) | 2,165,073 | 4 | 4 | median 41.7 s | 1,514–1,560 MiB |
-| 0.03 | not recorded here | 4 | 1 | 50.8 s (the one that finished); 47.8–49.6 s when killed | 2,108 MiB when killed |
-| 0.04 | not recorded here | 3 | 0 | killed at 41.6–45.3 s | the 2,048 MiB limit |
+| 0.03 | 3,223,678 generated (before injected repeats; `evidence/phase2_generate_scale_0.03.txt`) | 4 | 1 | 50.8 s (the one that finished); 47.8–49.6 s when killed | 2,108 MiB when killed |
+| 0.04 | 4,301,410 generated (before injected repeats; `evidence/phase2_generate_scale_0.04.txt`) | 3 | 0 | killed at 41.6–45.3 s | the 2,048 MiB limit |
+
+The 0.02 count is raw rows read; the 0.03 and 0.04 counts are the generator's own count, which comes before the injected repeated events. By the generator's count, dev has 2,156,831 (`evidence/phase0_generate_dev.txt`), 0.4% fewer than its raw rows.
 | 1.0 (history) | 107,923,388 | 3 | 0 | killed at 29.0–37.0 s | the 2,048 MiB limit |
 
 - **Largest scale it survives:** 0.02, reliably. 0.03 is the breaking point (1 of 4 finished) `[high]`.
@@ -429,10 +431,32 @@ Steps across the three measured states (median of each series; untuned is one ru
 - **Snappy saves no time and costs 42% more disk** (3,155.2 against 2,227.3 MB). zstd stays.
 - **Uncompacted small files** cost 0.84 s on the full read and 0.17 s on the promotion query. They make a one-month read 0.21 s faster, because 28 files spread over 4 cores while one file is read by one task. Compaction stays.
 - **Decision for ADR-004:** months, zstd and compaction are confirmed. The mid-lab change (Phase 5) is made as partition evolution for new data, but rewriting the existing 90 days by day is not worth its cost: it would not speed up the 90-day query.
-- **Amended later (decision 5.5, ADR-004):** the submitted `events` table is by day, not by month: 730 files of 2.46 MB on average (`evidence/gate3_files_history.txt`). This experiment prices that choice. Module 5B's full read is about 2.05 s slower (16.27 against 14.22 s), with about 730 files instead of 24–33. A promotion's windows get faster (0.23 against 0.44 s), and the 90-day query is unchanged. It was accepted because a rebuild from the raw exports writes in the current spec, so keeping months would have meant undoing the mid-lab change. The four queries were not rerun on the final table.
+- **Amended later (decision 5.5, ADR-004):** the submitted `events` table is by day, not by month: 730 files of 2.46 MB on average (`evidence/gate3_files_history.txt`). This experiment prices that choice. Module 5B's full read is about 2.05 s slower (16.27 against 14.22 s), with about 730 files instead of 24–33. A promotion's windows get faster (0.23 against 0.44 s), and the 90-day query is unchanged. It was accepted because a rebuild from the raw exports writes in the current spec, so keeping months would have meant undoing the mid-lab change (ADR-004, amendment for decision 5.5). The four queries were rerun on the final table on 2026-12-18 (next section).
 - **Not used:** the stage input bytes. Iceberg reads report almost none (54,550 bytes for q1 on base), so that column is not a measure of data read here. The scan metrics above are.
 
-### Mid-lab change: maintenance with two partition specs (known limit, not fixed)
+### Layout queries rerun on the final table (2026-12-18)
+
+**Why:** the Phase 4 experiment measured the table before decision 5.5. The submitted `events` table is by day, so its cost had to be measured, not inferred.
+
+**Method:** the same `work/jobs/layout_queries.py`, read-only, with base = the submitted `lake.kk.events` (730 day files, 1,797.5 MB) against the unchanged Phase 4 copies. History, 4 CPU / 6 GB, 1 cold run and 3 warm runs per query, layout order rotated. Run twice, back to back (2026-12-18, ended 04:54:39 and 05:02:50 UTC). Both runs PASS: every layout returned the same answers to every query. Sources: `evidence/phase7_layout_queries_final_history_run1.{log,json}`, `evidence/phase7_layout_queries_final_history_run2.{log,json}`.
+
+**Results, warm medians, run 2 (run 1 in brackets):**
+
+| Layout | q1 last 90 days | q2 one promotion | q3 one month | q4 full history |
+|---|---|---|---|---|
+| submitted: day, zstd (730 files) | 3.19 s (3.98) | 0.28 s (0.79) | 0.36 s (0.93) | 16.86 s (28.16) |
+| day copy, Phase 4 (730 files) | 2.60 s (2.85) | 0.23 s (0.24) | 0.40 s (0.45) | 16.66 s (18.75) |
+| month, snappy (32 files) | 2.31 s (2.92) | 0.46 s (0.66) | 0.53 s (0.64) | 14.39 s (18.84) |
+| month, zstd, small files (626 files) | 2.32 s (3.44) | 0.70 s (0.61) | 0.33 s (0.42) | 14.74 s (17.77) |
+
+**What this shows:**
+- **The day layout's cost holds on the final table:** the full read is 2.47 s slower than by month (16.86 against 14.39 s, run 2), against 2.05 s measured in Phase 4 `[high]`. The month-zstd base of Phase 4 no longer exists; the snappy copy stands in for it, because in Phase 4 the two differed by 0.30 s on this query (14.52 against 14.22 s).
+- **A promotion's windows stay faster by day:** 0.28 against 0.46 s.
+- **Run 1 is not used for the comparison.** Its submitted-table full read (28.16 s, worst 37.23 s) did not repeat in run 2 (16.86 s), and every layout was slower in run 1. The cause was not found `[guess]`: other load on the host. Both runs are kept.
+- **The submitted table is slower than the day copy on q1 in both runs** (3.19 against 2.60 s; 3.98 against 2.85 s). Not explained `[guess]`. One guess was ruled out: both tables have one row group per file and neither is sorted (`evidence/phase7_layout_file_shape.txt`, `work/jobs/adhoc/layout_file_shape.py`). The submitted table carries 3 manifests and 31 snapshots against 1 and 1, and one more column (18 against 17); none of these was tested. Worth at most about 1 s on one query.
+- **The decision stands** (ADR-004, amendment for decision 5.5): the measured cost of the day layout is about 2–2.5 s on a full read, at today's volume.
+
+### Mid-lab change: maintenance with two partition specs (known limit, fixed 2026-12-18)
 
 **What happened (full history, 2026-12-16, 4 CPU / 6 GB):**
 - After the change, `events` held two specs: 32 files by month (23 months) and 28 files by day (2026-02, reprocessed after the change).
@@ -442,12 +466,19 @@ Steps across the three measured states (median of each series; untuned is one ru
 - 4 months ended with 2 files instead of 1 (`evidence/phase5_history_events_files_after_maintenance.txt`).
 - Content is unchanged: every month's row count and hash, and the 90-day answer, match the capture taken before the change (check M2 PASS).
 
-**Cause:** not found `[guess]`: the call passes a `where` over the spec's time ranges and `output-spec-id`; one of them seems to make every file a candidate. Confirming it would take a dev test with single-file months under two specs.
+**Cause, confirmed 2026-12-18 `[high]`:** a throwaway catalog under `work/scratch`, never the lake, with 3 single-file months and one 2-file month (`work/tests/probe_two_spec_compaction.py`; `evidence/phase7_two_spec_compaction_probe.txt`):
+- T1, one spec, one call: only the 2-file month is rewritten.
+- T3, two specs, one call per month: only the 2-file month is rewritten.
+- T4, two specs, one call per spec, with the time ranges joined by OR and `output-spec-id`: every old file is rewritten, single-file months included. This is what ran on the history. One call over several months plans them as one group, so a month with one file is rewritten with the others.
 
-**Why it is not fixed (student decision, 2026-12-16):**
+**A second bug the probe found (T2), never run on the lake `[high]`:** when the table had evolved but all its files were still in the old spec, `compact()` took its one-spec path, which writes in the current spec. Every old month would have been re-partitioned by day. On the history both specs held files when maintenance ran, and the submitted table holds day files only, so this path never ran there.
+
+**Fix (2026-12-18, tests first):** `compact()` now compacts an evolved table one spec and one calendar month at a time, each into its own spec. Two checks were added to `work/tests/check_compaction_keeps_old_spec.py`: a single-file old month is not rewritten (check 5), and an evolved table whose files are all in the old spec keeps them there (check 6). Both FAIL on the old code and PASS on the new (`evidence/phase7_compaction_test_before.txt`, `evidence/phase7_compaction_test_after.txt`). The probe after the fix rewrites only the multi-file months in T2 and T4 (`evidence/phase7_two_spec_compaction_probe_after_fix.txt`). The history figures above are from the old code; maintenance on the history was not rerun.
+
+**Why it was not fixed at first (student decision, 2026-12-16):**
 - Correctness is not affected, only maintenance time and rewritten bytes.
 - Under decision 5.5 the final timed rebuilds write every month by day, so the submitted table has one spec. Its maintenance takes the single-spec path, which is the Phase 3 behaviour.
-- Cost if it matters later: about 400 s more per maintenance run while a table holds two specs, and 2.2 GB rewritten each time.
+- Cost while it was unfixed: about 400 s more per maintenance run while a table held two specs, and 2.2 GB rewritten each time.
 
 ### The Phase 1 guess against the measured verdict
 

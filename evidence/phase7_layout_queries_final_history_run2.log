@@ -1,0 +1,134 @@
+2026-12-18T04:56:28Z
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/18 04:56:32 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/18 04:56:35 INFO SparkContext: Running Spark version 4.1.2
+26/12/18 04:56:35 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 04:56:35 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 04:56:35 INFO ResourceUtils: ==============================================================
+26/12/18 04:56:35 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/18 04:56:35 INFO ResourceUtils: ==============================================================
+26/12/18 04:56:35 INFO SparkContext: Submitted application: layout_queries_history
+26/12/18 04:56:36 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 04:56:36 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 04:56:36 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 04:56:36 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 04:56:36 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 04:56:36 INFO Utils: Successfully started service 'sparkDriver' on port 46125.
+26/12/18 04:56:36 INFO SparkEnv: Registering MapOutputTracker
+26/12/18 04:56:36 INFO SparkEnv: Registering BlockManagerMaster
+26/12/18 04:56:36 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/18 04:56:36 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/18 04:56:36 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/18 04:56:36 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-6b32aa1a-fa7c-4867-a99b-83e1b1638b7b
+26/12/18 04:56:36 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/18 04:56:36 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/18 04:56:37 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/18 04:56:37 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:46125/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797569795806
+26/12/18 04:56:37 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/18 04:56:37 INFO ResourceProfile: Limiting resource is cpu
+26/12/18 04:56:37 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/18 04:56:37 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 04:56:37 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 04:56:37 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 04:56:37 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 04:56:37 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 04:56:37 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/18 04:56:37 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 04:56:37 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 04:56:37 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/18 04:56:37 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@27d97b78 for default.
+26/12/18 04:56:37 INFO Executor: Fetching spark://65bd0999553a:46125/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797569795806
+26/12/18 04:56:37 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:46125 after 33 ms (0 ms spent in bootstraps)
+26/12/18 04:56:37 INFO Utils: Fetching spark://65bd0999553a:46125/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-93a5fc71-7f24-4e31-b58d-1c27affa1f57/userFiles-a44becd3-fd19-4318-80fa-985766401fc1/fetchFileTemp1533675503726373959.tmp
+26/12/18 04:56:37 INFO Executor: Adding file:/tmp/spark-93a5fc71-7f24-4e31-b58d-1c27affa1f57/userFiles-a44becd3-fd19-4318-80fa-985766401fc1/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/18 04:56:37 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 34473.
+26/12/18 04:56:37 INFO NettyBlockTransferService: Server created on 65bd0999553a:34473
+26/12/18 04:56:37 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/18 04:56:37 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 34473, None)
+26/12/18 04:56:37 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:34473 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 34473, None)
+26/12/18 04:56:37 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 34473, None)
+26/12/18 04:56:37 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 34473, None)
+26/12/18 04:56:38 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797569797198/events_1_local-1797569797198.zstd
+2026-12-18 04:57:05,829 INFO layout_queries run 1 base q1_90d_day_category 11.22s rows=1440
+2026-12-18 04:57:07,608 INFO layout_queries run 1 base q2_promo_windows 1.72s rows=5
+2026-12-18 04:57:09,103 INFO layout_queries run 1 base q3_one_month 1.43s rows=5
+2026-12-18 04:57:36,443 INFO layout_queries run 1 base q4_full_by_month 27.31s rows=24
+2026-12-18 04:57:42,529 INFO layout_queries run 1 day q1_90d_day_category 6.05s rows=1440
+2026-12-18 04:57:42,835 INFO layout_queries run 1 day q2_promo_windows 0.27s rows=5
+2026-12-18 04:57:43,779 INFO layout_queries run 1 day q3_one_month 0.88s rows=5
+2026-12-18 04:58:09,069 INFO layout_queries run 1 day q4_full_by_month 25.24s rows=24
+2026-12-18 04:58:12,970 INFO layout_queries run 1 snappy q1_90d_day_category 3.87s rows=1440
+2026-12-18 04:58:13,678 INFO layout_queries run 1 snappy q2_promo_windows 0.68s rows=5
+2026-12-18 04:58:14,449 INFO layout_queries run 1 snappy q3_one_month 0.73s rows=5
+2026-12-18 04:58:31,443 INFO layout_queries run 1 snappy q4_full_by_month 16.95s rows=24
+2026-12-18 04:58:36,354 INFO layout_queries run 1 small q1_90d_day_category 4.86s rows=1440
+2026-12-18 04:58:37,364 INFO layout_queries run 1 small q2_promo_windows 0.97s rows=5
+2026-12-18 04:58:37,778 INFO layout_queries run 1 small q3_one_month 0.38s rows=5
+2026-12-18 04:58:55,843 INFO layout_queries run 1 small q4_full_by_month 18.02s rows=24
+2026-12-18 04:58:58,229 INFO layout_queries run 2 day q1_90d_day_category 2.34s rows=1440
+2026-12-18 04:58:58,491 INFO layout_queries run 2 day q2_promo_windows 0.23s rows=5
+2026-12-18 04:58:58,930 INFO layout_queries run 2 day q3_one_month 0.40s rows=5
+2026-12-18 04:59:13,989 INFO layout_queries run 2 day q4_full_by_month 15.03s rows=24
+2026-12-18 04:59:16,331 INFO layout_queries run 2 snappy q1_90d_day_category 2.31s rows=1440
+2026-12-18 04:59:16,802 INFO layout_queries run 2 snappy q2_promo_windows 0.43s rows=5
+2026-12-18 04:59:17,336 INFO layout_queries run 2 snappy q3_one_month 0.51s rows=5
+2026-12-18 04:59:31,155 INFO layout_queries run 2 snappy q4_full_by_month 13.79s rows=24
+2026-12-18 04:59:33,341 INFO layout_queries run 2 small q1_90d_day_category 2.13s rows=1440
+2026-12-18 04:59:34,089 INFO layout_queries run 2 small q2_promo_windows 0.71s rows=5
+2026-12-18 04:59:34,455 INFO layout_queries run 2 small q3_one_month 0.33s rows=5
+2026-12-18 04:59:49,014 INFO layout_queries run 2 small q4_full_by_month 14.52s rows=24
+2026-12-18 04:59:52,245 INFO layout_queries run 2 base q1_90d_day_category 3.19s rows=1440
+2026-12-18 04:59:52,550 INFO layout_queries run 2 base q2_promo_windows 0.27s rows=5
+2026-12-18 04:59:52,928 INFO layout_queries run 2 base q3_one_month 0.34s rows=5
+2026-12-18 05:00:09,828 INFO layout_queries run 2 base q4_full_by_month 16.86s rows=24
+2026-12-18 05:00:11,952 INFO layout_queries run 3 snappy q1_90d_day_category 2.09s rows=1440
+2026-12-18 05:00:12,453 INFO layout_queries run 3 snappy q2_promo_windows 0.46s rows=5
+2026-12-18 05:00:13,019 INFO layout_queries run 3 snappy q3_one_month 0.53s rows=5
+2026-12-18 05:00:27,444 INFO layout_queries run 3 snappy q4_full_by_month 14.39s rows=24
+2026-12-18 05:00:29,800 INFO layout_queries run 3 small q1_90d_day_category 2.32s rows=1440
+2026-12-18 05:00:30,543 INFO layout_queries run 3 small q2_promo_windows 0.70s rows=5
+2026-12-18 05:00:30,887 INFO layout_queries run 3 small q3_one_month 0.31s rows=5
+2026-12-18 05:00:45,679 INFO layout_queries run 3 small q4_full_by_month 14.74s rows=24
+2026-12-18 05:00:48,145 INFO layout_queries run 3 base q1_90d_day_category 2.42s rows=1440
+2026-12-18 05:00:48,463 INFO layout_queries run 3 base q2_promo_windows 0.28s rows=5
+2026-12-18 05:00:48,867 INFO layout_queries run 3 base q3_one_month 0.36s rows=5
+2026-12-18 05:01:04,918 INFO layout_queries run 3 base q4_full_by_month 15.99s rows=24
+2026-12-18 05:01:07,594 INFO layout_queries run 3 day q1_90d_day_category 2.60s rows=1440
+2026-12-18 05:01:07,828 INFO layout_queries run 3 day q2_promo_windows 0.19s rows=5
+2026-12-18 05:01:08,238 INFO layout_queries run 3 day q3_one_month 0.37s rows=5
+2026-12-18 05:01:25,366 INFO layout_queries run 3 day q4_full_by_month 17.08s rows=24
+2026-12-18 05:01:28,283 INFO layout_queries run 4 small q1_90d_day_category 2.86s rows=1440
+2026-12-18 05:01:28,860 INFO layout_queries run 4 small q2_promo_windows 0.53s rows=5
+2026-12-18 05:01:29,300 INFO layout_queries run 4 small q3_one_month 0.39s rows=5
+2026-12-18 05:01:44,461 INFO layout_queries run 4 small q4_full_by_month 15.11s rows=24
+2026-12-18 05:01:47,896 INFO layout_queries run 4 base q1_90d_day_category 3.38s rows=1440
+2026-12-18 05:01:48,283 INFO layout_queries run 4 base q2_promo_windows 0.33s rows=5
+2026-12-18 05:01:48,741 INFO layout_queries run 4 base q3_one_month 0.40s rows=5
+2026-12-18 05:02:06,813 INFO layout_queries run 4 base q4_full_by_month 17.99s rows=24
+2026-12-18 05:02:10,771 INFO layout_queries run 4 day q1_90d_day_category 3.89s rows=1440
+2026-12-18 05:02:11,056 INFO layout_queries run 4 day q2_promo_windows 0.23s rows=5
+2026-12-18 05:02:11,522 INFO layout_queries run 4 day q3_one_month 0.41s rows=5
+2026-12-18 05:02:28,238 INFO layout_queries run 4 day q4_full_by_month 16.66s rows=24
+2026-12-18 05:02:30,847 INFO layout_queries run 4 snappy q1_90d_day_category 2.56s rows=1440
+2026-12-18 05:02:31,412 INFO layout_queries run 4 snappy q2_promo_windows 0.51s rows=5
+2026-12-18 05:02:32,250 INFO layout_queries run 4 snappy q3_one_month 0.78s rows=5
+2026-12-18 05:02:48,721 INFO layout_queries run 4 snappy q4_full_by_month 16.42s rows=24
+2026-12-18 05:02:50,259 INFO layout_queries SUMMARY base   q1_90d_day_category  cold  11.22s warm median   3.19s max   3.38s files    91 file MB    273.7 read MB      0.7
+2026-12-18 05:02:50,259 INFO layout_queries SUMMARY base   q2_promo_windows     cold   1.72s warm median   0.28s max   0.33s files     9 file MB     24.1 read MB      2.6
+2026-12-18 05:02:50,261 INFO layout_queries SUMMARY base   q3_one_month         cold   1.43s warm median   0.36s max   0.40s files    31 file MB     84.5 read MB      0.3
+2026-12-18 05:02:50,262 INFO layout_queries SUMMARY base   q4_full_by_month     cold  27.31s warm median  16.86s max  17.99s files   730 file MB   1797.5 read MB      5.9
+2026-12-18 05:02:50,264 INFO layout_queries SUMMARY day    q1_90d_day_category  cold   6.05s warm median   2.60s max   3.89s files    91 file MB    294.7 read MB      0.9
+2026-12-18 05:02:50,265 INFO layout_queries SUMMARY day    q2_promo_windows     cold   0.27s warm median   0.23s max   0.23s files     9 file MB     25.9 read MB      0.4
+2026-12-18 05:02:50,266 INFO layout_queries SUMMARY day    q3_one_month         cold   0.88s warm median   0.40s max   0.41s files    31 file MB     90.6 read MB      0.3
+2026-12-18 05:02:50,268 INFO layout_queries SUMMARY day    q4_full_by_month     cold  25.24s warm median  16.66s max  17.08s files   730 file MB   1931.2 read MB      7.7
+2026-12-18 05:02:50,270 INFO layout_queries SUMMARY snappy q1_90d_day_category  cold   3.87s warm median   2.31s max   2.56s files     7 file MB    483.3 read MB      0.1
+2026-12-18 05:02:50,271 INFO layout_queries SUMMARY snappy q2_promo_windows     cold   0.68s warm median   0.46s max   0.51s files     6 file MB    483.2 read MB      0.1
+2026-12-18 05:02:50,273 INFO layout_queries SUMMARY snappy q3_one_month         cold   0.73s warm median   0.53s max   0.78s files     1 file MB    145.5 read MB      0.0
+2026-12-18 05:02:50,274 INFO layout_queries SUMMARY snappy q4_full_by_month     cold  16.95s warm median  14.39s max  16.42s files    32 file MB   3155.2 read MB      0.4
+2026-12-18 05:02:50,276 INFO layout_queries SUMMARY small  q1_90d_day_category  cold   4.86s warm median   2.32s max   2.86s files    97 file MB    356.5 read MB      1.0
+2026-12-18 05:02:50,277 INFO layout_queries SUMMARY small  q2_promo_windows     cold   0.97s warm median   0.70s max   0.71s files    95 file MB    356.4 read MB      1.0
+2026-12-18 05:02:50,278 INFO layout_queries SUMMARY small  q3_one_month         cold   0.38s warm median   0.33s max   0.39s files    28 file MB    107.6 read MB      0.3
+2026-12-18 05:02:50,279 INFO layout_queries SUMMARY small  q4_full_by_month     cold  18.02s warm median  14.74s max  15.11s files   626 file MB   2306.1 read MB      6.5
+2026-12-18 05:02:50,280 INFO layout_queries PASS: answers differ between layouts for no query; report /home/jovyan/work/reports/layout_queries_history.json
+HOST exit=0 end_utc=2026-12-18T05:02:50Z cpus=4 mem_gb=6

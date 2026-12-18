@@ -1,0 +1,34 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/18 05:32:15 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+OK   1 shift_ids crafted values: ['E2000071102', 'ev2047560136', 'KK-2001000000', 's-2010424882', None]
+OK   1 shift_ids refuses ['E7x']
+OK   1 shift_ids refuses ['E007']
+OK   1 shift_ids refuses ['E1000000000']
+OK   1 shift_ids refuses ['12345']
+OK   2 non-empty destination refused
+OK   2 destination inside source refused
+OK   2 nothing written inside the source
+2026-12-18 05:32:23,777 INFO replicate_history 1000 of 9226 files
+2026-12-18 05:32:29,877 INFO replicate_history 2000 of 9226 files
+2026-12-18 05:32:35,891 INFO replicate_history 3000 of 9226 files
+2026-12-18 05:32:42,103 INFO replicate_history 4000 of 9226 files
+2026-12-18 05:32:48,238 INFO replicate_history 5000 of 9226 files
+2026-12-18 05:32:54,320 INFO replicate_history 6000 of 9226 files
+2026-12-18 05:33:00,439 INFO replicate_history 7000 of 9226 files
+2026-12-18 05:33:06,720 INFO replicate_history 8000 of 9226 files
+2026-12-18 05:33:15,971 INFO replicate_history 9000 of 9226 files
+replicated: {'files': 9226, 'source_rows': {'clickstream': 2165073, 'corrections': 35, 'orders': 106023}, 'written_rows': {'clickstream': 6495219, 'corrections': 105, 'orders': 318069}, 'dry_run': False}
+OK   3 schema gate passes on the copy (27672 files)
+OK   3 events_new: 4354656 = 3 x 1451552
+OK   3 events_old: 2140563 = 3 x 713521
+OK   3 corrections: 105 = 3 x 35
+OK   3 order_lines: 318069 = 3 x 106023
+OK   3 products: 1200 = 1 x 1200
+OK   3 promotions: 74 = 1 x 74
+OK   6 no hidden paths copied ([])
+OK   4 9224 source Parquet files, 3 copies each: []
+OK   5 corrections header once
+OK   5 corrections: 105 rows = 3 x 35, ids shifted
+OK   7 clickstream.event_id: shifted ids meeting source ids per copy [0, 0]
+OK   7 orders.order_id: shifted ids meeting source ids per copy [0, 0]
+PASS

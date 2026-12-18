@@ -28,9 +28,13 @@ Scenarios, each on a fresh "step 3" overwrite:
 correction_reason (Phase 5, decision 5.1): after scenario 1 the three corrected lines carry
 Finance's reason text for their row (three different texts), the other lines NULL, and the line at
 tag before_corrections has none.
+Since redesign STEP 1 a rejects write looks up each file's number in {ns}.source_files, which a real
+run fills at its start. Setup registers the two CSVs there the same way (fixed 2026-12-18: the check
+had failed with TABLE_OR_VIEW_NOT_FOUND since STEP 1, evidence/phase7_merge_corrections_on_head.txt).
 """
 
 import sys
+from collections import namedtuple
 from decimal import Decimal
 from pathlib import Path
 
@@ -41,10 +45,12 @@ from pyspark.sql import functions as F  # noqa: E402
 import config  # noqa: E402
 from common.lake import current_snapshot, ensure_table, new_run_id, replace_all  # noqa: E402
 from steps import apply_corrections as ac  # noqa: E402
+from steps import source_files  # noqa: E402
 
 NS = "lake.kk_test"
 LINES_TABLE = f"{NS}.order_lines"
-TABLES = ("order_lines", "corrections_applied", "rejects")
+TABLES = ("order_lines", "corrections_applied", "rejects", "source_files")
+CheckedFile = namedtuple("CheckedFile", "path rows source")   # the fields register() reads from the gate
 DATA = Path(__file__).resolve().parent / "data"
 CSV, CONFLICT_CSV = str(DATA / "merge_corrections.csv"), str(DATA / "merge_corrections_conflict.csv")
 DEFAULT = {"customer_id": "C0000001", "product_id": "1", "order_ts": "2026-03-07 14:10:00",
@@ -71,6 +77,13 @@ def drop_test_tables(spark) -> None:
         raise RuntimeError(f"{NS} is a real namespace; this check only writes to a throwaway one")
     for t in TABLES:
         spark.sql(f"DROP TABLE IF EXISTS {NS}.{t} PURGE")
+
+
+def register_csvs(spark) -> None:
+    """Number the two correction CSVs in source_files, as a run's schema gate step does."""
+    checked = [CheckedFile(path, sum(1 for _ in open(path, encoding="utf-8")) - 1, ac.SOURCE)
+               for path in (CSV, CONFLICT_CSV)]
+    source_files.register(spark, NS, checked, "check_merge_corrections")
 
 
 def write_step3_lines(spark) -> int:
@@ -191,6 +204,7 @@ def main() -> int:
     fails: list[str] = []
     try:
         drop_test_tables(spark)
+        register_csvs(spark)
         fails = scenarios(spark)
         if not fails:
             drop_test_tables(spark)

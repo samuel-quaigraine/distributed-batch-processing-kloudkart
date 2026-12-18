@@ -17,6 +17,12 @@ Then the compaction that maintain_tables.py runs. Checks:
   2 old months are compacted: 1 file each (compaction still works on them)
   3 the new month is compacted in the new spec: every file of 2026-03 has the day spec, 1 per day
   4 same rows (count and hash) before and after
+Added 2026-12-18 (Phase 7, A4; evidence/phase7_two_spec_compaction_probe.txt): month 2025-12 is written once
+(a single-file old month) in the setup above, and a second table is evolved with only old-spec files.
+  5 a single-file old month is not rewritten (its file path is unchanged). Before: FAIL, every old
+    file was rewritten (one call over all old months plans them as one group)
+  6 an evolved table whose files are all in the old spec keeps them in the old spec. Before: FAIL,
+    compact() took its one-spec path and wrote them into the day spec
 """
 
 import sys
@@ -47,28 +53,46 @@ def fingerprint(spark, table: str) -> tuple:
 def run(spark, table: str) -> list[str]:
     spark.sql(f"CREATE TABLE {table} (id BIGINT, ts TIMESTAMP) USING iceberg PARTITIONED BY (months(ts)) "
               f"TBLPROPERTIES ('format-version' = '2')")
-    for day in ("2026-01-10", "2026-01-20", "2026-02-10", "2026-02-20"):
+    for day in ("2025-12-10", "2026-01-10", "2026-01-20", "2026-02-10", "2026-02-20"):
         write(spark, table, day, 50)
     spark.sql(f"ALTER TABLE {table} REPLACE PARTITION FIELD months(ts) WITH days(ts)")
     for _ in range(2):
         for day in ("2026-03-10", "2026-03-20"):
             write(spark, table, day, 50)
     before = fingerprint(spark, table)
+    single_before = {f["file_path"] for f in lake_files.files(spark, table) if f["month"] == "2025-12"}
     print("BEFORE", sorted((f["month"], f["spec_id"]) for f in lake_files.files(spark, table)))
     print("COMPACTION", maintain_tables.compact(spark, table))
     after = lake_files.files(spark, table)
     print("AFTER ", sorted((f["month"], f["spec_id"]) for f in after))
     old = [f for f in after if f["month"] in ("2026-01", "2026-02")]
+    single_after = {f["file_path"] for f in after if f["month"] == "2025-12"}
     new = [f for f in after if f["month"] == "2026-03"]
     checks = {
         "1 old months keep spec 0": {f["spec_id"] for f in old} == {0},
         "2 old months compacted to 1 file each": len(old) == 2,
         "3 new month in the day spec, 1 file per day": {f["spec_id"] for f in new} == {1} and len(new) == 2,
         "4 same rows": fingerprint(spark, table) == before,
+        "5 single-file old month not rewritten": single_after == single_before and len(single_before) == 1,
     }
     for name, ok in checks.items():
         print(f"{'OK  ' if ok else 'FAIL'} {name}")
     return [n for n, ok in checks.items() if not ok]
+
+
+def run_old_only(spark, table: str) -> list[str]:
+    """Check 6: evolved, but every file still in the old spec (maintenance right after the ALTER)."""
+    spark.sql(f"CREATE TABLE {table} (id BIGINT, ts TIMESTAMP) USING iceberg PARTITIONED BY (months(ts)) "
+              f"TBLPROPERTIES ('format-version' = '2')")
+    for day in ("2026-01-10", "2026-01-20"):
+        write(spark, table, day, 50)
+    spark.sql(f"ALTER TABLE {table} REPLACE PARTITION FIELD months(ts) WITH days(ts)")
+    before = fingerprint(spark, table)
+    maintain_tables.compact(spark, table)
+    after = lake_files.files(spark, table)
+    ok = {f["spec_id"] for f in after} == {0} and len(after) == 1 and fingerprint(spark, table) == before
+    print(f"{'OK  ' if ok else 'FAIL'} 6 old-spec-only table stays in spec 0: {sorted((f['month'], f['spec_id']) for f in after)}")
+    return [] if ok else ["6 old-spec-only table stays in spec 0"]
 
 
 def main() -> int:
@@ -77,14 +101,16 @@ def main() -> int:
     spark.conf.set(f"spark.sql.catalog.{CATALOG}.type", "hadoop")
     spark.conf.set(f"spark.sql.catalog.{CATALOG}.warehouse", WAREHOUSE)
     table = f"{CATALOG}.db.t_{int(time.time())}"
+    table_old = f"{table}_old_only"
     try:
         spark.sql(f"CREATE NAMESPACE IF NOT EXISTS {CATALOG}.db")
         try:
-            fails = run(spark, table)
+            fails = run(spark, table) + run_old_only(spark, table_old)
         except AttributeError as e:                 # before the fix: no compact() to call
             fails = [f"maintain_tables has no compact(): {e}"]
     finally:
         spark.sql(f"DROP TABLE IF EXISTS {table} PURGE")
+        spark.sql(f"DROP TABLE IF EXISTS {table_old} PURGE")
         spark.stop()
     print("PASS" if not fails else f"FAIL {fails}")
     return 1 if fails else 0

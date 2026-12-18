@@ -30,6 +30,7 @@ Decisions are explained in [decisions/](decisions/), and timings in [runtime_rep
 ```
 
 Steps 1 to 7 are one job, `work/jobs/build_history.py`.
+In a full build, step 3 runs before step 2: events load first, so a run killed during the events write leaves products and promotions untouched (drill 1 follow-up). Order lines need the promotions, so step 2 still comes before step 4.
 Every step logs its start, end, rows and duration through `work/jobs/common/logs.py`.
 
 ## Datasets and namespaces
@@ -67,7 +68,7 @@ What is wrong with them, ranked by danger, is in [data_findings.md](data_finding
 - A file that matches no contract stops the whole run before a single row is written. The error names the file, the contract, and the missing and unexpected columns.
 - Hidden paths, such as `.ipynb_checkpoints`, are skipped and listed, never read.
 - The gate also counts the rows of every file. Step 6 checks the rows read against these counts.
-- Output: `work/reports/schema_gate_<dataset>.json`.
+- Output: `work/reports/schema_gate_<dataset>.json` when it passes. When it fails, `work/reports/schema_gate_<dataset>_failed.json` lists every problem and the files that did pass; the last good report is left as it was.
 
 Drill 2 tested this rule with a renamed discount column. The run stopped 2.7 s after start, and nothing was written ([post-mortem](postmortems/2026-12-18-drill2-changed-column.md)).
 

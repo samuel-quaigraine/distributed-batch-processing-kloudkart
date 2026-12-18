@@ -83,6 +83,6 @@ A new order export was dropped beside the dev exports. In it, the discount colum
 |---|---|---|
 | Runbook section 5: where the gate's message is when it fails; how to measure what a silent read would do | data engineer | done (runbook changelog 2026-12-18) |
 | `drill2_make_export.py`: read the source with `partitioning=None` so the drill file has only the planned change | data engineer | done (checked in the container; not re-run, the folder stays until all phases are done) |
-| Write the gate report on failure as well, so section 5's step 1 has a file to read | data engineer | not done; the log holds the same message |
+| Write the gate report on failure as well, so section 5's step 1 has a file to read | data engineer | done 2026-12-18 (PHASES 7.p7): a failed gate writes `schema_gate_<dataset>_failed.json` with every problem; `work/tests/check_gate_report_on_failure.py` FAILED before and PASSES after (`evidence/phase7_followups_tests_before.txt`, `evidence/phase7_followups_tests_after.txt`); not yet re-run as a drill |
 | Consider quarantining the failed file and loading the rest (a `SCHEMA_MISMATCH` reject reason) instead of stopping the run | data engineer | not done: rejected for now, since one late file would then leave a month half-loaded without anyone deciding it |
 | Remove `/home/jovyan/data/drill2` (our own folder of links and one file; no raw export is touched) | student | after all phases are done |

@@ -127,6 +127,25 @@ incidents:
     status: "closed 2026-12-18"
     runbook_gaps: "Section 5 pointed at work/reports/schema_gate_<dataset>.json, which a failed gate never writes; no way given to measure a silent read. Both fixed 2026-12-18."
     follow_ups:
-      - "Write the gate report on failure too (not done)."
+      - "Write the gate report on failure too (done 2026-12-18, PHASES 7.p7; test FAIL before, PASS after)."
       - "Quarantine-and-continue considered, not adopted (post-mortem)."
     postmortem: postmortems/2026-12-18-drill2-changed-column.md
+
+  - id: INC-005
+    date: 2026-12-18
+    type: test_broken
+    drill: false
+    job: work/tests/check_merge_corrections.py (via work/run/tests.sh)
+    table: lake.kk_test (throwaway test namespace)
+    month: none
+    symptom: "check_merge_corrections FAIL: TABLE_OR_VIEW_NOT_FOUND lake.kk_test.source_files. Found by the full suite run of PHASES 7.p7."
+    root_cause: "[high] Redesign STEP 1 (8a58119) made every rejects write look up file numbers in {ns}.source_files, which a real run fills at its start. The test builds its own namespace and never registered its CSVs. The same failure on the committed code (evidence/phase7_merge_corrections_on_head.txt), so it predates 7.p7. [med] The check was not run after STEP 1: the STEP gates ran the dev chain and golden checks, not this suite."
+    half_written_visible: false
+    half_written_detail: "Test namespace only; no curated table touched. The pipeline itself was not wrong: dev and history runs register source_files before any rejects write."
+    recovery: "Test setup now registers the two CSVs through steps.source_files.register, as a run does. PASS (evidence/phase7_merge_corrections_after_fix.txt)."
+    cleanup: "None: the check drops lake.kk_test tables on a pass."
+    reconciled: true
+    reconciled_detail: "No curated write."
+    status: "closed 2026-12-18"
+    follow_ups:
+      - "Run work/run/tests.sh after every change to shared code, not only the step's own checks (PIPELINE.md, Tests)."

@@ -1,0 +1,24 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/18 05:22:26 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-12-18 05:22:28,342 INFO build_history START events
+2026-12-18 05:22:28,343 INFO build_history END events ok in 0.0s 
+2026-12-18 05:22:28,345 INFO build_history START reference
+2026-12-18 05:22:28,345 INFO build_history END reference ok in 0.0s products=1 promotions=1
+2026-12-18 05:22:28,346 INFO build_history lineage {'from_step': 'reference', 'full_rebuild': True, 'reused_snapshots': {}, 'order_lines_from_events_snapshot': 1}
+2026-12-18 05:22:28,347 INFO build_history START reconcile
+2026-12-18 05:22:28,348 INFO build_history END reconcile ok in 0.0s 
+2026-12-18 05:22:28,349 INFO build_history START promo performance
+2026-12-18 05:22:28,350 INFO build_history END promo performance ok in 0.0s 
+2026-12-18 05:22:28,351 INFO build_history START events
+2026-12-18 05:22:28,352 INFO build_history END events ok in 0.0s 
+2026-12-18 05:22:28,353 INFO build_history lineage {'from_step': 'events', 'full_rebuild': False, 'reused_snapshots': {'products': 1, 'promotions': 1}, 'order_lines_from_events_snapshot': 1}
+2026-12-18 05:22:28,353 INFO build_history START reconcile
+2026-12-18 05:22:28,354 INFO build_history END reconcile ok in 0.0s 
+2026-12-18 05:22:28,355 INFO build_history START promo performance
+2026-12-18 05:22:28,355 INFO build_history END promo performance ok in 0.0s 
+2026-12-18 05:22:28,356 INFO build_history lineage {'from_step': 'order_lines', 'full_rebuild': False, 'reused_snapshots': {'events': 1, 'products': 1, 'promotions': 1}, 'order_lines_from_events_snapshot': 1}
+2026-12-18 05:22:28,357 INFO build_history START reconcile
+2026-12-18 05:22:28,358 INFO build_history END reconcile ok in 0.0s 
+2026-12-18 05:22:28,359 INFO build_history START promo performance
+2026-12-18 05:22:28,360 INFO build_history END promo performance ok in 0.0s 
+PASS

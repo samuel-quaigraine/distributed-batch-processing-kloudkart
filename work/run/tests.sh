@@ -11,7 +11,8 @@ source "$(dirname "$0")/_lib.sh"
 
 CHECKS=(check_classify_events check_classify_order_lines check_classify_corrections check_merge_corrections
         check_promo_performance check_promo_net_effect check_file_numbers check_file_fingerprints
-        check_maintain_tables check_compaction_keeps_old_spec check_replicate_history)
+        check_maintain_tables check_compaction_keeps_old_spec check_replicate_history
+        check_build_order check_gate_report_on_failure)
 no_spark_job
 failed=()
 for c in "${CHECKS[@]}"; do

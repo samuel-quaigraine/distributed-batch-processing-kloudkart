@@ -1,0 +1,2 @@
+FAIL AnalysisException: [TABLE_OR_VIEW_NOT_FOUND] The table or view `lake`.`kk_test`.`source_files` cannot be found. Verify the spelling and correctness of the schema and catalog.
+1 FAILURES (tables kept in lake.kk_test for inspection)

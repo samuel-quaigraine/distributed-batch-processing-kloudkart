@@ -1,0 +1,56 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/18 05:12:57 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/18 05:13:00 INFO SparkContext: Running Spark version 4.1.2
+26/12/18 05:13:00 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 05:13:00 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 05:13:00 INFO ResourceUtils: ==============================================================
+26/12/18 05:13:00 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/18 05:13:00 INFO ResourceUtils: ==============================================================
+26/12/18 05:13:00 INFO SparkContext: Submitted application: check_classify_order_lines
+26/12/18 05:13:00 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 05:13:00 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 05:13:00 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 05:13:00 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 05:13:00 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 05:13:00 INFO Utils: Successfully started service 'sparkDriver' on port 34023.
+26/12/18 05:13:00 INFO SparkEnv: Registering MapOutputTracker
+26/12/18 05:13:00 INFO SparkEnv: Registering BlockManagerMaster
+26/12/18 05:13:00 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/18 05:13:00 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/18 05:13:00 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/18 05:13:00 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-296d13e4-fd8a-40eb-b965-a99ad218d8bd
+26/12/18 05:13:00 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/18 05:13:01 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/18 05:13:01 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/18 05:13:01 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:34023/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797570780003
+26/12/18 05:13:01 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/18 05:13:01 INFO ResourceProfile: Limiting resource is cpu
+26/12/18 05:13:01 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/18 05:13:01 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 05:13:01 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 05:13:01 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 05:13:01 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 05:13:01 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 05:13:01 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/18 05:13:01 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 05:13:01 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 05:13:01 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/18 05:13:01 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@27d97b78 for default.
+26/12/18 05:13:01 INFO Executor: Fetching spark://65bd0999553a:34023/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797570780003
+26/12/18 05:13:01 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:34023 after 40 ms (0 ms spent in bootstraps)
+26/12/18 05:13:01 INFO Utils: Fetching spark://65bd0999553a:34023/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-ca9171af-5be9-4228-bc0e-03e0aab15dd6/userFiles-e5f02b46-38f8-461d-9fbe-01a15de00404/fetchFileTemp15482661117791027592.tmp
+26/12/18 05:13:02 INFO Executor: Adding file:/tmp/spark-ca9171af-5be9-4228-bc0e-03e0aab15dd6/userFiles-e5f02b46-38f8-461d-9fbe-01a15de00404/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/18 05:13:02 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 42673.
+26/12/18 05:13:02 INFO NettyBlockTransferService: Server created on 65bd0999553a:42673
+26/12/18 05:13:02 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/18 05:13:02 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 42673, None)
+26/12/18 05:13:02 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:42673 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 42673, None)
+26/12/18 05:13:02 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 42673, None)
+26/12/18 05:13:02 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 42673, None)
+26/12/18 05:13:02 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797570781576/events_1_local-1797570781576.zstd
+STOP s1: valid copies of a line share one exported_at (3.1) (first 2 rows ['order_id', 'line_no', 'exported_at', 'sourc
+STOP s2: order_ts differs from the purchase event by an unexplained gap (3.6) (first 1 rows ['order_id', 'channel', 'or
+STOP s3: order_ts differs from the purchase event by an unexplained gap (3.6) (first 1 rows ['order_id', 'channel', 'or
+STOP s4: promo code not in promotions (3.12) (first 1 rows ['promo_code']): [('NOPE99',)]
+PASS

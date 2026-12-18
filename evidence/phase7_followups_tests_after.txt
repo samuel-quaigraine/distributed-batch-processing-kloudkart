@@ -1,0 +1,6 @@
+== check_build_order on working tree (after)
+PASS
+exit 0
+== check_gate_report_on_failure on working tree (after)
+PASS
+exit 0

@@ -90,4 +90,4 @@ From the snapshot history of every table, before and after (`evidence/drill1_dev
 | Run `maintain_tables.py --dataset dev` on or after 2026-12-19 02:24 UTC, with no other job writing; expect `orphans=312` removed and the data check unchanged | student | not done |
 | Runbook: row for "stopped after reference", the state command, `--deep-reconcile` time on dev, `.inprogress` event logs | data engineer | done (runbook changelog 2026-12-18) |
 | Measure `--deep-reconcile` on the history once, so the runbook can give its cost there | data engineer | not done |
-| Consider writing products and promotions after events, so a kill in the events step leaves no table changed | data engineer | not done; low value: their content does not change between runs, only the run id |
+| Write products and promotions after events, so a kill in the events step leaves no table changed | data engineer | done in code 2026-12-18 (PHASES 7.p7): `work/tests/check_build_order.py` FAILED before the change and PASSES after (`evidence/phase7_followups_tests_before.txt`, `evidence/phase7_followups_tests_after.txt`); a dev rebuild with the new order is for the student to run |

@@ -73,7 +73,8 @@ Check the first three. The table history is the source of truth; the log is only
 
 | Stopped after | What a reader sees until the rerun | How you can tell |
 |---|---|---|
-| step 2 `reference`, before `events` commits (drill 1) | `products` and `promotions` from the failed run, every other table from the previous run. The content is the same as before; only `loaded_run_id` differs, because the reference exports do not change between runs | their newest snapshot is newer than the newest `events` snapshot; `loaded_run_id` names a run with no `reconciliation` rows |
+| `events` killed mid-write (drill 1), full build since 2026-12-18 | nothing new: events run first, so no table of the failed run is committed yet (only `source_files` if the exports added a file). Before the change, `products` and `promotions` were already committed by the killed run (drill 1), with the same content and a new `loaded_run_id` | no table has a snapshot newer than the previous run's, apart from `source_files` |
+| step 2 `reference`, after `events` committed | new events with their rejects, `products` and `promotions` from the failed run | `products` snapshot newer than this run's `order_lines` |
 | step 3 `events`, before its `rejects` | new events, old rejects for them | reconciliation of this run missing; the next reconcile fails loudly |
 | step 4 `order_lines`, before step 5's MERGE | order lines **without** Finance's corrections, tagged `before_corrections` (INC-001) | the newest `order_lines` snapshot is an `overwrite` and the tag points at it; no `corrections_applied` rows of this run |
 | step 5 MERGE, before `corrections_applied` | corrected lines, an out-of-date audit table | `corrections_applied.run_id` older than the MERGE |
@@ -123,7 +124,7 @@ docker compose exec -T spark spark-submit $J/build_history.py --dataset $DS --mo
 
 The gate checks every raw file against its contract before anything is written. A stop here means **nothing was written**; the tables are still the last good run's.
 
-1. Read the error. A failed gate writes **no** report file: the `SchemaGateError` in the console and in `work/logs/build_history.log` (`FAIL schema gate`) names each file, its contract, and the missing and unexpected `name:type` pairs. `work/reports/schema_gate_<dataset>.json` (or `_<month>.json`) is written only when the gate passes. Rehearsed by drill 2 (`postmortems/2026-12-18-drill2-changed-column.md`).
+1. Read the report. A failed gate writes `work/reports/schema_gate_<dataset>_failed.json` (a month run: `schema_gate_<dataset>_<month>_failed.json`), with the run id, every problem (the file, its contract, and the missing and unexpected `name:type` pairs) and the files that did pass. The same text is in the console and in `work/logs/build_history.log` (`FAIL schema gate`). The last good report, `schema_gate_<dataset>.json`, is left as it was. Check the run id in the failed report matches the run that stopped. Rehearsed by drill 2 (`postmortems/2026-12-18-drill2-changed-column.md`).
    Check nothing changed: `tools/table_history.py --dataset <ds> --last 2` (section 1); the current snapshots must equal the last good run's.
    To size what a silent read would have done, read the file with the production schema and count the NULLs in the changed column; `work/jobs/tools/drill2_silent_read.py` is the pattern (drill 2: 5,233 of 5,233 discounts NULL, GHS 39,191.45 hidden).
 2. Do not edit, rename or move the file. It is evidence.
@@ -182,7 +183,7 @@ sql "SELECT spec_id, count(*) FROM lake.$NS.events.files GROUP BY spec_id"   # 0
 sql "SELECT count(*) FROM lake.$NS.order_lines WHERE correction_reason IS NOT NULL"   # equals corrections applied
 ```
 
-**Maintenance with two specs (known limit, not fixed).** While `events` holds files of both specs, maintenance compacts each spec into itself, so it never moves an old month to days. But it rewrites every month-spec file, single-file months included. On the history that took 613.8 s instead of about 213 s (`runtime_report.md`, "Mid-lab change: maintenance with two partition specs"). This is slow, not wrong: let it finish. After a full rebuild every file is by day, and maintenance is back to its normal time.
+**Maintenance with two specs (fixed 2026-12-18).** While `events` holds files of both specs, maintenance compacts each spec into itself, so it never moves an old month to days. Before the fix it also rewrote every month-spec file, single-file months included: on the history that took 613.8 s instead of about 213 s. It now compacts one spec and one month at a time, so a month that already has one file is left alone (`runtime_report.md`, "Mid-lab change: maintenance with two partition specs"). If an older copy of the code runs, it is slow, not wrong: let it finish.
 
 **Rolling the change back.** Do this only if the owner asks for it. These are writes to the lake, and none of them has been rehearsed `[guess]`.
 1. **Revert the code first.** The jobs re-apply the change on their next run. So without a code revert, a rollback lasts until the next run. Revert commit `fd5370d` (Phase 5 code) on a branch, and keep the tests.
@@ -210,6 +211,8 @@ sql "SELECT count(*) FROM lake.$NS.order_lines WHERE correction_reason IS NOT NU
 
 | Date | Change | Why |
 |---|---|---|
+| 2026-12-18 | Section 8: maintenance with two specs now compacts per spec and month (fix tested first) | The cause of the slow two-spec maintenance was confirmed in a throwaway catalog and fixed. |
+| 2026-12-18 | Section 5 step 1: a failed gate now writes `schema_gate_<dataset>_failed.json`; section 2: a full build loads events before products and promotions, so a kill in the events write leaves them untouched | Drill 1 and drill 2 follow-ups, actions taken (PHASES 7.p7) |
 | 2026-12-18 | Drill 2: section 5 step 1 now says where the gate's message is when it fails (no report file), how to check nothing changed, and how to size a silent read | Step 1 pointed at a report a failed gate never writes (`postmortems/2026-12-18-drill2-changed-column.md`). Steps 2-5 held. |
 | 2026-12-18 | Drill 1: section 1 gets the all-tables state command (`tools/table_history.py`) and the `.inprogress` event log note; section 2 gets the "stopped after reference" row; section 7 gets the `--deep-reconcile` time on dev | Gaps found by drill 1 (`postmortems/2026-12-18-drill1-killed-events-write.md`). The recovery itself (section 3) worked as written. |
 | 2026-12-17 | Redesign: new timings (final redesign series); `--deep-reconcile` and how the per-file reconcile works (section 7); every event file by day; the write properties in step 3 | STEPs 3–4 changed the events step and its reconcile; the old timings were 31 and 5 min. |

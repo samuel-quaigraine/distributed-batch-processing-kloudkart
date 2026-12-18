@@ -30,7 +30,7 @@ import argparse
 import json
 import os
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import config
@@ -130,27 +130,34 @@ def _rewrite(spark, table: str, where: str | None = None, spec: int | None = Non
 def compact(spark, table: str) -> list[dict]:
     """Step 1: bin-pack small data files (a group needs >= COMPACT_MIN_INPUT_FILES files).
 
-    A table with one partition spec is compacted in one call. After partition evolution (Phase 5,
-    events: months -> days), rewrite_data_files would write every group in the current spec and so
-    re-partition old months by day (work/tests/check_compaction_keeps_old_spec.py, FAIL before this
-    fix). So each spec is compacted on its own, into itself (output-spec-id), and only over its own
-    files: a where on the time ranges of that spec's files (a month is wholly in one spec, because a
-    month reprocess replaces the whole month).
+    A table never evolved is compacted in one call. After partition evolution (Phase 5, events:
+    months -> days) a single call would write every group in the current spec and re-partition old
+    months by day (work/tests/check_compaction_keeps_old_spec.py, check 1 and, for a table whose files
+    are all still in the old spec, check 6). So an evolved table is compacted per spec, into itself
+    (output-spec-id), and one call per calendar month of that spec's files: one call over all old
+    months planned them as one group and rewrote every old file, single-file months included (check 5;
+    evidence/phase7_two_spec_compaction_probe.txt, T3 against T4). A month is wholly in one spec,
+    because a month reprocess replaces the whole month.
     """
-    specs = [r.spec_id for r in spark.sql(f"SELECT DISTINCT spec_id FROM {table}.files ORDER BY 1").collect()]
-    if len(specs) <= 1:
-        return _rewrite(spark, table)
     fields = spark.table(f"{table}.files").schema["partition"].dataType.fieldNames()
-    sources = {f[: -len(s)] for f in fields for s in PARTITION_SUFFIXES if f.endswith(s)}
+    time_fields = [f for f in fields for s in PARTITION_SUFFIXES if f.endswith(s)]
+    specs = [r.spec_id for r in spark.sql(f"SELECT DISTINCT spec_id FROM {table}.files ORDER BY 1").collect()]
+    if len(time_fields) <= 1 and len(specs) <= 1:
+        return _rewrite(spark, table)
+    sources = {f[: -len(s)] for f in time_fields for s in PARTITION_SUFFIXES if f.endswith(s)}
     if len(sources) != 1:
         raise MaintenanceError(f"{table}: cannot compact specs {specs} of partition fields {fields} separately")
     col = sources.pop()
+    groups = spark.sql(f"SELECT DISTINCT spec_id, date_trunc('MM', readable_metrics.{col}.lower_bound) m "
+                       f"FROM {table}.files ORDER BY 1, 2").collect()
     done = []
-    for spec in specs:
-        bounds = spark.sql(f"SELECT DISTINCT readable_metrics.{col}.lower_bound lo, "
-                           f"readable_metrics.{col}.upper_bound hi FROM {table}.files WHERE spec_id = {spec}").collect()
-        where = " OR ".join(f"({col} >= TIMESTAMP '{b.lo}' AND {col} <= TIMESTAMP '{b.hi}')" for b in bounds)
-        done += _rewrite(spark, table, where, spec)
+    for g in groups:
+        if g.m is None:   # no column metrics on a file: its month is unknown, so no safe where
+            raise MaintenanceError(f"{table}: a spec {g.spec_id} file has no {col} bounds; cannot compact per month")
+        start = g.m.date()
+        end = date(start.year + start.month // 12, start.month % 12 + 1, 1)
+        where = f"{col} >= TIMESTAMP '{start} 00:00:00' AND {col} < TIMESTAMP '{end} 00:00:00'"
+        done += _rewrite(spark, table, where, g.spec_id)
     return done
 
 
