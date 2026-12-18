@@ -167,7 +167,7 @@ Use this only when a run **finished** but its numbers are wrong and a rerun cann
    ```bash
    docker compose exec -T spark spark-submit $J/maintain_tables.py --dataset $DS --dry-run   # lists candidates, changes nothing
    ```
-   and run it without `--dry-run` at least 24 hours after the failed run, while no other job is writing. It fails the run if any table's data or tag would change.
+   and run it without `--dry-run` at least 24 hours after the failed run, while no other job is writing. Why wait: Iceberg's `remove_orphan_files` refuses an age under 24 hours, because a shorter age could delete files a write still running needs. **Drill 1 on dev:** on or after 2026-12-19 02:24 UTC, `bash work/run/08_maintain.sh dev`; record the orphans removed and the bytes freed in a new evidence file, CLAIMS.md, the drill 1 post-mortem (close its action), REQUIREMENTS R26 and INC-003. It fails the run if any table's data or tag would change.
 3. **Log it.** Append the incident to `knowledge/incidents.yaml` (schema at the top of that file) and, within a day, write a blameless post-mortem in `postmortems/`. Add here anything this runbook got wrong.
 
 ## 8. The Phase 5 change: what it changes for recovery

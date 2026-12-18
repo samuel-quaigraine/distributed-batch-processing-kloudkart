@@ -285,7 +285,7 @@ All rows: Spark 4.1.2 local mode, 4 CPU / 6 GB, sleep off.
 - **AQE stays on** `[high]` on dev. Turning it off cost 34 s at the median, mostly in the corrections step (median 11.1 s on, 20.4 s off) and the events step. Without AQE's merging, the small `promo_windows` table (666 rows) was written as 190 files instead of 1 (`evidence/phase7_rollback_rehearsal_dev.log`, table history). The output was otherwise unchanged: the golden check passed on the last AQE-off rebuild (same log, step 1).
 - **64 shuffle partitions are faster on dev, but the setting is not adopted yet.** Dev is 2% of the history (2,156,785 of 107,493,310 events). On the history the events write shuffle is 8,917 MB (redesign section), so 64 partitions would mean about 140 MB per task against about 45 MB with 200 `[med]`, with a risk of spill under 6 GB `[guess]`. The two defaults differ in the same direction across all 3 pairs, but a dev gain does not prove a history gain.
 - **Checked on the history month 2026-03** (same script, 2 alternating pairs, 4 CPU / 6 GB, all 4 runs reconciled with no mismatch; `evidence/phase7_conf_shuffle64m_2026-03_{A,B}_p{1,2}.log`): default 283 and 280 s (median 281.5 s), 64 partitions 252 and 259 s (median 255.5 s). **−26 s (−9%)**, faster in both pairs. The gain is mostly the order-lines step (39.7 and 38.0 s against 23.6 and 25.4 s), then corrections and reconcile; the events step is unchanged (about 66 s). No spill showed in the step times.
-- **Adopted in the code on 2026-12-18** (`SHUFFLE_PARTITIONS = "64"` in `work/jobs/config.py`, PHASES 7.p10), then re-timed as series final3 (section "Series final3"): month median 259 s against 278 s at 200; rebuild median 1,240.5 s against 1,217 s, no gain, with the events step growing run by run. Both targets are still missed.
+- **Adopted in the code on 2026-12-18** (`SHUFFLE_PARTITIONS = "64"` in `work/jobs/config.py`, PHASES 7.p10), then re-timed as series final3 (section "Series final3"): month median 259 s against 278 s at 200; rebuild median 1,240.5 s against 1,217 s, no gain, with the events step growing run by run. Both targets are still missed. Why 64 is kept despite the rebuild: section "Series final3".
 - **The default side differs between the two series** (255 against 238 s median) with the same code and setting: the run-to-run spread on dev is about 7%, which is why only within-pair differences are compared.
 - **Output equality:** every run reconciled; the golden fingerprints were checked only after the AQE-off series, not on the 64-partition output `[med]` that it is equal.
 - **The 64-partition dev concern was not borne out on the history month** (above); a full history rebuild at 64 was not run.
@@ -379,6 +379,9 @@ STEPs 1 and 2 are failed experiments, kept here with their numbers. Neither made
 | Full rebuild, host wall | 1,217 s | 1,145 s | 1,240 s | **1,217 s** | 1,240 s | 1,200 s: **missed by 17 s** |
 | Month 2026-03, host wall | 277 s | 282 s | 278 s | **278 s** | 282 s | 180 s: **missed by 98 s** |
 
+- **Correctness:** every run exited 0 and reconciled, with 0 unbalanced files. Month 2026-03 run alone equals the third rebuild in every group of every table; the other 23 months are unchanged (files for 2026-03: 31 → 31; `evidence/final2_month_check.log`). The `before_corrections` tag is unchanged. Golden check PASS, 10 of 10 tables (`evidence/final2_golden_history.txt`).
+- **Logs:** `evidence/final2_rebuild_history_run1.log`, `evidence/final2_rebuild_history_run2.log`, `evidence/final2_rebuild_history_run3.log`, `evidence/final2_month_history_2026-03_run1.log`, `evidence/final2_month_history_2026-03_run2.log`, `evidence/final2_month_history_2026-03_run3.log`; stages of all six runs in `evidence/final2_month_history_2026-03_run1_stages.txt`, `evidence/final2_month_history_2026-03_run2_stages.txt`, `evidence/final2_month_history_2026-03_run3_stages.txt`, `evidence/final2_rebuild_history_run1_stages.txt`, `evidence/final2_rebuild_history_run2_stages.txt`, `evidence/final2_rebuild_history_run3_stages.txt`.
+
 **Series final3: the submitted code, with 64 shuffle partitions** (`SERIES=final3 REBUILDS=4 MONTH_RUNS=4 bash work/jobs/run_final_series.sh` at commit `1f28656`, 2026-12-18 08:53–10:36 UTC; 4 CPU / 6 GB; 1 first run + 3 repeats each). Every run exited 0 and reconciled with no mismatch; the month equals the rebuild and the other months are untouched (`evidence/final3_month_check.log`, PASS); golden check PASS afterwards, 74 of 74 promotion rows equal (`evidence/final3_golden_history.txt`).
 
 | Run, 4 CPU / 6 GB | Run 1 (first) | Run 2 | Run 3 | Run 4 | Median of 4 | Target |
@@ -388,11 +391,11 @@ STEPs 1 and 2 are failed experiments, kept here with their numbers. Neither made
 | Month 2026-03, host wall | 243 s | 256 s | 262 s | 269 s | **259 s** | 180 s: **missed by 79 s** |
 
 - **64 partitions did not speed up the rebuild** in this series: 1,240.5 s against 1,217 s at 200, within the spread of either series (1,145–1,240 s and 1,198–1,307 s). The steps after events were not slower (reconcile 110.5–120.5 s against 121–129 s at 200), but the events step grew run by run, from 865.3 s to 983.0 s. Cause not found `[guess: the laptop slowing under 100 minutes of sustained load]`.
+- **Why 64 is kept, and what it costs** (student decision, 7.p12; no new runs). Measured: the month gains twice, −26 s in the A/B (281.5 → 255.5 s) and −19 s between series (278 → 259 s). The rebuild does not gain: 1,217 s at 200 against 1,240.5 s at 64, with overlapping ranges (1,145–1,240 and 1,198–1,307 s); its events step median went from 837.8 to 904.1 s. The event log of final3 rebuild run 2 shows why `[high]`: the events write stage ran 64 tasks of median 22.4 s and longest 54.0 s, spilled 5,650 MB to disk and took 428.0 s, against 169 tasks of 8.2 / 23.5 s, no spill and 377.9 s in final2 run 2 at 200 (`evidence/final3_rebuild_history_run2_stages.txt`, stage 9; `evidence/final2_rebuild_history_run2_stages.txt`, stage 36). Fewer, larger tasks on the 8,917 MB write shuffle overflow memory. The run-by-run rise of the events step (879.7, 865.3, 928.5, 983.0 s) under about 100 minutes of continuous load adds to it, and the two effects are not separated. 64 stays as submitted because the month gain is measured twice, the rebuild misses its target at either setting, and any change needs a new timed series. Cost if wrong: about 24–66 s per rebuild (the median difference of 23.5 s up to the events-step difference of 66.3 s). Next step, not done: a setting per scope (200 for the rebuild, 64 for the month), measured in alternating pairs.
 - **The month got 19 s faster** (259 against 278 s), in line with the month A/B (−26 s). It still misses 180 s; the remaining cost is mostly the corrections and promotion steps that redo the whole history (65.3–68.4 s and 42.2–48.3 s per run), which STEP 5 would scope to the month.
+- **Correctness (final3):** every run exited 0 and reconciled; the month check ends `RECONCILE 20261218T103159Z-c412c2ef: rows 2, unbalanced 0` and `PASS` (`evidence/final3_month_check.log`); the golden check after the series: `PASS promo_performance: 74 golden rows, 74 now; golden EXCEPT now = 0, now EXCEPT golden = 0` (`evidence/final3_golden_history.txt`).
 - Logs: `evidence/final3_rebuild_history_run{1,2,3,4}.log`, `evidence/final3_month_history_2026-03_run{1,2,3,4}.log`.
 
-- **Correctness:** every run exited 0 and reconciled, with 0 unbalanced files. Month 2026-03 run alone equals the third rebuild in every group of every table; the other 23 months are unchanged (files for 2026-03: 31 → 31; `evidence/final2_month_check.log`). The `before_corrections` tag is unchanged. Golden check PASS, 10 of 10 tables (`evidence/final2_golden_history.txt`).
-- **Logs:** `evidence/final2_rebuild_history_run1.log`, `evidence/final2_rebuild_history_run2.log`, `evidence/final2_rebuild_history_run3.log`, `evidence/final2_month_history_2026-03_run1.log`, `evidence/final2_month_history_2026-03_run2.log`, `evidence/final2_month_history_2026-03_run3.log`; stages of all six runs in `evidence/final2_month_history_2026-03_run1_stages.txt`, `evidence/final2_month_history_2026-03_run2_stages.txt`, `evidence/final2_month_history_2026-03_run3_stages.txt`, `evidence/final2_rebuild_history_run1_stages.txt`, `evidence/final2_rebuild_history_run2_stages.txt`, `evidence/final2_rebuild_history_run3_stages.txt`.
 
 Steps across the three measured states (median of each series; untuned is one run):
 
@@ -405,7 +408,7 @@ Steps across the three measured states (median of each series; untuned is one ru
 | promotion lift | 34.8 s | 45.5 s | **42.5 s** | 35.3 s | 47.6 s | **45.8 s** |
 | **host wall** | **2,044.6 s** | **1,862.5 s** | **1,217 s (−40% from untuned)** | **326 s** | **294 s** | **278 s (−15%)** |
 
-**Where the rebuild's 1,217 s go** (rebuild run 2, `evidence/final2_rebuild_history_run2_stages.txt`):
+**Where the rebuild's 1,217 s go (final2, 200 partitions)** (rebuild run 2, `evidence/final2_rebuild_history_run2_stages.txt`):
 - The events step is 837.8 s at the median, 497 s above the 340.5 s write floor of probe P1.
 - Its largest stage is the group-and-write: 377.9 s, 169 tasks, 8.2 s median and 23.5 s longest, 0 spill.
 - The shuffle that feeds it writes 8,917 MB (stage 34, 154.7 s).
@@ -414,7 +417,7 @@ Steps across the three measured states (median of each series; untuned is one ru
 
 **Run-to-run spread:** the three rebuilds ran the same stages with the same task counts. The group-and-write stage alone took 386.1, 377.9 and 441.2 s. Gate 4 showed the same: 1,154 to 1,384 s with an unchanged plan. A median 17 s over the line sits inside that spread. The honest reading is "at the target, with no margin", not "under it" `[high for the numbers; med for the reading]`. The cause of the spread is not known `[guess: host heat, or the Docker disk image growing by about 2 GB per rebuild]`.
 
-**Why the month is still 278 s:** two steps still redo the whole history on every month run, by design of the first build:
+**Why the month is still 278 s (final2, 200 partitions; 259 s in final3):** two steps still redo the whole history on every month run, by design of the first build:
 - Corrections re-apply and verify all 1,884 corrections against every order line: 71.9 s.
 - Promotion lift rebuilds all 74 promotions from all 107.5 M events: 45.8 s. Stage 363 alone reads 107.5 M rows.
 - Together that is 117.7 s of the 278 s. The month-only steps (events, order lines, reconcile) take 145.6 s.
@@ -423,6 +426,13 @@ Steps across the three measured states (median of each series; untuned is one ru
 - **STEP 5, the month speed-up:** scope the corrections to the month's lines (M1), and recompute only the promotions whose windows touch the month (M2). Estimated saving 80–100 s `[guess]`, which would bring the month to about 180–200 s. That is at the target at best, with no margin for 3×.
 - **The rebuild's remaining spill** (the 1,931 MB hash count): not changed. It costs about 55 s of stage time; removing it would put the median a little under 1,200 s, still with no margin `[guess]`.
 - **A tuned 3× run:** not run. At the untuned growth ratio (2.83×) the rebuild would take about 3,440 s at 3× `[guess]`. Even then, 1,200 s at 3× would need about a 3× faster rebuild on the same 4 CPU / 6 GB. ADR-005 weighs what that means for the engine choice.
+
+### Gap to the targets, and what would close it
+
+- **Rebuild:** the gap is 40.5 s (final3, 1,240.5 s) or 17 s (final2, 1,217 s). The normal-path reconcile takes 110–129 s of it (110.5–120.5 s in final3, 121–129 s in final2). A counter-based reconcile would check, per source, footer row counts = kept + dropped by reason + quarantined by reason, from the counters the job already collects, and run the per-file fingerprints only on a mismatch or with `--deep-reconcile`. It would remove most of the reconcile step `[guess: about 100 s]`, enough to close the gap, at the price of a weaker check on a normal run (totals by reason instead of every file's rows).
+- **One month:** the gap is 79 s (final3, 259 s). Corrections (60–75 s) and the promotion table (34–48 s) still redo the whole history on every month run. STEP 5 would scope both to the month: corrections only for the month's order lines, and only the promotions whose windows touch the month. It would likely close the gap `[guess]`.
+- **Why not built:** time. Each is a day or more of work plus a new timed series.
+- **What it does not affect:** correctness. Every run reconciles, the golden check passes and a month run equals the rebuild. ADR-005's verdict (one small machine is enough for the answer) does not depend on these targets.
 
 ### Layout experiments (ADR-004)
 

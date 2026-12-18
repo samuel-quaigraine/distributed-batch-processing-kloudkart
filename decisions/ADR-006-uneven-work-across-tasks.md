@@ -88,6 +88,8 @@ Likely cause of the grouping stage's spread `[med]`: each task holds whole days,
 - **Why it is attractive:** smaller tasks hide unevenness, and it is one setting.
 - **Why rejected for now:** the measured unevenness is in the raw read, where the split size, not the shuffle count, decides the task size. More shuffle partitions would also mean more, smaller files at write time, against ADR-004. It stays a candidate experiment for the raw read, one change at a time.
 
+- **Amendment (2026-12-18, decision 7.p10, defended in 7.p12):** the shuffle partition count was later set to 64 for every job (`SHUFFLE_PARTITIONS` in `work/jobs/config.py`), the opposite direction. Measured: one month 26 s faster in the A/B (281.5 against 255.5 s) and 19 s faster between series (278 against 259 s); the rebuild not faster (1,217 against 1,240.5 s median, overlapping ranges). The event log shows the price: the events write stage at 64 tasks spilled 5,650 MB to disk and took 428.0 s, against no spill and 377.9 s at 200 (`evidence/final3_rebuild_history_run2_stages.txt`, `evidence/final2_rebuild_history_run2_stages.txt`). Kept, because the month gain is measured twice and the rebuild misses either way. Cost if wrong: about 24–66 s per rebuild. If wrong, the recommendation becomes a setting per scope: 200 for the rebuild, 64 for the month (`runtime_report.md`, "Series final3").
+
 ### Alternative C: do nothing
 
 - **How it would work:** accept the current stages.

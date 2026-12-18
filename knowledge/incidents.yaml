@@ -100,7 +100,7 @@ incidents:
     status: "recovered 2026-12-18; open until the orphan removal runs"
     runbook_gaps: "No row for a stop after the reference step; no single command for snapshots and unreferenced files; no --deep-reconcile cost; .inprogress event log not mentioned. All added 2026-12-18."
     follow_ups:
-      - "Run maintain_tables.py --dataset dev on or after 2026-12-19 02:24 UTC (student); expect orphans=312."
+      - "On or after 2026-12-19 02:24 UTC run `bash work/run/08_maintain.sh dev` (student); expect orphans=312 and 16,411,023 bytes freed. Record both in a new evidence file, CLAIMS.md, the drill 1 post-mortem, REQUIREMENTS R26, and here (status closed). Why wait: remove_orphan_files refuses an age under 24 hours, because a shorter age could delete files a running write still needs (runbook section 7)."
       - "Measure --deep-reconcile once on the history (done 2026-12-18: reconcile 468.3 s; evidence/phase7_deep_reconcile_history.log)."
     postmortem: postmortems/2026-12-18-drill1-killed-events-write.md
 
