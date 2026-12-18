@@ -2,9 +2,10 @@
 
 **From:** the data engineer, for Adwoa's team
 **Date:** 18 December 2026
-**Subject:** Do flash sales pay for themselves, and do we need to rent a cluster?
+**Subject:** Do flash sales pay for themselves, and do we need a cluster or a bigger laptop?
+**Attached:** the promotion results table, the decision on machines, the row-by-row check, the data findings report, the extra-work note.
 
-**In short:** flash sales bring in far more than they give away, and the extra sales are mostly new. Whether that is profit depends on your margins, which our data does not hold: about half the sales pay if your margin is above 20%. You do not need a cluster, today or at triple volume. The caveats are at the end.
+**In short:** flash sales bring in far more than they give away, and the extra sales are mostly new. Whether that is profit depends on your margins, which our data does not hold: about half the sales pay if your margin is above 20%. You need neither a cluster nor a bigger laptop, today or at triple volume. The caveats are at the end.
 
 ## What I found
 
@@ -15,19 +16,19 @@
 
 ## What I built
 
-| What you asked for | Status | Evidence |
+| What you asked for | Status | Detail in the attachment |
 |---|---|---|
 | Each promotion against comparable ordinary days | Done, 74 promotions | The promotion results table |
-| Is a cluster needed, today and at triple? | No, measured | The written decision on machines |
+| A cluster or a bigger laptop, today and at triple? | Neither, measured | The decision on machines |
 | A clean, corrected history Adwoa can query | Done; every order line and click accounted for | The row-by-row check |
 | Finance's corrections, before and after | Done; each corrected line says why | The data findings report |
 | Do sale gains survive the days around? (extra) | Done, with the margin each sale needs | The extra-work note |
 
-**The cluster question.** A machine with the power of an ordinary laptop produced identical results in about 4 minutes today and 14 minutes at triple volume. A cluster would add cost and nothing else.
+**The cluster question.** A machine with the power of an ordinary laptop produced identical results in about 4 minutes today and 14 minutes at triple volume. That machine was set to the size of the laptop Adwoa's report runs on today, so a bigger laptop is not needed either. A cluster would add cost and nothing else.
 
 ## What I recommend
 
-1. **Do not rent a cluster.**
+1. **Do not rent a cluster or buy a bigger laptop.**
 2. **Ask Finance for the margin per category.** Any sale whose real margin is below the margin I worked out for it lost money.
 3. **Fund flash sales, but question the six weak ones**, and test phone sales and year-end dates before repeating them.
 

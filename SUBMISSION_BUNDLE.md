@@ -9,7 +9,7 @@ so any truncation is visible.
 ## Contents
 
 - [README.md](#readme-md): 285 lines
-- [client_memo.md](#client-memo-md): 41 lines
+- [client_memo.md](#client-memo-md): 42 lines
 - [ASSUMPTIONS.md](#assumptions-md): 18 lines
 - [CLAIMS.md](#claims-md): 96 lines
 - [REQUIREMENTS.md](#requirements-md): 54 lines
@@ -19,6 +19,7 @@ so any truncation is visible.
 - [evidence/phase3_step5_findings_history.txt](#evidence-phase3-step5-findings-history-txt): 15 lines
 - [evidence/phase4_review_fixes_check_month_reconcile_prunes.txt](#evidence-phase4-review-fixes-check-month-reconcile-prunes-txt): 11 lines
 - [evidence/phase7_deep_reconcile_history.log.txt](#evidence-phase7-deep-reconcile-history-log-txt): 83 lines
+- [evidence/phase7_golden_history_after_deep_reconcile.txt](#evidence-phase7-golden-history-after-deep-reconcile-txt): 11 lines
 - [work/jobs/adhoc/step5_findings_check.py](#work-jobs-adhoc-step5-findings-check-py): 18 lines
 - [work/jobs/ddl/reconciliation.sql](#work-jobs-ddl-reconciliation-sql): 19 lines
 - [work/jobs/ddl/reconciliation_add_source_file.sql](#work-jobs-ddl-reconciliation-add-source-file-sql): 7 lines
@@ -35,10 +36,10 @@ so any truncation is visible.
 - [work/tests/check_reconcile_fingerprints.py](#work-tests-check-reconcile-fingerprints-py): 96 lines
 - [decisions/ADR-001-net-revenue-definition.md](#decisions-adr-001-net-revenue-definition-md): 79 lines
 - [decisions/ADR-002-promotion-baseline.md](#decisions-adr-002-promotion-baseline-md): 100 lines
-- [decisions/ADR-003-duplicates-and-corrections.md](#decisions-adr-003-duplicates-and-corrections-md): 160 lines
-- [decisions/ADR-004-table-layout.md](#decisions-adr-004-table-layout-md): 134 lines
-- [decisions/ADR-005-is-distributed-justified.md](#decisions-adr-005-is-distributed-justified-md): 83 lines
-- [decisions/ADR-006-uneven-work-across-tasks.md](#decisions-adr-006-uneven-work-across-tasks-md): 109 lines
+- [decisions/ADR-003-duplicates-and-corrections.md](#decisions-adr-003-duplicates-and-corrections-md): 169 lines
+- [decisions/ADR-004-table-layout.md](#decisions-adr-004-table-layout-md): 135 lines
+- [decisions/ADR-005-is-distributed-justified.md](#decisions-adr-005-is-distributed-justified-md): 84 lines
+- [decisions/ADR-006-uneven-work-across-tasks.md](#decisions-adr-006-uneven-work-across-tasks-md): 110 lines
 - [improvement.md](#improvement-md): 103 lines
 - [analyst_promo_report.py](#analyst-promo-report-py): 83 lines
 - [generate_history.py](#generate-history-py): 874 lines
@@ -68,7 +69,7 @@ so any truncation is visible.
 - [work/jobs/common/lake.py](#work-jobs-common-lake-py): 171 lines
 - [work/jobs/common/logs.py](#work-jobs-common-logs-py): 45 lines
 - [work/jobs/compare_reports.py](#work-jobs-compare-reports-py): 59 lines
-- [work/jobs/config.py](#work-jobs-config-py): 85 lines
+- [work/jobs/config.py](#work-jobs-config-py): 92 lines
 - [work/jobs/ddl/corrections_applied.sql](#work-jobs-ddl-corrections-applied-sql): 19 lines
 - [work/jobs/ddl/corrections_comments_no_change.sql](#work-jobs-ddl-corrections-comments-no-change-sql): 6 lines
 - [work/jobs/ddl/events.sql](#work-jobs-ddl-events-sql): 25 lines
@@ -113,7 +114,7 @@ so any truncation is visible.
 - [work/jobs/run_ab_months.sh](#work-jobs-run-ab-months-sh): 83 lines
 - [work/jobs/run_before_series.sh](#work-jobs-run-before-series-sh): 58 lines
 - [work/jobs/run_conf_ab.sh](#work-jobs-run-conf-ab-sh): 81 lines
-- [work/jobs/run_final_series.sh](#work-jobs-run-final-series-sh): 91 lines
+- [work/jobs/run_final_series.sh](#work-jobs-run-final-series-sh): 92 lines
 - [work/jobs/run_probes.sh](#work-jobs-run-probes-sh): 93 lines
 - [work/jobs/run_rebuild_once.sh](#work-jobs-run-rebuild-once-sh): 37 lines
 - [work/jobs/schema_gate.py](#work-jobs-schema-gate-py): 146 lines
@@ -551,7 +552,7 @@ so any truncation is visible.
 - [work/tests/probe_row_identity.py](#work-tests-probe-row-identity-py): 88 lines
 - [work/tests/probe_two_spec_compaction.py](#work-tests-probe-two-spec-compaction-py): 107 lines
 - [work/tests/probe_write_floor.py](#work-tests-probe-write-floor-py): 67 lines
-- [PHASES.md](#phases-md): 580 lines
+- [PHASES.md](#phases-md): 581 lines
 - [PIPELINE.md](#pipeline-md): 293 lines
 - [docker-compose.yml](#docker-compose-yml): 116 lines
 - [knowledge/data_hypotheses.md](#knowledge-data-hypotheses-md): 46 lines
@@ -594,6 +595,7 @@ so any truncation is visible.
 - `evidence\phase4_layout_queries_history.log` (8,511 bytes)
 - `evidence\phase4_layout_variants_history.log` (1,768 bytes)
 - `evidence\phase7_audit_after_7p8.log` (18,847 bytes)
+- `evidence\phase7_audit_after_7p9.log` (18,945 bytes)
 - `evidence\phase7_conf_aqe_full_A_p1_failed_no_msys_exports.log` (1,819 bytes)
 - `evidence\phase7_conf_aqe_full_A_p2.log` (16,610 bytes)
 - `evidence\phase7_conf_aqe_full_A_p3.log` (16,610 bytes)
@@ -606,6 +608,9 @@ so any truncation is visible.
 - `evidence\phase7_conf_shuffle64_full_B_p1.log` (16,631 bytes)
 - `evidence\phase7_conf_shuffle64_full_B_p2.log` (16,633 bytes)
 - `evidence\phase7_conf_shuffle64_full_B_p3.log` (16,634 bytes)
+- `evidence\phase7_conf_shuffle64m_2026-03_A_p2.log` (10,262 bytes)
+- `evidence\phase7_conf_shuffle64m_2026-03_B_p1.log` (10,285 bytes)
+- `evidence\phase7_conf_shuffle64m_2026-03_B_p2.log` (10,284 bytes)
 - `evidence\phase7_layout_queries_final_history_run1.log` (14,313 bytes)
 - `evidence\phase7_layout_queries_final_history_run2.log` (14,312 bytes)
 - `evidence\phase7_rollback_rehearsal_dev_failed_no_msys_exports.log` (1,857 bytes)
@@ -924,9 +929,10 @@ No personal data and no secrets were shared with the assistant beyond the reposi
 
 **From:** the data engineer, for Adwoa's team
 **Date:** 18 December 2026
-**Subject:** Do flash sales pay for themselves, and do we need to rent a cluster?
+**Subject:** Do flash sales pay for themselves, and do we need a cluster or a bigger laptop?
+**Attached:** the promotion results table, the decision on machines, the row-by-row check, the data findings report, the extra-work note.
 
-**In short:** flash sales bring in far more than they give away, and the extra sales are mostly new. Whether that is profit depends on your margins, which our data does not hold: about half the sales pay if your margin is above 20%. You do not need a cluster, today or at triple volume. The caveats are at the end.
+**In short:** flash sales bring in far more than they give away, and the extra sales are mostly new. Whether that is profit depends on your margins, which our data does not hold: about half the sales pay if your margin is above 20%. You need neither a cluster nor a bigger laptop, today or at triple volume. The caveats are at the end.
 
 ## What I found
 
@@ -937,19 +943,19 @@ No personal data and no secrets were shared with the assistant beyond the reposi
 
 ## What I built
 
-| What you asked for | Status | Evidence |
+| What you asked for | Status | Detail in the attachment |
 |---|---|---|
 | Each promotion against comparable ordinary days | Done, 74 promotions | The promotion results table |
-| Is a cluster needed, today and at triple? | No, measured | The written decision on machines |
+| A cluster or a bigger laptop, today and at triple? | Neither, measured | The decision on machines |
 | A clean, corrected history Adwoa can query | Done; every order line and click accounted for | The row-by-row check |
 | Finance's corrections, before and after | Done; each corrected line says why | The data findings report |
 | Do sale gains survive the days around? (extra) | Done, with the margin each sale needs | The extra-work note |
 
-**The cluster question.** A machine with the power of an ordinary laptop produced identical results in about 4 minutes today and 14 minutes at triple volume. A cluster would add cost and nothing else.
+**The cluster question.** A machine with the power of an ordinary laptop produced identical results in about 4 minutes today and 14 minutes at triple volume. That machine was set to the size of the laptop Adwoa's report runs on today, so a bigger laptop is not needed either. A cluster would add cost and nothing else.
 
 ## What I recommend
 
-1. **Do not rent a cluster.**
+1. **Do not rent a cluster or buy a bigger laptop.**
 2. **Ask Finance for the margin per category.** Any sale whose real margin is below the margin I worked out for it lost money.
 3. **Fund flash sales, but question the six weak ones**, and test phone sales and year-end dates before repeating them.
 
@@ -962,7 +968,7 @@ No personal data and no secrets were shared with the assistant beyond the reposi
 - **Five refunds on Finance's list** match no order; Finance must say which orders they mean.
 - **Speed:** a full rebuild takes about 20 minutes, just over the goal; one month about 4.6 minutes, over the 3-minute goal. The answers are unaffected; corrections reach Adwoa a little later.
 
-*(end of `client_memo.md`, 41 lines)*
+*(end of `client_memo.md`, 42 lines)*
 
 ---
 
@@ -1064,7 +1070,7 @@ Rows in a shorter shape (Phases 4 and 5): the value is part of the claim, and th
 | Layout queries rerun on the final day-partitioned table (run 2, warm medians): q1 3.19 s, q2 0.28 s, q3 0.36 s, q4 16.86 s; month snappy copy q2 0.46 s, q4 14.39 s (full read 2.47 s slower by day); day copy q1 2.60 s; run 1 q4 28.16 s not repeated | `work/jobs/layout_queries.py --dataset history`, read-only, twice back to back, 4 CPU / 6 GB, 1 cold + 3 warm per query; answers equal across layouts (PASS, both runs) | `evidence/phase7_layout_queries_final_history_run1.json`, `evidence/phase7_layout_queries_final_history_run2.json`, `evidence/phase7_layout_file_shape.txt` | `[high]` for the times; run 1 outlier and the q1 gap to the day copy unexplained `[guess]` |
 | Shuffle and AQE before/after on dev full rebuilds: 64 shuffle partitions 225 s median against 255 s (−30 s, faster in 3 of 3 pairs); AQE off 272 s against 238 s (+34 s, slower in 2 of 3); AQE off wrote `promo_windows` as 190 files instead of 1 | `work/jobs/run_conf_ab.sh`, same commit 725e9eb, `--conf` only, 3 alternating pairs each, 4 CPU / 6 GB, host wall from HOST lines; all 12 runs reconciled with no mismatch | `evidence/phase7_conf_shuffle64_full_A_p1.log` … `_B_p3.log`, `evidence/phase7_conf_aqe_full_A_p1.log` … `_B_p3.log`, `evidence/phase7_rollback_rehearsal_dev.log` | `[high]` on dev; not measured on the history, so 64 is not adopted |
 | Rollback rehearsed on dev: after a 2026-02 month run, `rollback_to_snapshot` on the 6 changed tables brought 10 of 10 tables back to the captured snapshot, schema id and spec; golden PASS before and after; 3 min 50 s | `bash work/jobs/rehearse_rollback.sh`, `work/jobs/tools/rollback_rehearsal.py`, 4 CPU / 6 GB | `evidence/phase7_rollback_rehearsal_dev.log`, `work/reports/rollback_rehearsal_dev.json` | `[high]` on dev; not run on the history |
-| 64 shuffle partitions on the history month 2026-03: 255.5 s median against 281.5 s (−26 s, faster in 2 of 2 pairs); order-lines step about 24 s against about 39 s | `work/jobs/run_conf_ab.sh shuffle64m history 2026-03 2`, same commit, `--conf` only, 4 CPU / 6 GB; all 4 runs reconciled | `evidence/phase7_conf_shuffle64m_2026-03_A_p1.log` … `_B_p2.log` | `[high]`; not adopted in the code, full rebuild at 64 not measured |
+| 64 shuffle partitions on the history month 2026-03: 255.5 s median against 281.5 s (−26 s, faster in 2 of 2 pairs); order-lines step about 24 s against about 39 s | `work/jobs/run_conf_ab.sh shuffle64m history 2026-03 2`, same commit, `--conf` only, 4 CPU / 6 GB; all 4 runs reconciled | `evidence/phase7_conf_shuffle64m_2026-03_A_p1.log` … `_B_p2.log` | `[high]`; adopted in the code 2026-12-18 (7.p10); a full rebuild at 64 not measured, reported series are at 200 |
 | `--deep-reconcile` on the history: reconcile 468.3 s against 121–129 s in the final redesign series; rebuild about 24.5 min (07:10:36 to 07:35:01 UTC); every reconcile count 0 | `bash work/run/04_build_history.sh history --deep-reconcile`, 4 CPU / 6 GB; times from the job's END lines (terminal closed early, no HOST line) | `evidence/phase7_deep_reconcile_history.log`, `evidence/final2_rebuild_history_run1.log` … `run3.log` | `[high]` |
 | Final timed series, targets missed: full rebuild median 1,862.5 s of 4 runs (1,867 first; 1,871, 1,858, 1,840 repeats) against 1,200 s; month 2026-03 median 294 s of 4 (297 first; 290, 309, 291) against 180 s; every run reconciled; the month equals the rebuild in every group, other 23 months untouched (files 31 -> 31); against the untuned run, rebuild −9% (2,044.6 s), month −10% (326 s); rebuild step medians: events 1,303.7, order lines 109.7, corrections 70.5, reconcile 305.0, promotion lift 45.5 s | `work/jobs/run_final_series.sh`, tuned code after the Phase 5 change, history, 4 CPU / 6 GB, sleep off, 0 power events 00:19–02:47 UTC 2026-12-17; host wall from the HOST lines, steps from the job's END lines | `evidence/final_rebuild_history_run1.log`, `evidence/final_rebuild_history_run2.log`, `evidence/final_rebuild_history_run3.log`, `evidence/final_rebuild_history_run4.log`, `evidence/final_month_history_2026-03_run1.log`, `evidence/final_month_history_2026-03_run2.log`, `evidence/final_month_history_2026-03_run3.log`, `evidence/final_month_history_2026-03_run4.log`, `evidence/final_month_check.log`, `evidence/final_series_console.log` | `[high]` |
 | Why the tuned rebuild is still slow: events step executor time 5,116 s (untuned 5,328 s); its shuffle write 11,125 MB (untuned 20,807 MB, −47%); spill to disk 4,546 MB (untuned 0); cache build stage 33: 566.8 s, 503 tasks, median 0.9 s, longest 107.0 s, GC 125.3 s; day write stages 37 + 40: 425.4 s, 28 write tasks 39.8 / 49.0 s; 255–261 cache blocks persisted to disk per rebuild; month write 5 tasks of 12.7 s (untuned 1 task of 19.7 s); longest raw-read task 18.7 s (untuned 37.2 s) | event logs of rebuild run 2 and month run 2 parsed by `work/jobs/tools/eventlog_stages.py`; warnings counted with grep | `evidence/final_rebuild_history_run2_stages.txt`, `evidence/final_month_history_2026-03_run2_stages.txt`, `evidence/final_eventlog_steps_final_month_history_2026-03_run2.txt`, `evidence/final_eventlog_steps_final_rebuild_history_run2.txt`, `evidence/phase4_why_slow_rebuild_523e3555_stages.txt` | `[high]` for the figures; cause of the large cache partitions `[guess]` |
@@ -1563,6 +1569,27 @@ PERF_MARCH_2026
 ```
 
 *(end of `evidence/phase7_deep_reconcile_history.log.txt`, 83 lines)*
+
+---
+
+<a id="evidence-phase7-golden-history-after-deep-reconcile-txt"></a>
+## FILE: `evidence/phase7_golden_history_after_deep_reconcile.txt`
+
+```
+# check_golden on the history after the --deep-reconcile rebuild (run 20261218T071040Z-0784839e), read-only, 4 CPU / 6 GB
+PASS corrections_applied: 1 golden groups, 1 now
+PASS events: 24 golden groups, 24 now
+PASS order_lines: 24 golden groups, 24 now
+PASS orders: 24 golden groups, 24 now
+PASS products: 1 golden groups, 1 now
+PASS promo_windows: 1 golden groups, 1 now
+PASS promotions: 1 golden groups, 1 now
+PASS rejects: 7 golden groups, 7 now
+PASS promo_performance: 74 golden rows, 74 now; golden EXCEPT now = 0, now EXCEPT golden = 0
+PASS
+```
+
+*(end of `evidence/phase7_golden_history_after_deep_reconcile.txt`, 11 lines)*
 
 ---
 
@@ -4736,6 +4763,7 @@ A Black Friday follows the same rule. Its window is the whole day, so it compare
 
 # ADR-003: Duplicates are rejected with a reason, and Finance's corrections are merged once on a tagged snapshot
 
+- **Current state (2026-12-18):** Each repeated event and re-exported order line is rejected with a reason code, and the first or latest copy is kept. Finance's corrections are merged once, on an order-lines snapshot tagged `before_corrections`, and every corrected line carries Finance's reason. A raw file whose columns do not match stops the whole run before anything is written (amendment "A changed export stops the whole run").
 - **Status:** Accepted (approved by the student, 2026-12-16). Amended by the mid-lab change (Phase 5, decision 5.1): the corrections `MERGE` also sets `correction_reason`. Amended by the redesign (2026-12-17, STEPs 3 and 4): the same duplicate rule is now computed in one shuffle, and event rows are reconciled by per-file fingerprints (section "Amendment: the redesign").
 - **Date:** 2026-12-16
 - **Decision owner:** the data engineer. The student approved the duplicate rules (decisions 2.4–2.6) and the order-line rules (3.1–3.2) on 2026-12-15, and the correction rules (4.1–4.10) on 2026-12-15, with the review fixes (4.11) on 2026-12-16. The decision numbers refer to `PHASES.md`.
@@ -4811,6 +4839,14 @@ The rules above are unchanged. What changed is how the events rule is computed a
 **Measured** (history, 4 CPU / 6 GB, `runtime_report.md`, "Redesign of the events step"):
 - STEP 3: events step median 1,308.2 → 818.9 s; the cache stage and its disk writes are gone.
 - STEP 4: reconcile median 313.1 → 134.1 s; its 1,190 MB spill is gone; 0 unbalanced files in every run since.
+
+## Amendment: a changed export stops the whole run (drill 2, 2026-12-18)
+
+- **Context:** drill 2 delivered an order export whose `discount_ghs` column was renamed `discount_amount_ghs`. The schema gate compares every raw file with its declared schema before anything is written, and stopped the run 2.7 s after start (`postmortems/2026-12-18-drill2-changed-column.md`).
+- **Decision:** any file that does not match its schema stops the whole run, with nothing written. A failed gate writes `schema_gate_<dataset>[_<month>]_failed.json` naming every file and column (PHASES 7.p7). The data owner decides the fix; then the month is rerun.
+- **Alternative A, set the file aside and load the rest** (a `SCHEMA_MISMATCH` reject reason per row): attractive because every other file still loads. Rejected: the month that file belongs to would be published half-loaded, and Adwoa would see lower sales with no one having decided that. Raw files cannot be moved aside either: they are evidence (the lab's hard rules, rule 4).
+- **Alternative B, read it anyway with the declared schema:** measured in drill 2. 5,233 of 5,233 discounts read as empty, hiding GHS 39,191.45 of discount on 305 promotion lines (`evidence/drill2_dev_silent_read.txt`). Rejected: a wrong number that looks right.
+- **Cost if wrong:** a stopped run delays the history by one export until someone decides; the previous tables stay as they were. If late or changed files become frequent, the recommendation becomes alternative A, with the affected month marked incomplete for Adwoa.
 
 ## Alternatives considered
 
@@ -4895,7 +4931,7 @@ The rules above are unchanged. What changed is how the events rule is computed a
 - **Maintenance:** `expire_snapshots` keeps tagged snapshots, so `before_corrections` stays readable (`evidence/phase3_step7_effect.md`, tag unchanged).
 - **The mid-lab change** ("every corrected line says why"): done without a backfill. `ADD COLUMNS (correction_reason STRING)` rewrote no file (24 files and the main snapshot unchanged). The next corrections run filled 1,884 lines, equal to the 1,884 corrections applied, with 0 mismatches against `corrections_applied.reason` (`evidence/phase5_history_run.log`, checks A2–A4 and R3). Lines never corrected read NULL.
 
-*(end of `decisions/ADR-003-duplicates-and-corrections.md`, 160 lines)*
+*(end of `decisions/ADR-003-duplicates-and-corrections.md`, 169 lines)*
 
 ---
 
@@ -4904,6 +4940,7 @@ The rules above are unchanged. What changed is how the events rule is computed a
 
 # ADR-004: Events are partitioned by day and order lines by month, as zstd Parquet with one file per partition
 
+- **Current state (2026-12-18):** `events` by day (730 files, one per day), `order_lines` by month (24 files), zstd Parquet. The day layout costs 2.47 s on a full read and speeds up a promotion's windows (rerun on the final table, 2026-12-18). Compaction works per spec and month (fixed 2026-12-18).
 - **Status:** Accepted (approved by the student, 2026-12-16). Confirmed by the Phase 4 layout experiments, which measured file counts, bytes scanned and runtime on four queries (`runtime_report.md`, "Layout experiments"). Amended by the mid-lab change (Phase 5, decisions 5.3 and 5.5): `events` is partitioned by day for new writes. Amended by the redesign (STEP 3, 2026-12-17): `events` is written with `write.distribution-mode=none` and fanout, one file per day without a second shuffle.
 - **Date:** 2026-12-16
 - **Decision owner:** the data engineer. The student approved `months(order_ts)` (decision 3.9) on 2026-12-15 and the month-scoped overwrite (6.2) on 2026-12-16. The decision numbers refer to `PHASES.md`.
@@ -5037,7 +5074,7 @@ The month is the unit of everything else: the month reprocess replaces exactly o
 - **3× volume:** the month stays the unit of reprocess. An events day file grows from about 2.5 MB to about 7.4 MB on average (3 × today's mean of 2.46 MB, `evidence/gate3_files_history.txt`), and order-line month files from 3.3–7.2 MB to about 10–22 MB, all far under the 512 MB target `[med]`.
 - **Maintenance:** compaction brings each partition (a day of events, a month of order lines) back to one file after reprocesses. Measured with month partitions: events 33 → 24 current files (`evidence/phase3_step7_effect.md`).
 
-*(end of `decisions/ADR-004-table-layout.md`, 134 lines)*
+*(end of `decisions/ADR-004-table-layout.md`, 135 lines)*
 
 ---
 
@@ -5046,6 +5083,7 @@ The month is the unit of everything else: the month reprocess replaces exactly o
 
 # ADR-005: One small machine is enough for Nana's answer, today and at triple; Spark is kept for the curated history
 
+- **Current state (2026-12-18):** Unchanged. One 2 CPU / 2 GB machine produces the identical promotion table in 3.7 minutes today and 13.6 at triple. Spark and Iceberg are kept for the curated history, not because the answer needs distribution. "A cluster would not help" is reasoned from the measured shuffle and single-machine figures; no cluster was run.
 - **Status:** Accepted (approved by the student, 2026-12-16, on condition that every claim is factual and provable; each figure below names its evidence). Written before tuning; re-checked on 2026-12-17 with the tuned Spark numbers (final timed series, 1 first + 3 repeats) and the DuckDB 3× repeats. **The verdict is unchanged.** The flip point moved from about 5.4× to about 4.3× today's volume, still above triple. Re-checked again after the redesign (final redesign series, 1 first + 2 repeats): Spark reaches the same table in 1,053.2 s, 4.8× DuckDB's 221.6 s; verdict and flip point unchanged.
 - **Date:** 2026-12-16
 - **Decision owner:** the data engineer, for the student's approval. The single-machine competitor was chosen by the student (decisions 4.d1 and 4.d2 in `PHASES.md`).
@@ -5128,7 +5166,7 @@ DuckDB version 1, which checked repeats across the whole history at once, ran ou
 - **A failed run:** DuckDB writes its table only at the end, so a failure leaves no partial answer. Spark's failure handling is in `runbooks/recovery.md`.
 - **Not tested:** a real cluster. The claim that more machines would not help is reasoned from the shuffle evidence, not measured `[med]`.
 
-*(end of `decisions/ADR-005-is-distributed-justified.md`, 83 lines)*
+*(end of `decisions/ADR-005-is-distributed-justified.md`, 84 lines)*
 
 ---
 
@@ -5137,6 +5175,7 @@ DuckDB version 1, which checked repeats across the whole history at once, ran ou
 
 # ADR-006: Uneven tasks are measured on every timed run and fixed only where they cost time; no salting
 
+- **Current state (2026-12-18):** Unchanged. Uneven tasks were measured on every timed series. After the redesign, no stage has a longest task over 3× the median and over 30 s, so nothing is salted.
 - **Status:** Accepted (approved by the student, 2026-12-16, on condition that every claim is factual and provable; each figure below names its evidence). Written on untuned single runs; re-measured on 2026-12-17 on the final timed series (tuned code, events by day; section "Re-measured on the final series"). The decision stands. One revisit trigger fired (the cache build stage); it is recorded and not acted on (student, 2026-12-17: record the missed targets and move to Phases 6–7). Re-measured again after the redesign (final redesign series, 2026-12-17): the stage that fired the trigger no longer exists, and no stage fires it (section "Re-measured after the redesign").
 - **Date:** 2026-12-16
 - **Decision owner:** the data engineer, for the student's approval.
@@ -5245,7 +5284,7 @@ Likely cause of the grouping stage's spread `[med]`: each task holds whole days,
 - **The mid-lab change** to day partitions: done (ADR-004 amendment). Category stays a join, not a partition. The day partitions removed the single-task month write (1 task of 19.7 s became 5 tasks of 12.7 s) `[high]`.
 - **A rerun:** the untuned figures come from single runs. The final-series figures come from one run each of a 4-run series, whose wall times agree within 31 s for the rebuild and 19 s for the month.
 
-*(end of `decisions/ADR-006-uneven-work-across-tasks.md`, 109 lines)*
+*(end of `decisions/ADR-006-uneven-work-across-tasks.md`, 110 lines)*
 
 ---
 
@@ -5718,9 +5757,9 @@ Recovery after a failed run is in [runbooks/recovery.md](runbooks/recovery.md).
 | 0.02 (dev) | 2,165,073 | 4 | 4 | median 41.7 s | 1,514–1,560 MiB |
 | 0.03 | 3,223,678 generated (before injected repeats; `evidence/phase2_generate_scale_0.03.txt`) | 4 | 1 | 50.8 s (the one that finished); 47.8–49.6 s when killed | 2,108 MiB when killed |
 | 0.04 | 4,301,410 generated (before injected repeats; `evidence/phase2_generate_scale_0.04.txt`) | 3 | 0 | killed at 41.6–45.3 s | the 2,048 MiB limit |
+| 1.0 (history) | 107,923,388 | 3 | 0 | killed at 29.0–37.0 s | the 2,048 MiB limit |
 
 The 0.02 count is raw rows read; the 0.03 and 0.04 counts are the generator's own count, which comes before the injected repeated events. By the generator's count, dev has 2,156,831 (`evidence/phase0_generate_dev.txt`), 0.4% fewer than its raw rows.
-| 1.0 (history) | 107,923,388 | 3 | 0 | killed at 29.0–37.0 s | the 2,048 MiB limit |
 
 - **Largest scale it survives:** 0.02, reliably. 0.03 is the breaking point (1 of 4 finished) `[high]`.
 - **Where it dies:** on the full history, while it is still reading the clickstream files. Its log never reaches the order lines (`evidence/phase2_analyst_history_r1.log`) `[high]`.
@@ -5951,7 +5990,7 @@ All rows: Spark 4.1.2 local mode, 4 CPU / 6 GB, sleep off.
 - **AQE stays on** `[high]` on dev. Turning it off cost 34 s at the median, mostly in the corrections step (median 11.1 s on, 20.4 s off) and the events step. Without AQE's merging, the small `promo_windows` table (666 rows) was written as 190 files instead of 1 (`evidence/phase7_rollback_rehearsal_dev.log`, table history). The output was otherwise unchanged: the golden check passed on the last AQE-off rebuild (same log, step 1).
 - **64 shuffle partitions are faster on dev, but the setting is not adopted yet.** Dev is 2% of the history (2,156,785 of 107,493,310 events). On the history the events write shuffle is 8,917 MB (redesign section), so 64 partitions would mean about 140 MB per task against about 45 MB with 200 `[med]`, with a risk of spill under 6 GB `[guess]`. The two defaults differ in the same direction across all 3 pairs, but a dev gain does not prove a history gain.
 - **Checked on the history month 2026-03** (same script, 2 alternating pairs, 4 CPU / 6 GB, all 4 runs reconciled with no mismatch; `evidence/phase7_conf_shuffle64m_2026-03_{A,B}_p{1,2}.log`): default 283 and 280 s (median 281.5 s), 64 partitions 252 and 259 s (median 255.5 s). **−26 s (−9%)**, faster in both pairs. The gain is mostly the order-lines step (39.7 and 38.0 s against 23.6 and 25.4 s), then corrections and reconcile; the events step is unchanged (about 66 s). No spill showed in the step times.
-- **Not adopted in the submitted code (student decision pending):** every reported timing was measured at 200. Adopting 64 means one line in `config.spark_session` and re-timing the final series. Even then the month would miss its 180 s target (about 255 s).
+- **Adopted in the code on 2026-12-18** (`SHUFFLE_PARTITIONS = "64"` in `work/jobs/config.py`, PHASES 7.p10). **Every other timing in this report was measured at 200**, including the final redesign series and both target verdicts; they are not re-stated at 64 until a new series is run (`SERIES=final3 REBUILDS=4 MONTH_RUNS=4 bash work/jobs/run_final_series.sh`). The measured gains suggest the rebuild median would fall from 1,217 s to under the 1,200 s target `[guess]`; the month would still miss its 180 s target (about 255 s, measured).
 - **The default side differs between the two series** (255 against 238 s median) with the same code and setting: the run-to-run spread on dev is about 7%, which is why only within-pair differences are compared.
 - **Output equality:** every run reconciled; the golden fingerprints were checked only after the AQE-off series, not on the 64-partition output `[med]` that it is equal.
 - **The 64-partition dev concern was not borne out on the history month** (above); a full history rebuild at 64 was not run.
@@ -6506,7 +6545,7 @@ From the snapshot history of every table, before and after (`evidence/drill1_dev
 **Wrong or missing (fixed in `runbooks/recovery.md`, changelog 2026-12-18):**
 1. Section 2's table had no row for a run stopped **after the reference step**, which leaves products and promotions from the killed run beside older events.
 2. Section 1 had no single command to see each table's snapshots and its unreferenced files. Added: `tools/table_history.py`.
-3. Section 7 did not say how long `--deep-reconcile` takes. Measured on dev: the reconcile step took 115.5 s, against 31.1 s without it (STEP 4 dev rebuild, `evidence/step4_rebuild_dev.log`). On the history it is still not measured.
+3. Section 7 did not say how long `--deep-reconcile` takes. Measured on dev: the reconcile step took 115.5 s, against 31.1 s without it (STEP 4 dev rebuild, `evidence/step4_rebuild_dev.log`). On the history it was measured afterwards (2026-12-18): 468.3 s against 121–129 s (`evidence/phase7_deep_reconcile_history.log`).
 4. Nothing said that a killed run's event log stays marked `.inprogress`, so the history server lists it as incomplete. That is expected, not a second fault.
 
 ## Recovery steps taken
@@ -7328,7 +7367,7 @@ Circle back further if: a fix breaks correctness (revert, keep the row); targets
 3. When the real drills happen: `/incident-drill`, then a blameless post-mortem in `postmortems/` within a day, and update the runbook. Follow-up actions must be **done**, not only listed.
 
 **Done when:** the runbook has been followed successfully in a rehearsal of both drills.
-**Status:** in progress (2026-12-18). **Drill 1 done on dev:** a full rebuild killed with SIGKILL during the events write (`work/jobs/drill_kill_midwrite.sh`); events never half-written (no snapshot from the killed run); products and promotions committed by the killed run with equal content (run id only); 312 unreferenced files (16.4 MB) left; recovered by one rerun with `--deep-reconcile` per runbook section 3, every row reconciled, golden PASS 10 of 10. Post-mortem `postmortems/2026-12-18-drill1-killed-events-write.md`, INC-003; runbook fixed (4 gaps). Open: orphan removal on or after 2026-12-19 02:24 UTC (24-hour guard). INC-002 closed. **Drill 2 done on dev:** a new order export with `discount_ghs` renamed `discount_amount_ghs` (`work/jobs/drill2_make_export.py`, dev exports linked, never copied); the schema gate stopped the run 2.7 s after start, exit 1, naming the file, the contract and the missing and unexpected columns; nothing written (9 of 9 dev snapshots unchanged). Counterfactual without the gate: 5,233 of 5,233 discounts NULL, GHS 39,191.45 hidden on 305 promotion lines (`evidence/drill2_dev_silent_read.txt`). Found: runbook section 5 pointed at a report a failed gate never writes (fixed); the drill tool added an `export_date` column to the file (fixed, `partitioning=None`; the rename alone fails the gate). Post-mortem `postmortems/2026-12-18-drill2-changed-column.md`, INC-004 closed. Decision 6.d2 (2026-12-18): a failed gate stops the whole run; alternative, quarantine the file and load the rest with a `SCHEMA_MISMATCH` reason, not adopted, because a month could then be half-loaded without anyone deciding it. Both drills done, both post-mortems written the same day. Open only: the INC-003 orphan removal, which Iceberg's 24-hour guard allows on or after 2026-12-19 02:24 UTC (student runs `maintain_tables.py --dataset dev`; expect `orphans=312`). Not rehearsed: `rollback_to_snapshot` (runbook, Known gaps).
+**Status:** in progress (2026-12-18). **Drill 1 done on dev:** a full rebuild killed with SIGKILL during the events write (`work/jobs/drill_kill_midwrite.sh`); events never half-written (no snapshot from the killed run); products and promotions committed by the killed run with equal content (run id only); 312 unreferenced files (16.4 MB) left; recovered by one rerun with `--deep-reconcile` per runbook section 3, every row reconciled, golden PASS 10 of 10. Post-mortem `postmortems/2026-12-18-drill1-killed-events-write.md`, INC-003; runbook fixed (4 gaps). Open: orphan removal on or after 2026-12-19 02:24 UTC (24-hour guard). INC-002 closed. **Drill 2 done on dev:** a new order export with `discount_ghs` renamed `discount_amount_ghs` (`work/jobs/drill2_make_export.py`, dev exports linked, never copied); the schema gate stopped the run 2.7 s after start, exit 1, naming the file, the contract and the missing and unexpected columns; nothing written (9 of 9 dev snapshots unchanged). Counterfactual without the gate: 5,233 of 5,233 discounts NULL, GHS 39,191.45 hidden on 305 promotion lines (`evidence/drill2_dev_silent_read.txt`). Found: runbook section 5 pointed at a report a failed gate never writes (fixed); the drill tool added an `export_date` column to the file (fixed, `partitioning=None`; the rename alone fails the gate). Post-mortem `postmortems/2026-12-18-drill2-changed-column.md`, INC-004 closed. Decision 6.d2 (2026-12-18): a failed gate stops the whole run; alternative, quarantine the file and load the rest with a `SCHEMA_MISMATCH` reason, not adopted, because a month could then be half-loaded without anyone deciding it. Both drills done, both post-mortems written the same day. Open only: the INC-003 orphan removal, which Iceberg's 24-hour guard allows on or after 2026-12-19 02:24 UTC (student runs `maintain_tables.py --dataset dev`; expect `orphans=312`). Not rehearsed at the time: `rollback_to_snapshot` (rehearsed on dev later, 7.p8: 10 of 10 tables back to the captured state).
 
 ## Phase 7: Write-up
 **Graded under:** 5 Reasoning; 6 What reaches the client; and the final check covers all seven.
@@ -7366,12 +7405,13 @@ Circle back further if: a fix breaks correctness (revert, keep the row); targets
   - Side effect: dev's current `promo_windows` (from the last AQE-off rebuild) has 190 files for 666 rows; content equal (golden PASS). The next dev rebuild or maintenance run brings it back to 1 file.
 - **7.p9 Student runs on the history (2026-12-18):**
   - **64 shuffle partitions, month 2026-03:** 255.5 s against 281.5 s median, faster in both pairs, all reconciled. Not adopted in the code: every reported timing is at 200, and adopting needs a re-timed final series (about 1 h 15 min of runs). Alternative: adopt now and re-time (student to decide).
+- **7.p10 Grading 91.9 and its small fixes (2026-12-18, student: "do items 1 to 4", and 8):** independent grading (fresh agent, bundle and rubric only) 91.9 of 100. Fixed without runs: stale status lines (PHASES Phase 6 rollback, drill 1 post-mortem deep-reconcile); memo answers the brief's "which, if either" (neither a cluster nor a bigger laptop) and names its attachments; ADR-003 amendment "A changed export stops the whole run" with two alternatives (set the file aside; read it anyway, measured GHS 39,191.45 hidden) and its cost if wrong, instead of a seventh ADR (the brief allows 4-6); a "Current state" line on ADR-003 to ADR-006; the Pandas scale table rejoined. **64 shuffle partitions adopted** in `config.spark_session` on the dev and history-month A/B results; every reported timing stays labelled as measured at 200 until a new series runs. Not done: STEP 5 (the month speed-up), judged too large for the time left; the dev orphan removal (student unavailable after 2026-12-19 02:24 UTC), so INC-003 and R26 stay open. Tests after the change: `work/run/tests.sh` PASS 13 of 13 (`evidence/phase7_tests_all_after_7p10.txt`).
   - **`--deep-reconcile` on the history:** reconcile 468.3 s against 121–129 s, rebuild about 24.5 min, every count 0. Runbook section 7 and the drill 1 post-mortem updated. The history tables now come from this rebuild (725e9eb); golden check PASS, 74 of 74 promotion rows equal (`evidence/phase7_golden_history_after_deep_reconcile.txt`).
 
 **Done when:** every deliverable is present and checked.
 **Status:** in progress (2026-12-18). Read-only business summary `evidence/phase7_promo_answer_history.txt` (`work/jobs/tools/promo_answer.py`). Improvement built and tested; dry run on the history `evidence/phase7_net_effect_dry_run_history.txt` (74 promotions: 67 OK, 5 another promotion near, 2 no comparison). Table written by the student (run 20261218T031654Z-85c21882, 28.5 s, 4 CPU / 6 GB, `evidence/phase7_net_effect_history_run.log`): equal to the dry run, 74 rows, 27 columns all with a COMMENT, one snapshot. `improvement.md`, `client_memo.md`, REQUIREMENTS 31 of 31 ticked; audit 62 blockers to 20, all false positives (`evidence/phase7_audit_before.log`, `evidence/phase7_audit_after.log`); bundle built from the deliverables only (context, raw run outputs and logs left out), documents first. Cold read (fresh agent, bundle and rubric only): bands full for layout and reasoning, most for the rest. Fixed after it: the bundle (anchors one section off and the END marker mid-file, both from my reordering; cited logs and report JSON now inlined; built by `work/jobs/tools/submission_bundle.py`); the memo ("new, not borrowed" softened to "mostly new", 8 of 67 kept under half; the Black Friday 2024 pending caveat; the six weak sales named by date and category; plain wording for every reference); stale RISK_REGISTER rows (D-1, F-03, F-05, F-06 now measured); data_findings (eleven decoys; 2.8 instead of 1.4 times); ADR-004 consequences (day files); runbook status and known gaps; CLAIMS ratio and 14% bases; `evidence/spark_ui/README.md` maps the rubric's Spark UI folder to the event-log stage files. The 20 audit blockers left are false positives: file names with a dot inside (`scale_3.0x`, `scale_0.03`) cut by the audit's pattern, `spark.sql` read as a file, and references inside the lab's own material, raw stack traces and git-ignored scratch (`evidence/phase7_audit_after.log`). Not done: the history-server screenshots (the event-log text stands in) and a `rollback_to_snapshot` rehearsal. Phase 7 done apart from the INC-003 orphan removal (Phase 6).
 
-*(end of `PHASES.md`, 580 lines)*
+*(end of `PHASES.md`, 581 lines)*
 
 ---
 
@@ -10695,6 +10735,12 @@ LIST_ON_DRIVER_MAX_PATHS = 100_000
 # configuration docs). Measured as one change against gate 1 (evidence/gate2_rebuild_history_run1*).
 READ_SPLIT_MAX_BYTES = "16m"
 READ_FILE_OPEN_COST_BYTES = "1m"
+# Shuffle partitions: 64 instead of Spark's 200 (adopted 2026-12-18, PHASES 7.p10). Measured as one change
+# with --conf, same commit, alternating pairs, 4 CPU / 6 GB: dev full rebuild 225 s against 255 s (3 of 3
+# pairs), history month 2026-03 255.5 s against 281.5 s (2 of 2), all runs reconciled
+# (runtime_report.md, "Shuffle partitions and adaptive execution"). Adaptive execution stays on (Spark's
+# default): turning it off cost 34 s on dev.
+SHUFFLE_PARTITIONS = "64"
 
 
 # Curated tables per generated copy, so a dev build never touches the real history.
@@ -10739,6 +10785,7 @@ def spark_session(app_name: str) -> SparkSession:
              .config("spark.sql.sources.parallelPartitionDiscovery.threshold", str(LIST_ON_DRIVER_MAX_PATHS))
              .config("spark.sql.files.maxPartitionBytes", READ_SPLIT_MAX_BYTES)
              .config("spark.sql.files.openCostInBytes", READ_FILE_OPEN_COST_BYTES)
+             .config("spark.sql.shuffle.partitions", SHUFFLE_PARTITIONS)
              .getOrCreate())
     # Spark's INFO chatter buries the job's own log lines; the event log (history
     # server) keeps the full stage detail regardless of this level.
@@ -10746,7 +10793,7 @@ def spark_session(app_name: str) -> SparkSession:
     return spark
 ```
 
-*(end of `work/jobs/config.py`, 85 lines)*
+*(end of `work/jobs/config.py`, 92 lines)*
 
 ---
 
@@ -14501,7 +14548,6 @@ log "DONE conf A/B $label"
 # run_final_series.sh: the final timed series on the history (PHASES.md 4.r4, 4.d2, 4.d3).
 #
 # Usage (host, Git Bash, project root; spark service up; quiet laptop, sleep and hibernate off):
-#   export MSYS2_ARG_CONV_EXCL='*'; export MSYS_NO_PATHCONV=1
 #   bash work/jobs/run_final_series.sh
 #   SERIES=final2 REBUILDS=3 MONTH_RUNS=3 bash work/jobs/run_final_series.sh   # a later series, own logs
 #
@@ -14518,6 +14564,8 @@ log "DONE conf A/B $label"
 # 4 CPU / 6 GiB, or if any log of this series exists (never overwrites a measurement); stops at the
 # first failed run or check (a failed rebuild makes the month runs meaningless).
 set -euo pipefail
+# Git Bash rewrites /home/... arguments into C:/... paths unless told not to (no-op elsewhere).
+export MSYS2_ARG_CONV_EXCL='*' MSYS_NO_PATHCONV=1
 
 root=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$root"
@@ -14590,7 +14638,7 @@ check compare --month "$TEST_MONTH"
 log "series done"
 ```
 
-*(end of `work/jobs/run_final_series.sh`, 91 lines)*
+*(end of `work/jobs/run_final_series.sh`, 92 lines)*
 
 ---
 

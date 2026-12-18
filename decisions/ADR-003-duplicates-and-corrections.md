@@ -1,5 +1,6 @@
 # ADR-003: Duplicates are rejected with a reason, and Finance's corrections are merged once on a tagged snapshot
 
+- **Current state (2026-12-18):** Each repeated event and re-exported order line is rejected with a reason code, and the first or latest copy is kept. Finance's corrections are merged once, on an order-lines snapshot tagged `before_corrections`, and every corrected line carries Finance's reason. A raw file whose columns do not match stops the whole run before anything is written (amendment "A changed export stops the whole run").
 - **Status:** Accepted (approved by the student, 2026-12-16). Amended by the mid-lab change (Phase 5, decision 5.1): the corrections `MERGE` also sets `correction_reason`. Amended by the redesign (2026-12-17, STEPs 3 and 4): the same duplicate rule is now computed in one shuffle, and event rows are reconciled by per-file fingerprints (section "Amendment: the redesign").
 - **Date:** 2026-12-16
 - **Decision owner:** the data engineer. The student approved the duplicate rules (decisions 2.4–2.6) and the order-line rules (3.1–3.2) on 2026-12-15, and the correction rules (4.1–4.10) on 2026-12-15, with the review fixes (4.11) on 2026-12-16. The decision numbers refer to `PHASES.md`.
@@ -75,6 +76,14 @@ The rules above are unchanged. What changed is how the events rule is computed a
 **Measured** (history, 4 CPU / 6 GB, `runtime_report.md`, "Redesign of the events step"):
 - STEP 3: events step median 1,308.2 → 818.9 s; the cache stage and its disk writes are gone.
 - STEP 4: reconcile median 313.1 → 134.1 s; its 1,190 MB spill is gone; 0 unbalanced files in every run since.
+
+## Amendment: a changed export stops the whole run (drill 2, 2026-12-18)
+
+- **Context:** drill 2 delivered an order export whose `discount_ghs` column was renamed `discount_amount_ghs`. The schema gate compares every raw file with its declared schema before anything is written, and stopped the run 2.7 s after start (`postmortems/2026-12-18-drill2-changed-column.md`).
+- **Decision:** any file that does not match its schema stops the whole run, with nothing written. A failed gate writes `schema_gate_<dataset>[_<month>]_failed.json` naming every file and column (PHASES 7.p7). The data owner decides the fix; then the month is rerun.
+- **Alternative A, set the file aside and load the rest** (a `SCHEMA_MISMATCH` reject reason per row): attractive because every other file still loads. Rejected: the month that file belongs to would be published half-loaded, and Adwoa would see lower sales with no one having decided that. Raw files cannot be moved aside either: they are evidence (the lab's hard rules, rule 4).
+- **Alternative B, read it anyway with the declared schema:** measured in drill 2. 5,233 of 5,233 discounts read as empty, hiding GHS 39,191.45 of discount on 305 promotion lines (`evidence/drill2_dev_silent_read.txt`). Rejected: a wrong number that looks right.
+- **Cost if wrong:** a stopped run delays the history by one export until someone decides; the previous tables stay as they were. If late or changed files become frequent, the recommendation becomes alternative A, with the affected month marked incomplete for Adwoa.
 
 ## Alternatives considered
 

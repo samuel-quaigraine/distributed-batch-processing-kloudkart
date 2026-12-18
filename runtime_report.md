@@ -52,9 +52,9 @@
 | 0.02 (dev) | 2,165,073 | 4 | 4 | median 41.7 s | 1,514–1,560 MiB |
 | 0.03 | 3,223,678 generated (before injected repeats; `evidence/phase2_generate_scale_0.03.txt`) | 4 | 1 | 50.8 s (the one that finished); 47.8–49.6 s when killed | 2,108 MiB when killed |
 | 0.04 | 4,301,410 generated (before injected repeats; `evidence/phase2_generate_scale_0.04.txt`) | 3 | 0 | killed at 41.6–45.3 s | the 2,048 MiB limit |
+| 1.0 (history) | 107,923,388 | 3 | 0 | killed at 29.0–37.0 s | the 2,048 MiB limit |
 
 The 0.02 count is raw rows read; the 0.03 and 0.04 counts are the generator's own count, which comes before the injected repeated events. By the generator's count, dev has 2,156,831 (`evidence/phase0_generate_dev.txt`), 0.4% fewer than its raw rows.
-| 1.0 (history) | 107,923,388 | 3 | 0 | killed at 29.0–37.0 s | the 2,048 MiB limit |
 
 - **Largest scale it survives:** 0.02, reliably. 0.03 is the breaking point (1 of 4 finished) `[high]`.
 - **Where it dies:** on the full history, while it is still reading the clickstream files. Its log never reaches the order lines (`evidence/phase2_analyst_history_r1.log`) `[high]`.
@@ -285,7 +285,7 @@ All rows: Spark 4.1.2 local mode, 4 CPU / 6 GB, sleep off.
 - **AQE stays on** `[high]` on dev. Turning it off cost 34 s at the median, mostly in the corrections step (median 11.1 s on, 20.4 s off) and the events step. Without AQE's merging, the small `promo_windows` table (666 rows) was written as 190 files instead of 1 (`evidence/phase7_rollback_rehearsal_dev.log`, table history). The output was otherwise unchanged: the golden check passed on the last AQE-off rebuild (same log, step 1).
 - **64 shuffle partitions are faster on dev, but the setting is not adopted yet.** Dev is 2% of the history (2,156,785 of 107,493,310 events). On the history the events write shuffle is 8,917 MB (redesign section), so 64 partitions would mean about 140 MB per task against about 45 MB with 200 `[med]`, with a risk of spill under 6 GB `[guess]`. The two defaults differ in the same direction across all 3 pairs, but a dev gain does not prove a history gain.
 - **Checked on the history month 2026-03** (same script, 2 alternating pairs, 4 CPU / 6 GB, all 4 runs reconciled with no mismatch; `evidence/phase7_conf_shuffle64m_2026-03_{A,B}_p{1,2}.log`): default 283 and 280 s (median 281.5 s), 64 partitions 252 and 259 s (median 255.5 s). **−26 s (−9%)**, faster in both pairs. The gain is mostly the order-lines step (39.7 and 38.0 s against 23.6 and 25.4 s), then corrections and reconcile; the events step is unchanged (about 66 s). No spill showed in the step times.
-- **Not adopted in the submitted code (student decision pending):** every reported timing was measured at 200. Adopting 64 means one line in `config.spark_session` and re-timing the final series. Even then the month would miss its 180 s target (about 255 s).
+- **Adopted in the code on 2026-12-18** (`SHUFFLE_PARTITIONS = "64"` in `work/jobs/config.py`, PHASES 7.p10). **Every other timing in this report was measured at 200**, including the final redesign series and both target verdicts; they are not re-stated at 64 until a new series is run (`SERIES=final3 REBUILDS=4 MONTH_RUNS=4 bash work/jobs/run_final_series.sh`). The measured gains suggest the rebuild median would fall from 1,217 s to under the 1,200 s target `[guess]`; the month would still miss its 180 s target (about 255 s, measured).
 - **The default side differs between the two series** (255 against 238 s median) with the same code and setting: the run-to-run spread on dev is about 7%, which is why only within-pair differences are compared.
 - **Output equality:** every run reconciled; the golden fingerprints were checked only after the AQE-off series, not on the 64-partition output `[med]` that it is equal.
 - **The 64-partition dev concern was not borne out on the history month** (above); a full history rebuild at 64 was not run.

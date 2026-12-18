@@ -1,5 +1,6 @@
 # ADR-005: One small machine is enough for Nana's answer, today and at triple; Spark is kept for the curated history
 
+- **Current state (2026-12-18):** Unchanged. One 2 CPU / 2 GB machine produces the identical promotion table in 3.7 minutes today and 13.6 at triple. Spark and Iceberg are kept for the curated history, not because the answer needs distribution. "A cluster would not help" is reasoned from the measured shuffle and single-machine figures; no cluster was run.
 - **Status:** Accepted (approved by the student, 2026-12-16, on condition that every claim is factual and provable; each figure below names its evidence). Written before tuning; re-checked on 2026-12-17 with the tuned Spark numbers (final timed series, 1 first + 3 repeats) and the DuckDB 3× repeats. **The verdict is unchanged.** The flip point moved from about 5.4× to about 4.3× today's volume, still above triple. Re-checked again after the redesign (final redesign series, 1 first + 2 repeats): Spark reaches the same table in 1,053.2 s, 4.8× DuckDB's 221.6 s; verdict and flip point unchanged.
 - **Date:** 2026-12-16
 - **Decision owner:** the data engineer, for the student's approval. The single-machine competitor was chosen by the student (decisions 4.d1 and 4.d2 in `PHASES.md`).

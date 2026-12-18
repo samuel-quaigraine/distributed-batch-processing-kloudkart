@@ -2,7 +2,6 @@
 # run_final_series.sh: the final timed series on the history (PHASES.md 4.r4, 4.d2, 4.d3).
 #
 # Usage (host, Git Bash, project root; spark service up; quiet laptop, sleep and hibernate off):
-#   export MSYS2_ARG_CONV_EXCL='*'; export MSYS_NO_PATHCONV=1
 #   bash work/jobs/run_final_series.sh
 #   SERIES=final2 REBUILDS=3 MONTH_RUNS=3 bash work/jobs/run_final_series.sh   # a later series, own logs
 #
@@ -19,6 +18,8 @@
 # 4 CPU / 6 GiB, or if any log of this series exists (never overwrites a measurement); stops at the
 # first failed run or check (a failed rebuild makes the month runs meaningless).
 set -euo pipefail
+# Git Bash rewrites /home/... arguments into C:/... paths unless told not to (no-op elsewhere).
+export MSYS2_ARG_CONV_EXCL='*' MSYS_NO_PATHCONV=1
 
 root=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$root"

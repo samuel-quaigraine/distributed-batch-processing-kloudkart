@@ -72,7 +72,7 @@ From the snapshot history of every table, before and after (`evidence/drill1_dev
 **Wrong or missing (fixed in `runbooks/recovery.md`, changelog 2026-12-18):**
 1. Section 2's table had no row for a run stopped **after the reference step**, which leaves products and promotions from the killed run beside older events.
 2. Section 1 had no single command to see each table's snapshots and its unreferenced files. Added: `tools/table_history.py`.
-3. Section 7 did not say how long `--deep-reconcile` takes. Measured on dev: the reconcile step took 115.5 s, against 31.1 s without it (STEP 4 dev rebuild, `evidence/step4_rebuild_dev.log`). On the history it is still not measured.
+3. Section 7 did not say how long `--deep-reconcile` takes. Measured on dev: the reconcile step took 115.5 s, against 31.1 s without it (STEP 4 dev rebuild, `evidence/step4_rebuild_dev.log`). On the history it was measured afterwards (2026-12-18): 468.3 s against 121–129 s (`evidence/phase7_deep_reconcile_history.log`).
 4. Nothing said that a killed run's event log stays marked `.inprogress`, so the history server lists it as incomplete. That is expected, not a second fault.
 
 ## Recovery steps taken

@@ -1,5 +1,6 @@
 # ADR-004: Events are partitioned by day and order lines by month, as zstd Parquet with one file per partition
 
+- **Current state (2026-12-18):** `events` by day (730 files, one per day), `order_lines` by month (24 files), zstd Parquet. The day layout costs 2.47 s on a full read and speeds up a promotion's windows (rerun on the final table, 2026-12-18). Compaction works per spec and month (fixed 2026-12-18).
 - **Status:** Accepted (approved by the student, 2026-12-16). Confirmed by the Phase 4 layout experiments, which measured file counts, bytes scanned and runtime on four queries (`runtime_report.md`, "Layout experiments"). Amended by the mid-lab change (Phase 5, decisions 5.3 and 5.5): `events` is partitioned by day for new writes. Amended by the redesign (STEP 3, 2026-12-17): `events` is written with `write.distribution-mode=none` and fanout, one file per day without a second shuffle.
 - **Date:** 2026-12-16
 - **Decision owner:** the data engineer. The student approved `months(order_ts)` (decision 3.9) on 2026-12-15 and the month-scoped overwrite (6.2) on 2026-12-16. The decision numbers refer to `PHASES.md`.

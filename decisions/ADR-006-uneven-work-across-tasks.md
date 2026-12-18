@@ -1,5 +1,6 @@
 # ADR-006: Uneven tasks are measured on every timed run and fixed only where they cost time; no salting
 
+- **Current state (2026-12-18):** Unchanged. Uneven tasks were measured on every timed series. After the redesign, no stage has a longest task over 3× the median and over 30 s, so nothing is salted.
 - **Status:** Accepted (approved by the student, 2026-12-16, on condition that every claim is factual and provable; each figure below names its evidence). Written on untuned single runs; re-measured on 2026-12-17 on the final timed series (tuned code, events by day; section "Re-measured on the final series"). The decision stands. One revisit trigger fired (the cache build stage); it is recorded and not acted on (student, 2026-12-17: record the missed targets and move to Phases 6–7). Re-measured again after the redesign (final redesign series, 2026-12-17): the stage that fired the trigger no longer exists, and no stage fires it (section "Re-measured after the redesign").
 - **Date:** 2026-12-16
 - **Decision owner:** the data engineer, for the student's approval.

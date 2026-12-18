@@ -34,6 +34,12 @@ LIST_ON_DRIVER_MAX_PATHS = 100_000
 # configuration docs). Measured as one change against gate 1 (evidence/gate2_rebuild_history_run1*).
 READ_SPLIT_MAX_BYTES = "16m"
 READ_FILE_OPEN_COST_BYTES = "1m"
+# Shuffle partitions: 64 instead of Spark's 200 (adopted 2026-12-18, PHASES 7.p10). Measured as one change
+# with --conf, same commit, alternating pairs, 4 CPU / 6 GB: dev full rebuild 225 s against 255 s (3 of 3
+# pairs), history month 2026-03 255.5 s against 281.5 s (2 of 2), all runs reconciled
+# (runtime_report.md, "Shuffle partitions and adaptive execution"). Adaptive execution stays on (Spark's
+# default): turning it off cost 34 s on dev.
+SHUFFLE_PARTITIONS = "64"
 
 
 # Curated tables per generated copy, so a dev build never touches the real history.
@@ -78,6 +84,7 @@ def spark_session(app_name: str) -> SparkSession:
              .config("spark.sql.sources.parallelPartitionDiscovery.threshold", str(LIST_ON_DRIVER_MAX_PATHS))
              .config("spark.sql.files.maxPartitionBytes", READ_SPLIT_MAX_BYTES)
              .config("spark.sql.files.openCostInBytes", READ_FILE_OPEN_COST_BYTES)
+             .config("spark.sql.shuffle.partitions", SHUFFLE_PARTITIONS)
              .getOrCreate())
     # Spark's INFO chatter buries the job's own log lines; the event log (history
     # server) keeps the full stage detail regardless of this level.
