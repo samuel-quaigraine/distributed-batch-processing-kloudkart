@@ -69,7 +69,8 @@ incidents:
     recovery: "None needed for the lake. The series' remaining runs (rebuild 3 and 4, months 2026-03 and 2025-11 x3) are to be rerun under checked conditions, from a standalone Git Bash window."
     cleanup: "none: no failed commit."
     reconciled: true
-    status: "open: the remaining before-tuning runs are pending"
+    status: "closed 2026-12-18"
+    closed_detail: "The remaining before-tuning runs were not rerun: plan 4.d2 (student, 2026-12-16) replaced them with one final series on the history and dev pairs per fix. Every later timed run followed the follow-ups: standalone Git Bash window, sleep off, one job at a time (run_final_series.sh and run_probes.sh refuse to start beside another Spark job and record the limits). Results: final series (evidence/final_*), gates 1-4 and the final redesign series (evidence/final2_*). The run-to-run spread is still visible (gate 4 rebuilds 1,154-1,384 s with the same plan) and is reported as a caveat in runtime_report.md, not as an incident."
     runbook_gaps: "runbooks/recovery.md section 1 relies on the console exit status, which a killed terminal never prints; the job's own log (work/logs/build_history.log) is the reliable record and should be named first. No guidance on where to start long runs (not in an editor's terminal)."
     follow_ups:
       - "Run 2's time is kept in the report, marked 'laptop slowed, not a baseline'; it is not used for before/after."
@@ -77,3 +78,28 @@ incidents:
       - "Long runs start from a standalone Git Bash window, never VS Code's terminal; history server stopped; desktop apps closed."
       - "Status checks read the job's own log and the container's process list, never a process-name match that can match the check itself."
     postmortem: null
+  - id: INC-003
+    date: 2026-12-18
+    type: interrupted_write
+    drill: true
+    job: work/jobs/build_history.py --dataset dev (killed by work/jobs/drill_kill_midwrite.sh)
+    table: lake.kk_dev.events
+    month: null
+    symptom: "Full dev rebuild killed with SIGKILL at about 02:24:04 UTC, 2 s after its first events data file appeared; exit 137; log ends at START events with no FAIL and no END."
+    root_cause: "[high] Deliberate drill. The events step was in its group-and-write stage (stages 30, 32, 34 finished; the write stage never finished; event log left .inprogress). The reference step had already committed products and promotions."
+    half_written_visible: false
+    half_written_detail: "events: no snapshot from the killed run; readers saw 3244230842042281737 throughout. products (1777721645726136097) and promotions (7704711186376761344) were committed by the killed run, content equal to the previous version in every column but loaded_run_id (two-way EXCEPT ALL 0 rows, evidence/drill1_dev_reference_snapshots_equal.txt); out of step with the other tables by run id only, 02:22:28-02:25:00. promo_performance untouched until the recovery."
+    snapshots:
+      before: "events 3244230842042281737, products 4103292728232216318, promotions 2547546863453721915 (evidence/drill1_dev_state_before.txt)"
+      failed: "events none; products 1777721645726136097, promotions 7704711186376761344"
+      recovered: "run 20261218T022445Z-c8f43fc6: events 736282177018275774, products 6758306022306039632, promotions 8076188381446730968, order_lines 591598077915224485, promo_performance 2792915119170900247 (evidence/drill1_dev_state_after.txt)"
+    recovery: "runbooks/recovery.md section 3: full dev rebuild rerun with --deep-reconcile, exit 0; reconcile step 115.5 s (31.1 s without --deep-reconcile)."
+    cleanup: "312 unreferenced events data files, 16,411,023 bytes, all from write 62673094-d01f-453d-9356-0bc7ecb5bca7; 0 deletable under the 24-hour guard (evidence/drill1_dev_orphans_dry_run.txt). Removal by maintain_tables.py --dataset dev on or after 2026-12-19 02:24 UTC: not done yet."
+    reconciled: true
+    reconciled_detail: "every balance OK; events, order_lines, corrections 0 missing / 0 written twice / 0 no raw ancestor; files_unbalanced 0, every file also checked row by row; golden check PASS 10 of 10 (evidence/drill1_dev_golden_after_recovery.txt)."
+    status: "recovered 2026-12-18; open until the orphan removal runs"
+    runbook_gaps: "No row for a stop after the reference step; no single command for snapshots and unreferenced files; no --deep-reconcile cost; .inprogress event log not mentioned. All added 2026-12-18."
+    follow_ups:
+      - "Run maintain_tables.py --dataset dev on or after 2026-12-19 02:24 UTC (student); expect orphans=312."
+      - "Measure --deep-reconcile once on the history."
+    postmortem: postmortems/2026-12-18-drill1-killed-events-write.md

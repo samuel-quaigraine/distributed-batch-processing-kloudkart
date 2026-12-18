@@ -1,0 +1,32 @@
+2026-12-18 02:33:55,619 INFO maintain_tables dataset=dev namespace=lake.kk_dev dry_run=True tables=['corrections_applied', 'events', 'order_lines', 'products', 'promo_performance', 'promo_windows', 'promotions', 'reconciliation', 'rejects', 'source_files'] keep=5 orphan_age=1 day, 0:00:00
+2026-12-18 02:33:55,621 INFO maintain_tables START maintain corrections_applied
+2026-12-18 02:34:07,856 INFO maintain_tables corrections_applied snapshots=19->- current_data_files=4->- all_data_files=37->- manifests=1->- disk_files=127->- disk_bytes=1337676->- unreferenced_files=0->- orphans=0
+2026-12-18 02:34:07,858 INFO maintain_tables END maintain corrections_applied ok in 12.2s orphans=0
+2026-12-18 02:34:07,859 INFO maintain_tables START maintain events
+2026-12-18 02:34:29,728 INFO maintain_tables events snapshots=17->- current_data_files=728->- all_data_files=6697->- manifests=3->- disk_files=7116->- disk_bytes=425841081->- unreferenced_files=312->- orphans=0
+2026-12-18 02:34:29,729 INFO maintain_tables END maintain events ok in 21.9s orphans=0
+2026-12-18 02:34:29,729 INFO maintain_tables START maintain order_lines
+2026-12-18 02:34:33,648 INFO maintain_tables order_lines snapshots=24->- current_data_files=24->- all_data_files=230->- manifests=2->- disk_files=406->- disk_bytes=27412076->- unreferenced_files=0->- orphans=0
+2026-12-18 02:34:33,649 INFO maintain_tables END maintain order_lines ok in 3.9s orphans=0
+2026-12-18 02:34:33,650 INFO maintain_tables START maintain products
+2026-12-18 02:34:36,286 INFO maintain_tables products snapshots=13->- current_data_files=1->- all_data_files=12->- manifests=2->- disk_files=75->- disk_bytes=775980->- unreferenced_files=0->- orphans=0
+2026-12-18 02:34:36,287 INFO maintain_tables END maintain products ok in 2.6s orphans=0
+2026-12-18 02:34:36,288 INFO maintain_tables START maintain promo_performance
+2026-12-18 02:34:39,301 INFO maintain_tables promo_performance snapshots=17->- current_data_files=4->- all_data_files=61->- manifests=2->- disk_files=160->- disk_bytes=4106579->- unreferenced_files=0->- orphans=0
+2026-12-18 02:34:39,302 INFO maintain_tables END maintain promo_performance ok in 3.0s orphans=0
+2026-12-18 02:34:39,304 INFO maintain_tables START maintain promo_windows
+2026-12-18 02:34:42,274 INFO maintain_tables promo_windows snapshots=17->- current_data_files=1->- all_data_files=16->- manifests=2->- disk_files=108->- disk_bytes=1567091->- unreferenced_files=0->- orphans=0
+2026-12-18 02:34:42,275 INFO maintain_tables END maintain promo_windows ok in 3.0s orphans=0
+2026-12-18 02:34:42,276 INFO maintain_tables START maintain promotions
+2026-12-18 02:34:44,818 INFO maintain_tables promotions snapshots=13->- current_data_files=1->- all_data_files=12->- manifests=2->- disk_files=75->- disk_bytes=603422->- unreferenced_files=0->- orphans=0
+2026-12-18 02:34:44,819 INFO maintain_tables END maintain promotions ok in 2.5s orphans=0
+2026-12-18 02:34:44,820 INFO maintain_tables START maintain reconciliation
+2026-12-18 02:34:47,025 INFO maintain_tables reconciliation snapshots=17->- current_data_files=39->- all_data_files=83->- manifests=13->- disk_files=197->- disk_bytes=1726468->- unreferenced_files=0->- orphans=0
+2026-12-18 02:34:47,026 INFO maintain_tables END maintain reconciliation ok in 2.2s orphans=0
+2026-12-18 02:34:47,026 INFO maintain_tables START maintain rejects
+2026-12-18 02:34:50,454 INFO maintain_tables rejects snapshots=82->- current_data_files=3->- all_data_files=36->- manifests=3->- disk_files=407->- disk_bytes=18782075->- unreferenced_files=117->- orphans=117
+2026-12-18 02:34:50,455 INFO maintain_tables END maintain rejects ok in 3.4s orphans=117
+2026-12-18 02:34:50,456 INFO maintain_tables START maintain source_files
+2026-12-18 02:34:52,417 INFO maintain_tables source_files snapshots=1->- current_data_files=4->- all_data_files=4->- manifests=1->- disk_files=9->- disk_bytes=61237->- unreferenced_files=0->- orphans=0
+2026-12-18 02:34:52,418 INFO maintain_tables END maintain source_files ok in 2.0s orphans=0
+2026-12-18 02:34:52,683 INFO maintain_tables report /home/jovyan/work/reports/maintenance_dev.json

@@ -536,7 +536,7 @@ Circle back further if: a fix breaks correctness (revert, keep the row); targets
 3. When the real drills happen: `/incident-drill`, then a blameless post-mortem in `postmortems/` within a day, and update the runbook. Follow-up actions must be **done**, not only listed.
 
 **Done when:** the runbook has been followed successfully in a rehearsal of both drills.
-**Status:** not started
+**Status:** in progress (2026-12-18). **Drill 1 done on dev:** a full rebuild killed with SIGKILL during the events write (`work/jobs/drill_kill_midwrite.sh`); events never half-written (no snapshot from the killed run); products and promotions committed by the killed run with equal content (run id only); 312 unreferenced files (16.4 MB) left; recovered by one rerun with `--deep-reconcile` per runbook section 3, every row reconciled, golden PASS 10 of 10. Post-mortem `postmortems/2026-12-18-drill1-killed-events-write.md`, INC-003; runbook fixed (4 gaps). Open: orphan removal on or after 2026-12-19 02:24 UTC (24-hour guard). INC-002 closed. Next: drill 2 (a changed column in a new export).
 
 ## Phase 7: Write-up
 **Graded under:** 5 Reasoning; 6 What reaches the client; and the final check covers all seven.

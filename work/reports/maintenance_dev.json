@@ -1,527 +1,276 @@
 {
  "dataset": "dev",
- "dry_run": false,
+ "dry_run": true,
  "keep_snapshots": 5,
  "orphan_age": "1 day, 0:00:00",
  "tables": [
   {
    "table": "lake.kk_dev.corrections_applied",
    "before": {
-    "snapshots": 23,
+    "snapshots": 19,
     "current_data_files": 4,
-    "current_data_bytes": 23801,
-    "all_data_files": 45,
-    "all_data_bytes": 268059,
+    "current_data_bytes": 23797,
+    "all_data_files": 37,
+    "all_data_bytes": 220398,
     "manifests": 1,
-    "disk_files": 126,
-    "disk_bytes": 1082347,
+    "disk_files": 127,
+    "disk_bytes": 1337676,
     "unreferenced_files": 0
    },
-   "operations": {
-    "rewrite_data_files": {
-     "rewritten_data_files_count": 4,
-     "added_data_files_count": 1,
-     "rewritten_bytes_count": 23801,
-     "failed_data_files_count": 0,
-     "removed_delete_files_count": 0
-    },
-    "rewrite_manifests": {
-     "rewritten_manifests_count": 2,
-     "added_manifests_count": 1
-    },
-    "expire_snapshots": {
-     "deleted_data_files_count": 37,
-     "deleted_position_delete_files_count": 0,
-     "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 21,
-     "deleted_manifest_lists_count": 20,
-     "deleted_statistics_files_count": 0
-    }
-   },
-   "orphans": [],
-   "after": {
-    "snapshots": 5,
-    "current_data_files": 1,
-    "current_data_bytes": 6197,
-    "all_data_files": 9,
-    "all_data_bytes": 53799,
-    "manifests": 1,
-    "disk_files": 57,
-    "disk_bytes": 696021,
-    "unreferenced_files": 0
-   },
-   "data_unchanged": true,
-   "fingerprints": {
-    "main": [
-     28,
-     "37426608705547129634"
-    ]
-   }
+   "orphans": []
   },
   {
    "table": "lake.kk_dev.events",
    "before": {
-    "snapshots": 19,
-    "current_data_files": 51,
-    "current_data_bytes": 35699515,
-    "all_data_files": 1590,
-    "all_data_bytes": 317779154,
-    "manifests": 2,
-    "disk_files": 1682,
-    "disk_bytes": 319343070,
-    "unreferenced_files": 0
-   },
-   "operations": {
-    "rewrite_data_files": [
-     {
-      "rewritten_data_files_count": 23,
-      "added_data_files_count": 23,
-      "rewritten_bytes_count": 34105273,
-      "failed_data_files_count": 0,
-      "removed_delete_files_count": 0
-     },
-     {
-      "rewritten_data_files_count": 0,
-      "added_data_files_count": 0,
-      "rewritten_bytes_count": 0,
-      "failed_data_files_count": 0,
-      "removed_delete_files_count": 0
-     }
-    ],
-    "rewrite_manifests": {
-     "rewritten_manifests_count": 0,
-     "added_manifests_count": 0
-    },
-    "expire_snapshots": {
-     "deleted_data_files_count": 152,
-     "deleted_position_delete_files_count": 0,
-     "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 35,
-     "deleted_manifest_lists_count": 15,
-     "deleted_statistics_files_count": 0
-    }
-   },
-   "orphans": [],
-   "after": {
-    "snapshots": 5,
-    "current_data_files": 51,
-    "current_data_bytes": 35710597,
-    "all_data_files": 1461,
-    "all_data_bytes": 114698471,
+    "snapshots": 17,
+    "current_data_files": 728,
+    "current_data_bytes": 40571630,
+    "all_data_files": 6697,
+    "all_data_bytes": 404498175,
     "manifests": 3,
-    "disk_files": 1508,
-    "disk_bytes": 115810174,
-    "unreferenced_files": 0
+    "disk_files": 7116,
+    "disk_bytes": 425841081,
+    "unreferenced_files": 312
    },
-   "data_unchanged": true,
-   "fingerprints": {
-    "main": [
-     2156785,
-     "-3281377070701399172835"
-    ]
-   }
+   "orphans": []
   },
   {
    "table": "lake.kk_dev.order_lines",
    "before": {
-    "snapshots": 29,
+    "snapshots": 24,
     "current_data_files": 24,
     "current_data_bytes": 2458298,
-    "all_data_files": 214,
-    "all_data_bytes": 21946531,
-    "manifests": 3,
-    "disk_files": 377,
-    "disk_bytes": 24715751,
+    "all_data_files": 230,
+    "all_data_bytes": 23623319,
+    "manifests": 2,
+    "disk_files": 406,
+    "disk_bytes": 27412076,
     "unreferenced_files": 0
    },
-   "operations": {
-    "rewrite_data_files": {
-     "rewritten_data_files_count": 0,
-     "added_data_files_count": 0,
-     "rewritten_bytes_count": 0,
-     "failed_data_files_count": 0,
-     "removed_delete_files_count": 0
-    },
-    "rewrite_manifests": {
-     "rewritten_manifests_count": 3,
-     "added_manifests_count": 1
-    },
-    "expire_snapshots": {
-     "deleted_data_files_count": 164,
-     "deleted_position_delete_files_count": 0,
-     "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 60,
-     "deleted_manifest_lists_count": 25,
-     "deleted_statistics_files_count": 0
-    }
-   },
-   "orphans": [],
-   "after": {
-    "snapshots": 5,
-    "current_data_files": 24,
-    "current_data_bytes": 2458298,
-    "all_data_files": 50,
-    "all_data_bytes": 5123771,
-    "manifests": 1,
-    "disk_files": 132,
-    "disk_bytes": 7050730,
-    "unreferenced_files": 0
-   },
-   "data_unchanged": true,
-   "fingerprints": {
-    "main": [
-     101727,
-     "636599792396602153218"
-    ],
-    "before_corrections": [
-     101727,
-     "535465670098790775986"
-    ]
-   }
+   "orphans": []
   },
   {
    "table": "lake.kk_dev.products",
    "before": {
-    "snapshots": 11,
+    "snapshots": 13,
     "current_data_files": 1,
     "current_data_bytes": 21073,
-    "all_data_files": 10,
-    "all_data_bytes": 210730,
+    "all_data_files": 12,
+    "all_data_bytes": 252875,
     "manifests": 2,
-    "disk_files": 57,
-    "disk_bytes": 554059,
+    "disk_files": 75,
+    "disk_bytes": 775980,
     "unreferenced_files": 0
    },
-   "operations": {
-    "rewrite_data_files": {
-     "rewritten_data_files_count": 0,
-     "added_data_files_count": 0,
-     "rewritten_bytes_count": 0,
-     "failed_data_files_count": 0,
-     "removed_delete_files_count": 0
-    },
-    "rewrite_manifests": {
-     "rewritten_manifests_count": 2,
-     "added_manifests_count": 1
-    },
-    "expire_snapshots": {
-     "deleted_data_files_count": 6,
-     "deleted_position_delete_files_count": 0,
-     "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 13,
-     "deleted_manifest_lists_count": 7,
-     "deleted_statistics_files_count": 0
-    }
-   },
-   "orphans": [],
-   "after": {
-    "snapshots": 5,
-    "current_data_files": 1,
-    "current_data_bytes": 21073,
-    "all_data_files": 4,
-    "all_data_bytes": 84292,
-    "manifests": 1,
-    "disk_files": 35,
-    "disk_bytes": 324579,
-    "unreferenced_files": 0
-   },
-   "data_unchanged": true,
-   "fingerprints": {
-    "main": [
-     1200,
-     "157674109182193250180"
-    ]
-   }
+   "orphans": []
   },
   {
    "table": "lake.kk_dev.promo_performance",
    "before": {
-    "snapshots": 19,
+    "snapshots": 17,
     "current_data_files": 4,
     "current_data_bytes": 59346,
-    "all_data_files": 69,
-    "all_data_bytes": 1032912,
+    "all_data_files": 61,
+    "all_data_bytes": 914208,
     "manifests": 2,
-    "disk_files": 159,
-    "disk_bytes": 3355602,
+    "disk_files": 160,
+    "disk_bytes": 4106579,
     "unreferenced_files": 0
    },
-   "operations": {
-    "rewrite_data_files": {
-     "rewritten_data_files_count": 4,
-     "added_data_files_count": 1,
-     "rewritten_bytes_count": 59346,
-     "failed_data_files_count": 0,
-     "removed_delete_files_count": 0
-    },
-    "rewrite_manifests": {
-     "rewritten_manifests_count": 2,
-     "added_manifests_count": 1
-    },
-    "expire_snapshots": {
-     "deleted_data_files_count": 57,
-     "deleted_position_delete_files_count": 0,
-     "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 31,
-     "deleted_manifest_lists_count": 16,
-     "deleted_statistics_files_count": 0
-    }
-   },
-   "orphans": [],
-   "after": {
-    "snapshots": 5,
-    "current_data_files": 1,
-    "current_data_bytes": 24034,
-    "all_data_files": 13,
-    "all_data_bytes": 202072,
-    "manifests": 1,
-    "disk_files": 64,
-    "disk_bytes": 2210429,
-    "unreferenced_files": 0
-   },
-   "data_unchanged": true,
-   "fingerprints": {
-    "main": [
-     74,
-     "7737651228347845637"
-    ]
-   }
+   "orphans": []
   },
   {
    "table": "lake.kk_dev.promo_windows",
    "before": {
-    "snapshots": 19,
+    "snapshots": 17,
     "current_data_files": 1,
     "current_data_bytes": 24977,
-    "all_data_files": 18,
-    "all_data_bytes": 449585,
+    "all_data_files": 16,
+    "all_data_bytes": 399628,
     "manifests": 2,
-    "disk_files": 102,
-    "disk_bytes": 1377926,
+    "disk_files": 108,
+    "disk_bytes": 1567091,
     "unreferenced_files": 0
    },
-   "operations": {
-    "rewrite_data_files": {
-     "rewritten_data_files_count": 0,
-     "added_data_files_count": 0,
-     "rewritten_bytes_count": 0,
-     "failed_data_files_count": 0,
-     "removed_delete_files_count": 0
-    },
-    "rewrite_manifests": {
-     "rewritten_manifests_count": 2,
-     "added_manifests_count": 1
-    },
-    "expire_snapshots": {
-     "deleted_data_files_count": 14,
-     "deleted_position_delete_files_count": 0,
-     "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 29,
-     "deleted_manifest_lists_count": 15,
-     "deleted_statistics_files_count": 0
-    }
-   },
-   "orphans": [],
-   "after": {
-    "snapshots": 5,
-    "current_data_files": 1,
-    "current_data_bytes": 24977,
-    "all_data_files": 4,
-    "all_data_bytes": 99908,
-    "manifests": 1,
-    "disk_files": 48,
-    "disk_bytes": 692185,
-    "unreferenced_files": 0
-   },
-   "data_unchanged": true,
-   "fingerprints": {
-    "main": [
-     666,
-     "35130687611969646425"
-    ]
-   }
+   "orphans": []
   },
   {
    "table": "lake.kk_dev.promotions",
    "before": {
-    "snapshots": 11,
+    "snapshots": 13,
     "current_data_files": 1,
     "current_data_bytes": 5702,
-    "all_data_files": 10,
-    "all_data_bytes": 57020,
+    "all_data_files": 12,
+    "all_data_bytes": 68423,
     "manifests": 2,
-    "disk_files": 57,
-    "disk_bytes": 409046,
+    "disk_files": 75,
+    "disk_bytes": 603422,
     "unreferenced_files": 0
    },
-   "operations": {
-    "rewrite_data_files": {
-     "rewritten_data_files_count": 0,
-     "added_data_files_count": 0,
-     "rewritten_bytes_count": 0,
-     "failed_data_files_count": 0,
-     "removed_delete_files_count": 0
-    },
-    "rewrite_manifests": {
-     "rewritten_manifests_count": 2,
-     "added_manifests_count": 1
-    },
-    "expire_snapshots": {
-     "deleted_data_files_count": 6,
-     "deleted_position_delete_files_count": 0,
-     "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 13,
-     "deleted_manifest_lists_count": 7,
-     "deleted_statistics_files_count": 0
-    }
-   },
-   "orphans": [],
-   "after": {
-    "snapshots": 5,
-    "current_data_files": 1,
-    "current_data_bytes": 5702,
-    "all_data_files": 4,
-    "all_data_bytes": 22808,
-    "manifests": 1,
-    "disk_files": 35,
-    "disk_bytes": 269044,
-    "unreferenced_files": 0
-   },
-   "data_unchanged": true,
-   "fingerprints": {
-    "main": [
-     74,
-     "30692955073015528036"
-    ]
-   }
+   "orphans": []
   },
   {
    "table": "lake.kk_dev.reconciliation",
    "before": {
-    "snapshots": 19,
-    "current_data_files": 44,
-    "current_data_bytes": 156545,
-    "all_data_files": 97,
-    "all_data_bytes": 338231,
-    "manifests": 15,
-    "disk_files": 202,
-    "disk_bytes": 1471093,
+    "snapshots": 17,
+    "current_data_files": 39,
+    "current_data_bytes": 142004,
+    "all_data_files": 83,
+    "all_data_bytes": 298549,
+    "manifests": 13,
+    "disk_files": 197,
+    "disk_bytes": 1726468,
     "unreferenced_files": 0
    },
-   "operations": {
-    "rewrite_data_files": {
-     "rewritten_data_files_count": 44,
-     "added_data_files_count": 1,
-     "rewritten_bytes_count": 156545,
-     "failed_data_files_count": 0,
-     "removed_delete_files_count": 0
-    },
-    "rewrite_manifests": {
-     "rewritten_manifests_count": 16,
-     "added_manifests_count": 1
-    },
-    "expire_snapshots": {
-     "deleted_data_files_count": 53,
-     "deleted_position_delete_files_count": 0,
-     "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 33,
-     "deleted_manifest_lists_count": 16,
-     "deleted_statistics_files_count": 0
-    }
-   },
-   "orphans": [],
-   "after": {
-    "snapshots": 5,
-    "current_data_files": 1,
-    "current_data_bytes": 8051,
-    "all_data_files": 45,
-    "all_data_bytes": 164596,
-    "manifests": 1,
-    "disk_files": 123,
-    "disk_bytes": 1161954,
-    "unreferenced_files": 0
-   },
-   "data_unchanged": true,
-   "fingerprints": {
-    "main": [
-     891,
-     "-84126424353963863998"
-    ]
-   }
+   "orphans": []
   },
   {
    "table": "lake.kk_dev.rejects",
    "before": {
-    "snapshots": 86,
-    "current_data_files": 4,
-    "current_data_bytes": 423777,
-    "all_data_files": 32,
-    "all_data_bytes": 4523570,
-    "manifests": 4,
-    "disk_files": 334,
-    "disk_bytes": 12943835,
-    "unreferenced_files": 53
-   },
-   "operations": {
-    "rewrite_data_files": {
-     "rewritten_data_files_count": 2,
-     "added_data_files_count": 1,
-     "rewritten_bytes_count": 293803,
-     "failed_data_files_count": 0,
-     "removed_delete_files_count": 0
-    },
-    "rewrite_manifests": {
-     "rewritten_manifests_count": 5,
-     "added_manifests_count": 1
-    },
-    "expire_snapshots": {
-     "deleted_data_files_count": 28,
-     "deleted_position_delete_files_count": 0,
-     "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 57,
-     "deleted_manifest_lists_count": 83,
-     "deleted_statistics_files_count": 0
-    }
+    "snapshots": 82,
+    "current_data_files": 3,
+    "current_data_bytes": 452207,
+    "all_data_files": 36,
+    "all_data_bytes": 5483037,
+    "manifests": 3,
+    "disk_files": 407,
+    "disk_bytes": 18782075,
+    "unreferenced_files": 117
    },
    "orphans": [
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v1.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v10.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v11.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v12.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v13.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v14.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v15.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v16.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v17.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v18.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v19.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v2.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v3.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v4.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v5.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v6.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v7.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v8.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v9.metadata.json"
-   ],
-   "after": {
-    "snapshots": 5,
-    "current_data_files": 3,
-    "current_data_bytes": 418689,
-    "all_data_files": 5,
-    "all_data_bytes": 712492,
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v100.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v101.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v102.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v103.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v104.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v105.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v106.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v107.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v108.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v109.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v110.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v111.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v112.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v113.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v114.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v115.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v116.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v117.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v118.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v119.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v120.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v121.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v122.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v123.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v124.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v125.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v126.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v127.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v128.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v129.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v130.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v131.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v132.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v133.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v134.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v135.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v136.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v20.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v21.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v22.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v23.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v24.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v25.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v26.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v27.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v28.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v29.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v30.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v31.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v32.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v33.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v34.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v35.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v36.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v37.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v38.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v39.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v40.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v41.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v42.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v43.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v44.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v45.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v46.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v47.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v48.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v49.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v50.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v51.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v52.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v53.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v54.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v55.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v56.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v57.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v58.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v59.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v60.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v61.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v62.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v63.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v64.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v65.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v66.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v67.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v68.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v69.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v70.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v71.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v72.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v73.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v74.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v75.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v76.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v77.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v78.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v79.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v80.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v81.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v82.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v83.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v84.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v85.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v86.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v87.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v88.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v89.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v90.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v91.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v92.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v93.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v94.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v95.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v96.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v97.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v98.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v99.metadata.json"
+   ]
+  },
+  {
+   "table": "lake.kk_dev.source_files",
+   "before": {
+    "snapshots": 1,
+    "current_data_files": 4,
+    "current_data_bytes": 42345,
+    "all_data_files": 4,
+    "all_data_bytes": 42345,
     "manifests": 1,
-    "disk_files": 157,
-    "disk_bytes": 8288705,
-    "unreferenced_files": 37
+    "disk_files": 9,
+    "disk_bytes": 61237,
+    "unreferenced_files": 0
    },
-   "data_unchanged": true,
-   "fingerprints": {
-    "main": [
-     12591,
-     "-181422541442003046760"
-    ]
-   }
+   "orphans": []
   }
  ]
 }

@@ -1,6 +1,6 @@
 # Recovery runbook: Kloud Kart curated history
 
-**Status:** draft, 2026-12-16. Built from the Phase 3 code and from incident INC-001; updated for the Phase 5 change (section 8) and for the redesign of 2026-12-17 (per-file reconcile, `--deep-reconcile`, current timings). Not yet rehearsed: the Phase 6 drills test it, and the changelog at the end records every fix.
+**Status:** draft, 2026-12-16. Built from the Phase 3 code and from incident INC-001; updated for the Phase 5 change (section 8) and for the redesign of 2026-12-17 (per-file reconcile, `--deep-reconcile`, current timings). Rehearsed by drill 1 (a rebuild killed mid-write, dev, 2026-12-18, `postmortems/2026-12-18-drill1-killed-events-write.md`); drill 2 still to come. The changelog at the end records every fix.
 
 **Who this is for:** whoever is on call when a `build_history.py` or `maintain_tables.py` run fails or is stopped. It assumes no knowledge of the code.
 
@@ -40,7 +40,7 @@ A month run (`--month YYYY-MM`) does steps 1, 3, 4, 5 and 6 for that month only,
 
 ## 1. Did the run finish?
 
-Check all three. The table history is the source of truth; the log is only a hint.
+Check the first three. The table history is the source of truth; the log is only a hint. The fourth explains what a killed run leaves behind.
 
 1. **Exit status.** 0 means finished. Anything else means it failed or was stopped.
 2. **The log**, `work/logs/build_history.log` (host path; the job appends to it). A finished run has, for its run id:
@@ -59,6 +59,13 @@ Check all three. The table history is the source of truth; the log is only a hin
    Where the tag points: `sql "SELECT name, type, snapshot_id FROM lake.$NS.order_lines.refs"`.
    The run finished only if `reconciliation` has rows for its run id with `unbalanced = 0` and `promo_performance` has a snapshot after them.
 
+   **All tables at once** (read only): the last snapshots of every table, its tags, and the data files on disk that no snapshot names (what a killed write leaves):
+   ```bash
+   docker compose exec -T spark spark-submit $J/tools/table_history.py --dataset $DS --last 4 2>&1 | grep " table_history "
+   ```
+   A table with no snapshot from the failed run was not changed by it. Unreferenced files that appear after a failure are its unfinished write (drill 1: 312 files, all from one write id).
+4. **The Spark event log** of a killed run stays marked `.inprogress` (`lake/spark-events/eventlog_v2_<app>/appstatus_<app>.inprogress`), so the history server shows it as incomplete. That is expected after a kill, not a second fault. Its finished stages still show how far the run got (`tools/eventlog_stages.py`).
+
 ## 2. Could anyone have seen a half-written result?
 
 - **Inside one table: no.** An Iceberg commit is atomic. A reader sees the snapshot before the commit or the one after it, never part of a write. Files a killed write left on disk are not in any snapshot, so no query reads them (they are orphans, section 6).
@@ -66,6 +73,7 @@ Check all three. The table history is the source of truth; the log is only a hin
 
 | Stopped after | What a reader sees until the rerun | How you can tell |
 |---|---|---|
+| step 2 `reference`, before `events` commits (drill 1) | `products` and `promotions` from the failed run, every other table from the previous run. The content is the same as before; only `loaded_run_id` differs, because the reference exports do not change between runs | their newest snapshot is newer than the newest `events` snapshot; `loaded_run_id` names a run with no `reconciliation` rows |
 | step 3 `events`, before its `rejects` | new events, old rejects for them | reconciliation of this run missing; the next reconcile fails loudly |
 | step 4 `order_lines`, before step 5's MERGE | order lines **without** Finance's corrections, tagged `before_corrections` (INC-001) | the newest `order_lines` snapshot is an `overwrite` and the tag points at it; no `corrections_applied` rows of this run |
 | step 5 MERGE, before `corrections_applied` | corrected lines, an out-of-date audit table | `corrections_applied.run_id` older than the MERGE |
@@ -145,7 +153,7 @@ Use this only when a run **finished** but its numbers are wrong and a rerun cann
    ```
    Zero rows is the pass. The log line `gate mismatches none; row ids {...}` must show every count 0, including `files_unbalanced` for events.
 
-   **How events are reconciled in a full build** (ADR-003, amendment): each raw file's row count from its footer is compared with five numbers of what landed from that file (row count, sum and sum of squares of row positions, minimum, maximum), in the curated table plus rejects. Only a file that does not match is checked row by row. That catches any lost or doubled row, but not three errors in one file that happen to cancel out. So **after a killed events write, or a change to the events code, rerun the rebuild with `--deep-reconcile`**: it checks every file row by row. Its run time on the history has not been measured `[guess: a few minutes more; the exact check took 313 s of a rebuild before the redesign]`. A month run always checks its month row by row.
+   **How events are reconciled in a full build** (ADR-003, amendment): each raw file's row count from its footer is compared with five numbers of what landed from that file (row count, sum and sum of squares of row positions, minimum, maximum), in the curated table plus rejects. Only a file that does not match is checked row by row. That catches any lost or doubled row, but not three errors in one file that happen to cancel out. So **after a killed events write, or a change to the events code, rerun the rebuild with `--deep-reconcile`**: it checks every file row by row. On dev it made the reconcile step 115.5 s instead of 31.1 s (drill 1 recovery, `evidence/drill1_dev_recovery_run.log`; `evidence/step4_rebuild_dev.log`). On the history it has not been measured `[guess: a few minutes more; the exact check took 313 s of a rebuild before the redesign]`. A month run always checks its month row by row.
    ```bash
    docker compose exec -T spark spark-submit $J/build_history.py --dataset $DS --deep-reconcile; echo "exit $?"
    ```
@@ -193,13 +201,14 @@ sql "SELECT count(*) FROM lake.$NS.order_lines WHERE correction_reason IS NOT NU
 
 - `rollback_to_snapshot` has not been run on these tables [guess that it works on the file-system catalog; the drill will show it].
 - No single command yet reports "did run X finish" across all tables; section 1 is three manual checks.
-- `--deep-reconcile` has run on dev only (`work/tests/check_reconcile_fingerprints.py`, check 3); its time on the history is not known.
+- `--deep-reconcile` has run on dev only (`work/tests/check_reconcile_fingerprints.py`, check 3; drill 1 recovery, reconcile 115.5 s); its time on the history is not known.
 - Section 8's rollback of the Phase 5 change has not been run, and the claim that a snapshot rollback keeps the current spec and schema is `[med]`.
 
 ## Changelog
 
 | Date | Change | Why |
 |---|---|---|
+| 2026-12-18 | Drill 1: section 1 gets the all-tables state command (`tools/table_history.py`) and the `.inprogress` event log note; section 2 gets the "stopped after reference" row; section 7 gets the `--deep-reconcile` time on dev | Gaps found by drill 1 (`postmortems/2026-12-18-drill1-killed-events-write.md`). The recovery itself (section 3) worked as written. |
 | 2026-12-17 | Redesign: new timings (final redesign series); `--deep-reconcile` and how the per-file reconcile works (section 7); every event file by day; the write properties in step 3 | STEPs 3–4 changed the events step and its reconcile; the old timings were 31 and 5 min. |
 | 2026-12-16 | Phase 5: new section 8 (check, maintenance limit, rollback of the change); day files in a month run; new timings; steps 3-5 name the migrations | The mid-lab change passed on dev and history (`evidence/phase5_history_run.log`); maintenance with two specs was slower than expected. |
 | 2026-12-16 | `spark-sql` checked; added the `refs` query (where `before_corrections` points) | The draft marked `spark-sql` untested; it works, `evidence/phase6_runbook_sparksql_check.txt`. |

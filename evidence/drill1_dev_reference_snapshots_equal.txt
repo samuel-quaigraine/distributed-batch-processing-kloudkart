@@ -1,0 +1,2 @@
+products (all columns but loaded_run_id)	0	0	1
+promotions (all columns but loaded_run_id)	0	0	1

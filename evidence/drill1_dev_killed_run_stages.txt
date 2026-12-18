@@ -1,0 +1,11 @@
+stage | step | start UTC | wall s | tasks | task s median / max | in MB | in rows M | shuffle write MB | shuffle read MB | spill mem MB | spill disk MB | out MB | gc s | name
+0 | source files | 02:22:19 | 1.8 | 1 | 1.7 / 1.7 | 0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.0 | collect at /home/jovyan/work/jobs/steps/source_files.py:77 | job: collect at /home/jovyan/work/jobs/steps/source_files.py:77
+1 | reference | 02:22:24 | 1.4 | 1 | 1.4 / 1.4 | 0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.0 | collect at /home/jovyan/work/jobs/steps/load_reference.py:27 | job: collect at /home/jovyan/work/jobs/steps/load_reference.py:27
+30 | events | 02:22:39 | 33.9 | 580 | 0.2 / 5.4 | 23 | 2.2 | 31 | 0 | 0 | 0 | 0 | 5.8 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+32 | events | 02:23:13 | 3.2 | 4 | 3.1 / 3.2 | 0 | 0.0 | 0 | 31 | 0 | 0 | 0 | 0.9 | localCheckpoint at NativeMethodAccessorImpl.java:0 | job: 
+34 | events | 02:23:19 | 23.8 | 580 | 0.1 / 4.2 | 68 | 2.2 | 158 | 0 | 0 | 0 | 0 | 2.6 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+
+per step: sum of stage wall s (stages can overlap) | executor run s | input MB | shuffle write MB | shuffle read MB | spill mem MB | spill disk MB | output MB
+source files | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0
+reference | 4 | 3 | 0 | 0 | 0 | 0 | 0 | 0
+events | 61 | 227 | 91 | 189 | 31 | 0 | 0 | 0

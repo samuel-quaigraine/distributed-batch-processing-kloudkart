@@ -1,0 +1,9 @@
+2026-12-18T02:21:47Z START build_history.py --dataset dev; watching /home/jovyan/lake/warehouse/kk_dev/events/data
+2026-12-18T02:24:02Z first new events data file seen; killing in 2s
+2026-12-18T02:24:06Z KILL sent (SIGKILL to the Spark JVM); events data files written since start: 312
+2026-12-18T02:24:07Z job exit=137 (137 = killed by SIGKILL)
+2026-12-18T02:24:07Z Spark or build processes left in the container: 0
+2026-12-18 02:22:21,962 INFO build_history END source files ok in 7.4s source_files.known=9226 source_files.added=0 rejects.migrated=False
+2026-12-18 02:22:21,963 INFO build_history START reference
+2026-12-18 02:22:33,113 INFO build_history END reference ok in 11.1s products=1200 promotions=74
+2026-12-18 02:22:33,117 INFO build_history START events
