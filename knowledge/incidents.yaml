@@ -103,3 +103,30 @@ incidents:
       - "Run maintain_tables.py --dataset dev on or after 2026-12-19 02:24 UTC (student); expect orphans=312."
       - "Measure --deep-reconcile once on the history."
     postmortem: postmortems/2026-12-18-drill1-killed-events-write.md
+
+  - id: INC-004
+    date: 2026-12-18
+    type: schema_change
+    drill: true
+    job: work/jobs/build_history.py --dataset drill2 (dev exports linked, plus one new export made by work/jobs/drill2_make_export.py)
+    table: lake.kk_dev.order_lines
+    month: 2026-09
+    symptom: "Run 20261218T024818Z-b202f567 stopped at the schema gate 2.7 s after start, exit 1: orders/export_date=2026-10-09/part-00000.parquet does not match ORDERS_V2; missing discount_ghs, unexpected discount_amount_ghs (and export_date)."
+    root_cause: "[high] Deliberate drill: discount_ghs renamed discount_amount_ghs in a re-export of the 2026-10-02 dev export. Contributing: the drill tool's pyarrow read_table took the export_date=... folder name as a column and wrote it into the file (fixed with partitioning=None); the rename alone fails the gate."
+    half_written_visible: false
+    half_written_detail: "Nothing written: the gate runs before the Spark session. 9 of 9 dev tables have the same current snapshot and unreferenced-file count before and after (evidence/drill2_dev_state_before.txt, evidence/drill2_dev_state_after.txt)."
+    counterfactual: "[high] Read with the production schema and no gate: 5,233 of 5,233 discounts NULL, GHS 39,191.45 of discount hidden, all on 305 promotion lines (evidence/drill2_dev_silent_read.txt). [med] by the code: the lines would load (a NULL discount is not a reject reason), replace September's under the newest-copy rule, and drop out of net revenue."
+    snapshots:
+      before: "promo_performance 3943344192237226879, order_lines 3032412929016374951 (all 9 in evidence/drill2_dev_state_before.txt)"
+      failed: "none"
+      recovered: "not needed; unchanged"
+    recovery: "None needed. A real case waits for the data owner: an ADR for the rename, then a month rerun (runbook section 4) and reconcile."
+    cleanup: "None in the lake. /home/jovyan/data/drill2 (links plus one file) kept until all phases are done."
+    reconciled: true
+    reconciled_detail: "No write, so the last reconciliation (snapshot 5548042245118836243) still describes the tables."
+    status: "closed 2026-12-18"
+    runbook_gaps: "Section 5 pointed at work/reports/schema_gate_<dataset>.json, which a failed gate never writes; no way given to measure a silent read. Both fixed 2026-12-18."
+    follow_ups:
+      - "Write the gate report on failure too (not done)."
+      - "Quarantine-and-continue considered, not adopted (post-mortem)."
+    postmortem: postmortems/2026-12-18-drill2-changed-column.md

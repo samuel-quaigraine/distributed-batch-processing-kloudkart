@@ -4386,3 +4386,17 @@ ConnectionRefusedError: [Errno 111] Connection refused
 2026-12-18 02:29:59,206 INFO build_history END reconcile ok in 115.5s 
 2026-12-18 02:29:59,207 INFO build_history START promo performance
 2026-12-18 02:30:12,637 INFO build_history END promo performance ok in 13.4s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=5655 coded_lines_outside_window=38 snapshots={'events': 736282177018275774, 'order_lines': 591598077915224485}
+2026-12-18 02:48:18,642 INFO build_history run 20261218T024818Z-b202f567 dataset=drill2 namespace=lake.kk_dev from_step=reference
+2026-12-18 02:48:18,643 INFO build_history START schema gate
+2026-12-18 02:48:21,343 ERROR build_history FAIL schema gate after 2.7s
+Traceback (most recent call last):
+  File "/home/jovyan/work/jobs/common/logs.py", line 40, in step
+    yield info
+  File "/home/jovyan/work/jobs/build_history.py", line 156, in gate
+    checked, skipped = run_gate(root, include)
+                       ~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/jovyan/work/jobs/schema_gate.py", line 135, in run_gate
+    raise SchemaGateError(f"{len(problems)} raw file(s) failed the schema gate; nothing was "
+                          f"written. First {min(len(problems), 20)}:\n  {shown}")
+schema_gate.SchemaGateError: 1 raw file(s) failed the schema gate; nothing was written. First 1:
+  orders/export_date=2026-10-09/part-00000.parquet: does not match ORDERS_V2; missing ['discount_ghs:decimal128(12, 2)'], unexpected ['discount_amount_ghs:decimal128(12, 2)', 'export_date:dictionary<values=string, indices=int32, ordered=0>']

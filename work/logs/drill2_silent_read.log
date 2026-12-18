@@ -1,0 +1,3 @@
+2026-12-18 02:50:29,867 INFO drill2_silent_read source export orders/export_date=2026-10-02/part-00000.parquet (production schema): {'rows': 5233, 'discount_null': 0, 'discount_ghs': Decimal('39191.45'), 'promo_lines': 305, 'promo_discount_ghs': Decimal('39191.45')}
+2026-12-18 02:50:29,869 INFO drill2_silent_read changed export orders/export_date=2026-10-09/part-00000.parquet (production schema, no gate): {'rows': 5233, 'discount_null': 5233, 'discount_ghs': None, 'promo_lines': 305, 'promo_discount_ghs': None}
+2026-12-18 02:50:29,872 INFO drill2_silent_read silent result: 5233 of 5233 discounts read as NULL; GHS 39191.45 of discount would vanish, GHS 39191.45 of it on 305 promotion lines

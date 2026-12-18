@@ -1,6 +1,6 @@
 # Recovery runbook: Kloud Kart curated history
 
-**Status:** draft, 2026-12-16. Built from the Phase 3 code and from incident INC-001; updated for the Phase 5 change (section 8) and for the redesign of 2026-12-17 (per-file reconcile, `--deep-reconcile`, current timings). Rehearsed by drill 1 (a rebuild killed mid-write, dev, 2026-12-18, `postmortems/2026-12-18-drill1-killed-events-write.md`); drill 2 still to come. The changelog at the end records every fix.
+**Status:** draft, 2026-12-16. Built from the Phase 3 code and from incident INC-001; updated for the Phase 5 change (section 8) and for the redesign of 2026-12-17 (per-file reconcile, `--deep-reconcile`, current timings). Rehearsed by drill 1 (a rebuild killed mid-write, dev, 2026-12-18, `postmortems/2026-12-18-drill1-killed-events-write.md`) and drill 2 (a renamed column in a new export, dev, 2026-12-18, `postmortems/2026-12-18-drill2-changed-column.md`). The changelog at the end records every fix.
 
 **Who this is for:** whoever is on call when a `build_history.py` or `maintain_tables.py` run fails or is stopped. It assumes no knowledge of the code.
 
@@ -123,7 +123,9 @@ docker compose exec -T spark spark-submit $J/build_history.py --dataset $DS --mo
 
 The gate checks every raw file against its contract before anything is written. A stop here means **nothing was written**; the tables are still the last good run's.
 
-1. Read the gate report: `work/reports/schema_gate_<dataset>.json` (full run) or `schema_gate_<dataset>_<month>.json` (month run). It names the file, the column, and the expected and found schema.
+1. Read the error. A failed gate writes **no** report file: the `SchemaGateError` in the console and in `work/logs/build_history.log` (`FAIL schema gate`) names each file, its contract, and the missing and unexpected `name:type` pairs. `work/reports/schema_gate_<dataset>.json` (or `_<month>.json`) is written only when the gate passes. Rehearsed by drill 2 (`postmortems/2026-12-18-drill2-changed-column.md`).
+   Check nothing changed: `tools/table_history.py --dataset <ds> --last 2` (section 1); the current snapshots must equal the last good run's.
+   To size what a silent read would have done, read the file with the production schema and count the NULLs in the changed column; `work/jobs/tools/drill2_silent_read.py` is the pattern (drill 2: 5,233 of 5,233 discounts NULL, GHS 39,191.45 hidden).
 2. Do not edit, rename or move the file. It is evidence.
 3. Decide with the data owner what the change means: a rename with the same meaning, a new type, a new column, or a broken export.
 4. Change the contract in code only when the meaning is documented (an ADR, with the alternative). Then rerun and reconcile.
@@ -208,6 +210,7 @@ sql "SELECT count(*) FROM lake.$NS.order_lines WHERE correction_reason IS NOT NU
 
 | Date | Change | Why |
 |---|---|---|
+| 2026-12-18 | Drill 2: section 5 step 1 now says where the gate's message is when it fails (no report file), how to check nothing changed, and how to size a silent read | Step 1 pointed at a report a failed gate never writes (`postmortems/2026-12-18-drill2-changed-column.md`). Steps 2-5 held. |
 | 2026-12-18 | Drill 1: section 1 gets the all-tables state command (`tools/table_history.py`) and the `.inprogress` event log note; section 2 gets the "stopped after reference" row; section 7 gets the `--deep-reconcile` time on dev | Gaps found by drill 1 (`postmortems/2026-12-18-drill1-killed-events-write.md`). The recovery itself (section 3) worked as written. |
 | 2026-12-17 | Redesign: new timings (final redesign series); `--deep-reconcile` and how the per-file reconcile works (section 7); every event file by day; the write properties in step 3 | STEPs 3–4 changed the events step and its reconcile; the old timings were 31 and 5 min. |
 | 2026-12-16 | Phase 5: new section 8 (check, maintenance limit, rollback of the change); day files in a month run; new timings; steps 3-5 name the migrations | The mid-lab change passed on dev and history (`evidence/phase5_history_run.log`); maintenance with two specs was slower than expected. |

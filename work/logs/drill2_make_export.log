@@ -1,0 +1,3 @@
+2026-12-18 02:48:12,259 INFO drill2_make_export drill2 folder /home/jovyan/data/drill2: 9226 links to dev exports, 1 new file orders/export_date=2026-10-09/part-00000.parquet
+2026-12-18 02:48:12,260 INFO drill2_make_export new file: 5233 rows, columns ['order_id', 'line_no', 'customer_id', 'product_id', 'quantity', 'unit_price_ghs', 'discount_amount_ghs', 'promo_code', 'order_ts', 'channel', 'city', 'status', 'exported_at', 'export_date']
+2026-12-18 02:48:12,261 INFO drill2_make_export exported_at 2026-10-09 02:15:00 .. 2026-10-09 02:15:00 (source + 7 days, 0:00:00)

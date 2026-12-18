@@ -12,7 +12,9 @@ Builds /home/jovyan/data/drill2, a folder beside dev and history:
       - exported_at is 7 days later, so under the re-export rule (newest copy wins, ADR-003)
         these copies would replace September's lines if the file were read.
 Read silently with the production schema, the renamed column would come back NULL on every line
-of the export: September's discounts would vanish and its net revenue rise. The drill tests that
+of the export (tools/drill2_silent_read.py). A NULL discount is not a reject reason, so the lines
+would load; their discount would sum to 0 and their net revenue (quantity * price - discount) would
+be NULL, so they would drop out of the revenue sums while their orders still counted. The drill tests that
 the schema gate stops the run instead (build_history.py --dataset drill2).
 Refuses to run if /home/jovyan/data/drill2 exists. Edge cases: the source export must exist and
 hold discount_ghs; hidden paths (starting with '.' or '_') are not linked, as the gate skips them.
@@ -53,7 +55,9 @@ def link_dev(dev: Path, drill: Path) -> int:
 
 def changed_export(source: Path) -> pa.Table:
     """The source export with the column renamed and exported_at moved later."""
-    table = pq.read_table(source)
+    # partitioning=None: read the footer's columns only. The default reads the folder name
+    # export_date=... as a column, which the first drill run (2026-12-18) wrote into the new file.
+    table = pq.read_table(source, partitioning=None)
     if RENAMED[0] not in table.column_names:
         raise ValueError(f"{source} has no column {RENAMED[0]}")
     names = [RENAMED[1] if n == RENAMED[0] else n for n in table.column_names]
