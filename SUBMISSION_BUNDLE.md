@@ -140,7 +140,7 @@ so any truncation is visible.
 - [work/jobs/tools/promo_answer.py](#work-jobs-tools-promo-answer-py): 93 lines
 - [work/jobs/tools/replicate_history.py](#work-jobs-tools-replicate-history-py): 189 lines
 - [work/jobs/tools/rollback_rehearsal.py](#work-jobs-tools-rollback-rehearsal-py): 113 lines
-- [work/jobs/tools/submission_bundle.py](#work-jobs-tools-submission-bundle-py): 97 lines
+- [work/jobs/tools/submission_bundle.py](#work-jobs-tools-submission-bundle-py): 99 lines
 - [work/jobs/tools/table_history.py](#work-jobs-tools-table-history-py): 79 lines
 - [work/run/00_start.sh](#work-run-00-start-sh): 17 lines
 - [work/run/01_generate.sh](#work-run-01-generate-sh): 20 lines
@@ -471,10 +471,6 @@ so any truncation is visible.
 - [evidence/phase5_test_merge_corrections_before.txt](#evidence-phase5-test-merge-corrections-before-txt): 3 lines
 - [evidence/phase6_runbook_section8_check.txt](#evidence-phase6-runbook-section8-check-txt): 6 lines
 - [evidence/phase6_runbook_sparksql_check.txt](#evidence-phase6-runbook-sparksql-check-txt): 8 lines
-- [evidence/phase7_audit_after.log.txt](#evidence-phase7-audit-after-log-txt): 173 lines
-- [evidence/phase7_audit_after_7p7.log.txt](#evidence-phase7-audit-after-7p7-log-txt): 181 lines
-- [evidence/phase7_audit_after_pipeline.log.txt](#evidence-phase7-audit-after-pipeline-log-txt): 175 lines
-- [evidence/phase7_audit_before.log.txt](#evidence-phase7-audit-before-log-txt): 218 lines
 - [evidence/phase7_compaction_test_after.txt](#evidence-phase7-compaction-test-after-txt): 21 lines
 - [evidence/phase7_compaction_test_before.txt](#evidence-phase7-compaction-test-before-txt): 8 lines
 - [evidence/phase7_conf_aqe_full_A_p1.log.txt](#evidence-phase7-conf-aqe-full-a-p1-log-txt): 132 lines
@@ -494,6 +490,7 @@ so any truncation is visible.
 - [evidence/phase7_noise_probe_history.txt](#evidence-phase7-noise-probe-history-txt): 14 lines
 - [evidence/phase7_promo_answer_history.txt](#evidence-phase7-promo-answer-history-txt): 83 lines
 - [evidence/phase7_quality_check.log.txt](#evidence-phase7-quality-check-log-txt): 183 lines
+- [evidence/phase7_quality_check_final.log.txt](#evidence-phase7-quality-check-final-log-txt): 213 lines
 - [evidence/phase7_rollback_rehearsal_dev.log.txt](#evidence-phase7-rollback-rehearsal-dev-log-txt): 988 lines
 - [evidence/phase7_rule_checks.txt](#evidence-phase7-rule-checks-txt): 35 lines
 - [evidence/phase7_tests_all_after_7p10.txt](#evidence-phase7-tests-all-after-7p10-txt): 2 lines
@@ -605,10 +602,6 @@ so any truncation is visible.
 - `evidence\phase4_full_rebuild_history_run2.log` (64,730 bytes)
 - `evidence\phase4_layout_queries_history.log` (8,511 bytes)
 - `evidence\phase4_layout_variants_history.log` (1,768 bytes)
-- `evidence\phase7_audit_after_7p10.log` (18,972 bytes)
-- `evidence\phase7_audit_after_7p8.log` (18,847 bytes)
-- `evidence\phase7_audit_after_7p9.log` (18,945 bytes)
-- `evidence\phase7_audit_after_final3.log` (19,064 bytes)
 - `evidence\phase7_conf_aqe_full_A_p1_failed_no_msys_exports.log` (1,819 bytes)
 - `evidence\phase7_conf_aqe_full_A_p2.log` (16,610 bytes)
 - `evidence\phase7_conf_aqe_full_A_p3.log` (16,610 bytes)
@@ -6826,7 +6819,7 @@ Circle back further if: a fix breaks correctness (revert, keep the row); targets
 - **7.p9 Student runs on the history (2026-12-18):**
   - **64 shuffle partitions, month 2026-03:** 255.5 s against 281.5 s median, faster in both pairs, all reconciled. Not adopted in the code: every reported timing is at 200, and adopting needs a re-timed final series (about 1 h 15 min of runs). Alternative: adopt now and re-time (student to decide).
 - **7.p10 Grading 91.9 and its small fixes (2026-12-18, student: "do items 1 to 4", and 8):** independent grading (fresh agent, bundle and rubric only) 91.9 of 100. Fixed without runs: stale status lines (PHASES Phase 6 rollback, drill 1 post-mortem deep-reconcile); memo answers the brief's "which, if either" (neither a cluster nor a bigger laptop) and names its attachments; ADR-003 amendment "A changed export stops the whole run" with two alternatives (set the file aside; read it anyway, measured GHS 39,191.45 hidden) and its cost if wrong, instead of a seventh ADR (the brief allows 4-6); a "Current state" line on ADR-003 to ADR-006; the Pandas scale table rejoined. **64 shuffle partitions adopted** in `config.spark_session` on the dev and history-month A/B results; every reported timing stays labelled as measured at 200 until a new series runs. Not done: STEP 5 (the month speed-up), judged too large for the time left; the dev orphan removal (student unavailable after 2026-12-19 02:24 UTC), so INC-003 and R26 stay open. Tests after the change: `work/run/tests.sh` PASS 13 of 13 (`evidence/phase7_tests_all_after_7p10.txt`).
-- **7.p11 Series final3, the submitted code (2026-12-18, run by the student):** rebuild median 1,240.5 s of 4 (missed by 40.5 s; run 1 at 1,198 s), month 259 s of 4 (missed by 79 s); month check and golden PASS. 64 partitions kept: it made the month 19 s faster; the rebuild did not improve because the events step grew run by run (865.3 to 983.0 s, cause unknown). Decision (student): keep this series and make no further changes; the counter-based reconcile and STEP 5 stay as next steps for the targets.
+- **7.p11 Series final3, the submitted code (2026-12-18, run by the student):** rebuild median 1,240.5 s of 4 (missed by 40.5 s; run 1 at 1,198 s), month 259 s of 4 (missed by 79 s); month check and golden PASS. 64 partitions kept: it made the month 19 s faster; the rebuild did not improve because the events step grew run by run (865.3 to 983.0 s, cause unknown). Decision (student): keep this series and make no further changes; the counter-based reconcile and STEP 5 stay as next steps for the targets. Whole-repo quality check rerun (`evidence/phase7_quality_check_final.log`): 185 errors; 161 in the known places (ad hoc `print()`, the lab's own files) and 24 in the bundle, which inlined the audit logs' quotes of to-do comments from git-ignored third-party code. The bundle now leaves the audit logs out (they stay in `evidence/`); bundle and bundle script 0 errors after the fix.
   - **`--deep-reconcile` on the history:** reconcile 468.3 s against 121–129 s, rebuild about 24.5 min, every count 0. Runbook section 7 and the drill 1 post-mortem updated. The history tables now come from this rebuild (725e9eb); golden check PASS, 74 of 74 promotion rows equal (`evidence/phase7_golden_history_after_deep_reconcile.txt`).
 
 **Done when:** every deliverable is present and checked.
@@ -17349,7 +17342,9 @@ from common.logs import get_logger  # noqa: E402
 
 log = get_logger("submission_bundle")
 BUILD_BUNDLE = Path.home() / ".claude/skills/graded-project-guard/scripts/build_bundle.py"
-LEFT_OUT = re.compile(r"^(SUBMISSION_BUNDLE\.md$|context/|h3lp/|work/reports/|work/logs/|templates_unused/|\.claude/|work/requirements-alt)")
+# The audit logs are left out: they quote to-do comments from git-ignored third-party code (work/.alt-libs)
+# and scratch copies, which read as placeholders in the bundle. They stay in evidence/ as files.
+LEFT_OUT = re.compile(r"^(SUBMISSION_BUNDLE\.md$|context/|h3lp/|work/reports/|work/logs/|templates_unused/|\.claude/|work/requirements-alt|evidence/phase7_audit_)")
 CITING = ["*.md", "decisions/*.md", "postmortems/*.md", "runbooks/*.md", "evidence/spark_ui/*.md"]
 CITED = re.compile(r"(?:evidence|work/reports)/[A-Za-z0-9_./-]+\.(?:log|json)")
 MAX_JSON_BYTES = 1_000_000
@@ -17369,7 +17364,7 @@ def stage(repo: Path, out: Path) -> list[str]:
     too_big = []
     for rel in cited:
         src = repo / rel
-        if not src.is_file():
+        if not src.is_file() or rel.startswith("evidence/phase7_audit_"):   # audit logs: see LEFT_OUT
             continue
         if rel.endswith(".json") and src.stat().st_size > MAX_JSON_BYTES:
             too_big.append(f"{rel} ({src.stat().st_size:,} bytes)")
@@ -17418,7 +17413,7 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-*(end of `work/jobs/tools/submission_bundle.py`, 97 lines)*
+*(end of `work/jobs/tools/submission_bundle.py`, 99 lines)*
 
 ---
 
@@ -66245,793 +66240,6 @@ before_corrections	TAG	9126443742978131695
 
 ---
 
-<a id="evidence-phase7-audit-after-log-txt"></a>
-## FILE: `evidence/phase7_audit_after.log.txt`
-
-```
-
-=== graded-project-guard audit: C:\Users\SamuelQuaigraine\workspace2\distributed-batch-processing-kloudkart ===
-
-  OK       REQUIREMENTS.md: 31 rows ticked
-  OK       ASSUMPTIONS.md: 12 row(s)
-  OK       CLAIMS.md: 70 row(s)
-  OK       RISK_REGISTER.md: 18 row(s)
-  OK       Ranked risk table present
-  OK       6 ADR(s), 4 analytical
-  OK       evidence/ present
-  WARN     Placeholder in work\scratch\step3_before\work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
-  WARN     Placeholder in work\scratch\step3_before\work\jobs\profiling\run_profile.py:78: for name in todo:
-  WARN     Placeholder in work\scratch\ab\f8aeaf8\work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
-  WARN     Placeholder in work\scratch\ab\f8aeaf8\work\jobs\profiling\run_profile.py:78: for name in todo:
-  WARN     Placeholder in work\scratch\ab\c5db4db\work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
-  WARN     Placeholder in work\scratch\ab\c5db4db\work\jobs\profiling\run_profile.py:78: for name in todo:
-  WARN     Placeholder in work\scratch\ab\50c7816\work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
-  WARN     Placeholder in work\scratch\ab\50c7816\work\jobs\profiling\run_profile.py:78: for name in todo:
-  WARN     Placeholder in work\scratch\ab\475e154\work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
-  WARN     Placeholder in work\scratch\ab\475e154\work\jobs\profiling\run_profile.py:78: for name in todo:
-  WARN     Placeholder in work\.alt-libs\duckdb\query_graph\__main__.py:284: # TODO: can only add timings for same-phase nodes  # noqa: TD002, TD003
-  WARN     Placeholder in work\.alt-libs\duckdb\query_graph\__main__.py:386: # TODO: Expand on timing. Usually available from a detailed profiling  # noqa: TD002, TD003
-  WARN     Placeholder in work\.alt-libs\duckdb\query_graph\__main__.py:551: # TODO: make sure json output first level always has only 1 level  # noqa: TD002, TD003
-  WARN     Placeholder in work\.alt-libs\duckdb\value\constant\__init__.py:238: # TODO: add EnumValue once `duckdb.enum_type` is added  # noqa: TD002, TD003
-  WARN     Placeholder in work\.alt-libs\duckdb\experimental\spark\sql\column.py:788: # TODO: this is super hacky  # noqa: TD002, TD003
-  WARN     Placeholder in work\.alt-libs\duckdb\experimental\spark\sql\group.py:434: # TODO: add 'pivot'  # noqa: TD002, TD003
-  WARN     Placeholder in work\.alt-libs\duckdb\experimental\spark\sql\type_utils.py:79: # null (???)
-  WARN     Ends mid-sentence? evidence\drill1_dev_golden_after_recovery.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\drill1_dev_kill.txt: '...2026-12-18 02:22:33,117 INFO build_history START events'
-  WARN     Ends mid-sentence? evidence\drill1_dev_orphans_dry_run.txt: '...tables report /home/jovyan/work/reports/maintenance_dev.json'
-  WARN     Ends mid-sentence? evidence\drill1_dev_state_after.txt: '...le_history    unreferenced parquet files on disk: 0, 0 bytes'
-  WARN     Ends mid-sentence? evidence\drill1_dev_state_before.txt: '...le_history    unreferenced parquet files on disk: 0, 0 bytes'
-  WARN     Ends mid-sentence? evidence\drill2_dev_silent_read.txt: '...ount would vanish, GHS 39191.45 of it on 305 promotion lines'
-  WARN     Ends mid-sentence? evidence\drill2_dev_state_after.txt: '...le_history    unreferenced parquet files on disk: 0, 0 bytes'
-  WARN     Ends mid-sentence? evidence\drill2_dev_state_before.txt: '...le_history    unreferenced parquet files on disk: 0, 0 bytes'
-  WARN     Ends mid-sentence? evidence\final2_golden_history.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\final_eventlog_steps_final_month_history_2026-03_run2.txt: '...02:34:58 promo performance'
-  WARN     Ends mid-sentence? evidence\final_eventlog_steps_final_rebuild_history_run2.txt: '...01:21:17 promo performance'
-  WARN     Ends mid-sentence? evidence\gate1_eventlog_steps_run2.txt: '...08:55:44 promo performance'
-  WARN     Ends mid-sentence? evidence\gate1_golden_history.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\gate2_golden_history.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\gate3_files_history.txt: '...ession-codec': 'zstd', 'write.spark.fanout.enabled': 'true'}'
-  WARN     Ends mid-sentence? evidence\gate3_golden_history.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\gate4_golden_history.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\inc001_merge_check_after_fix.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\inc001_repro_dev.txt: '...SAME_ROWS A=C True A=D True'
-  WARN     Ends mid-sentence? evidence\phase0_check_environment.txt: '...RESULT: PASS'
-  WARN     Ends mid-sentence? evidence\phase0_generate_dev.txt: '...7s: 9,224 Parquet files, 0.08 GB under /home/jovyan/data/dev'
-  WARN     Ends mid-sentence? evidence\phase0_generate_history.txt: '...9,255 Parquet files, 2.16 GB under /home/jovyan/data/history'
-  WARN     Ends mid-sentence? evidence\phase1_corrections_distinct_total.txt: '...nt_discount_on_matched), so added discount = corrected value'
-  WARN     Ends mid-sentence? evidence\phase1_findings_details_history.txt: '...+-------+---------+'
-  WARN     Ends mid-sentence? evidence\phase1_order_ts_shift_edges_history.txt: '...+-------------------+-------------------+'
-  WARN     Ends mid-sentence? evidence\phase3_orders_by_version_history.txt: '...-09 V2 {'app': '42.8%', 'web': '47.2%', 'whatsapp': '10.0%'}'
-  WARN     Ends mid-sentence? evidence\phase3_review_month_dev_2025-07.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_review_month_dev_2026-03.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step2_checks.txt: '...s: 6 rows classified as expected; unknown name stops the run'
-  WARN     Ends mid-sentence? evidence\phase3_step4_dry_run_dev.txt: '...27, 'discount_ghs': '2575744.09', 'net_ghs': '117984455.60'}'
-  WARN     Ends mid-sentence? evidence\phase3_step4_review_tests_after.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step4_try_cast_check.txt: '...'abc' -> money     None | int None'
-  WARN     Ends mid-sentence? evidence\phase3_step5_dry_run_dev.txt: '...et_revenue_ghs': Decimal('7125259.44'), 'coded_lines': 5655}'
-  WARN     Ends mid-sentence? evidence\phase3_step5_dry_run_history.txt: '...evenue_ghs': Decimal('363775261.23'), 'coded_lines': 288257}'
-  WARN     Ends mid-sentence? evidence\phase3_step5_state_dev_run1.txt: '...': Decimal('8356263.00'), 'lift_net': Decimal('8015386.13')}'
-  WARN     Ends mid-sentence? evidence\phase3_step5_state_dev_run2.txt: '...': Decimal('8356263.00'), 'lift_net': Decimal('8015386.13')}'
-  WARN     Ends mid-sentence? evidence\phase3_step5_state_history_run1.txt: '...ecimal('444069971.69'), 'lift_net': Decimal('413655038.02')}'
-  WARN     Ends mid-sentence? evidence\phase3_step5_state_history_run2.txt: '...ecimal('444069971.69'), 'lift_net': Decimal('413655038.02')}'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_dev_2024-10.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_dev_2025-07.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_dev_2025-11.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_dev_2026-02.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_dev_2026-09.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_history_2025-11.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_history_2026-03.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step7_tests_after.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase4_duckdb_dev_run1_ambiguous_column.txt: '...^^^^^^^^^^'
-  WARN     Ends mid-sentence? evidence\phase4_duckdb_equals_spark_run7_spark_formula_pass.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase4_duckdb_laptop_dev_equals_spark.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase4_eventlog_parser_refactor_equivalence.txt: '...IDENTICAL 9 lines'
-  WARN     Ends mid-sentence? evidence\phase4_eventlog_steps_month_history_2026-03.txt: '...05:26:09 promo performance'
-  WARN     Ends mid-sentence? evidence\phase4_eventlog_steps_rebuild_3x_108ccf3a.txt: '...10:04:54 promo performance'
-  WARN     Ends mid-sentence? evidence\phase4_eventlog_steps_rebuild_523e3555.txt: '...05:08:55 promo performance'
-  WARN     Ends mid-sentence? evidence\phase4_eventlog_steps_rebuild_run2_247ffff0.txt: '...14:17:22 promo performance'
-  WARN     Ends mid-sentence? evidence\phase4_fix3b_window_stages_month_2026-03.txt: '...stage     9 tasks   200     2.80 s'
-  WARN     Ends mid-sentence? evidence\phase4_replicate_dry_run_history.txt: '...exit 0 wall 207 s'
-  WARN     Ends mid-sentence? evidence\phase4_replicate_history_x3.txt: '...exit 0, wall 379 s'
-  WARN     Ends mid-sentence? evidence\phase4_replicate_tests_after.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase4_scale_copy_check.txt: '...exit 0 wall 29 s'
-  WARN     Ends mid-sentence? evidence\phase5_history_events_files_after_maintenance.txt: '...---------------------+-------------------+---------+---+---+'
-  WARN     Ends mid-sentence? evidence\phase5_month_compare_refactor_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase5_test_capture_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase5_test_capture_history.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase5_test_compaction_after.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase7_net_effect_dry_run_history.txt: '...port /home/jovyan/work/reports/promo_net_effect_history.json'
-  WARN     Ends mid-sentence? evidence\phase7_net_effect_tests_after.txt: '...L, medians, kept share, break-even margin; DDL columns match'
-  WARN     Ends mid-sentence? evidence\phase7_promo_answer_history.txt: '...; report /home/jovyan/work/reports/promo_answer_history.json'
-  WARN     Ends mid-sentence? evidence\probe_p1_eventlog_steps.txt: '...03:48:13 write probe'
-  WARN     Ends mid-sentence? evidence\probe_p4_golden_after.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\step1_golden_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\step1_month_equals_rebuild_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\step3_golden_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\step3_month_equals_rebuild_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\step3_precondition_dev.txt: '...copies of an event_id are identical in every business column'
-  WARN     Ends mid-sentence? evidence\step3_precondition_history.txt: '...sys	1m35.532s'
-  WARN     Ends mid-sentence? evidence\step4_golden_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\step4_month_equals_rebuild_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\drill1_killed_steps.txt: '...02:22:33 events'
-  WARN     Ends mid-sentence? work\scratch\drill1_state_probe.txt: '...unreferenced parquet files on disk: 0, 0 bytes'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run1.txt: '...^^^^^^^^^^'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run2.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run3.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run4.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run5.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run6.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run7.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run8.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run9.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_eq_laptop_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\duckdb_eq_run7.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\duckdb_eq_run7_listmedian_PASS.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\duckdb_eq_run8.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\duckdb_eq_run9.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\final2_month_history_2026-03_run1_steps.txt: '...16:14:15 promo performance'
-  WARN     Ends mid-sentence? work\scratch\final2_month_history_2026-03_run2_steps.txt: '...16:18:54 promo performance'
-  WARN     Ends mid-sentence? work\scratch\final2_month_history_2026-03_run3_steps.txt: '...16:23:33 promo performance'
-  WARN     Ends mid-sentence? work\scratch\final2_rebuild_history_run1_steps.txt: '...15:27:46 promo performance'
-  WARN     Ends mid-sentence? work\scratch\final2_rebuild_history_run2_steps.txt: '...15:46:53 promo performance'
-  WARN     Ends mid-sentence? work\scratch\final2_rebuild_history_run3_steps.txt: '...16:07:35 promo performance'
-  WARN     Ends mid-sentence? work\scratch\gate1_steps_run2.txt: '...08:55:44 promo performance'
-  WARN     Ends mid-sentence? work\scratch\gate2_steps_run1.txt: '...10:54:30 promo performance'
-  WARN     Ends mid-sentence? work\scratch\gate3_steps_run2.txt: '...12:20:47 promo performance'
-  WARN     Ends mid-sentence? work\scratch\gate4_steps_run1.txt: '...14:15:56 promo performance'
-  WARN     Ends mid-sentence? work\scratch\gate4_steps_run2.txt: '...14:36:55 promo performance'
-  WARN     Ends mid-sentence? work\scratch\gate4_steps_run3.txt: '...15:00:31 promo performance'
-  WARN     Ends mid-sentence? work\scratch\month_hist_2026-03_steps.txt: '...05:26:09 promo performance'
-  WARN     Ends mid-sentence? work\scratch\rebuild_3x_steps.txt: '...10:04:54 promo performance'
-  WARN     Ends mid-sentence? work\scratch\rebuild_523e3555_steps.txt: '...05:08:55 promo performance'
-  WARN     Ends mid-sentence? work\scratch\rebuild_run2_247ffff0_steps.txt: '...14:17:22 promo performance'
-  WARN     Ends mid-sentence? work\scratch\step3_dev_steps.txt: '...11:26:16 promo performance'
-  WARN     Ends mid-sentence? work\scratch\final\golden_after_p4.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\fix1\steps_p3_new.txt: '...15:57:08 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix1\steps_p3_old.txt: '...15:49:31 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix2\steps_dev_new.txt: '...16:27:46 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix2\steps_dev_old.txt: '...16:22:18 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix3\steps_dev_new.txt: '...16:51:37 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix3\steps_dev_old.txt: '...16:47:50 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix4\steps_dev_new.txt: '...17:12:41 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix4\steps_dev_old.txt: '...17:08:26 promo performance'
-  WARN     Ends mid-sentence? context\references\textbooks\ddia_ch10_batch_processing.txt: '...424 | Chapter 10: Batch Processing'
-  WARN     SQL project but no EXPLAIN ANALYZE output in evidence/.
-  WARN     Numbers in README.md not in CLAIMS.md: 18080, 4.1, 4040, 4041, 8888
-  WARN     Numbers in evidence\spark_ui\README.md not in CLAIMS.md: 18080
-  WARN     Numbers in context\references\README.md not in CLAIMS.md: 1.11, 128MB, 200, 256 MB, 4.1, 64 MB
-  BLOCKER  Referenced but missing: 0.txt  (in CLAIMS.md)
-  BLOCKER  Referenced but missing: 03.txt  (in CLAIMS.md, runtime_report.md)
-  BLOCKER  Referenced but missing: 0x_equals_spark.txt  (in CLAIMS.md, PHASES.md, REQUIREMENTS.md, decisions\ADR-005-is-distributed-justified.md, runtime_report.md)
-  BLOCKER  Referenced but missing: Resources/templates.md  (in context\lab_brief.md, h3lp\lab_brief.txt)
-  BLOCKER  Referenced but missing: SparkSession.sql  (in evidence\inc001_merge_check_before_fix.txt)
-  BLOCKER  Referenced but missing: alt.txt  (in work\requirements-alt.txt)
-  BLOCKER  Referenced but missing: decisions/ADR-001-short-slug.md  (in context\conventions.md)
-  BLOCKER  Referenced but missing: decisions/ADR-00N-slug.md  (in CLAUDE.md)
-  BLOCKER  Referenced but missing: finance_corrections.csv  (in work\scratch\phase5\DESIGN.md)
-  BLOCKER  Referenced but missing: full_rebuild_shuffle.png  (in .claude\skills\measure-run\SKILL.md)
-  BLOCKER  Referenced but missing: load_orders.py  (in context\conventions.md)
-  BLOCKER  Referenced but missing: o38.sql  (in evidence\inc001_merge_check_before_fix.txt)
-  BLOCKER  Referenced but missing: profile_exports.py  (in context\conventions.md)
-  BLOCKER  Referenced but missing: spark.sql  (in PHASES.md, context\learning_path.txt, context\references\README.md, decisions\ADR-006-uneven-work-across-tasks.md, evide)
-  BLOCKER  Referenced but missing: work/baseline_report.csv  (in README.md)
-  BLOCKER  Referenced but missing: work/tests/check_events_write_distribution.py  (in work\scratch\fix4\DESIGN.md)
-  BLOCKER  Referenced but missing: x.py  (in evidence\phase4_eventlog_parser_refactor_equivalence.txt)
-  BLOCKER  Referenced but missing: zip/py4j/protocol.py  (in evidence\inc001_merge_check_before_fix.txt, evidence\inc001_repro_dev.txt)
-  BLOCKER  Referenced but missing: zip/pyspark/errors/exceptions/captured.py  (in evidence\inc001_merge_check_before_fix.txt, evidence\inc001_repro_dev.txt)
-
-19 blocker(s), 141 warning(s).
-Fix every BLOCKER. Review every WARN. Then run build_bundle.py and do the cold-read check.
-```
-
-*(end of `evidence/phase7_audit_after.log.txt`, 173 lines)*
-
----
-
-<a id="evidence-phase7-audit-after-7p7-log-txt"></a>
-## FILE: `evidence/phase7_audit_after_7p7.log.txt`
-
-```
-
-=== graded-project-guard audit: C:\Users\SamuelQuaigraine\workspace2\distributed-batch-processing-kloudkart ===
-
-  OK       ASSUMPTIONS.md: 12 row(s)
-  OK       CLAIMS.md: 75 row(s)
-  OK       RISK_REGISTER.md: 18 row(s)
-  OK       Ranked risk table present
-  OK       6 ADR(s), 4 analytical
-  OK       evidence/ present
-  WARN     Placeholder in work\scratch\step3_before\work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
-  WARN     Placeholder in work\scratch\step3_before\work\jobs\profiling\run_profile.py:78: for name in todo:
-  WARN     Placeholder in work\scratch\ab\f8aeaf8\work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
-  WARN     Placeholder in work\scratch\ab\f8aeaf8\work\jobs\profiling\run_profile.py:78: for name in todo:
-  WARN     Placeholder in work\scratch\ab\c5db4db\work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
-  WARN     Placeholder in work\scratch\ab\c5db4db\work\jobs\profiling\run_profile.py:78: for name in todo:
-  WARN     Placeholder in work\scratch\ab\50c7816\work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
-  WARN     Placeholder in work\scratch\ab\50c7816\work\jobs\profiling\run_profile.py:78: for name in todo:
-  WARN     Placeholder in work\scratch\ab\475e154\work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
-  WARN     Placeholder in work\scratch\ab\475e154\work\jobs\profiling\run_profile.py:78: for name in todo:
-  WARN     Placeholder in work\.alt-libs\duckdb\query_graph\__main__.py:284: # TODO: can only add timings for same-phase nodes  # noqa: TD002, TD003
-  WARN     Placeholder in work\.alt-libs\duckdb\query_graph\__main__.py:386: # TODO: Expand on timing. Usually available from a detailed profiling  # noqa: TD002, TD003
-  WARN     Placeholder in work\.alt-libs\duckdb\query_graph\__main__.py:551: # TODO: make sure json output first level always has only 1 level  # noqa: TD002, TD003
-  WARN     Placeholder in work\.alt-libs\duckdb\value\constant\__init__.py:238: # TODO: add EnumValue once `duckdb.enum_type` is added  # noqa: TD002, TD003
-  WARN     Placeholder in work\.alt-libs\duckdb\experimental\spark\sql\column.py:788: # TODO: this is super hacky  # noqa: TD002, TD003
-  WARN     Placeholder in work\.alt-libs\duckdb\experimental\spark\sql\group.py:434: # TODO: add 'pivot'  # noqa: TD002, TD003
-  WARN     Placeholder in work\.alt-libs\duckdb\experimental\spark\sql\type_utils.py:79: # null (???)
-  WARN     Ends mid-sentence? evidence\drill1_dev_golden_after_recovery.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\drill1_dev_kill.txt: '...2026-12-18 02:22:33,117 INFO build_history START events'
-  WARN     Ends mid-sentence? evidence\drill1_dev_orphans_dry_run.txt: '...tables report /home/jovyan/work/reports/maintenance_dev.json'
-  WARN     Ends mid-sentence? evidence\drill1_dev_state_after.txt: '...le_history    unreferenced parquet files on disk: 0, 0 bytes'
-  WARN     Ends mid-sentence? evidence\drill1_dev_state_before.txt: '...le_history    unreferenced parquet files on disk: 0, 0 bytes'
-  WARN     Ends mid-sentence? evidence\drill2_dev_silent_read.txt: '...ount would vanish, GHS 39191.45 of it on 305 promotion lines'
-  WARN     Ends mid-sentence? evidence\drill2_dev_state_after.txt: '...le_history    unreferenced parquet files on disk: 0, 0 bytes'
-  WARN     Ends mid-sentence? evidence\drill2_dev_state_before.txt: '...le_history    unreferenced parquet files on disk: 0, 0 bytes'
-  WARN     Ends mid-sentence? evidence\final2_golden_history.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\final_eventlog_steps_final_month_history_2026-03_run2.txt: '...02:34:58 promo performance'
-  WARN     Ends mid-sentence? evidence\final_eventlog_steps_final_rebuild_history_run2.txt: '...01:21:17 promo performance'
-  WARN     Ends mid-sentence? evidence\gate1_eventlog_steps_run2.txt: '...08:55:44 promo performance'
-  WARN     Ends mid-sentence? evidence\gate1_golden_history.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\gate2_golden_history.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\gate3_files_history.txt: '...ession-codec': 'zstd', 'write.spark.fanout.enabled': 'true'}'
-  WARN     Ends mid-sentence? evidence\gate3_golden_history.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\gate4_golden_history.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\inc001_merge_check_after_fix.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\inc001_repro_dev.txt: '...SAME_ROWS A=C True A=D True'
-  WARN     Ends mid-sentence? evidence\phase0_check_environment.txt: '...RESULT: PASS'
-  WARN     Ends mid-sentence? evidence\phase0_generate_dev.txt: '...7s: 9,224 Parquet files, 0.08 GB under /home/jovyan/data/dev'
-  WARN     Ends mid-sentence? evidence\phase0_generate_history.txt: '...9,255 Parquet files, 2.16 GB under /home/jovyan/data/history'
-  WARN     Ends mid-sentence? evidence\phase1_corrections_distinct_total.txt: '...nt_discount_on_matched), so added discount = corrected value'
-  WARN     Ends mid-sentence? evidence\phase1_findings_details_history.txt: '...+-------+---------+'
-  WARN     Ends mid-sentence? evidence\phase1_order_ts_shift_edges_history.txt: '...+-------------------+-------------------+'
-  WARN     Ends mid-sentence? evidence\phase3_orders_by_version_history.txt: '...-09 V2 {'app': '42.8%', 'web': '47.2%', 'whatsapp': '10.0%'}'
-  WARN     Ends mid-sentence? evidence\phase3_review_month_dev_2025-07.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_review_month_dev_2026-03.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step2_checks.txt: '...s: 6 rows classified as expected; unknown name stops the run'
-  WARN     Ends mid-sentence? evidence\phase3_step4_dry_run_dev.txt: '...27, 'discount_ghs': '2575744.09', 'net_ghs': '117984455.60'}'
-  WARN     Ends mid-sentence? evidence\phase3_step4_review_tests_after.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step4_try_cast_check.txt: '...'abc' -> money     None | int None'
-  WARN     Ends mid-sentence? evidence\phase3_step5_dry_run_dev.txt: '...et_revenue_ghs': Decimal('7125259.44'), 'coded_lines': 5655}'
-  WARN     Ends mid-sentence? evidence\phase3_step5_dry_run_history.txt: '...evenue_ghs': Decimal('363775261.23'), 'coded_lines': 288257}'
-  WARN     Ends mid-sentence? evidence\phase3_step5_state_dev_run1.txt: '...': Decimal('8356263.00'), 'lift_net': Decimal('8015386.13')}'
-  WARN     Ends mid-sentence? evidence\phase3_step5_state_dev_run2.txt: '...': Decimal('8356263.00'), 'lift_net': Decimal('8015386.13')}'
-  WARN     Ends mid-sentence? evidence\phase3_step5_state_history_run1.txt: '...ecimal('444069971.69'), 'lift_net': Decimal('413655038.02')}'
-  WARN     Ends mid-sentence? evidence\phase3_step5_state_history_run2.txt: '...ecimal('444069971.69'), 'lift_net': Decimal('413655038.02')}'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_dev_2024-10.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_dev_2025-07.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_dev_2025-11.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_dev_2026-02.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_dev_2026-09.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_history_2025-11.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_history_2026-03.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step7_tests_after.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase4_duckdb_dev_run1_ambiguous_column.txt: '...^^^^^^^^^^'
-  WARN     Ends mid-sentence? evidence\phase4_duckdb_equals_spark_run7_spark_formula_pass.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase4_duckdb_laptop_dev_equals_spark.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase4_eventlog_parser_refactor_equivalence.txt: '...IDENTICAL 9 lines'
-  WARN     Ends mid-sentence? evidence\phase4_eventlog_steps_month_history_2026-03.txt: '...05:26:09 promo performance'
-  WARN     Ends mid-sentence? evidence\phase4_eventlog_steps_rebuild_3x_108ccf3a.txt: '...10:04:54 promo performance'
-  WARN     Ends mid-sentence? evidence\phase4_eventlog_steps_rebuild_523e3555.txt: '...05:08:55 promo performance'
-  WARN     Ends mid-sentence? evidence\phase4_eventlog_steps_rebuild_run2_247ffff0.txt: '...14:17:22 promo performance'
-  WARN     Ends mid-sentence? evidence\phase4_fix3b_window_stages_month_2026-03.txt: '...stage     9 tasks   200     2.80 s'
-  WARN     Ends mid-sentence? evidence\phase4_replicate_dry_run_history.txt: '...exit 0 wall 207 s'
-  WARN     Ends mid-sentence? evidence\phase4_replicate_history_x3.txt: '...exit 0, wall 379 s'
-  WARN     Ends mid-sentence? evidence\phase4_replicate_tests_after.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase4_scale_copy_check.txt: '...exit 0 wall 29 s'
-  WARN     Ends mid-sentence? evidence\phase5_history_events_files_after_maintenance.txt: '...---------------------+-------------------+---------+---+---+'
-  WARN     Ends mid-sentence? evidence\phase5_month_compare_refactor_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase5_test_capture_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase5_test_capture_history.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase5_test_compaction_after.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase7_compaction_test_after.txt: '...check_maintain_tables: PASS'
-  WARN     Ends mid-sentence? evidence\phase7_layout_file_shape.txt: '... row groups per file min 1 median 1 max 1; mean file 2.82 MB'
-  WARN     Ends mid-sentence? evidence\phase7_merge_corrections_after_fix.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase7_net_effect_dry_run_history.txt: '...port /home/jovyan/work/reports/promo_net_effect_history.json'
-  WARN     Ends mid-sentence? evidence\phase7_net_effect_tests_after.txt: '...L, medians, kept share, break-even margin; DDL columns match'
-  WARN     Ends mid-sentence? evidence\phase7_promo_answer_history.txt: '...; report /home/jovyan/work/reports/promo_answer_history.json'
-  WARN     Ends mid-sentence? evidence\phase7_two_spec_compaction_probe_after_fix.txt: '...1, '2026-02': 1, '2026-03': 1}; specs after [0, 1]; procedur'
-  WARN     Ends mid-sentence? evidence\probe_p1_eventlog_steps.txt: '...03:48:13 write probe'
-  WARN     Ends mid-sentence? evidence\probe_p4_golden_after.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\step1_golden_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\step1_month_equals_rebuild_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\step3_golden_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\step3_month_equals_rebuild_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\step3_precondition_dev.txt: '...copies of an event_id are identical in every business column'
-  WARN     Ends mid-sentence? evidence\step3_precondition_history.txt: '...sys	1m35.532s'
-  WARN     Ends mid-sentence? evidence\step4_golden_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\step4_month_equals_rebuild_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\drill1_killed_steps.txt: '...02:22:33 events'
-  WARN     Ends mid-sentence? work\scratch\drill1_state_probe.txt: '...unreferenced parquet files on disk: 0, 0 bytes'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run1.txt: '...^^^^^^^^^^'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run2.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run3.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run4.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run5.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run6.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run7.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run8.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run9.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_eq_laptop_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\duckdb_eq_run7.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\duckdb_eq_run7_listmedian_PASS.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\duckdb_eq_run8.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\duckdb_eq_run9.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\final2_month_history_2026-03_run1_steps.txt: '...16:14:15 promo performance'
-  WARN     Ends mid-sentence? work\scratch\final2_month_history_2026-03_run2_steps.txt: '...16:18:54 promo performance'
-  WARN     Ends mid-sentence? work\scratch\final2_month_history_2026-03_run3_steps.txt: '...16:23:33 promo performance'
-  WARN     Ends mid-sentence? work\scratch\final2_rebuild_history_run1_steps.txt: '...15:27:46 promo performance'
-  WARN     Ends mid-sentence? work\scratch\final2_rebuild_history_run2_steps.txt: '...15:46:53 promo performance'
-  WARN     Ends mid-sentence? work\scratch\final2_rebuild_history_run3_steps.txt: '...16:07:35 promo performance'
-  WARN     Ends mid-sentence? work\scratch\gate1_steps_run2.txt: '...08:55:44 promo performance'
-  WARN     Ends mid-sentence? work\scratch\gate2_steps_run1.txt: '...10:54:30 promo performance'
-  WARN     Ends mid-sentence? work\scratch\gate3_steps_run2.txt: '...12:20:47 promo performance'
-  WARN     Ends mid-sentence? work\scratch\gate4_steps_run1.txt: '...14:15:56 promo performance'
-  WARN     Ends mid-sentence? work\scratch\gate4_steps_run2.txt: '...14:36:55 promo performance'
-  WARN     Ends mid-sentence? work\scratch\gate4_steps_run3.txt: '...15:00:31 promo performance'
-  WARN     Ends mid-sentence? work\scratch\month_hist_2026-03_steps.txt: '...05:26:09 promo performance'
-  WARN     Ends mid-sentence? work\scratch\rebuild_3x_steps.txt: '...10:04:54 promo performance'
-  WARN     Ends mid-sentence? work\scratch\rebuild_523e3555_steps.txt: '...05:08:55 promo performance'
-  WARN     Ends mid-sentence? work\scratch\rebuild_run2_247ffff0_steps.txt: '...14:17:22 promo performance'
-  WARN     Ends mid-sentence? work\scratch\step3_dev_steps.txt: '...11:26:16 promo performance'
-  WARN     Ends mid-sentence? work\scratch\final\golden_after_p4.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\fix1\steps_p3_new.txt: '...15:57:08 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix1\steps_p3_old.txt: '...15:49:31 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix2\steps_dev_new.txt: '...16:27:46 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix2\steps_dev_old.txt: '...16:22:18 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix3\steps_dev_new.txt: '...16:51:37 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix3\steps_dev_old.txt: '...16:47:50 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix4\steps_dev_new.txt: '...17:12:41 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix4\steps_dev_old.txt: '...17:08:26 promo performance'
-  WARN     Ends mid-sentence? context\references\textbooks\ddia_ch10_batch_processing.txt: '...424 | Chapter 10: Batch Processing'
-  WARN     SQL project but no EXPLAIN ANALYZE output in evidence/.
-  WARN     Numbers in README.md not in CLAIMS.md: 1,217 s, 1.0, 1.11, 18080, 278 s, 312, 347,582, 4.1, 4040, 4041, 730, 8888
-  WARN     Numbers in evidence\spark_ui\README.md not in CLAIMS.md: 18080
-  WARN     Numbers in context\references\README.md not in CLAIMS.md: 1.11, 128MB, 200, 256 MB, 4.1, 64 MB
-  BLOCKER  REQUIREMENTS.md has 1 unticked row(s):
-      | R26 | Drill 1: "Show, from the table's own history, what state it was left in and whether Adwoa could have seen a half-written result; rec
-  BLOCKER  Referenced but missing: 0.txt  (in CLAIMS.md)
-  BLOCKER  Referenced but missing: 03.txt  (in CLAIMS.md, runtime_report.md)
-  BLOCKER  Referenced but missing: 04.txt  (in CLAIMS.md, runtime_report.md)
-  BLOCKER  Referenced but missing: 0x_equals_spark.txt  (in CLAIMS.md, PHASES.md, REQUIREMENTS.md, decisions\ADR-005-is-distributed-justified.md, runtime_report.md)
-  BLOCKER  Referenced but missing: Resources/templates.md  (in context\lab_brief.md, h3lp\lab_brief.txt)
-  BLOCKER  Referenced but missing: SparkSession.sql  (in evidence\inc001_merge_check_before_fix.txt)
-  BLOCKER  Referenced but missing: _failed.json  (in PHASES.md, PIPELINE.md, postmortems\2026-12-18-drill2-changed-column.md, runbooks\recovery.md)
-  BLOCKER  Referenced but missing: alt.txt  (in README.md, work\requirements-alt.txt)
-  BLOCKER  Referenced but missing: decisions/ADR-001-short-slug.md  (in context\conventions.md)
-  BLOCKER  Referenced but missing: decisions/ADR-00N-slug.md  (in CLAUDE.md)
-  BLOCKER  Referenced but missing: finance_corrections.csv  (in work\scratch\phase5\DESIGN.md)
-  BLOCKER  Referenced but missing: full_rebuild_shuffle.png  (in .claude\skills\measure-run\SKILL.md)
-  BLOCKER  Referenced but missing: load_orders.py  (in context\conventions.md)
-  BLOCKER  Referenced but missing: o38.sql  (in evidence\inc001_merge_check_before_fix.txt)
-  BLOCKER  Referenced but missing: profile_exports.py  (in context\conventions.md)
-  BLOCKER  Referenced but missing: read_smoke.py  (in evidence\git_history_rewrite_map.txt)
-  BLOCKER  Referenced but missing: spark.sql  (in PHASES.md, context\learning_path.txt, context\references\README.md, decisions\ADR-006-uneven-work-across-tasks.md, evide)
-  BLOCKER  Referenced but missing: work/baseline_report.csv  (in PHASES.md, README.md)
-  BLOCKER  Referenced but missing: work/tests/check_events_write_distribution.py  (in work\scratch\fix4\DESIGN.md)
-  BLOCKER  Referenced but missing: x.py  (in evidence\phase4_eventlog_parser_refactor_equivalence.txt)
-  BLOCKER  Referenced but missing: zip/py4j/protocol.py  (in evidence\inc001_merge_check_before_fix.txt, evidence\inc001_repro_dev.txt)
-  BLOCKER  Referenced but missing: zip/pyspark/errors/exceptions/captured.py  (in evidence\inc001_merge_check_before_fix.txt, evidence\inc001_repro_dev.txt)
-
-23 blocker(s), 145 warning(s).
-Fix every BLOCKER. Review every WARN. Then run build_bundle.py and do the cold-read check.
-```
-
-*(end of `evidence/phase7_audit_after_7p7.log.txt`, 181 lines)*
-
----
-
-<a id="evidence-phase7-audit-after-pipeline-log-txt"></a>
-## FILE: `evidence/phase7_audit_after_pipeline.log.txt`
-
-```
-
-=== graded-project-guard audit: C:\Users\SamuelQuaigraine\workspace2\distributed-batch-processing-kloudkart ===
-
-  OK       ASSUMPTIONS.md: 12 row(s)
-  OK       CLAIMS.md: 72 row(s)
-  OK       RISK_REGISTER.md: 18 row(s)
-  OK       Ranked risk table present
-  OK       6 ADR(s), 4 analytical
-  OK       evidence/ present
-  WARN     Placeholder in work\scratch\step3_before\work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
-  WARN     Placeholder in work\scratch\step3_before\work\jobs\profiling\run_profile.py:78: for name in todo:
-  WARN     Placeholder in work\scratch\ab\f8aeaf8\work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
-  WARN     Placeholder in work\scratch\ab\f8aeaf8\work\jobs\profiling\run_profile.py:78: for name in todo:
-  WARN     Placeholder in work\scratch\ab\c5db4db\work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
-  WARN     Placeholder in work\scratch\ab\c5db4db\work\jobs\profiling\run_profile.py:78: for name in todo:
-  WARN     Placeholder in work\scratch\ab\50c7816\work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
-  WARN     Placeholder in work\scratch\ab\50c7816\work\jobs\profiling\run_profile.py:78: for name in todo:
-  WARN     Placeholder in work\scratch\ab\475e154\work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
-  WARN     Placeholder in work\scratch\ab\475e154\work\jobs\profiling\run_profile.py:78: for name in todo:
-  WARN     Placeholder in work\.alt-libs\duckdb\query_graph\__main__.py:284: # TODO: can only add timings for same-phase nodes  # noqa: TD002, TD003
-  WARN     Placeholder in work\.alt-libs\duckdb\query_graph\__main__.py:386: # TODO: Expand on timing. Usually available from a detailed profiling  # noqa: TD002, TD003
-  WARN     Placeholder in work\.alt-libs\duckdb\query_graph\__main__.py:551: # TODO: make sure json output first level always has only 1 level  # noqa: TD002, TD003
-  WARN     Placeholder in work\.alt-libs\duckdb\value\constant\__init__.py:238: # TODO: add EnumValue once `duckdb.enum_type` is added  # noqa: TD002, TD003
-  WARN     Placeholder in work\.alt-libs\duckdb\experimental\spark\sql\column.py:788: # TODO: this is super hacky  # noqa: TD002, TD003
-  WARN     Placeholder in work\.alt-libs\duckdb\experimental\spark\sql\group.py:434: # TODO: add 'pivot'  # noqa: TD002, TD003
-  WARN     Placeholder in work\.alt-libs\duckdb\experimental\spark\sql\type_utils.py:79: # null (???)
-  WARN     Ends mid-sentence? evidence\drill1_dev_golden_after_recovery.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\drill1_dev_kill.txt: '...2026-12-18 02:22:33,117 INFO build_history START events'
-  WARN     Ends mid-sentence? evidence\drill1_dev_orphans_dry_run.txt: '...tables report /home/jovyan/work/reports/maintenance_dev.json'
-  WARN     Ends mid-sentence? evidence\drill1_dev_state_after.txt: '...le_history    unreferenced parquet files on disk: 0, 0 bytes'
-  WARN     Ends mid-sentence? evidence\drill1_dev_state_before.txt: '...le_history    unreferenced parquet files on disk: 0, 0 bytes'
-  WARN     Ends mid-sentence? evidence\drill2_dev_silent_read.txt: '...ount would vanish, GHS 39191.45 of it on 305 promotion lines'
-  WARN     Ends mid-sentence? evidence\drill2_dev_state_after.txt: '...le_history    unreferenced parquet files on disk: 0, 0 bytes'
-  WARN     Ends mid-sentence? evidence\drill2_dev_state_before.txt: '...le_history    unreferenced parquet files on disk: 0, 0 bytes'
-  WARN     Ends mid-sentence? evidence\final2_golden_history.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\final_eventlog_steps_final_month_history_2026-03_run2.txt: '...02:34:58 promo performance'
-  WARN     Ends mid-sentence? evidence\final_eventlog_steps_final_rebuild_history_run2.txt: '...01:21:17 promo performance'
-  WARN     Ends mid-sentence? evidence\gate1_eventlog_steps_run2.txt: '...08:55:44 promo performance'
-  WARN     Ends mid-sentence? evidence\gate1_golden_history.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\gate2_golden_history.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\gate3_files_history.txt: '...ession-codec': 'zstd', 'write.spark.fanout.enabled': 'true'}'
-  WARN     Ends mid-sentence? evidence\gate3_golden_history.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\gate4_golden_history.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\inc001_merge_check_after_fix.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\inc001_repro_dev.txt: '...SAME_ROWS A=C True A=D True'
-  WARN     Ends mid-sentence? evidence\phase0_check_environment.txt: '...RESULT: PASS'
-  WARN     Ends mid-sentence? evidence\phase0_generate_dev.txt: '...7s: 9,224 Parquet files, 0.08 GB under /home/jovyan/data/dev'
-  WARN     Ends mid-sentence? evidence\phase0_generate_history.txt: '...9,255 Parquet files, 2.16 GB under /home/jovyan/data/history'
-  WARN     Ends mid-sentence? evidence\phase1_corrections_distinct_total.txt: '...nt_discount_on_matched), so added discount = corrected value'
-  WARN     Ends mid-sentence? evidence\phase1_findings_details_history.txt: '...+-------+---------+'
-  WARN     Ends mid-sentence? evidence\phase1_order_ts_shift_edges_history.txt: '...+-------------------+-------------------+'
-  WARN     Ends mid-sentence? evidence\phase3_orders_by_version_history.txt: '...-09 V2 {'app': '42.8%', 'web': '47.2%', 'whatsapp': '10.0%'}'
-  WARN     Ends mid-sentence? evidence\phase3_review_month_dev_2025-07.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_review_month_dev_2026-03.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step2_checks.txt: '...s: 6 rows classified as expected; unknown name stops the run'
-  WARN     Ends mid-sentence? evidence\phase3_step4_dry_run_dev.txt: '...27, 'discount_ghs': '2575744.09', 'net_ghs': '117984455.60'}'
-  WARN     Ends mid-sentence? evidence\phase3_step4_review_tests_after.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step4_try_cast_check.txt: '...'abc' -> money     None | int None'
-  WARN     Ends mid-sentence? evidence\phase3_step5_dry_run_dev.txt: '...et_revenue_ghs': Decimal('7125259.44'), 'coded_lines': 5655}'
-  WARN     Ends mid-sentence? evidence\phase3_step5_dry_run_history.txt: '...evenue_ghs': Decimal('363775261.23'), 'coded_lines': 288257}'
-  WARN     Ends mid-sentence? evidence\phase3_step5_state_dev_run1.txt: '...': Decimal('8356263.00'), 'lift_net': Decimal('8015386.13')}'
-  WARN     Ends mid-sentence? evidence\phase3_step5_state_dev_run2.txt: '...': Decimal('8356263.00'), 'lift_net': Decimal('8015386.13')}'
-  WARN     Ends mid-sentence? evidence\phase3_step5_state_history_run1.txt: '...ecimal('444069971.69'), 'lift_net': Decimal('413655038.02')}'
-  WARN     Ends mid-sentence? evidence\phase3_step5_state_history_run2.txt: '...ecimal('444069971.69'), 'lift_net': Decimal('413655038.02')}'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_dev_2024-10.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_dev_2025-07.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_dev_2025-11.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_dev_2026-02.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_dev_2026-09.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_history_2025-11.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_history_2026-03.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step7_tests_after.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase4_duckdb_dev_run1_ambiguous_column.txt: '...^^^^^^^^^^'
-  WARN     Ends mid-sentence? evidence\phase4_duckdb_equals_spark_run7_spark_formula_pass.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase4_duckdb_laptop_dev_equals_spark.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase4_eventlog_parser_refactor_equivalence.txt: '...IDENTICAL 9 lines'
-  WARN     Ends mid-sentence? evidence\phase4_eventlog_steps_month_history_2026-03.txt: '...05:26:09 promo performance'
-  WARN     Ends mid-sentence? evidence\phase4_eventlog_steps_rebuild_3x_108ccf3a.txt: '...10:04:54 promo performance'
-  WARN     Ends mid-sentence? evidence\phase4_eventlog_steps_rebuild_523e3555.txt: '...05:08:55 promo performance'
-  WARN     Ends mid-sentence? evidence\phase4_eventlog_steps_rebuild_run2_247ffff0.txt: '...14:17:22 promo performance'
-  WARN     Ends mid-sentence? evidence\phase4_fix3b_window_stages_month_2026-03.txt: '...stage     9 tasks   200     2.80 s'
-  WARN     Ends mid-sentence? evidence\phase4_replicate_dry_run_history.txt: '...exit 0 wall 207 s'
-  WARN     Ends mid-sentence? evidence\phase4_replicate_history_x3.txt: '...exit 0, wall 379 s'
-  WARN     Ends mid-sentence? evidence\phase4_replicate_tests_after.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase4_scale_copy_check.txt: '...exit 0 wall 29 s'
-  WARN     Ends mid-sentence? evidence\phase5_history_events_files_after_maintenance.txt: '...---------------------+-------------------+---------+---+---+'
-  WARN     Ends mid-sentence? evidence\phase5_month_compare_refactor_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase5_test_capture_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase5_test_capture_history.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase5_test_compaction_after.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase7_net_effect_dry_run_history.txt: '...port /home/jovyan/work/reports/promo_net_effect_history.json'
-  WARN     Ends mid-sentence? evidence\phase7_net_effect_tests_after.txt: '...L, medians, kept share, break-even margin; DDL columns match'
-  WARN     Ends mid-sentence? evidence\phase7_promo_answer_history.txt: '...; report /home/jovyan/work/reports/promo_answer_history.json'
-  WARN     Ends mid-sentence? evidence\probe_p1_eventlog_steps.txt: '...03:48:13 write probe'
-  WARN     Ends mid-sentence? evidence\probe_p4_golden_after.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\step1_golden_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\step1_month_equals_rebuild_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\step3_golden_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\step3_month_equals_rebuild_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\step3_precondition_dev.txt: '...copies of an event_id are identical in every business column'
-  WARN     Ends mid-sentence? evidence\step3_precondition_history.txt: '...sys	1m35.532s'
-  WARN     Ends mid-sentence? evidence\step4_golden_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\step4_month_equals_rebuild_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\drill1_killed_steps.txt: '...02:22:33 events'
-  WARN     Ends mid-sentence? work\scratch\drill1_state_probe.txt: '...unreferenced parquet files on disk: 0, 0 bytes'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run1.txt: '...^^^^^^^^^^'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run2.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run3.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run4.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run5.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run6.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run7.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run8.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run9.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_eq_laptop_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\duckdb_eq_run7.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\duckdb_eq_run7_listmedian_PASS.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\duckdb_eq_run8.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\duckdb_eq_run9.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\final2_month_history_2026-03_run1_steps.txt: '...16:14:15 promo performance'
-  WARN     Ends mid-sentence? work\scratch\final2_month_history_2026-03_run2_steps.txt: '...16:18:54 promo performance'
-  WARN     Ends mid-sentence? work\scratch\final2_month_history_2026-03_run3_steps.txt: '...16:23:33 promo performance'
-  WARN     Ends mid-sentence? work\scratch\final2_rebuild_history_run1_steps.txt: '...15:27:46 promo performance'
-  WARN     Ends mid-sentence? work\scratch\final2_rebuild_history_run2_steps.txt: '...15:46:53 promo performance'
-  WARN     Ends mid-sentence? work\scratch\final2_rebuild_history_run3_steps.txt: '...16:07:35 promo performance'
-  WARN     Ends mid-sentence? work\scratch\gate1_steps_run2.txt: '...08:55:44 promo performance'
-  WARN     Ends mid-sentence? work\scratch\gate2_steps_run1.txt: '...10:54:30 promo performance'
-  WARN     Ends mid-sentence? work\scratch\gate3_steps_run2.txt: '...12:20:47 promo performance'
-  WARN     Ends mid-sentence? work\scratch\gate4_steps_run1.txt: '...14:15:56 promo performance'
-  WARN     Ends mid-sentence? work\scratch\gate4_steps_run2.txt: '...14:36:55 promo performance'
-  WARN     Ends mid-sentence? work\scratch\gate4_steps_run3.txt: '...15:00:31 promo performance'
-  WARN     Ends mid-sentence? work\scratch\month_hist_2026-03_steps.txt: '...05:26:09 promo performance'
-  WARN     Ends mid-sentence? work\scratch\rebuild_3x_steps.txt: '...10:04:54 promo performance'
-  WARN     Ends mid-sentence? work\scratch\rebuild_523e3555_steps.txt: '...05:08:55 promo performance'
-  WARN     Ends mid-sentence? work\scratch\rebuild_run2_247ffff0_steps.txt: '...14:17:22 promo performance'
-  WARN     Ends mid-sentence? work\scratch\step3_dev_steps.txt: '...11:26:16 promo performance'
-  WARN     Ends mid-sentence? work\scratch\final\golden_after_p4.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\fix1\steps_p3_new.txt: '...15:57:08 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix1\steps_p3_old.txt: '...15:49:31 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix2\steps_dev_new.txt: '...16:27:46 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix2\steps_dev_old.txt: '...16:22:18 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix3\steps_dev_new.txt: '...16:51:37 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix3\steps_dev_old.txt: '...16:47:50 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix4\steps_dev_new.txt: '...17:12:41 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix4\steps_dev_old.txt: '...17:08:26 promo performance'
-  WARN     Ends mid-sentence? context\references\textbooks\ddia_ch10_batch_processing.txt: '...424 | Chapter 10: Batch Processing'
-  WARN     SQL project but no EXPLAIN ANALYZE output in evidence/.
-  WARN     Numbers in README.md not in CLAIMS.md: 1,217 s, 1.0, 1.11, 18080, 278 s, 312, 347,582, 4.1, 4040, 4041, 730, 8888
-  WARN     Numbers in evidence\spark_ui\README.md not in CLAIMS.md: 18080
-  WARN     Numbers in context\references\README.md not in CLAIMS.md: 1.11, 128MB, 200, 256 MB, 4.1, 64 MB
-  BLOCKER  REQUIREMENTS.md has 1 unticked row(s):
-      | R26 | Drill 1: "Show, from the table's own history, what state it was left in and whether Adwoa could have seen a half-written result; rec
-  BLOCKER  Referenced but missing: 0.txt  (in CLAIMS.md)
-  BLOCKER  Referenced but missing: 03.txt  (in CLAIMS.md, runtime_report.md)
-  BLOCKER  Referenced but missing: 0x_equals_spark.txt  (in CLAIMS.md, PHASES.md, REQUIREMENTS.md, decisions\ADR-005-is-distributed-justified.md, runtime_report.md)
-  BLOCKER  Referenced but missing: Resources/templates.md  (in context\lab_brief.md, h3lp\lab_brief.txt)
-  BLOCKER  Referenced but missing: SparkSession.sql  (in evidence\inc001_merge_check_before_fix.txt)
-  BLOCKER  Referenced but missing: alt.txt  (in README.md, work\requirements-alt.txt)
-  BLOCKER  Referenced but missing: decisions/ADR-001-short-slug.md  (in context\conventions.md)
-  BLOCKER  Referenced but missing: decisions/ADR-00N-slug.md  (in CLAUDE.md)
-  BLOCKER  Referenced but missing: finance_corrections.csv  (in work\scratch\phase5\DESIGN.md)
-  BLOCKER  Referenced but missing: full_rebuild_shuffle.png  (in .claude\skills\measure-run\SKILL.md)
-  BLOCKER  Referenced but missing: load_orders.py  (in context\conventions.md)
-  BLOCKER  Referenced but missing: o38.sql  (in evidence\inc001_merge_check_before_fix.txt)
-  BLOCKER  Referenced but missing: profile_exports.py  (in context\conventions.md)
-  BLOCKER  Referenced but missing: read_smoke.py  (in evidence\git_history_rewrite_map.txt)
-  BLOCKER  Referenced but missing: spark.sql  (in PHASES.md, context\learning_path.txt, context\references\README.md, decisions\ADR-006-uneven-work-across-tasks.md, evide)
-  BLOCKER  Referenced but missing: work/baseline_report.csv  (in PHASES.md, README.md)
-  BLOCKER  Referenced but missing: work/tests/check_events_write_distribution.py  (in work\scratch\fix4\DESIGN.md)
-  BLOCKER  Referenced but missing: x.py  (in evidence\phase4_eventlog_parser_refactor_equivalence.txt)
-  BLOCKER  Referenced but missing: zip/py4j/protocol.py  (in evidence\inc001_merge_check_before_fix.txt, evidence\inc001_repro_dev.txt)
-  BLOCKER  Referenced but missing: zip/pyspark/errors/exceptions/captured.py  (in evidence\inc001_merge_check_before_fix.txt, evidence\inc001_repro_dev.txt)
-
-21 blocker(s), 141 warning(s).
-Fix every BLOCKER. Review every WARN. Then run build_bundle.py and do the cold-read check.
-```
-
-*(end of `evidence/phase7_audit_after_pipeline.log.txt`, 175 lines)*
-
----
-
-<a id="evidence-phase7-audit-before-log-txt"></a>
-## FILE: `evidence/phase7_audit_before.log.txt`
-
-```
-
-=== graded-project-guard audit: C:\Users\SamuelQuaigraine\workspace2\distributed-batch-processing-kloudkart ===
-
-  OK       REQUIREMENTS.md: 31 rows ticked
-  OK       ASSUMPTIONS.md: 12 row(s)
-  OK       CLAIMS.md: 67 row(s)
-  OK       RISK_REGISTER.md: 18 row(s)
-  OK       Ranked risk table present
-  OK       6 ADR(s), 4 analytical
-  OK       evidence/ present
-  WARN     CLAIMS.md: 1 template/example row(s) still present. Replace or delete them.
-  WARN     Placeholder in work\scratch\step3_before\work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
-  WARN     Placeholder in work\scratch\step3_before\work\jobs\profiling\run_profile.py:78: for name in todo:
-  WARN     Placeholder in work\scratch\ab\f8aeaf8\work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
-  WARN     Placeholder in work\scratch\ab\f8aeaf8\work\jobs\profiling\run_profile.py:78: for name in todo:
-  WARN     Placeholder in work\scratch\ab\c5db4db\work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
-  WARN     Placeholder in work\scratch\ab\c5db4db\work\jobs\profiling\run_profile.py:78: for name in todo:
-  WARN     Placeholder in work\scratch\ab\50c7816\work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
-  WARN     Placeholder in work\scratch\ab\50c7816\work\jobs\profiling\run_profile.py:78: for name in todo:
-  WARN     Placeholder in work\scratch\ab\475e154\work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
-  WARN     Placeholder in work\scratch\ab\475e154\work\jobs\profiling\run_profile.py:78: for name in todo:
-  WARN     Placeholder in work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
-  WARN     Placeholder in work\jobs\profiling\run_profile.py:78: for name in todo:
-  WARN     Placeholder in work\.alt-libs\duckdb\query_graph\__main__.py:284: # TODO: can only add timings for same-phase nodes  # noqa: TD002, TD003
-  WARN     Placeholder in work\.alt-libs\duckdb\query_graph\__main__.py:386: # TODO: Expand on timing. Usually available from a detailed profiling  # noqa: TD002, TD003
-  WARN     Placeholder in work\.alt-libs\duckdb\query_graph\__main__.py:551: # TODO: make sure json output first level always has only 1 level  # noqa: TD002, TD003
-  WARN     Placeholder in work\.alt-libs\duckdb\value\constant\__init__.py:238: # TODO: add EnumValue once `duckdb.enum_type` is added  # noqa: TD002, TD003
-  WARN     Placeholder in work\.alt-libs\duckdb\experimental\spark\sql\column.py:788: # TODO: this is super hacky  # noqa: TD002, TD003
-  WARN     Placeholder in work\.alt-libs\duckdb\experimental\spark\sql\group.py:434: # TODO: add 'pivot'  # noqa: TD002, TD003
-  WARN     Placeholder in work\.alt-libs\duckdb\experimental\spark\sql\type_utils.py:79: # null (???)
-  WARN     Ends mid-sentence? evidence\drill1_dev_golden_after_recovery.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\drill1_dev_kill.txt: '...2026-12-18 02:22:33,117 INFO build_history START events'
-  WARN     Ends mid-sentence? evidence\drill1_dev_orphans_dry_run.txt: '...tables report /home/jovyan/work/reports/maintenance_dev.json'
-  WARN     Ends mid-sentence? evidence\drill1_dev_state_after.txt: '...le_history    unreferenced parquet files on disk: 0, 0 bytes'
-  WARN     Ends mid-sentence? evidence\drill1_dev_state_before.txt: '...le_history    unreferenced parquet files on disk: 0, 0 bytes'
-  WARN     Ends mid-sentence? evidence\drill2_dev_silent_read.txt: '...ount would vanish, GHS 39191.45 of it on 305 promotion lines'
-  WARN     Ends mid-sentence? evidence\drill2_dev_state_after.txt: '...le_history    unreferenced parquet files on disk: 0, 0 bytes'
-  WARN     Ends mid-sentence? evidence\drill2_dev_state_before.txt: '...le_history    unreferenced parquet files on disk: 0, 0 bytes'
-  WARN     Ends mid-sentence? evidence\final2_golden_history.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\final_eventlog_steps_final_month_history_2026-03_run2.txt: '...02:34:58 promo performance'
-  WARN     Ends mid-sentence? evidence\final_eventlog_steps_final_rebuild_history_run2.txt: '...01:21:17 promo performance'
-  WARN     Ends mid-sentence? evidence\gate1_eventlog_steps_run2.txt: '...08:55:44 promo performance'
-  WARN     Ends mid-sentence? evidence\gate1_golden_history.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\gate2_golden_history.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\gate3_files_history.txt: '...ession-codec': 'zstd', 'write.spark.fanout.enabled': 'true'}'
-  WARN     Ends mid-sentence? evidence\gate3_golden_history.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\gate4_golden_history.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\inc001_merge_check_after_fix.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\inc001_repro_dev.txt: '...SAME_ROWS A=C True A=D True'
-  WARN     Ends mid-sentence? evidence\phase0_check_environment.txt: '...RESULT: PASS'
-  WARN     Ends mid-sentence? evidence\phase0_generate_dev.txt: '...7s: 9,224 Parquet files, 0.08 GB under /home/jovyan/data/dev'
-  WARN     Ends mid-sentence? evidence\phase0_generate_history.txt: '...9,255 Parquet files, 2.16 GB under /home/jovyan/data/history'
-  WARN     Ends mid-sentence? evidence\phase1_corrections_distinct_total.txt: '...nt_discount_on_matched), so added discount = corrected value'
-  WARN     Ends mid-sentence? evidence\phase1_findings_details_history.txt: '...+-------+---------+'
-  WARN     Ends mid-sentence? evidence\phase1_order_ts_shift_edges_history.txt: '...+-------------------+-------------------+'
-  WARN     Ends mid-sentence? evidence\phase3_orders_by_version_history.txt: '...-09 V2 {'app': '42.8%', 'web': '47.2%', 'whatsapp': '10.0%'}'
-  WARN     Ends mid-sentence? evidence\phase3_review_month_dev_2025-07.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_review_month_dev_2026-03.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step2_checks.txt: '...s: 6 rows classified as expected; unknown name stops the run'
-  WARN     Ends mid-sentence? evidence\phase3_step4_dry_run_dev.txt: '...27, 'discount_ghs': '2575744.09', 'net_ghs': '117984455.60'}'
-  WARN     Ends mid-sentence? evidence\phase3_step4_review_tests_after.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step4_try_cast_check.txt: '...'abc' -> money     None | int None'
-  WARN     Ends mid-sentence? evidence\phase3_step5_dry_run_dev.txt: '...et_revenue_ghs': Decimal('7125259.44'), 'coded_lines': 5655}'
-  WARN     Ends mid-sentence? evidence\phase3_step5_dry_run_history.txt: '...evenue_ghs': Decimal('363775261.23'), 'coded_lines': 288257}'
-  WARN     Ends mid-sentence? evidence\phase3_step5_state_dev_run1.txt: '...': Decimal('8356263.00'), 'lift_net': Decimal('8015386.13')}'
-  WARN     Ends mid-sentence? evidence\phase3_step5_state_dev_run2.txt: '...': Decimal('8356263.00'), 'lift_net': Decimal('8015386.13')}'
-  WARN     Ends mid-sentence? evidence\phase3_step5_state_history_run1.txt: '...ecimal('444069971.69'), 'lift_net': Decimal('413655038.02')}'
-  WARN     Ends mid-sentence? evidence\phase3_step5_state_history_run2.txt: '...ecimal('444069971.69'), 'lift_net': Decimal('413655038.02')}'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_dev_2024-10.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_dev_2025-07.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_dev_2025-11.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_dev_2026-02.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_dev_2026-09.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_history_2025-11.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step6_month_history_2026-03.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase3_step7_tests_after.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase4_duckdb_dev_run1_ambiguous_column.txt: '...^^^^^^^^^^'
-  WARN     Ends mid-sentence? evidence\phase4_duckdb_equals_spark_run7_spark_formula_pass.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase4_duckdb_laptop_dev_equals_spark.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase4_eventlog_parser_refactor_equivalence.txt: '...IDENTICAL 9 lines'
-  WARN     Ends mid-sentence? evidence\phase4_eventlog_steps_month_history_2026-03.txt: '...05:26:09 promo performance'
-  WARN     Ends mid-sentence? evidence\phase4_eventlog_steps_rebuild_3x_108ccf3a.txt: '...10:04:54 promo performance'
-  WARN     Ends mid-sentence? evidence\phase4_eventlog_steps_rebuild_523e3555.txt: '...05:08:55 promo performance'
-  WARN     Ends mid-sentence? evidence\phase4_eventlog_steps_rebuild_run2_247ffff0.txt: '...14:17:22 promo performance'
-  WARN     Ends mid-sentence? evidence\phase4_fix3b_window_stages_month_2026-03.txt: '...stage     9 tasks   200     2.80 s'
-  WARN     Ends mid-sentence? evidence\phase4_replicate_dry_run_history.txt: '...exit 0 wall 207 s'
-  WARN     Ends mid-sentence? evidence\phase4_replicate_history_x3.txt: '...exit 0, wall 379 s'
-  WARN     Ends mid-sentence? evidence\phase4_replicate_tests_after.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase4_scale_copy_check.txt: '...exit 0 wall 29 s'
-  WARN     Ends mid-sentence? evidence\phase5_history_events_files_after_maintenance.txt: '...---------------------+-------------------+---------+---+---+'
-  WARN     Ends mid-sentence? evidence\phase5_month_compare_refactor_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase5_test_capture_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase5_test_capture_history.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase5_test_compaction_after.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\phase7_net_effect_dry_run_history.txt: '...port /home/jovyan/work/reports/promo_net_effect_history.json'
-  WARN     Ends mid-sentence? evidence\phase7_net_effect_tests_after.txt: '...L, medians, kept share, break-even margin; DDL columns match'
-  WARN     Ends mid-sentence? evidence\phase7_promo_answer_history.txt: '...; report /home/jovyan/work/reports/promo_answer_history.json'
-  WARN     Ends mid-sentence? evidence\probe_p1_eventlog_steps.txt: '...03:48:13 write probe'
-  WARN     Ends mid-sentence? evidence\probe_p4_golden_after.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\step1_golden_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\step1_month_equals_rebuild_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\step3_golden_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\step3_month_equals_rebuild_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\step3_precondition_dev.txt: '...copies of an event_id are identical in every business column'
-  WARN     Ends mid-sentence? evidence\step3_precondition_history.txt: '...sys	1m35.532s'
-  WARN     Ends mid-sentence? evidence\step4_golden_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? evidence\step4_month_equals_rebuild_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\drill1_killed_steps.txt: '...02:22:33 events'
-  WARN     Ends mid-sentence? work\scratch\drill1_state_probe.txt: '...unreferenced parquet files on disk: 0, 0 bytes'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run1.txt: '...^^^^^^^^^^'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run2.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run3.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run4.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run5.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run6.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run7.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run8.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run9.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
-  WARN     Ends mid-sentence? work\scratch\duckdb_eq_laptop_dev.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\duckdb_eq_run7.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\duckdb_eq_run7_listmedian_PASS.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\duckdb_eq_run8.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\duckdb_eq_run9.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\final2_month_history_2026-03_run1_steps.txt: '...16:14:15 promo performance'
-  WARN     Ends mid-sentence? work\scratch\final2_month_history_2026-03_run2_steps.txt: '...16:18:54 promo performance'
-  WARN     Ends mid-sentence? work\scratch\final2_month_history_2026-03_run3_steps.txt: '...16:23:33 promo performance'
-  WARN     Ends mid-sentence? work\scratch\final2_rebuild_history_run1_steps.txt: '...15:27:46 promo performance'
-  WARN     Ends mid-sentence? work\scratch\final2_rebuild_history_run2_steps.txt: '...15:46:53 promo performance'
-  WARN     Ends mid-sentence? work\scratch\final2_rebuild_history_run3_steps.txt: '...16:07:35 promo performance'
-  WARN     Ends mid-sentence? work\scratch\gate1_steps_run2.txt: '...08:55:44 promo performance'
-  WARN     Ends mid-sentence? work\scratch\gate2_steps_run1.txt: '...10:54:30 promo performance'
-  WARN     Ends mid-sentence? work\scratch\gate3_steps_run2.txt: '...12:20:47 promo performance'
-  WARN     Ends mid-sentence? work\scratch\gate4_steps_run1.txt: '...14:15:56 promo performance'
-  WARN     Ends mid-sentence? work\scratch\gate4_steps_run2.txt: '...14:36:55 promo performance'
-  WARN     Ends mid-sentence? work\scratch\gate4_steps_run3.txt: '...15:00:31 promo performance'
-  WARN     Ends mid-sentence? work\scratch\month_hist_2026-03_steps.txt: '...05:26:09 promo performance'
-  WARN     Ends mid-sentence? work\scratch\rebuild_3x_steps.txt: '...10:04:54 promo performance'
-  WARN     Ends mid-sentence? work\scratch\rebuild_523e3555_steps.txt: '...05:08:55 promo performance'
-  WARN     Ends mid-sentence? work\scratch\rebuild_run2_247ffff0_steps.txt: '...14:17:22 promo performance'
-  WARN     Ends mid-sentence? work\scratch\step3_dev_steps.txt: '...11:26:16 promo performance'
-  WARN     Ends mid-sentence? work\scratch\final\golden_after_p4.txt: '...PASS'
-  WARN     Ends mid-sentence? work\scratch\fix1\steps_p3_new.txt: '...15:57:08 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix1\steps_p3_old.txt: '...15:49:31 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix2\steps_dev_new.txt: '...16:27:46 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix2\steps_dev_old.txt: '...16:22:18 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix3\steps_dev_new.txt: '...16:51:37 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix3\steps_dev_old.txt: '...16:47:50 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix4\steps_dev_new.txt: '...17:12:41 promo performance'
-  WARN     Ends mid-sentence? work\scratch\fix4\steps_dev_old.txt: '...17:08:26 promo performance'
-  WARN     Ends mid-sentence? context\references\textbooks\ddia_ch10_batch_processing.txt: '...424 | Chapter 10: Batch Processing'
-  WARN     SQL project but no EXPLAIN ANALYZE output in evidence/.
-  WARN     Numbers in client_memo.md not in CLAIMS.md: 14 m, 14%, 18, 347,583
-  WARN     Numbers in README.md not in CLAIMS.md: 18080, 4.1, 4040, 4041, 8888
-  WARN     Numbers in context\references\README.md not in CLAIMS.md: 1.11, 128MB, 18, 200, 256 MB, 4.1, 64 MB
-  BLOCKER  Claim evidence file not found: analyst_promo_report.py` unchanged (sha256 6e170a2e… before and after each run) (claim: Analyst script on the full history (2 CPU / 2 GB))
-  BLOCKER  Claim evidence file not found: container memory hit its 2 (claim: Analyst script on the full history (2 CPU / 2 GB))
-  BLOCKER  Claim evidence file not found: 048 MiB limit (claim: Analyst script on the full history (2 CPU / 2 GB))
-  BLOCKER  Claim evidence file not found: evidence/phase2_analyst_dev_r*.log (claim: Largest scale the analyst script survives (2 CPU / 2 GB))
-  BLOCKER  Claim evidence file not found: phase2_analyst_scale_0.0[34]_r*.log (claim: Largest scale the analyst script survives (2 CPU / 2 GB))
-  BLOCKER  Claim evidence file not found: evidence/phase2_analyst_dev_r1..4.log (claim: Analyst script at 0.02 (2 CPU / 2 GB))
-  BLOCKER  Claim evidence file not found: reads 107 (claim: Rewritten single-machine report on the full history (2 CPU / 2 GB))
-  BLOCKER  Claim evidence file not found: 923 (claim: Rewritten single-machine report on the full history (2 CPU / 2 GB))
-  BLOCKER  Claim evidence file not found: 388 events and 5 (claim: Rewritten single-machine report on the full history (2 CPU / 2 GB))
-  BLOCKER  Claim evidence file not found: 310 (claim: Rewritten single-machine report on the full history (2 CPU / 2 GB))
-  BLOCKER  Claim evidence file not found: 290 order lines (claim: Rewritten single-machine report on the full history (2 CPU / 2 GB))
-  BLOCKER  Claim evidence file not found: keeps the 8 (claim: Rewritten single-machine report on the full history (2 CPU / 2 GB))
-  BLOCKER  Claim evidence file not found: 358 (claim: Rewritten single-machine report on the full history (2 CPU / 2 GB))
-  BLOCKER  Claim evidence file not found: 577 events and 383 (claim: Rewritten single-machine report on the full history (2 CPU / 2 GB))
-  BLOCKER  Claim evidence file not found: 032 lines inside a promotion window (claim: Rewritten single-machine report on the full history (2 CPU / 2 GB))
-  BLOCKER  Claim evidence file not found: reproduces the analyst's logic and its flaws (claim: Rewritten single-machine report on the full history (2 CPU / 2 GB))
-  BLOCKER  Claim evidence file not found: evidence/phase3_step6_month_{dev (claim: Month reprocess equals full rebuild)
-  BLOCKER  Claim evidence file not found: history}_*.txt (claim: Month reprocess equals full rebuild)
-  BLOCKER  Claim evidence file not found: evidence/phase3_review_month_dev_{2025-07 (claim: Month path after the code review (regression))
-  BLOCKER  Claim evidence file not found: 2026-03}.txt (claim: Month path after the code review (regression))
-  BLOCKER  Claim evidence file not found: ..._run.log (claim: Month path after the code review (regression))
-  BLOCKER  Claim evidence file not found: evidence/phase4_duckdb_history_r{1..4}.log (claim: DuckDB like-for-like at 1× (corrected promotion table on one machine))
-  BLOCKER  Claim evidence file not found: evidence/phase4_duckdb_history_r{5..8}.log (claim: DuckDB version 2 (month-by-month repeat check) at 1× and 3×)
-  BLOCKER  Claim evidence file not found: evidence/phase4_duckdb_scale_3.0x_r{1 (claim: DuckDB version 2 (month-by-month repeat check) at 1× and 3×)
-  BLOCKER  Claim evidence file not found: 2}.log (claim: DuckDB version 2 (month-by-month repeat check) at 1× and 3×)
-  BLOCKER  Referenced but missing: 0.txt  (in CLAIMS.md)
-  BLOCKER  Referenced but missing: 03.txt  (in CLAIMS.md, runtime_report.md)
-  BLOCKER  Referenced but missing: 0x_equals_spark.txt  (in CLAIMS.md, REQUIREMENTS.md, decisions\ADR-005-is-distributed-justified.md)
-  BLOCKER  Referenced but missing: Resources/templates.md  (in context\lab_brief.md, h3lp\lab_brief.txt)
-  BLOCKER  Referenced but missing: SparkSession.sql  (in evidence\inc001_merge_check_before_fix.txt)
-  BLOCKER  Referenced but missing: _after.txt  (in runtime_report.md)
-  BLOCKER  Referenced but missing: _equals_spark.txt  (in PHASES.md, runtime_report.md)
-  BLOCKER  Referenced but missing: _golden_history.txt  (in runtime_report.md)
-  BLOCKER  Referenced but missing: _month_history_2026-03_stages.txt  (in PHASES.md)
-  BLOCKER  Referenced but missing: _r4_equals_spark.txt  (in runtime_report.md)
-  BLOCKER  Referenced but missing: _run1.txt  (in PHASES.md)
-  BLOCKER  Referenced but missing: _run1_partition_column.txt  (in PHASES.md)
-  BLOCKER  Referenced but missing: _run2.txt  (in PHASES.md)
-  BLOCKER  Referenced but missing: _stages.txt  (in CLAIMS.md, PHASES.md, runtime_report.md)
-  BLOCKER  Referenced but missing: _test_before.txt  (in runtime_report.md)
-  BLOCKER  Referenced but missing: alt.txt  (in work\requirements-alt.txt)
-  BLOCKER  Referenced but missing: audit_submission.py  (in PHASES.md)
-  BLOCKER  Referenced but missing: build_bundle.py  (in PHASES.md)
-  BLOCKER  Referenced but missing: check.sh  (in PHASES.md)
-  BLOCKER  Referenced but missing: decisions/ADR-001-short-slug.md  (in context\conventions.md)
-  BLOCKER  Referenced but missing: decisions/ADR-00N-slug.md  (in CLAUDE.md)
-  BLOCKER  Referenced but missing: finance_corrections.csv  (in work\scratch\phase5\DESIGN.md)
-  BLOCKER  Referenced but missing: full_rebuild_shuffle.png  (in .claude\skills\measure-run\SKILL.md)
-  BLOCKER  Referenced but missing: load_orders.py  (in context\conventions.md)
-  BLOCKER  Referenced but missing: o38.sql  (in evidence\inc001_merge_check_before_fix.txt)
-  BLOCKER  Referenced but missing: profile_exports.py  (in context\conventions.md)
-  BLOCKER  Referenced but missing: schema_gate_drill2.json  (in postmortems\2026-12-18-drill2-changed-column.md)
-  BLOCKER  Referenced but missing: spark.sql  (in PHASES.md, context\learning_path.txt, context\references\README.md, decisions\ADR-006-uneven-work-across-tasks.md, evide)
-  BLOCKER  Referenced but missing: work/baseline_report.csv  (in README.md)
-  BLOCKER  Referenced but missing: work/jobs/baseline_corrected.py  (in PHASES.md)
-  BLOCKER  Referenced but missing: work/tests/check_events_write_distribution.py  (in work\scratch\fix4\DESIGN.md)
-  BLOCKER  Referenced but missing: x.py  (in evidence\phase4_eventlog_parser_refactor_equivalence.txt)
-  BLOCKER  Referenced but missing: zip/py4j/protocol.py  (in evidence\inc001_merge_check_before_fix.txt, evidence\inc001_repro_dev.txt)
-  BLOCKER  Referenced but missing: zip/pyspark/errors/exceptions/captured.py  (in evidence\inc001_merge_check_before_fix.txt, evidence\inc001_repro_dev.txt)
-  BLOCKER  Empty file: evidence\phase7_audit_before.txt
-  BLOCKER  client_memo.md: no caveats / 'what I can't stand behind' section.
-
-61 blocker(s), 144 warning(s).
-Fix every BLOCKER. Review every WARN. Then run build_bundle.py and do the cold-read check.
-```
-
-*(end of `evidence/phase7_audit_before.log.txt`, 218 lines)*
-
----
-
 <a id="evidence-phase7-compaction-test-after-txt"></a>
 ## FILE: `evidence/phase7_compaction_test_after.txt`
 
@@ -73204,6 +72412,229 @@ WARN  [CD02] work/tests/golden_snapshot.py:12  5+ line block also in work/tests/
 ```
 
 *(end of `evidence/phase7_quality_check.log.txt`, 183 lines)*
+
+---
+
+<a id="evidence-phase7-quality-check-final-log-txt"></a>
+## FILE: `evidence/phase7_quality_check_final.log.txt`
+
+```
+2026-12-18T11:27:26Z check.sh: checking 742 file(s)
+ERROR [TX01] SUBMISSION_BUNDLE.md:66272  placeholder left in the file; finish or remove it
+ERROR [TX01] SUBMISSION_BUNDLE.md:66273  placeholder left in the file; finish or remove it
+ERROR [TX01] SUBMISSION_BUNDLE.md:66274  placeholder left in the file; finish or remove it
+ERROR [TX01] SUBMISSION_BUNDLE.md:66275  placeholder left in the file; finish or remove it
+ERROR [TX01] SUBMISSION_BUNDLE.md:66276  placeholder left in the file; finish or remove it
+ERROR [TX01] SUBMISSION_BUNDLE.md:66277  placeholder left in the file; finish or remove it
+ERROR [TX01] SUBMISSION_BUNDLE.md:66454  placeholder left in the file; finish or remove it
+ERROR [TX01] SUBMISSION_BUNDLE.md:66455  placeholder left in the file; finish or remove it
+ERROR [TX01] SUBMISSION_BUNDLE.md:66456  placeholder left in the file; finish or remove it
+ERROR [TX01] SUBMISSION_BUNDLE.md:66457  placeholder left in the file; finish or remove it
+ERROR [TX01] SUBMISSION_BUNDLE.md:66458  placeholder left in the file; finish or remove it
+ERROR [TX01] SUBMISSION_BUNDLE.md:66459  placeholder left in the file; finish or remove it
+ERROR [TX01] SUBMISSION_BUNDLE.md:66645  placeholder left in the file; finish or remove it
+ERROR [TX01] SUBMISSION_BUNDLE.md:66646  placeholder left in the file; finish or remove it
+ERROR [TX01] SUBMISSION_BUNDLE.md:66647  placeholder left in the file; finish or remove it
+ERROR [TX01] SUBMISSION_BUNDLE.md:66648  placeholder left in the file; finish or remove it
+ERROR [TX01] SUBMISSION_BUNDLE.md:66649  placeholder left in the file; finish or remove it
+ERROR [TX01] SUBMISSION_BUNDLE.md:66650  placeholder left in the file; finish or remove it
+ERROR [TX01] SUBMISSION_BUNDLE.md:66834  placeholder left in the file; finish or remove it
+ERROR [TX01] SUBMISSION_BUNDLE.md:66835  placeholder left in the file; finish or remove it
+ERROR [TX01] SUBMISSION_BUNDLE.md:66836  placeholder left in the file; finish or remove it
+ERROR [TX01] SUBMISSION_BUNDLE.md:66837  placeholder left in the file; finish or remove it
+ERROR [TX01] SUBMISSION_BUNDLE.md:66838  placeholder left in the file; finish or remove it
+ERROR [TX01] SUBMISSION_BUNDLE.md:66839  placeholder left in the file; finish or remove it
+ERROR [PY02] analyst_promo_report.py:30  print() in a module; use the configured logger
+ERROR [PY02] analyst_promo_report.py:55  print() in a module; use the configured logger
+ERROR [PY02] analyst_promo_report.py:79  print() in a module; use the configured logger
+ERROR [DP01] docker-compose.yml:28  image '*image' is not pinned; use the full version (e.g. postgres:16.16)
+ERROR [DP01] docker-compose.yml:58  image '*image' is not pinned; use the full version (e.g. postgres:16.16)
+ERROR [DP01] docker-compose.yml:84  image '*image' is not pinned; use the full version (e.g. postgres:16.16)
+ERROR [DP01] docker-compose.yml:100  image '*image' is not pinned; use the full version (e.g. postgres:16.16)
+ERROR [PY04] generate_history.py:152  random values with no seed; set one so output is reproducible
+ERROR [PY05] generate_history.py:357  function _orders_for_day() is 95 lines; split it (limit 50)
+ERROR [PY05] generate_history.py:454  function _events_for_day() is 111 lines; split it (limit 50)
+ERROR [PY05] generate_history.py:566  function _event_table() is 60 lines; split it (limit 50)
+ERROR [PY02] generate_history.py:707  print() in a module; use the configured logger
+ERROR [PY02] generate_history.py:853  print() in a module; use the configured logger
+ERROR [PY02] generate_history.py:863  print() in a module; use the configured logger
+ERROR [PY02] generate_history.py:869  print() in a module; use the configured logger
+ERROR [CD01] generate_history.py:874  874 lines; split it by responsibility (limit 300)
+ERROR [PY02] work/jobs/adhoc/coded_outside_check.py:15  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/coded_outside_check.py:16  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/coded_outside_check.py:17  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/coded_outside_check.py:18  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/coded_outside_check.py:19  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/coded_outside_check.py:20  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/coded_outside_check.py:21  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/coded_outside_check.py:22  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/coded_outside_check.py:23  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/comment_check.py:8  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_dry_run.py:17  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_dry_run.py:18  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_dry_run.py:19  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_dry_run.py:20  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_dry_run.py:22  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_dry_run.py:25  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_dry_run.py:27  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_dry_run.py:28  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_dry_run.py:30  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:29  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:30  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:31  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:37  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:39  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:41  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:46  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:47  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:48  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:53  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:55  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:60  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:61  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:64  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:65  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:70  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:72  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/feb_repeats_windows.py:23  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/feb_repeats_windows.py:37  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/feb_repeats_windows.py:44  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/feb_repeats_windows.py:50  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/feb_repeats_windows.py:51  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/feb_repeats_windows.py:52  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/feb_repeats_windows.py:53  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/feb_repeats_windows.py:54  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/feb_repeats_windows.py:59  print() in a module; use the configured logger
+WARN  [CD02] work/jobs/adhoc/inc001_repro.py:12  5+ line block also in work/jobs/adhoc/corrections_dry_run.py:6; extract a shared helper
+ERROR [PY02] work/jobs/adhoc/inc001_repro.py:87  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_repro.py:88  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_repro.py:89  print() in a module; use the configured logger
+WARN  [CD02] work/jobs/adhoc/inc001_state.py:6  5+ line block also in work/jobs/adhoc/corrections_dry_run.py:6; extract a shared helper
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:16  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:17  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:18  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:22  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:23  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:25  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:27  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:30  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:31  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:32  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:35  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:36  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:38  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:39  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/layout_file_shape.py:46  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/layout_file_shape.py:48  print() in a module; use the configured logger
+ERROR [PY04] work/jobs/adhoc/layout_file_shape.py:49  random values with no seed; set one so output is reproducible
+ERROR [PY02] work/jobs/adhoc/layout_file_shape.py:51  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/month_scope_check.py:19  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/month_scope_check.py:21  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/month_scope_check.py:22  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/month_scope_check.py:23  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/month_scope_check.py:24  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/month_scope_check.py:30  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/month_scope_check.py:41  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/month_scope_check.py:45  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/month_scope_check.py:47  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/month_scope_check.py:48  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/order_lines_dry_run.py:26  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/order_lines_dry_run.py:27  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/order_lines_dry_run.py:28  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/order_lines_dry_run.py:29  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/order_lines_dry_run.py:31  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/order_lines_dry_run.py:36  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/order_lines_dry_run.py:38  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/order_lines_dry_run.py:40  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/order_lines_dry_run.py:41  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/order_lines_dry_run.py:43  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/order_lines_dry_run.py:45  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/order_lines_dry_run.py:57  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/order_lines_dry_run.py:58  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/orders_by_version.py:31  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/orders_by_version.py:34  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/orders_by_version.py:35  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/orders_by_version.py:40  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/orders_by_version.py:41  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/orders_by_version.py:44  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/orders_by_version.py:54  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/orders_by_version.py:59  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/orders_by_version.py:62  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/orders_by_version.py:66  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/orders_by_version.py:74  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_dry_run.py:20  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_dry_run.py:21  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_dry_run.py:22  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_dry_run.py:23  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_dry_run.py:25  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_dry_run.py:29  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_dry_run.py:31  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_dry_run.py:49  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_dry_run.py:53  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:20  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:23  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:24  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:25  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:26  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:27  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:31  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:34  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:45  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:47  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:49  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:50  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:52  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:56  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:81  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:91  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_state.py:22  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_state.py:28  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_state.py:31  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_state.py:32  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_state.py:37  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_state.py:39  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_state.py:42  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_state.py:47  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_state.py:48  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/review_fix_check.py:13  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/review_fix_check.py:14  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/review_fix_check.py:19  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/review_fix_check.py:23  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/review_fix_check.py:26  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/review_fix_check.py:30  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/step5_findings_check.py:7  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/step5_findings_check.py:8  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/step5_findings_check.py:14  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/step5_findings_check.py:15  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/step5_findings_check.py:17  print() in a module; use the configured logger
+WARN  [CD02] work/jobs/baseline_alternative.py:107  5+ line block also in analyst_promo_report.py:58; extract a shared helper
+WARN  [CD02] work/jobs/build_promo_net_effect.py:77  5+ line block also in work/jobs/build_history.py:287; extract a shared helper
+WARN  [CD02] work/jobs/build_promo_performance.py:32  5+ line block also in work/jobs/build_history.py:287; extract a shared helper
+WARN  [CD02] work/jobs/change_request.py:38  5+ line block also in work/jobs/build_history.py:287; extract a shared helper
+WARN  [SH03] work/jobs/drill_kill_midwrite.sh:1  52 lines with no shared logging helper; source lib/common.sh or define log()
+WARN  [CD02] work/jobs/profiling/adhoc/probe_shift_edge.py:2  5+ line block also in work/jobs/profiling/adhoc/probe_findings_details.py:4; extract a shared helper
+WARN  [CD02] work/jobs/profiling/check_order_ts_shift.py:182  5+ line block also in work/jobs/build_history.py:287; extract a shared helper
+WARN  [CD02] work/jobs/profiling/run_profile.py:14  5+ line block also in work/jobs/profiling/check_order_ts_shift.py:35; extract a shared helper
+WARN  [CD02] work/jobs/run_final_series.sh:49  5+ line block also in work/jobs/run_before_series.sh:31; extract a shared helper
+WARN  [CD02] work/jobs/run_probes.sh:19  5+ line block also in work/jobs/run_final_series.sh:20; extract a shared helper
+WARN  [CD02] work/run/08_maintain.sh:2  5+ line block also in work/run/07_promo_tables.sh:2; extract a shared helper
+WARN  [CD02] work/tests/check_classify_order_lines.py:137  5+ line block also in work/tests/check_classify_corrections.py:114; extract a shared helper
+WARN  [CD02] work/tests/check_file_fingerprints.py:78  5+ line block also in work/tests/check_classify_events.py:131; extract a shared helper
+WARN  [CD02] work/tests/check_merge_corrections.py:212  5+ line block also in work/tests/check_maintain_tables.py:115; extract a shared helper
+WARN  [CD02] work/tests/check_promo_performance.py:271  5+ line block also in work/tests/check_promo_net_effect.py:139; extract a shared helper
+WARN  [CD02] work/tests/check_read_lists_on_driver.py:25  5+ line block also in work/tests/check_month_reconcile_prunes.py:23; extract a shared helper
+WARN  [CD02] work/tests/check_read_lists_on_driver.py:99  5+ line block also in work/tests/check_classify_equals_reference.py:167; extract a shared helper
+WARN  [CD02] work/tests/check_reconcile_fingerprints.py:21  5+ line block also in work/tests/check_file_numbers.py:16; extract a shared helper
+WARN  [CD02] work/tests/check_replicate_history.py:25  5+ line block also in work/jobs/drill2_make_export.py:25; extract a shared helper
+WARN  [CD02] work/tests/check_scale_copy.py:17  5+ line block also in work/jobs/adhoc/layout_file_shape.py:11; extract a shared helper
+WARN  [CD02] work/tests/check_scale_copy.py:20  5+ line block also in work/tests/check_replicate_history.py:29; extract a shared helper
+WARN  [CD02] work/tests/golden_snapshot.py:12  5+ line block also in work/tests/check_golden.py:13; extract a shared helper
+WARN  [CD02] work/tests/probe_two_spec_compaction.py:29  5+ line block also in work/tests/check_compaction_keeps_old_spec.py:28; extract a shared helper
+
+185 error(s), 25 warning(s)
+```
+
+*(end of `evidence/phase7_quality_check_final.log.txt`, 213 lines)*
 
 ---
 

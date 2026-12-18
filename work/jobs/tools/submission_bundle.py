@@ -28,7 +28,9 @@ from common.logs import get_logger  # noqa: E402
 
 log = get_logger("submission_bundle")
 BUILD_BUNDLE = Path.home() / ".claude/skills/graded-project-guard/scripts/build_bundle.py"
-LEFT_OUT = re.compile(r"^(SUBMISSION_BUNDLE\.md$|context/|h3lp/|work/reports/|work/logs/|templates_unused/|\.claude/|work/requirements-alt)")
+# The audit logs are left out: they quote to-do comments from git-ignored third-party code (work/.alt-libs)
+# and scratch copies, which read as placeholders in the bundle. They stay in evidence/ as files.
+LEFT_OUT = re.compile(r"^(SUBMISSION_BUNDLE\.md$|context/|h3lp/|work/reports/|work/logs/|templates_unused/|\.claude/|work/requirements-alt|evidence/phase7_audit_)")
 CITING = ["*.md", "decisions/*.md", "postmortems/*.md", "runbooks/*.md", "evidence/spark_ui/*.md"]
 CITED = re.compile(r"(?:evidence|work/reports)/[A-Za-z0-9_./-]+\.(?:log|json)")
 MAX_JSON_BYTES = 1_000_000
@@ -48,7 +50,7 @@ def stage(repo: Path, out: Path) -> list[str]:
     too_big = []
     for rel in cited:
         src = repo / rel
-        if not src.is_file():
+        if not src.is_file() or rel.startswith("evidence/phase7_audit_"):   # audit logs: see LEFT_OUT
             continue
         if rel.endswith(".json") and src.stat().st_size > MAX_JSON_BYTES:
             too_big.append(f"{rel} ({src.stat().st_size:,} bytes)")
