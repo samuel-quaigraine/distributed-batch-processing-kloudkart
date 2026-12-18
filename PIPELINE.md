@@ -3,6 +3,7 @@
 This page explains the pipeline from the raw exports to the promotion answer.
 It covers each step, what it reads and writes, the rules it applies and how to run it.
 The rules quoted here are the ones in the code; each section names the module that holds them.
+A short module name such as `steps/load_events.py` is relative to [work/jobs/](work/jobs/); a `check_*.py` name is in [work/tests/](work/tests/); a numbered `.sh` name is in [work/run/](work/run/).
 Decisions are explained in [decisions/](decisions/), and timings in [runtime_report.md](runtime_report.md).
 
 ## The flow in one picture

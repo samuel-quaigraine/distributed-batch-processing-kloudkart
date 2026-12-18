@@ -6,7 +6,7 @@
 
 ## Context
 
-The brief asks for each promotion's numbers "compared with the same window on comparable ordinary days, so the lift is visible, not assumed" (`context/lab_brief.md`, line 22). "Comparable ordinary days" is not defined. The choice moves every lift, so it must be stated and defended. What the history offers (`evidence/phase3_step5_inputs_history.txt`):
+The brief asks for each promotion's numbers "compared with the same window on comparable ordinary days, so the lift is visible, not assumed" (the lab brief, line 22). "Comparable ordinary days" is not defined. The choice moves every lift, so it must be stated and defended. What the history offers (`evidence/phase3_step5_inputs_history.txt`):
 - 74 promotions: 72 two-hour flash sales and 2 Black Fridays (whole days, 2024-11-29 and 2025-11-28, category ALL).
 - Every window starts on the hour, and no window crosses midnight. No two promotions fall on the same day.
 - Each flash sale targets one of the 4 product categories. Every coded line is in its promotion's category (`other_category` 0).
@@ -50,7 +50,7 @@ A Black Friday follows the same rule. Its window is the whole day, so it compare
 
 - **How it would work:** compare with all days, not just the same weekday.
 - **Why it is attractive:** more days, so less noise.
-- **Why rejected:** shopping differs by weekday. Promotions run on all seven days (Wed 17, Fri 13, Sat 13, Sun 13, Thu 9, Tue 5, Mon 4), so a weekday mix would bias each sale differently. The same-weekday rule is the one `context/promotion_lift.md` names.
+- **Why rejected:** shopping differs by weekday. Promotions run on all seven days (Wed 17, Fri 13, Sat 13, Sun 13, Thu 9, Tue 5, Mon 4), so a weekday mix would bias each sale differently. The same-weekday rule is the one the course's note on promotion lift names.
 
 ### Alternative C: count the promotion's coded lines only
 
@@ -84,7 +84,7 @@ A Black Friday follows the same rule. Its window is the whole day, so it compare
   - **Growth:** at about 1.8% a month (2,600 to 4,000 orders a day over 24 months), the comparison sits about 2.5 weeks back on average. It therefore understates an ordinary day by about 1%, and each lift is about 1% of the comparison value too high `[med]`. It is not adjusted.
   - **Christmas:** Christmas Day 2025 (ratio 0.71) is above the 50% line, so it can serve as a comparison day. The median of 4 limits its weight.
 - **What it costs the client if I am wrong:**
-  - If shoppers hold back purchases in the week before a sale, the comparison is low and the lift too high. The post-sale dip is not measured (pull-forward, `context/promotion_lift.md`).
+  - If shoppers hold back purchases in the week before a sale, the comparison is low and the lift too high. The post-sale dip is not measured (pull-forward, the course's note on promotion lift).
   - If a 75% low-traffic line were right instead of 50%, two more days would be skipped: 2025-11-30 (already in Black Friday week) and 2025-12-25.
   - Which lifts change is visible in `promo_windows`. Each day used is listed with its ratio to the 15-day median.
 - **What would make me revisit this:**

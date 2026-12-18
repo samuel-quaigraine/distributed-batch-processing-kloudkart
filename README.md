@@ -70,7 +70,7 @@ The pipeline runs as one Spark job, `work/jobs/build_history.py`, in this order:
 4. **Finance's corrections** are merged once, on a tagged snapshot (`before_corrections`).
 5. **Reconciliation** accounts for every raw row and records the result in `reconciliation`.
 6. **The promotion tables** are built from the curated tables only.
-7. **Maintenance** (`maintain_tables.py`, run separately) compacts files and removes expired snapshots and orphan files.
+7. **Maintenance** ([work/jobs/maintain_tables.py](work/jobs/maintain_tables.py), run separately) compacts files and removes expired snapshots and orphan files.
 
 Tables in `lake.kk`, each with a `COMMENT` on the table and every column:
 
@@ -94,9 +94,9 @@ Code layout:
 |---|---|
 | `work/jobs/build_history.py` | the full rebuild, or one month with `--month` |
 | `work/jobs/steps/` | one module per pipeline step |
-| `work/jobs/schema_gate.py`, `schemas.py` | the gate and the explicit schemas |
+| [work/jobs/schema_gate.py](work/jobs/schema_gate.py), [work/jobs/schemas.py](work/jobs/schemas.py) | the gate and the explicit schemas |
 | `work/jobs/ddl/` | table DDL and comments |
-| `work/jobs/build_promo_performance.py`, `build_promo_net_effect.py` | the promotion tables, rebuilt from the curated tables |
+| [work/jobs/build_promo_performance.py](work/jobs/build_promo_performance.py), [work/jobs/build_promo_net_effect.py](work/jobs/build_promo_net_effect.py) | the promotion tables, rebuilt from the curated tables |
 | `work/jobs/maintain_tables.py` | compaction, snapshot expiry, orphan removal |
 | `work/jobs/baseline_duckdb.py` | the single-machine competitor |
 | `work/jobs/profiling/` | profiling of the raw exports |
@@ -123,8 +123,9 @@ Code layout:
 
 ## Note on the lab material
 
-The brief, the rubric and the lab's reference texts are the lab's own material, kept out of this repository.
-A citation such as `context/lab_brief.md`, line N, refers to the grader's copy of the brief.
+The lab brief, the grading rubric and the reference texts belong to the course and are not in this repository.
+Where a document here relies on the brief, it quotes the words it relies on.
+Line numbers given with those quotes refer to the course's copy of the brief.
 
 ## Running it
 
@@ -140,7 +141,7 @@ On Windows with Git Bash, run `export MSYS2_ARG_CONV_EXCL='*'; export MSYS_NO_PA
 | `spark-defaults.conf` | Mounted into the container: loads Iceberg and defines the catalog `lake` |
 | `generate_history.py` | Rebuilds the two-year export for your cohort |
 | `analyst_promo_report.py` | Adwoa's Pandas script, exactly as she runs it |
-| `.env.example` | Variables to copy into `.env` |
+| `.env.example` | Variables to copy into `.env` (your own copy holds the token, so it is git-ignored and never committed) |
 
 ### 1. Start the environment
 
@@ -243,7 +244,7 @@ echo $?     # 137 means the kernel killed it for running out of memory
 ```
 
 It runs Adwoa's script against `/home/jovyan/data/history` with 2 GB of memory
-and 2 CPUs, and writes `work/baseline_report.csv` if it gets that far. To point
+and 2 CPUs, and writes `work/baseline_report.csv` (created by the run, not in the repository) if it gets that far. To point
 it at another generated copy, for example the dev one:
 
 ```bash
@@ -259,7 +260,7 @@ docker compose exec -T spark pip install --no-cache-dir --target /home/jovyan/wo
 bash work/jobs/measure_laptop_run.sh duckdb history 1.0 repeat 1
 ```
 
-`measure_laptop_run.sh` records the time, the peak memory and any out-of-memory kill in `evidence/measurements.csv`.
+The install creates `work/.alt-libs`, which is git-ignored. [work/jobs/measure_laptop_run.sh](work/jobs/measure_laptop_run.sh) records the time, the peak memory and any out-of-memory kill in `evidence/measurements.csv`.
 
 ### 6. Reset
 

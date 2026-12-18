@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-18. Blameless; written the same day.
 - **Incident:** INC-004 in `knowledge/incidents.yaml`. A drill, run on the dev copy (`lake.kk_dev`), 4 CPU / 6 GB.
-- **What the drill asks** (`context/drills_matrix.md`, drill 2): a column changes in a new export dropped beside the history. The pipeline must handle it correctly or stop loudly with a clear message. Silently producing wrong numbers is the failure being tested.
+- **What the drill asks** (the course's drills matrix, drill 2): a column changes in a new export dropped beside the history. The pipeline must handle it correctly or stop loudly with a clear message. Silently producing wrong numbers is the failure being tested.
 
 ## Summary
 
@@ -58,7 +58,7 @@ A new order export was dropped beside the dev exports. In it, the discount colum
 - **Trigger (deliberate):** a re-export of the 2026-10-02 dev order export with `discount_ghs` renamed `discount_amount_ghs` (same values, same type) and `exported_at` 7 days later (`work/jobs/drill2_make_export.py`). The 9,226 dev exports were linked, never copied or changed. The dev folder stays read-only.
 - **Why it would have been silent without the gate:** a production read names its columns (`schemas.ORDERS_V2`, explicit, by name). Spark fills a column the file lacks with NULL and raises no error. The order-lines step rejects a line only when an id or a timestamp is NULL, not the discount. So the lines would have loaded.
 - **Contributing factor in the drill tooling (found by the gate):** the file differed from its source in two ways, not one. `pyarrow.parquet.read_table` on one file inside an `export_date=…` folder reads the folder name as a partition column. The tool then wrote that column into the new file. The gate reported it as `unexpected 'export_date:dictionary<…>'`. The rename alone fails the gate (`missing discount_ghs`), so the drill's verdict holds. The counterfactual is not affected either: the explicit schema has no `export_date`, so the extra column is ignored. Fixed in the tool (`partitioning=None`, checked in the container: footer columns only). The same pitfall had been caught once before, in Phase 4, by the 3× copy tool's own test (`evidence/phase4_replicate_tests_run1_partition_column.txt`); the lesson stayed in that tool and was not carried to the new one, which had no test of its own. Any new tool that rewrites an export should check that the new file's footer equals the source's apart from the intended change. The drill2 folder was not rebuilt, because nothing is deleted until all phases are done.
-- **Why the run stops instead of quarantining the file:** raw exports are evidence and are never moved (CLAUDE.md, rule 4). The gate checks every file before anything is written, so the only safe action is to stop the whole run.
+- **Why the run stops instead of quarantining the file:** raw exports are evidence and are never moved (the lab's hard rules, rule 4). The gate checks every file before anything is written, so the only safe action is to stop the whole run.
 
 ## What the runbook got right, and what it got wrong
 

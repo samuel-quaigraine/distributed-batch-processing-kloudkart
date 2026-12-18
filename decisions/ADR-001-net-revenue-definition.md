@@ -6,7 +6,7 @@
 
 ## Context
 
-The brief asks for "revenue net of discount" per promotion (`context/lab_brief.md`, line 22). It does not say which order lines count as revenue. Each line carries one of four statuses from the newest export that holds it (F-01): delivered, pending, cancelled or returned.
+The brief asks for "revenue net of discount" per promotion (the lab brief, line 22). It does not say which order lines count as revenue. Each line carries one of four statuses from the newest export that holds it (F-01): delivered, pending, cancelled or returned.
 
 The analyst script leaves out cancelled lines and counts the rest, returns included (`analyst_promo_report.py`, `orders["status"] != "cancelled"`). Revenue net of discount for one line is `quantity × unit_price_ghs − discount_ghs`, as in that script, and after Finance's corrections (F-03).
 

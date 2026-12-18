@@ -4,7 +4,7 @@
 
 **Primary audience:** Nana Adjei, business owner, non-technical (memo). Secondary: Adwoa, analyst, writes SQL (curated tables). Third: the Module 5B pipeline (reads the tables).
 
-Rubric criteria are the seven in `context/grading_rubric.md`: C1 Analyze, C2 Pipeline quality, C3 Table format operations, C4 File layout, C5 Reasoning, C6 What reaches the client, C7 Operate.
+Rubric criteria are the seven in the grading rubric: C1 Analyze, C2 Pipeline quality, C3 Table format operations, C4 File layout, C5 Reasoning, C6 What reaches the client, C7 Operate.
 
 Tick a row only when the evidence column points to a file:line that a grader can see in SUBMISSION_BUNDLE.md.
 
@@ -49,6 +49,6 @@ Tick a row only when the evidence column points to a file:line that a grader can
 | C2 Pipeline quality | End-to-end rebuild from exports + `.env`; explicit schemas; built-ins only; month-reprocess = full-rebuild test; tuning before/after; targets met or honestly missed | `work/jobs/`, `work/tests/`, `runtime_report.md` |
 | C3 Table format ops | Iceberg; partition and schema evolution without rewrite (metadata-table proof); awkward corrections handled; time-travel before/after; maintenance effect shown | DDL + metadata query output in `evidence/`, `data_findings.md` corrections section |
 | C4 File layout | File count, bytes scanned, runtime measured per layout on Adwoa's and 5B's real queries | `runtime_report.md` layout table, layout ADR |
-| C5 Reasoning | 4–6 ADRs (`h3lp/` template) with real alternatives, cost if wrong, including analytical choices (comparable-day baseline) | `decisions/` |
+| C5 Reasoning | 4–6 ADRs (course template) with real alternatives, cost if wrong, including analytical choices (comparable-day baseline) | `decisions/` |
 | C6 Client | One-page memo, no tool names, caveats up front; built improvement with worked example | `client_memo.md`, `improvement.md` |
 | C7 Operate | Runbook followed in both drills; no visible half-result; changed column caught; post-mortems with actions done | `runbooks/recovery.md`, `postmortems/` |

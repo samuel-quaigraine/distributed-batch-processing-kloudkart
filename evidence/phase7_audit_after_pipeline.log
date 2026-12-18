@@ -165,7 +165,7 @@
   BLOCKER  Referenced but missing: profile_exports.py  (in context\conventions.md)
   BLOCKER  Referenced but missing: read_smoke.py  (in evidence\git_history_rewrite_map.txt)
   BLOCKER  Referenced but missing: spark.sql  (in PHASES.md, context\learning_path.txt, context\references\README.md, decisions\ADR-006-uneven-work-across-tasks.md, evide)
-  BLOCKER  Referenced but missing: work/baseline_report.csv  (in README.md)
+  BLOCKER  Referenced but missing: work/baseline_report.csv  (in PHASES.md, README.md)
   BLOCKER  Referenced but missing: work/tests/check_events_write_distribution.py  (in work\scratch\fix4\DESIGN.md)
   BLOCKER  Referenced but missing: x.py  (in evidence\phase4_eventlog_parser_refactor_equivalence.txt)
   BLOCKER  Referenced but missing: zip/py4j/protocol.py  (in evidence\inc001_merge_check_before_fix.txt, evidence\inc001_repro_dev.txt)

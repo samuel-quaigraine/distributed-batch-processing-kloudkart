@@ -6,7 +6,7 @@
 
 | Target | Source | Status before tuning | First final series, tuned (4 CPU / 6 GB) | Final redesign series (4 CPU / 6 GB) |
 |---|---|---|---|---|
-| Full rebuild of the curated history in **< 20 min** (1,200 s), with margin for 3× growth | `context/lab_brief.md`, line 26 | **missed:** 34 min 4.6 s (2,044.6 s) | **missed:** median 1,862.5 s (31 min 2.5 s) of 4 runs, 1.55× the target | **missed by 17 s:** median 1,217 s (20 min 17 s) of 3 runs, 1.01× the target; one run of three under it (1,145 s); no margin for 3× |
+| Full rebuild of the curated history in **< 20 min** (1,200 s), with margin for 3× growth | the lab brief, line 26 | **missed:** 34 min 4.6 s (2,044.6 s) | **missed:** median 1,862.5 s (31 min 2.5 s) of 4 runs, 1.55× the target | **missed by 17 s:** median 1,217 s (20 min 17 s) of 3 runs, 1.01× the target; one run of three under it (1,145 s); no margin for 3× |
 | One month reprocessed alone in **< 3 min** (180 s), other months untouched, with margin for 3× | same line | **missed:** 292–326 s | **missed** on time: median 294 s of 4 runs, 1.6× the target; **met** on "other months untouched" (23 of 23 months' files unchanged) | **missed** on time: median 278 s (4 min 38 s) of 3 runs, 1.54× the target; **met** on "other months untouched" |
 | Where and why Adwoa's Pandas script fails: peak memory and the largest scale it survives | brief line 83; rubric criterion 1 | **done** | unchanged | unchanged |
 | The same question answered by a single-machine alternative that was actually run | brief line 81; rubric criterion 5 | **done** at 1× and 2× (the analyst's logic); like-for-like (DuckDB, corrected) **done at 1× and 3×**: 221.6 s and 648.6 s on 2 CPU / 2 GB | unchanged; DuckDB 3× repeats added: median 818.3 s | unchanged |

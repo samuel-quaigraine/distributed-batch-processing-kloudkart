@@ -6,7 +6,7 @@
 
 ## Context
 
-The brief asks for a decision note on "how you dealt with uneven work across tasks" (`context/lab_brief.md`, line 81), and for "Spark UI evidence (stages, shuffle, spill, skew)" behind performance claims (`CLAUDE.md`, rule 7).
+The brief asks for a decision note on "how you dealt with uneven work across tasks" (the lab brief, line 81), and for "Spark UI evidence (stages, shuffle, spill, skew)" behind performance claims (the lab's hard rules, rule 7).
 
 In Spark, a stage finishes when its slowest task finishes. If one task gets far more work than the others, the other cores sit idle. The usual sign is a longest task far above the median task.
 

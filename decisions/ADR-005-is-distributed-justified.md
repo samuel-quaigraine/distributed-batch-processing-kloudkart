@@ -6,7 +6,7 @@
 
 ## Context
 
-The brief asks for "a straight answer on whether Kloud Kart needs distributed processing for this at today's volume and at triple it, and what the cheaper alternative would have been" (`context/lab_brief.md`, line 28), "tested against at least one single-machine alternative you actually ran" (line 81).
+The brief asks for "a straight answer on whether Kloud Kart needs distributed processing for this at today's volume and at triple it, and what the cheaper alternative would have been" (the lab brief, line 28), "tested against at least one single-machine alternative you actually ran" (line 81).
 
 "This" is two different jobs, and the answer differs between them:
 
@@ -15,7 +15,7 @@ The brief asks for "a straight answer on whether Kloud Kart needs distributed pr
 
 Three facts frame the measurements:
 
-- **Our Spark is not a cluster.** It runs in local mode on one machine, 4 CPUs and 6 GB: no master is set in `spark-defaults.conf` or the jobs, so `spark-submit` uses its default `local[*]` (local mode verified in the container on 2026-12-14, `CLAUDE.md`), and the limits are pinned in `docker-compose.yml`. So every Spark figure here is "parallel on one box", not "spread over many machines".
+- **Our Spark is not a cluster.** It runs in local mode on one machine, 4 CPUs and 6 GB: no master is set in `spark-defaults.conf` or the jobs, so `spark-submit` uses its default `local[*]` (local mode verified in the container on 2026-12-14, project instructions), and the limits are pinned in `docker-compose.yml`. So every Spark figure here is "parallel on one box", not "spread over many machines".
 - **Volumes:** about 4,000 orders a day today, 12,000 expected within a year (line 28). The history holds 107,493,310 events and 5,089,479 order lines after cleaning; the 3× copy holds exactly three times that (`evidence/phase4_full_rebuild_3x_run1.log`).
 - **The competitors were run, not estimated.** Each one is checked against Spark's own table before its time counts.
 
@@ -56,7 +56,7 @@ DuckDB version 1, which checked repeats across the whole history at once, ran ou
 
 - **How it would work:** DuckDB builds the cleaned tables too, as Parquet files, and Adwoa queries them with DuckDB.
 - **Why it is attractive:** the cheapest and fastest option on the numbers above.
-- **Why rejected:** not measured. DuckDB here wrote no curated tables, so its time to build them, with corrections, reconciliation and month-by-month rewrites, is unknown `[guess]`. It would also lose the Iceberg properties the brief requires (audit trail, rollback, partition evolution) unless DuckDB's own Iceberg support covers them, which we have not checked. Rule 5 of `CLAUDE.md` and line 79 of the brief require Iceberg tables built by PySpark.
+- **Why rejected:** not measured. DuckDB here wrote no curated tables, so its time to build them, with corrections, reconciliation and month-by-month rewrites, is unknown `[guess]`. It would also lose the Iceberg properties the brief requires (audit trail, rollback, partition evolution) unless DuckDB's own Iceberg support covers them, which we have not checked. Rule 5 of the lab's hard rules and line 79 of the brief require Iceberg tables built by PySpark.
 
 ### Alternative C: Adwoa's Pandas script, or our Pandas rewrite
 

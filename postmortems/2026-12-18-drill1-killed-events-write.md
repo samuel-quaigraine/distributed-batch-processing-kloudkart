@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-18. Blameless; written the same day.
 - **Incident:** INC-003 in `knowledge/incidents.yaml`. A drill, run on the dev copy (`lake.kk_dev`), 4 CPU / 6 GB.
-- **What the drill asks** (`context/drills_matrix.md`, drill 1): show from the table's own history what state it was left in and whether an analyst could have seen a half-written result; recover to the correct result using the runbook; clean up what the failed run left behind.
+- **What the drill asks** (the course's drills matrix, drill 1): show from the table's own history what state it was left in and whether an analyst could have seen a half-written result; recover to the correct result using the runbook; clean up what the failed run left behind.
 
 ## Summary
 

@@ -6,10 +6,10 @@
 
 ## Context
 
-The brief asks for "the layout of the curated tables (partitioning, file size, compression)" (`context/lab_brief.md`, line 81). Three readers and one job shape it:
+The brief asks for "the layout of the curated tables (partitioning, file size, compression)" (the lab brief, line 81). Three readers and one job shape it:
 
 - **Adwoa, today:** per-promotion windows of 2 hours (24 hours for Black Friday), compared with the same window on up to 8 earlier weeks (ADR-002). Every query is a time range.
-- **Adwoa, after the mid-lab change:** "the last 90 days, by day and by category" (`context/lab_brief.md`, line 30). That is a time range plus a category.
+- **Adwoa, after the mid-lab change:** "the last 90 days, by day and by category" (the lab brief, line 30). That is a time range plus a category.
 - **Module 5B:** "will read what you build" (line 13). The brief does not say how it reads. Unknown `[guess]`: most likely by time range, newest first.
 - **The single-month reprocess** must touch one month only and finish in under 3 minutes (line 26).
 

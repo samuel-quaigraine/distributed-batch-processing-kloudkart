@@ -14,7 +14,7 @@ Three problems in the raw exports change the promotion numbers if they are handl
 | F-05 | New-platform events repeated in February 2026, every pair identical (`same_id_different_content: 0`). | 429,495 events | The comparison days of FS2602A (12 Feb) and FS2602C (11 Feb) are doubled, which lowers both sales' lift. No repeat falls inside a sale window. |
 | F-03 | Finance's list of 1,891 corrections to app promotion lines recorded with no discount. 5 match no line, and 2 repeat a line with the same value. | 1,884 lines, GHS 347,582.51 | FS2603A's net revenue and lift are overstated by up to GHS 307,125.81, about 14%. |
 
-The brief asks "how duplicates and corrections are applied" (`context/lab_brief.md`, line 81). The rubric asks that corrections be "merged safely including the awkward rows", with "before/after by time travel" (`context/grading_rubric.md`, criterion 3).
+The brief asks "how duplicates and corrections are applied" (the lab brief, line 81). The rubric asks that corrections be "merged safely including the awkward rows", with "before/after by time travel" (the grading rubric, criterion 3).
 
 ## Decision
 
@@ -112,7 +112,7 @@ The rules above are unchanged. What changed is how the events rule is computed a
 
 - **How it would work:** Adwoa joins `order_lines` to `corrections_applied` on (`order_id`, `line_no`) when she needs the reason.
 - **Why it is attractive:** no schema change and no write at all; the reason is already stored there.
-- **Why rejected (5.1):** the brief asks that "every corrected line … say why it was corrected" (`context/lab_brief.md`, line 30). A column added with `ALTER TABLE … ADD COLUMNS` is metadata only, and the `MERGE` already rewrites the files that hold the corrected lines, so the column costs nothing beyond today's write.
+- **Why rejected (5.1):** the brief asks that "every corrected line … say why it was corrected" (the lab brief, line 30). A column added with `ALTER TABLE … ADD COLUMNS` is metadata only, and the `MERGE` already rewrites the files that hold the corrected lines, so the column costs nothing beyond today's write.
 
 ### Alternative H: keep ranking copies with a window, but over fewer rows (fix 2a alone)
 

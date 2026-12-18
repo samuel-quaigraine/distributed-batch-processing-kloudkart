@@ -8,7 +8,7 @@ so any truncation is visible.
 
 ## Contents
 
-- [README.md](#readme-md): 284 lines
+- [README.md](#readme-md): 285 lines
 - [client_memo.md](#client-memo-md): 41 lines
 - [ASSUMPTIONS.md](#assumptions-md): 18 lines
 - [CLAIMS.md](#claims-md): 89 lines
@@ -18,6 +18,7 @@ so any truncation is visible.
 - [evidence/phase1_findings_details_history.txt](#evidence-phase1-findings-details-history-txt): 55 lines
 - [evidence/phase3_step5_findings_history.txt](#evidence-phase3-step5-findings-history-txt): 15 lines
 - [evidence/phase4_review_fixes_check_month_reconcile_prunes.txt](#evidence-phase4-review-fixes-check-month-reconcile-prunes-txt): 11 lines
+- [work/jobs/adhoc/step5_findings_check.py](#work-jobs-adhoc-step5-findings-check-py): 18 lines
 - [work/jobs/ddl/reconciliation.sql](#work-jobs-ddl-reconciliation-sql): 19 lines
 - [work/jobs/ddl/reconciliation_add_source_file.sql](#work-jobs-ddl-reconciliation-add-source-file-sql): 7 lines
 - [work/jobs/profiling/adhoc/probe_findings_details.py](#work-jobs-profiling-adhoc-probe-findings-details-py): 31 lines
@@ -40,6 +41,21 @@ so any truncation is visible.
 - [improvement.md](#improvement-md): 103 lines
 - [analyst_promo_report.py](#analyst-promo-report-py): 83 lines
 - [generate_history.py](#generate-history-py): 874 lines
+- [work/jobs/adhoc/coded_outside_check.py](#work-jobs-adhoc-coded-outside-check-py): 23 lines
+- [work/jobs/adhoc/comment_check.py](#work-jobs-adhoc-comment-check-py): 9 lines
+- [work/jobs/adhoc/corrections_dry_run.py](#work-jobs-adhoc-corrections-dry-run-py): 31 lines
+- [work/jobs/adhoc/corrections_state.py](#work-jobs-adhoc-corrections-state-py): 73 lines
+- [work/jobs/adhoc/feb_repeats_windows.py](#work-jobs-adhoc-feb-repeats-windows-py): 61 lines
+- [work/jobs/adhoc/inc001_repro.py](#work-jobs-adhoc-inc001-repro-py): 91 lines
+- [work/jobs/adhoc/inc001_state.py](#work-jobs-adhoc-inc001-state-py): 41 lines
+- [work/jobs/adhoc/month_scope_check.py](#work-jobs-adhoc-month-scope-check-py): 49 lines
+- [work/jobs/adhoc/noise_probe.py](#work-jobs-adhoc-noise-probe-py): 15 lines
+- [work/jobs/adhoc/order_lines_dry_run.py](#work-jobs-adhoc-order-lines-dry-run-py): 59 lines
+- [work/jobs/adhoc/orders_by_version.py](#work-jobs-adhoc-orders-by-version-py): 75 lines
+- [work/jobs/adhoc/promo_dry_run.py](#work-jobs-adhoc-promo-dry-run-py): 53 lines
+- [work/jobs/adhoc/promo_inputs_check.py](#work-jobs-adhoc-promo-inputs-check-py): 91 lines
+- [work/jobs/adhoc/promo_state.py](#work-jobs-adhoc-promo-state-py): 50 lines
+- [work/jobs/adhoc/review_fix_check.py](#work-jobs-adhoc-review-fix-check-py): 31 lines
 - [work/jobs/baseline_alternative.py](#work-jobs-baseline-alternative-py): 161 lines
 - [work/jobs/baseline_duckdb.py](#work-jobs-baseline-duckdb-py): 265 lines
 - [work/jobs/build_history.py](#work-jobs-build-history-py): 272 lines
@@ -508,14 +524,16 @@ so any truncation is visible.
 - [work/tests/probe_dedupe_precondition.py](#work-tests-probe-dedupe-precondition-py): 56 lines
 - [work/tests/probe_row_identity.py](#work-tests-probe-row-identity-py): 88 lines
 - [work/tests/probe_write_floor.py](#work-tests-probe-write-floor-py): 67 lines
-- [PHASES.md](#phases-md): 561 lines
-- [PIPELINE.md](#pipeline-md): 291 lines
+- [PHASES.md](#phases-md): 562 lines
+- [PIPELINE.md](#pipeline-md): 292 lines
 - [docker-compose.yml](#docker-compose-yml): 116 lines
+- [knowledge/data_hypotheses.md](#knowledge-data-hypotheses-md): 46 lines
 - [knowledge/incidents.yaml](#knowledge-incidents-yaml): 132 lines
 - [postmortems/2026-12-18-drill1-killed-events-write.md](#postmortems-2026-12-18-drill1-killed-events-write-md): 93 lines
 - [postmortems/2026-12-18-drill2-changed-column.md](#postmortems-2026-12-18-drill2-changed-column-md): 88 lines
 - [runbooks/recovery.md](#runbooks-recovery-md): 218 lines
 - [runtime_report.md](#runtime-report-md): 474 lines
+- [work/jobs/adhoc/README.md](#work-jobs-adhoc-readme-md): 19 lines
 - [work/reports/layout_queries_dev.json](#work-reports-layout-queries-dev-json): 2558 lines
 - [work/reports/maintenance_dev.json](#work-reports-maintenance-dev-json): 672 lines
 - [work/reports/order_ts_shift_history.json](#work-reports-order-ts-shift-history-json): 3807 lines
@@ -546,7 +564,7 @@ so any truncation is visible.
 - `evidence\phase4_full_rebuild_history_run2.log` (64,730 bytes)
 - `evidence\phase4_layout_queries_history.log` (8,511 bytes)
 - `evidence\phase4_layout_variants_history.log` (1,768 bytes)
-- `evidence\phase7_audit_after_pipeline.log` (18,182 bytes)
+- `evidence\phase7_audit_after_pipeline.log` (18,122 bytes)
 - `evidence\raw_manifest_history.sha256` (1,167,167 bytes)
 - `evidence\step1_month_dev_2026-02.log` (9,525 bytes)
 - `evidence\step1_month_dev_2026-02_run2.log` (9,525 bytes)
@@ -637,7 +655,7 @@ The pipeline runs as one Spark job, `work/jobs/build_history.py`, in this order:
 4. **Finance's corrections** are merged once, on a tagged snapshot (`before_corrections`).
 5. **Reconciliation** accounts for every raw row and records the result in `reconciliation`.
 6. **The promotion tables** are built from the curated tables only.
-7. **Maintenance** (`maintain_tables.py`, run separately) compacts files and removes expired snapshots and orphan files.
+7. **Maintenance** ([work/jobs/maintain_tables.py](work/jobs/maintain_tables.py), run separately) compacts files and removes expired snapshots and orphan files.
 
 Tables in `lake.kk`, each with a `COMMENT` on the table and every column:
 
@@ -661,9 +679,9 @@ Code layout:
 |---|---|
 | `work/jobs/build_history.py` | the full rebuild, or one month with `--month` |
 | `work/jobs/steps/` | one module per pipeline step |
-| `work/jobs/schema_gate.py`, `schemas.py` | the gate and the explicit schemas |
+| [work/jobs/schema_gate.py](work/jobs/schema_gate.py), [work/jobs/schemas.py](work/jobs/schemas.py) | the gate and the explicit schemas |
 | `work/jobs/ddl/` | table DDL and comments |
-| `work/jobs/build_promo_performance.py`, `build_promo_net_effect.py` | the promotion tables, rebuilt from the curated tables |
+| [work/jobs/build_promo_performance.py](work/jobs/build_promo_performance.py), [work/jobs/build_promo_net_effect.py](work/jobs/build_promo_net_effect.py) | the promotion tables, rebuilt from the curated tables |
 | `work/jobs/maintain_tables.py` | compaction, snapshot expiry, orphan removal |
 | `work/jobs/baseline_duckdb.py` | the single-machine competitor |
 | `work/jobs/profiling/` | profiling of the raw exports |
@@ -690,8 +708,9 @@ Code layout:
 
 ## Note on the lab material
 
-The brief, the rubric and the lab's reference texts are the lab's own material, kept out of this repository.
-A citation such as `context/lab_brief.md`, line N, refers to the grader's copy of the brief.
+The lab brief, the grading rubric and the reference texts belong to the course and are not in this repository.
+Where a document here relies on the brief, it quotes the words it relies on.
+Line numbers given with those quotes refer to the course's copy of the brief.
 
 ## Running it
 
@@ -707,7 +726,7 @@ On Windows with Git Bash, run `export MSYS2_ARG_CONV_EXCL='*'; export MSYS_NO_PA
 | `spark-defaults.conf` | Mounted into the container: loads Iceberg and defines the catalog `lake` |
 | `generate_history.py` | Rebuilds the two-year export for your cohort |
 | `analyst_promo_report.py` | Adwoa's Pandas script, exactly as she runs it |
-| `.env.example` | Variables to copy into `.env` |
+| `.env.example` | Variables to copy into `.env` (your own copy holds the token, so it is git-ignored and never committed) |
 
 ### 1. Start the environment
 
@@ -810,7 +829,7 @@ echo $?     # 137 means the kernel killed it for running out of memory
 ```
 
 It runs Adwoa's script against `/home/jovyan/data/history` with 2 GB of memory
-and 2 CPUs, and writes `work/baseline_report.csv` if it gets that far. To point
+and 2 CPUs, and writes `work/baseline_report.csv` (created by the run, not in the repository) if it gets that far. To point
 it at another generated copy, for example the dev one:
 
 ```bash
@@ -826,7 +845,7 @@ docker compose exec -T spark pip install --no-cache-dir --target /home/jovyan/wo
 bash work/jobs/measure_laptop_run.sh duckdb history 1.0 repeat 1
 ```
 
-`measure_laptop_run.sh` records the time, the peak memory and any out-of-memory kill in `evidence/measurements.csv`.
+The install creates `work/.alt-libs`, which is git-ignored. [work/jobs/measure_laptop_run.sh](work/jobs/measure_laptop_run.sh) records the time, the peak memory and any out-of-memory kill in `evidence/measurements.csv`.
 
 ### 6. Reset
 
@@ -850,7 +869,7 @@ The student ran every job that wrote to the lake and every timed run, and review
 Every figure traces to a run recorded in [evidence/](evidence/) and [CLAIMS.md](CLAIMS.md).
 No personal data and no secrets were shared with the assistant beyond the repository.
 
-*(end of `README.md`, 284 lines)*
+*(end of `README.md`, 285 lines)*
 
 ---
 
@@ -921,7 +940,7 @@ Number each assumption, and cite its number wherever it's used (e.g. "[A3]").
 | A7 | Timestamps on both platforms are Ghana local time, which is UTC+0 with no daylight saving. | Both platforms peak at 20:00, and in 72 of 72 flash windows the event peak falls in the window's first 2 hours. | Data: `work/reports/profile_history.json` (`promo_traffic`); Ghana's time zone is public fact. | If a platform used another offset, its sale windows would be misaligned by that many hours. | Yes: peak-offset histogram in `work/reports/profile_history.json` |
 | A8 | A correction's `correct_discount_ghs` is the line's new discount, which replaces the old one (F-03). | Every matched line currently has discount 0, so "replace" and "add" give the same total. | Data: `evidence/phase1_corrections_distinct_total.txt` | No change on this data. A future correction to a line with a non-zero discount would need the rule settled with Finance. | Yes: `current_discount_on_matched` = 0 on all 1,886 matched rows |
 | A9 | Integer and `C`-prefixed `customer_id` values are kept apart, not merged (F-09). | Nothing in the data or the brief says the two forms denote the same people. Events and order lines both store the id as text, unchanged (PHASES.md, step 2 decision 2.2), so the type matches but the values are not mapped. | Data: `work/reports/profile_history.json` (`followup.misc`) | No change to the promotion table, which does not count customers. | Not needed for the promotion numbers. |
-| A10 | The same clock window on the 4 most recent clean same weekdays (within 8 weeks) is what the promotion window would have had without the sale (`decisions/ADR-002`). | Same weekday and hours remove the weekly and daily cycle; skipping other promotion days, Black Friday week and low-traffic days removes known distortions; the median ignores one odd day. The brief asks for "comparable ordinary days" and does not define them. | Brief line 22; `context/promotion_lift.md`; my estimate for 4 and 8 | Growth of about 1.8% a month makes the comparison about 1% low, so each lift is about 1% of the comparison value too high. If shoppers wait for sales, the comparison is low and lifts too high (not measured). | Partly: every window used or skipped is listed in `promo_windows`; growth not adjusted |
+| A10 | The same clock window on the 4 most recent clean same weekdays (within 8 weeks) is what the promotion window would have had without the sale (`decisions/ADR-002`). | Same weekday and hours remove the weekly and daily cycle; skipping other promotion days, Black Friday week and low-traffic days removes known distortions; the median ignores one odd day. The brief asks for "comparable ordinary days" and does not define them. | Brief line 22; the course's note on promotion lift; my estimate for 4 and 8 | Growth of about 1.8% a month makes the comparison about 1% low, so each lift is about 1% of the comparison value too high. If shoppers wait for sales, the comparison is low and lifts too high (not measured). | Partly: every window used or skipped is listed in `promo_windows`; growth not adjusted |
 | A11 | Pending lines will mostly settle as delivered, so they count as revenue (`decisions/ADR-001`). | In the one month seen settled (November 2025 re-export), 90.7% of pending lines became delivered and 9.3% cancelled or returned. | Data: `evidence/phase1_findings_details_history.txt` (F-01) | If pending lines settle much worse, the headline overstates months exported soon after month end; about 1.0% at the November 2025 rate. Delivered-only stays readable as `net_revenue_ghs - pending_net_revenue_ghs`. | Yes: delivered-only lift per promotion in the dry run (`evidence/phase3_step5_dry_run_history.txt`, SENSITIVITY) |
 | A12 | The cost of goods is a fixed share of the list price, so the break-even margin of a promotion is its extra discount divided by its extra sales before discount (`promo_net_effect.break_even_margin_pct`, improvement.md). | A promotion changes the price paid, not the cost of the goods; the history holds no cost or margin data, so this is the simplest rule that needs only list prices. | My estimate; the brief has no cost data (`data_findings.md`, Could not verify: margin) | If cost per item varies by product, the break-even differs by the product mix: a sale that sells more low-margin items needs a higher category margin than shown. The ranking of promotions by break-even would change; the overall median (19.95%) is a guide, not a profit figure. | No: no cost data to test against |
 
@@ -961,26 +980,26 @@ Every number that appears in a deliverable must have a row here. Unmeasured numb
 | Rewritten single-machine report on the full history (2 CPU / 2 GB) | median 46.3 s, worst 46.4 s (3 repeats), first run 52.8 s; peak RSS 1,201–1,303 MiB | `bash work/jobs/measure_laptop_run.sh alternative history 1.0 <first or repeat> <n>` (`work/jobs/baseline_alternative.py`) | reads 107,923,388 events and 5,310,290 order lines; keeps the 8,358,577 events and 383,032 lines inside a promotion window; reproduces the analyst's logic and its flaws | evidence/measurements.csv; evidence/phase2_alternative_history_r1.log, evidence/phase2_alternative_history_r2.log, evidence/phase2_alternative_history_r3.log, evidence/phase2_alternative_history_r4.log | runtime_report.md, decisions/ |
 | Rewrite gives the analyst's output | 74 of 74 promotions match at scales 0.02 and 0.03 | `compare_reports.py` (counts exact, revenue ±0.01 GHS, view_to_buy ±0.0001); checker shown to catch 2 planted errors | only scales where the analyst script finishes | evidence/phase2_compare_dev.txt; evidence/phase2_compare_scale_0.03.txt | runtime_report.md |
 | Rewrite at 2× the history (2 CPU / 2 GB) | killed: exit 137 after 54.4 s, peak RSS 2,108 MiB, after keeping 16,722,022 of 216,001,964 events | same runner on `scale_2.0` (generator maximum) | 1 run; volume doubled on every day, not 3× | evidence/measurements.csv; evidence/phase2_alternative_scale_2.0_r1.log; evidence/phase2_generate_scale_2.0.txt | runtime_report.md, decisions/ |
-| Finance corrections applied on the history | 1,884 lines; +GHS 347,582.51 discount; 5 NO_MATCHING_LINE (GHS 1,136.00), 2 REPEATED_CORRECTION (GHS 230.00) | run 20261216T024947Z-b00b6fc1 (`build_history.py --from-step order_lines`); state `work/scratch/corrections_state.py (ad hoc, git-ignored, not submitted; its output is the evidence file) history` | one MERGE on lake.kk.order_lines; all statuses | evidence/phase3_step4_state_history.txt | data_findings.md (F-03, reconciliation) |
+| Finance corrections applied on the history | 1,884 lines; +GHS 347,582.51 discount; 5 NO_MATCHING_LINE (GHS 1,136.00), 2 REPEATED_CORRECTION (GHS 230.00) | run 20261216T024947Z-b00b6fc1 (`build_history.py --from-step order_lines`); state `work/jobs/adhoc/corrections_state.py (ad hoc check; its output is the evidence file) history` | one MERGE on lake.kk.order_lines; all statuses | evidence/phase3_step4_state_history.txt | data_findings.md (F-03, reconciliation) |
 | Net revenue before → after the corrections | GHS 6,359,239,344.68 → 6,358,891,762.17 (discount 113,329,123.69 → 113,676,706.20) | `VERSION AS OF 'before_corrections'` vs `main`, sum of quantity*unit_price_ghs - discount_ghs | all 5,089,479 lines, all statuses; only 2026-03 differs | evidence/phase3_step4_state_history.txt | data_findings.md (F-03) |
-| All corrections belong to one promotion | FS2603A: 1,884 lines (1,872 in its window); GHS 307,125.81 of the added discount on delivered or pending lines | `work/scratch/step5_findings_check.py (ad hoc, git-ignored, not submitted; its output is the evidence file) history` (corrections_applied ⋈ order_lines ⋈ promotions) | upper bound of the fall in FS2603A's window revenue and lift | evidence/phase3_step5_findings_history.txt | data_findings.md (F-03) |
-| Status shares of curated lines | delivered 80.65%, pending 10.89%, cancelled 5.35%, returned 3.11% (net GHS 5,123,983,770.54 / 698,419,786.24 / 350,866,649.98 / 185,621,555.41) | `work/scratch/promo_inputs_check.py (ad hoc, git-ignored, not submitted; its output is the evidence file) history` `STATUS_SHARE` | after corrections, all 5,089,479 lines | evidence/phase3_step5_inputs_history.txt | decisions/ADR-001 |
+| All corrections belong to one promotion | FS2603A: 1,884 lines (1,872 in its window); GHS 307,125.81 of the added discount on delivered or pending lines | `work/jobs/adhoc/step5_findings_check.py (ad hoc check; its output is the evidence file) history` (corrections_applied ⋈ order_lines ⋈ promotions) | upper bound of the fall in FS2603A's window revenue and lift | evidence/phase3_step5_findings_history.txt | data_findings.md (F-03) |
+| Status shares of curated lines | delivered 80.65%, pending 10.89%, cancelled 5.35%, returned 3.11% (net GHS 5,123,983,770.54 / 698,419,786.24 / 350,866,649.98 / 185,621,555.41) | `work/jobs/adhoc/promo_inputs_check.py (ad hoc check; its output is the evidence file) history` `STATUS_SHARE` | after corrections, all 5,089,479 lines | evidence/phase3_step5_inputs_history.txt | decisions/ADR-001 |
 | Promotion lift totals | net revenue in the 74 windows GHS 444,069,971.69; lift GHS 413,655,038.02 (72 promotions with a comparison); discount on coded lines GHS 104,566,791.86 | `build_promo_performance.py --dataset history` (runs 20261216T033009Z-dbb00489 and 20261216T034007Z-d18e7b79, identical fingerprints); sums over lake.kk.promo_performance | window figures only: no pull-forward, no margin (ADR-002) | evidence/phase3_step5_state_history_run2.txt, evidence/phase3_step5_dry_run_history.txt | PHASES.md (step 5) |
-| Black Friday 2024 pending share | 71.8% of window net revenue pending vs 0.0% in each of its 4 comparison Fridays | `work/scratch/promo_state.py (ad hoc, git-ignored, not submitted; its output is the evidence file) history` | delivered + pending net revenue per window | evidence/phase3_step5_state_history_run2.txt | decisions/ADR-001, data_findings.md (F-10) |
-| Edge-of-window coded lines | 1,665 lines (984 orders, net GHS 3,208,539.52) clicked < 1 min before their window; 1,502 of them delivered or pending | `work/scratch/coded_outside_check.py (ad hoc, git-ignored, not submitted; its output is the evidence file) history`; `coded_lines_outside_window` | all statuses for the 1,665; counted statuses for 1,502 | evidence/phase3_step5_coded_outside_history.txt | decisions/ADR-002 |
+| Black Friday 2024 pending share | 71.8% of window net revenue pending vs 0.0% in each of its 4 comparison Fridays | `work/jobs/adhoc/promo_state.py (ad hoc check; its output is the evidence file) history` | delivered + pending net revenue per window | evidence/phase3_step5_state_history_run2.txt | decisions/ADR-001, data_findings.md (F-10) |
+| Edge-of-window coded lines | 1,665 lines (984 orders, net GHS 3,208,539.52) clicked < 1 min before their window; 1,502 of them delivered or pending | `work/jobs/adhoc/coded_outside_check.py (ad hoc check; its output is the evidence file) history`; `coded_lines_outside_window` | all statuses for the 1,665; counted statuses for 1,502 | evidence/phase3_step5_coded_outside_history.txt | decisions/ADR-002 |
 | Full history rebuild time (before tuning) | 34 min 4.6 s wall; events 1,413.6 s, reconcile 397.2 s, order lines 106.8 s, corrections 65.6 s, promo 34.8 s | `time build_history.py --dataset history` (no `--from-step`), run 20261216T043530Z-523e3555; step timers sum to 2,034.5 s = log clock; no Kernel-Power 506/507 inside the run | 4 CPU / 6 GB, sleep off, one run (not yet repeated), untuned; includes gate, reconciliation and lift | evidence/phase3_full_rebuild_history_run1.log | PHASES.md (step 6) |
 | Single-month reprocess time on history (before tuning) | 2026-03: 326 s wall (291 s without the lift step); 2025-11: 292 s wall (253 s without the lift step) | `build_history.py --dataset history --month M`, runs 20261216T052124Z-fa2f8c5d and 20261216T052915Z-9bbcbb1d; host `date` around the run; step timers in the logs | 4 CPU / 6 GB, sleep off, one run each, untuned; "without the lift step" = wall minus the promo step timer | evidence/phase3_step6_month_history_2026-03_run.log, evidence/phase3_step6_month_history_2025-11_run.log | PHASES.md (step 6) |
 | Month reprocess equals full rebuild | 8 of 8 months PASS (dev 2024-10, 2025-07, 2025-11, 2026-02, 2026-03, 2026-09; history 2026-03, 2025-11): fingerprints of the month equal the full rebuild, other 23 months' fingerprints and data files unchanged, tag unchanged, month reconciliation balanced | `work/tests/check_month_equals_rebuild.py capture-baseline / capture-pre / compare`; failing "before" kept | row counts + xxhash64 sums over all columns except run ids, load times and lineage snapshot ids; rejects compared by content per (source, month) | evidence/phase3_step6_tests_before.txt, evidence/phase3_step6_month_dev_2024-10.txt, evidence/phase3_step6_month_dev_2025-07.txt, evidence/phase3_step6_month_dev_2025-11.txt, evidence/phase3_step6_month_dev_2026-02.txt, evidence/phase3_step6_month_dev_2026-03.txt, evidence/phase3_step6_month_dev_2026-09.txt, evidence/phase3_step6_month_history_2025-11.txt, evidence/phase3_step6_month_history_2026-03.txt | PHASES.md (step 6) |
 | Maintenance effect on history | disk 5,313.6 -> 3,534.2 MB (-1,779.4 MB), 446 -> 361 files; events current files 33 -> 24; order_lines 371.8 -> 136.9 MB; 0 orphans; data and tags unchanged in 9 of 9 tables | `maintain_tables.py --dataset history` (keep 5 snapshots + tags, orphan age 24 h), wall 324 s | 4 CPU / 6 GB; disk counts exclude hidden .crc checksum files; compaction's replaced files are freed only when the kept snapshots expire | evidence/phase3_step7_effect.md, evidence/phase3_step7_maintenance_history.json | PHASES.md (step 7) |
 | Month path after the code review (regression) | dev 2025-07 and 2026-03 both PASS: every fingerprint equals the dev full rebuild, other months unchanged, tag unchanged, row ids 0/0/0, 0 unbalanced; wall 145 s and 98 s | `build_history.py --dataset dev --month M` then `check_month_equals_rebuild.py compare`, runs 20261216T072223Z-5a97398a and 20261216T072528Z-fcde5417; both exit 0 (loop stops on non-zero) | 4 CPU / 6 GB, dev copy, one run each, untuned; a regression check, not a timing claim | `evidence/phase3_review_month_dev_2025-07.txt`, `evidence/phase3_review_month_dev_2026-03.txt`, `evidence/phase3_review_month_dev_2025-07_run.log`, `evidence/phase3_review_month_dev_2026-03_run.log` | PHASES.md (Phase 3 code review) |
 | Curated file layout on history | events 24 files, 70.0 / 96.4 / 148.5 MB (min / median / max), 2,333.1 MB, 107,493,310 rows; order_lines 24 files, 3.3 / 4.8 / 7.2 MB, 115.0 MB; rejects 4 files, 23.5 MB; Parquet, `write.parquet.compression-codec = zstd` | `spark-sql` on `lake.kk.<table>.files` and `SHOW TBLPROPERTIES lake.kk.events` (read only, 2026-12-16) | current snapshot after step-7 maintenance; data files only, no metadata; derived in ADR-004: 90-day read ≈ 4 × 96.4 ≈ 390 MB by month vs 90/730 × 2,333.1 ≈ 288 MB by day [med, median-based estimate] | `evidence/phase3_layout_state_history.txt` | decisions/ADR-004-table-layout.md |
-| Why the rebuild is slow (event log, before tuning) | events step: de-duplication window stages 28 + 30 = 934 s (shuffle 10.7 GB), Iceberg write stages 34 + 37 = 368 s (shuffle 10.0 GB), file listing 57 s + 48.5 s in reconcile; reconcile anti joins spill 818 MB to disk; month 2026-03: month reconcile scans 107.5M event rows | `work/jobs/tools/eventlog_stages.py` over the Spark event logs of runs 20261216T043530Z-523e3555 and 20261216T052124Z-fa2f8c5d (read only) | 4 CPU / 6 GB, one run each, untuned; stage wall times can overlap, so they are not summed across stages; parser to move to `work/tools/` | `evidence/phase4_why_slow_rebuild_523e3555_stages.txt`, `evidence/phase4_why_slow_month_history_2026-03_stages.txt` | PHASES.md (Phase 4 plan), decisions/ADR-003-duplicates-and-corrections.md |
+| Why the rebuild is slow (event log, before tuning) | events step: de-duplication window stages 28 + 30 = 934 s (shuffle 10.7 GB), Iceberg write stages 34 + 37 = 368 s (shuffle 10.0 GB), file listing 57 s + 48.5 s in reconcile; reconcile anti joins spill 818 MB to disk; month 2026-03: month reconcile scans 107.5M event rows | `work/jobs/tools/eventlog_stages.py` over the Spark event logs of runs 20261216T043530Z-523e3555 and 20261216T052124Z-fa2f8c5d (read only) | 4 CPU / 6 GB, one run each, untuned; stage wall times can overlap, so they are not summed across stages; parser since moved to `work/jobs/tools/eventlog_stages.py` | `evidence/phase4_why_slow_rebuild_523e3555_stages.txt`, `evidence/phase4_why_slow_month_history_2026-03_stages.txt` | PHASES.md (Phase 4 plan), decisions/ADR-003-duplicates-and-corrections.md |
 | Analyst script memory per event, and what the full history would need | about 755 bytes per event at scale 0.02 (1,560 MiB × 1,048,576 / 2,165,073); about 81 GB for 107,923,388 events [guess: straight-line growth]; full history ≈ 49.8× the largest scale it survives | arithmetic on the 0.02 peak RSS and the raw event counts | the 81 GB is an extrapolation, never run: the script is killed at 2 GiB | `evidence/measurements.csv`; `work/reports/profile_history.json` | runtime_report.md |
 | Full-rebuild step shares | events 69.1%, reconcile 19.4%, order lines 5.2%, corrections 3.2%, lift 1.7%, reference 0.6%, gate 0.2% of 2,044.6 s wall; steps sum to 2,034.5 s (99.5%); events used 5,328 executor-s in 1,413.6 s ≈ 3.8 of 4 cores | step seconds / wall; executor run time from the event log | 4 CPU / 6 GB, one run, untuned | `evidence/phase3_full_rebuild_history_run1.log`; `evidence/phase4_why_slow_rebuild_523e3555_stages.txt` | runtime_report.md |
-| Spark full rebuild at 3× (before tuning) | 5,796 s wall (96 min 36 s), exit 0; events 4,258.4 s, order lines 281.0, corrections 186.9, reconcile 934.2, promo 84.9; 2.83× the 1× wall (2,044.6 s); events step spilled 28,983 MB to disk (1×: 0), reconcile 2,455 MB (1×: 818) | `build_history.py --dataset scale_3.0x`, run 20261216T082951Z-108ccf3a, started by the student; stages from its event log by `eventlog_stages.py` | 4 CPU / 6 GB, sleep off from ~09:10 and 0 Kernel-Power 506/507 events 08:29–10:07 UTC; one run, untuned; data = history ×3 with shifted IDs (`scale_3.0x`) | `evidence/phase4_full_rebuild_3x_run1.log`, `evidence/phase4_why_slow_rebuild_3x_108ccf3a_stages.txt` | runtime_report.md, decisions/decisions/ADR-005-is-distributed-justified.md |
+| Spark full rebuild at 3× (before tuning) | 5,796 s wall (96 min 36 s), exit 0; events 4,258.4 s, order lines 281.0, corrections 186.9, reconcile 934.2, promo 84.9; 2.83× the 1× wall (2,044.6 s); events step spilled 28,983 MB to disk (1×: 0), reconcile 2,455 MB (1×: 818) | `build_history.py --dataset scale_3.0x`, run 20261216T082951Z-108ccf3a, started by the student; stages from its event log by `eventlog_stages.py` | 4 CPU / 6 GB, sleep off from ~09:10 and 0 Kernel-Power 506/507 events 08:29–10:07 UTC; one run, untuned; data = history ×3 with shifted IDs (`scale_3.0x`) | `evidence/phase4_full_rebuild_3x_run1.log`, `evidence/phase4_why_slow_rebuild_3x_108ccf3a_stages.txt` | runtime_report.md, decisions/ADR-005-is-distributed-justified.md |
 | 3× build gives the 1× lift | 74 of 74 promotions: all 5 lift % equal to 1×, views / orders / net revenue exactly 3×, same baseline windows; every outcome count exactly 3× (kept, DUPLICATE_EVENT, REEXPORT_DUPLICATE, corrections 5,652 + 15 + 6), row ids 0/0/0 | `spark-sql` join of `lake.kk.promo_performance` and `lake.kk_3x.promo_performance` (read only) | proves the replicated data and the pipeline at 3×, not the speed | `evidence/phase4_3x_lift_equals_1x.txt`, `evidence/phase4_full_rebuild_3x_run1.log` | runtime_report.md |
-| DuckDB like-for-like at 1× (corrected promotion table on one machine) | 227.5 s median of 3 repeats (221.3, 227.5, 351.5), first run 438.1 s; 74 of 74 promotions equal Spark's table in all 34 columns; process peak 1,625–1,654 MiB, container at its 2,048 MiB limit, 0 kills; Spark's steps to the same table 1,620.8 s untuned (7.1× this version-1 median; 7.3× against version 2's 221.6 s, the ratio ADR-005 uses) | `measure_laptop_run.sh duckdb history 1.0`, runs by the student 2026-12-16 10:56–11:24 UTC; `check_duckdb_equals_spark.py --dataset history` | 2 CPU / 2 GB (laptop container), DuckDB 2.0.1, 2 threads, 1500MB limit; 0 Kernel-Power events; DuckDB keeps no curated tables, so the comparison is of the answer, not the work | `evidence/measurements.csv`, `evidence/phase4_duckdb_history_r1.log`, `evidence/phase4_duckdb_history_r2.log`, `evidence/phase4_duckdb_history_r3.log`, `evidence/phase4_duckdb_history_r4.log`, `evidence/phase4_duckdb_laptop_history_equals_spark.txt`, `evidence/phase4_duckdb_laptop_history_r4_equals_spark.txt` | runtime_report.md, decisions/decisions/ADR-005-is-distributed-justified.md |
-| DuckDB version 2 (month-by-month repeat check) at 1× and 3× | 1×: 221.6 s median of 3 repeats (232.2, 221.6, 218.2), first 208.4 s, peak 1,625–1,644 MiB; 3×: 648.6 s (one run), peak 1,765 MiB, 0 kills; 74 of 74 equal to Spark at both; Spark's steps to the same table at 3× 4,811.2 s untuned (7.4× this single 3× run; 5.9× against the later 3× median of 818.3 s, the ratio ADR-005 uses) | `measure_laptop_run.sh duckdb history 1.0` r5–r8 and `duckdb scale_3.0x 3.0` r2, student, 2026-12-16 11:40–12:06 UTC; `check_duckdb_equals_spark.py --dataset history / scale_3.0x` | 2 CPU / 2 GB laptop container, DuckDB 2.0.1, 2 threads, 1500MB; 0 Kernel-Power events; answer only, no curated tables; version 1 failed at 3× (121.5 s, out of memory) | `evidence/measurements.csv`, `evidence/phase4_duckdb_history_r5.log`, `evidence/phase4_duckdb_history_r6.log`, `evidence/phase4_duckdb_history_r7.log`, `evidence/phase4_duckdb_history_r8.log`, `evidence/phase4_duckdb_scale_3.0x_r1.log`, `evidence/phase4_duckdb_scale_3.0x_r2.log`, `evidence/phase4_duckdb_v2_laptop_history_equals_spark.txt`, `evidence/phase4_duckdb_v2_laptop_scale_3.0x_equals_spark.txt` | runtime_report.md, decisions/decisions/ADR-005-is-distributed-justified.md |
+| DuckDB like-for-like at 1× (corrected promotion table on one machine) | 227.5 s median of 3 repeats (221.3, 227.5, 351.5), first run 438.1 s; 74 of 74 promotions equal Spark's table in all 34 columns; process peak 1,625–1,654 MiB, container at its 2,048 MiB limit, 0 kills; Spark's steps to the same table 1,620.8 s untuned (7.1× this version-1 median; 7.3× against version 2's 221.6 s, the ratio ADR-005 uses) | `measure_laptop_run.sh duckdb history 1.0`, runs by the student 2026-12-16 10:56–11:24 UTC; `check_duckdb_equals_spark.py --dataset history` | 2 CPU / 2 GB (laptop container), DuckDB 2.0.1, 2 threads, 1500MB limit; 0 Kernel-Power events; DuckDB keeps no curated tables, so the comparison is of the answer, not the work | `evidence/measurements.csv`, `evidence/phase4_duckdb_history_r1.log`, `evidence/phase4_duckdb_history_r2.log`, `evidence/phase4_duckdb_history_r3.log`, `evidence/phase4_duckdb_history_r4.log`, `evidence/phase4_duckdb_laptop_history_equals_spark.txt`, `evidence/phase4_duckdb_laptop_history_r4_equals_spark.txt` | runtime_report.md, decisions/ADR-005-is-distributed-justified.md |
+| DuckDB version 2 (month-by-month repeat check) at 1× and 3× | 1×: 221.6 s median of 3 repeats (232.2, 221.6, 218.2), first 208.4 s, peak 1,625–1,644 MiB; 3×: 648.6 s (one run), peak 1,765 MiB, 0 kills; 74 of 74 equal to Spark at both; Spark's steps to the same table at 3× 4,811.2 s untuned (7.4× this single 3× run; 5.9× against the later 3× median of 818.3 s, the ratio ADR-005 uses) | `measure_laptop_run.sh duckdb history 1.0` r5–r8 and `duckdb scale_3.0x 3.0` r2, student, 2026-12-16 11:40–12:06 UTC; `check_duckdb_equals_spark.py --dataset history / scale_3.0x` | 2 CPU / 2 GB laptop container, DuckDB 2.0.1, 2 threads, 1500MB; 0 Kernel-Power events; answer only, no curated tables; version 1 failed at 3× (121.5 s, out of memory) | `evidence/measurements.csv`, `evidence/phase4_duckdb_history_r5.log`, `evidence/phase4_duckdb_history_r6.log`, `evidence/phase4_duckdb_history_r7.log`, `evidence/phase4_duckdb_history_r8.log`, `evidence/phase4_duckdb_scale_3.0x_r1.log`, `evidence/phase4_duckdb_scale_3.0x_r2.log`, `evidence/phase4_duckdb_v2_laptop_history_equals_spark.txt`, `evidence/phase4_duckdb_v2_laptop_scale_3.0x_equals_spark.txt` | runtime_report.md, decisions/ADR-005-is-distributed-justified.md |
 | **Superseded** by the 4.3× flip point in the "DuckDB 3× repeats" row below (a line through the 3× median, not the first 3× run). Single-machine answer passes 20 min at about 5.4× today's volume (~21,600 orders/day) | 1,200 s / 221.6 s = 5.4; 5.4 × 4,000 orders/day; growth per 1× from 221.6 s (1×) and 648.6 s (3×), ratio 2.93 | arithmetic on the DuckDB version 2 rows above | `[med]`: a straight line through two measured points; 2 CPU / 2 GB | `evidence/measurements.csv` | decisions/ADR-005 |
 | Uneven tasks cost at most 44.9 s of the 1× rebuild (2.2%); the month write's single task 19.7 s (6.0–6.7% of a month run) | longest raw-read tasks 37.2 s (stage 28) + 7.7 s (stage 238) over 2,044.6 s; stage 12 of the 2026-03 month, 1 task, over 292–326 s | `eventlog_stages.py` on the event logs | upper bound: a long task costs time only if it ends last; 4 CPU / 6 GB, untuned single runs | `evidence/phase4_why_slow_rebuild_523e3555_stages.txt`, `evidence/phase4_why_slow_month_history_2026-03_stages.txt` | decisions/ADR-006 |
 
@@ -1014,7 +1033,7 @@ Rows in the full shape again (Phases 6 and 7):
 | Drill 2: the schema gate stopped the run 2.7 s after start, nothing written; without the gate, 5,233 of 5,233 discounts read as NULL, hiding GHS 39,191.45 of discount on 305 promotion lines | 2.7 s; 5,233; GHS 39,191.45; 305 | `build_history.py --dataset drill2` (gate); `spark-submit work/jobs/tools/drill2_silent_read.py` (sum and NULL count with `schemas.ORDERS_V2`) | dev copy, one export file (2026-10-02 re-export, September 2026 orders); 4 CPU / 6 GB; the revenue effect is read from the code, not run | evidence/drill2_dev_run.log, evidence/drill2_dev_silent_read.txt, evidence/drill2_dev_state_after.txt | postmortems/2026-12-18-drill2-changed-column.md, PHASES.md |
 | 72 of 72 promotions with a comparison earned more net revenue (after discount) than their ordinary windows; lift GHS 413,655,038.02 (memo: GHS 414 million) against GHS 103,259,711.22 window discount (memo: GHS 103 million) | 72/72; 413.7 M; 103.3 M | `spark-submit work/jobs/tools/promo_answer.py --dataset history` (read only, `lake.kk.promo_performance` snapshot 3594813159874619216) | 74 promotions, 2 without a comparison; delivered and pending lines (ADR-001); window only, not the days around | evidence/phase7_promo_answer_history.txt, work/reports/promo_answer_history.json | client_memo.md, improvement.md |
 | Flash sales: median lift in net revenue +2,073.35% (memo: about 21 times an ordinary two hours, i.e. 1 + 20.73); Black Friday +164.2% and +116.9% (memo: 2.6 and 2.2 times) | 2,073.35%; 164.2%; 116.9% | `spark-submit work/jobs/tools/promo_answer.py --dataset history` (read only, `lake.kk.promo_performance` snapshot 3594813159874619216) | 70 flash sales with a comparison; 2 Black Fridays | evidence/phase7_promo_answer_history.txt | client_memo.md |
-| Weakest promotion window had 1.96 times the best ordinary window it was compared with; ordinary windows spread by a median 95% of their median | 1.96; 0.95 | `work/scratch/noise_probe.py (ad hoc, git-ignored, not submitted; its output is the evidence file)` query on `lake.kk.promo_windows` (read only) | 72 promotions with a comparison; net revenue in the 2-hour windows | evidence/phase7_noise_probe_history.txt | improvement.md, PHASES.md 7.i1 |
+| Weakest promotion window had 1.96 times the best ordinary window it was compared with; ordinary windows spread by a median 95% of their median | 1.96; 0.95 | `work/jobs/adhoc/noise_probe.py (ad hoc check; its output is the evidence file)` query on `lake.kk.promo_windows` (read only) | 72 promotions with a comparison; net revenue in the 2-hour windows | evidence/phase7_noise_probe_history.txt | improvement.md, PHASES.md 7.i1 |
 | Over 5 days (day before, sale day, 3 after) the 67 OK promotions kept 101.8% of their window gain (GHS 416,376,004.52 against 408,933,741.67; memo: 102%) | 101.8% | `spark-submit work/jobs/build_promo_net_effect.py --dataset history --dry-run`, then the write (same rows); aggregates by `summarise()` over span_status OK | 67 of 74 promotions (5 another promotion near, 2 no comparison); 4 CPU / 6 GB, dry run 27.3 s | evidence/phase7_net_effect_dry_run_history.txt, work/reports/promo_net_effect_history.json | improvement.md, client_memo.md |
 | Appliances: 3 days after its sales GHS 16,939,304.47 below ordinary (memo: GHS 17 million); kept 94.7% | -16.94 M; 94.7% | `spark-submit work/jobs/build_promo_net_effect.py --dataset history --dry-run`, then the write (same rows); aggregates by `summarise()` over span_status OK | 18 Appliances promotions with status OK | evidence/phase7_net_effect_dry_run_history.txt | improvement.md, client_memo.md |
 | Break-even margin: median 19.95% (memo: about half pay above 20%: 32 of 67 at or under 20%); 61 of 67 at or under 41.6%; 3 with no extra sales; weak six FS2501A, FS2502A (66.3%), FS2504A (99.1%), FS2506A (723.6%), FS2512C, FS2601A with GHS 3,212,167.61 of 5-day discount, 3.1% of 103,013,050.35 | 19.95%; 32/67; 61/67; 6 | `spark-submit work/jobs/build_promo_net_effect.py --dataset history --dry-run`, then the write (same rows); aggregates by `summarise()` over span_status OK; counts from the rows in the report | assumption A12 (cost a fixed share of list price); no cost data | work/reports/promo_net_effect_history.json | improvement.md, client_memo.md |
@@ -1035,7 +1054,7 @@ Rows in the full shape again (Phases 6 and 7):
 
 **Primary audience:** Nana Adjei, business owner, non-technical (memo). Secondary: Adwoa, analyst, writes SQL (curated tables). Third: the Module 5B pipeline (reads the tables).
 
-Rubric criteria are the seven in `context/grading_rubric.md`: C1 Analyze, C2 Pipeline quality, C3 Table format operations, C4 File layout, C5 Reasoning, C6 What reaches the client, C7 Operate.
+Rubric criteria are the seven in the grading rubric: C1 Analyze, C2 Pipeline quality, C3 Table format operations, C4 File layout, C5 Reasoning, C6 What reaches the client, C7 Operate.
 
 Tick a row only when the evidence column points to a file:line that a grader can see in SUBMISSION_BUNDLE.md.
 
@@ -1080,7 +1099,7 @@ Tick a row only when the evidence column points to a file:line that a grader can
 | C2 Pipeline quality | End-to-end rebuild from exports + `.env`; explicit schemas; built-ins only; month-reprocess = full-rebuild test; tuning before/after; targets met or honestly missed | `work/jobs/`, `work/tests/`, `runtime_report.md` |
 | C3 Table format ops | Iceberg; partition and schema evolution without rewrite (metadata-table proof); awkward corrections handled; time-travel before/after; maintenance effect shown | DDL + metadata query output in `evidence/`, `data_findings.md` corrections section |
 | C4 File layout | File count, bytes scanned, runtime measured per layout on Adwoa's and 5B's real queries | `runtime_report.md` layout table, layout ADR |
-| C5 Reasoning | 4–6 ADRs (`h3lp/` template) with real alternatives, cost if wrong, including analytical choices (comparable-day baseline) | `decisions/` |
+| C5 Reasoning | 4–6 ADRs (course template) with real alternatives, cost if wrong, including analytical choices (comparable-day baseline) | `decisions/` |
 | C6 Client | One-page memo, no tool names, caveats up front; built improvement with worked example | `client_memo.md`, `improvement.md` |
 | C7 Operate | Runbook followed in both drills; no visible half-result; changed column caught; post-mortems with actions done | `runbooks/recovery.md`, `postmortems/` |
 
@@ -1257,7 +1276,7 @@ Raw rows from the export manifest (`evidence/raw_manifest_history.sha256`), and 
 ### F-10: November 2025 statuses are final, other months are not — Severity: Low
 
 - **What it is:** each monthly export is taken about two days after the month ends. At that point 7.4% to 14.3% of a month's lines are still `pending` (23 of 24 months; about 11% over all lines). November 2025 is kept from the 2026-01-05 re-export (F-01), 35 days after the month, so under 0.05% of its lines are pending (shown as 0.0% at one decimal).
-- **How I detected it:** status share per order month and per export contract, after the F-01 rule (`work/scratch/orders_by_version.py`, `evidence/phase3_orders_by_version_history.txt`). `[high]`
+- **How I detected it:** status share per order month and per export contract, after the F-01 rule (`work/jobs/adhoc/orders_by_version.py`, `evidence/phase3_orders_by_version_history.txt`). `[high]`
 - **Scale:** about 11% of lines in each of the other 23 months.
 - **Effect on the client's number:** in the re-export, 31,012 pending lines became 28,123 delivered, 1,751 cancelled and 1,138 returned, so 9.3% of pending lines end up cancelled or returned (F-01). If net revenue counts `pending` lines, every month except November 2025 is overstated by about 11% × 9.3% ≈ 1.0% against November `[med]`. That flatters the other promotions slightly against Black Friday 2025 and FS2511A/B/C. Treating `pending` as not yet revenue would understate them by about 11% instead. It would also distort single promotions: pending sits in the last days before an export, so Black Friday 2024 (3 days before its export) has 71.8% of its window revenue pending, against 0.0% on each of its four comparison Fridays (`evidence/phase3_step5_state_history_run2.txt`). Counting delivered lines only turns its lift from +164.2% to negative.
 - **What I did about it:** statuses are stored as the newest export delivers them. The promotion table counts delivered and pending lines, and stores the pending part and the returns-included figure beside it (`decisions/ADR-001`).
@@ -1400,6 +1419,34 @@ PERF_MARCH_2026
 ```
 
 *(end of `evidence/phase4_review_fixes_check_month_reconcile_prunes.txt`, 11 lines)*
+
+---
+
+<a id="work-jobs-adhoc-step5-findings-check-py"></a>
+## FILE: `work/jobs/adhoc/step5_findings_check.py`
+
+```python
+"""Read-only: corrections per promotion (F-03) and the outage-day skip (F-06) from the built tables. Writes nothing.
+Usage: spark-submit step5_findings_check.py <dev|history>"""
+import sys
+sys.path.insert(0, "/home/jovyan/work/jobs")
+import config
+ns = config.namespace(sys.argv[1]); spark = config.spark_session("step5_findings_check")
+show = lambda s: [print("  ", r) for r in spark.sql(s).collect()]
+print("CORRECTIONS_BY_PROMO (applied lines, discount added, status of the line, line inside its window by event time)")
+show(f"""SELECT l.promo_code, p.starts_at, count(*) lines, sum(c.discount_change_ghs) added,
+           sum(CASE WHEN l.status IN ('delivered','pending') THEN c.discount_change_ghs ELSE 0 END) added_counted,
+           sum(CASE WHEN l.order_ts >= p.starts_at AND l.order_ts < p.ends_at THEN 1 ELSE 0 END) in_window
+         FROM {ns}.corrections_applied c JOIN {ns}.order_lines l USING (order_id, line_no)
+         LEFT JOIN {ns}.promotions p ON l.promo_code = p.promo_code GROUP BY 1, 2 ORDER BY 2""")
+print("LOW_TRAFFIC_SKIPS"); show(f"SELECT promo_code, weeks_before, window_start, day_events, day_median_15d FROM {ns}.promo_windows WHERE skip_reason = 'LOW_TRAFFIC'")
+print("FEB_2026_COMPARISONS (F-05 days 2026-02-09..13)"); show(f"""SELECT promo_code, weeks_before, window_start, used, skip_reason FROM {ns}.promo_windows
+  WHERE to_date(window_start) BETWEEN DATE'2026-02-09' AND DATE'2026-02-13'""")
+print("PERF_MARCH_2026"); show(f"""SELECT promo_code, discount_ghs, coded_discount_ghs, net_revenue_ghs, lift_net_revenue_ghs, lift_net_revenue_ghs_pct
+  FROM {ns}.promo_performance WHERE starts_at >= '2026-03-01' AND starts_at < '2026-04-01' ORDER BY starts_at""")
+```
+
+*(end of `work/jobs/adhoc/step5_findings_check.py`, 18 lines)*
 
 ---
 
@@ -4367,7 +4414,7 @@ if __name__ == "__main__":
 
 ## Context
 
-The brief asks for "revenue net of discount" per promotion (`context/lab_brief.md`, line 22). It does not say which order lines count as revenue. Each line carries one of four statuses from the newest export that holds it (F-01): delivered, pending, cancelled or returned.
+The brief asks for "revenue net of discount" per promotion (the lab brief, line 22). It does not say which order lines count as revenue. Each line carries one of four statuses from the newest export that holds it (F-01): delivered, pending, cancelled or returned.
 
 The analyst script leaves out cancelled lines and counts the rest, returns included (`analyst_promo_report.py`, `orders["status"] != "cancelled"`). Revenue net of discount for one line is `quantity × unit_price_ghs − discount_ghs`, as in that script, and after Finance's corrections (F-03).
 
@@ -4454,7 +4501,7 @@ The same rule applies to the promotion window and to every comparison window (AD
 
 ## Context
 
-The brief asks for each promotion's numbers "compared with the same window on comparable ordinary days, so the lift is visible, not assumed" (`context/lab_brief.md`, line 22). "Comparable ordinary days" is not defined. The choice moves every lift, so it must be stated and defended. What the history offers (`evidence/phase3_step5_inputs_history.txt`):
+The brief asks for each promotion's numbers "compared with the same window on comparable ordinary days, so the lift is visible, not assumed" (the lab brief, line 22). "Comparable ordinary days" is not defined. The choice moves every lift, so it must be stated and defended. What the history offers (`evidence/phase3_step5_inputs_history.txt`):
 - 74 promotions: 72 two-hour flash sales and 2 Black Fridays (whole days, 2024-11-29 and 2025-11-28, category ALL).
 - Every window starts on the hour, and no window crosses midnight. No two promotions fall on the same day.
 - Each flash sale targets one of the 4 product categories. Every coded line is in its promotion's category (`other_category` 0).
@@ -4498,7 +4545,7 @@ A Black Friday follows the same rule. Its window is the whole day, so it compare
 
 - **How it would work:** compare with all days, not just the same weekday.
 - **Why it is attractive:** more days, so less noise.
-- **Why rejected:** shopping differs by weekday. Promotions run on all seven days (Wed 17, Fri 13, Sat 13, Sun 13, Thu 9, Tue 5, Mon 4), so a weekday mix would bias each sale differently. The same-weekday rule is the one `context/promotion_lift.md` names.
+- **Why rejected:** shopping differs by weekday. Promotions run on all seven days (Wed 17, Fri 13, Sat 13, Sun 13, Thu 9, Tue 5, Mon 4), so a weekday mix would bias each sale differently. The same-weekday rule is the one the course's note on promotion lift names.
 
 ### Alternative C: count the promotion's coded lines only
 
@@ -4532,7 +4579,7 @@ A Black Friday follows the same rule. Its window is the whole day, so it compare
   - **Growth:** at about 1.8% a month (2,600 to 4,000 orders a day over 24 months), the comparison sits about 2.5 weeks back on average. It therefore understates an ordinary day by about 1%, and each lift is about 1% of the comparison value too high `[med]`. It is not adjusted.
   - **Christmas:** Christmas Day 2025 (ratio 0.71) is above the 50% line, so it can serve as a comparison day. The median of 4 limits its weight.
 - **What it costs the client if I am wrong:**
-  - If shoppers hold back purchases in the week before a sale, the comparison is low and the lift too high. The post-sale dip is not measured (pull-forward, `context/promotion_lift.md`).
+  - If shoppers hold back purchases in the week before a sale, the comparison is low and the lift too high. The post-sale dip is not measured (pull-forward, the course's note on promotion lift).
   - If a 75% low-traffic line were right instead of 50%, two more days would be skipped: 2025-11-30 (already in Black Friday week) and 2025-12-25.
   - Which lifts change is visible in `promo_windows`. Each day used is listed with its ratio to the 15-day median.
 - **What would make me revisit this:**
@@ -4570,7 +4617,7 @@ Three problems in the raw exports change the promotion numbers if they are handl
 | F-05 | New-platform events repeated in February 2026, every pair identical (`same_id_different_content: 0`). | 429,495 events | The comparison days of FS2602A (12 Feb) and FS2602C (11 Feb) are doubled, which lowers both sales' lift. No repeat falls inside a sale window. |
 | F-03 | Finance's list of 1,891 corrections to app promotion lines recorded with no discount. 5 match no line, and 2 repeat a line with the same value. | 1,884 lines, GHS 347,582.51 | FS2603A's net revenue and lift are overstated by up to GHS 307,125.81, about 14%. |
 
-The brief asks "how duplicates and corrections are applied" (`context/lab_brief.md`, line 81). The rubric asks that corrections be "merged safely including the awkward rows", with "before/after by time travel" (`context/grading_rubric.md`, criterion 3).
+The brief asks "how duplicates and corrections are applied" (the lab brief, line 81). The rubric asks that corrections be "merged safely including the awkward rows", with "before/after by time travel" (the grading rubric, criterion 3).
 
 ## Decision
 
@@ -4668,7 +4715,7 @@ The rules above are unchanged. What changed is how the events rule is computed a
 
 - **How it would work:** Adwoa joins `order_lines` to `corrections_applied` on (`order_id`, `line_no`) when she needs the reason.
 - **Why it is attractive:** no schema change and no write at all; the reason is already stored there.
-- **Why rejected (5.1):** the brief asks that "every corrected line … say why it was corrected" (`context/lab_brief.md`, line 30). A column added with `ALTER TABLE … ADD COLUMNS` is metadata only, and the `MERGE` already rewrites the files that hold the corrected lines, so the column costs nothing beyond today's write.
+- **Why rejected (5.1):** the brief asks that "every corrected line … say why it was corrected" (the lab brief, line 30). A column added with `ALTER TABLE … ADD COLUMNS` is metadata only, and the `MERGE` already rewrites the files that hold the corrected lines, so the column costs nothing beyond today's write.
 
 ### Alternative H: keep ranking copies with a window, but over fewer rows (fix 2a alone)
 
@@ -4730,10 +4777,10 @@ The rules above are unchanged. What changed is how the events rule is computed a
 
 ## Context
 
-The brief asks for "the layout of the curated tables (partitioning, file size, compression)" (`context/lab_brief.md`, line 81). Three readers and one job shape it:
+The brief asks for "the layout of the curated tables (partitioning, file size, compression)" (the lab brief, line 81). Three readers and one job shape it:
 
 - **Adwoa, today:** per-promotion windows of 2 hours (24 hours for Black Friday), compared with the same window on up to 8 earlier weeks (ADR-002). Every query is a time range.
-- **Adwoa, after the mid-lab change:** "the last 90 days, by day and by category" (`context/lab_brief.md`, line 30). That is a time range plus a category.
+- **Adwoa, after the mid-lab change:** "the last 90 days, by day and by category" (the lab brief, line 30). That is a time range plus a category.
 - **Module 5B:** "will read what you build" (line 13). The brief does not say how it reads. Unknown `[guess]`: most likely by time range, newest first.
 - **The single-month reprocess** must touch one month only and finish in under 3 minutes (line 26).
 
@@ -4863,7 +4910,7 @@ The month is the unit of everything else: the month reprocess replaces exactly o
 
 ## Context
 
-The brief asks for "a straight answer on whether Kloud Kart needs distributed processing for this at today's volume and at triple it, and what the cheaper alternative would have been" (`context/lab_brief.md`, line 28), "tested against at least one single-machine alternative you actually ran" (line 81).
+The brief asks for "a straight answer on whether Kloud Kart needs distributed processing for this at today's volume and at triple it, and what the cheaper alternative would have been" (the lab brief, line 28), "tested against at least one single-machine alternative you actually ran" (line 81).
 
 "This" is two different jobs, and the answer differs between them:
 
@@ -4872,7 +4919,7 @@ The brief asks for "a straight answer on whether Kloud Kart needs distributed pr
 
 Three facts frame the measurements:
 
-- **Our Spark is not a cluster.** It runs in local mode on one machine, 4 CPUs and 6 GB: no master is set in `spark-defaults.conf` or the jobs, so `spark-submit` uses its default `local[*]` (local mode verified in the container on 2026-12-14, `CLAUDE.md`), and the limits are pinned in `docker-compose.yml`. So every Spark figure here is "parallel on one box", not "spread over many machines".
+- **Our Spark is not a cluster.** It runs in local mode on one machine, 4 CPUs and 6 GB: no master is set in `spark-defaults.conf` or the jobs, so `spark-submit` uses its default `local[*]` (local mode verified in the container on 2026-12-14, project instructions), and the limits are pinned in `docker-compose.yml`. So every Spark figure here is "parallel on one box", not "spread over many machines".
 - **Volumes:** about 4,000 orders a day today, 12,000 expected within a year (line 28). The history holds 107,493,310 events and 5,089,479 order lines after cleaning; the 3× copy holds exactly three times that (`evidence/phase4_full_rebuild_3x_run1.log`).
 - **The competitors were run, not estimated.** Each one is checked against Spark's own table before its time counts.
 
@@ -4913,7 +4960,7 @@ DuckDB version 1, which checked repeats across the whole history at once, ran ou
 
 - **How it would work:** DuckDB builds the cleaned tables too, as Parquet files, and Adwoa queries them with DuckDB.
 - **Why it is attractive:** the cheapest and fastest option on the numbers above.
-- **Why rejected:** not measured. DuckDB here wrote no curated tables, so its time to build them, with corrections, reconciliation and month-by-month rewrites, is unknown `[guess]`. It would also lose the Iceberg properties the brief requires (audit trail, rollback, partition evolution) unless DuckDB's own Iceberg support covers them, which we have not checked. Rule 5 of `CLAUDE.md` and line 79 of the brief require Iceberg tables built by PySpark.
+- **Why rejected:** not measured. DuckDB here wrote no curated tables, so its time to build them, with corrections, reconciliation and month-by-month rewrites, is unknown `[guess]`. It would also lose the Iceberg properties the brief requires (audit trail, rollback, partition evolution) unless DuckDB's own Iceberg support covers them, which we have not checked. Rule 5 of the lab's hard rules and line 79 of the brief require Iceberg tables built by PySpark.
 
 ### Alternative C: Adwoa's Pandas script, or our Pandas rewrite
 
@@ -4954,7 +5001,7 @@ DuckDB version 1, which checked repeats across the whole history at once, ran ou
 
 ## Context
 
-The brief asks for a decision note on "how you dealt with uneven work across tasks" (`context/lab_brief.md`, line 81), and for "Spark UI evidence (stages, shuffle, spill, skew)" behind performance claims (`CLAUDE.md`, rule 7).
+The brief asks for a decision note on "how you dealt with uneven work across tasks" (the lab brief, line 81), and for "Spark UI evidence (stages, shuffle, spill, skew)" behind performance claims (the lab's hard rules, rule 7).
 
 In Spark, a stage finishes when its slowest task finishes. If one task gets far more work than the others, the other cores sit idle. The usual sign is a longest task far above the median task.
 
@@ -5179,6 +5226,7 @@ The figures are for the 67 promotions with status OK.
 This page explains the pipeline from the raw exports to the promotion answer.
 It covers each step, what it reads and writes, the rules it applies and how to run it.
 The rules quoted here are the ones in the code; each section names the module that holds them.
+A short module name such as `steps/load_events.py` is relative to [work/jobs/](work/jobs/); a `check_*.py` name is in [work/tests/](work/tests/); a numbered `.sh` name is in [work/run/](work/run/).
 Decisions are explained in [decisions/](decisions/), and timings in [runtime_report.md](runtime_report.md).
 
 ## The flow in one picture
@@ -5466,7 +5514,7 @@ Recovery after a failed run is in [runbooks/recovery.md](runbooks/recovery.md).
 - Each check exits 0 on pass.
 - Tests were written before the code they check. Their failing first runs are kept in evidence, for example `evidence/phase7_net_effect_tests_before.txt`.
 
-*(end of `PIPELINE.md`, 291 lines)*
+*(end of `PIPELINE.md`, 292 lines)*
 
 ---
 
@@ -5481,7 +5529,7 @@ Recovery after a failed run is in [runbooks/recovery.md](runbooks/recovery.md).
 
 | Target | Source | Status before tuning | First final series, tuned (4 CPU / 6 GB) | Final redesign series (4 CPU / 6 GB) |
 |---|---|---|---|---|
-| Full rebuild of the curated history in **< 20 min** (1,200 s), with margin for 3× growth | `context/lab_brief.md`, line 26 | **missed:** 34 min 4.6 s (2,044.6 s) | **missed:** median 1,862.5 s (31 min 2.5 s) of 4 runs, 1.55× the target | **missed by 17 s:** median 1,217 s (20 min 17 s) of 3 runs, 1.01× the target; one run of three under it (1,145 s); no margin for 3× |
+| Full rebuild of the curated history in **< 20 min** (1,200 s), with margin for 3× growth | the lab brief, line 26 | **missed:** 34 min 4.6 s (2,044.6 s) | **missed:** median 1,862.5 s (31 min 2.5 s) of 4 runs, 1.55× the target | **missed by 17 s:** median 1,217 s (20 min 17 s) of 3 runs, 1.01× the target; one run of three under it (1,145 s); no margin for 3× |
 | One month reprocessed alone in **< 3 min** (180 s), other months untouched, with margin for 3× | same line | **missed:** 292–326 s | **missed** on time: median 294 s of 4 runs, 1.6× the target; **met** on "other months untouched" (23 of 23 months' files unchanged) | **missed** on time: median 278 s (4 min 38 s) of 3 runs, 1.54× the target; **met** on "other months untouched" |
 | Where and why Adwoa's Pandas script fails: peak memory and the largest scale it survives | brief line 83; rubric criterion 1 | **done** | unchanged | unchanged |
 | The same question answered by a single-machine alternative that was actually run | brief line 81; rubric criterion 5 | **done** at 1× and 2× (the analyst's logic); like-for-like (DuckDB, corrected) **done at 1× and 3×**: 221.6 s and 648.6 s on 2 CPU / 2 GB | unchanged; DuckDB 3× repeats added: median 818.3 s | unchanged |
@@ -6185,7 +6233,7 @@ sql "SELECT count(*) FROM lake.$NS.order_lines WHERE correction_reason IS NOT NU
 
 - **Date:** 2026-12-18. Blameless; written the same day.
 - **Incident:** INC-003 in `knowledge/incidents.yaml`. A drill, run on the dev copy (`lake.kk_dev`), 4 CPU / 6 GB.
-- **What the drill asks** (`context/drills_matrix.md`, drill 1): show from the table's own history what state it was left in and whether an analyst could have seen a half-written result; recover to the correct result using the runbook; clean up what the failed run left behind.
+- **What the drill asks** (the course's drills matrix, drill 1): show from the table's own history what state it was left in and whether an analyst could have seen a half-written result; recover to the correct result using the runbook; clean up what the failed run left behind.
 
 ## Summary
 
@@ -6286,7 +6334,7 @@ From the snapshot history of every table, before and after (`evidence/drill1_dev
 
 - **Date:** 2026-12-18. Blameless; written the same day.
 - **Incident:** INC-004 in `knowledge/incidents.yaml`. A drill, run on the dev copy (`lake.kk_dev`), 4 CPU / 6 GB.
-- **What the drill asks** (`context/drills_matrix.md`, drill 2): a column changes in a new export dropped beside the history. The pipeline must handle it correctly or stop loudly with a clear message. Silently producing wrong numbers is the failure being tested.
+- **What the drill asks** (the course's drills matrix, drill 2): a column changes in a new export dropped beside the history. The pipeline must handle it correctly or stop loudly with a clear message. Silently producing wrong numbers is the failure being tested.
 
 ## Summary
 
@@ -6342,7 +6390,7 @@ A new order export was dropped beside the dev exports. In it, the discount colum
 - **Trigger (deliberate):** a re-export of the 2026-10-02 dev order export with `discount_ghs` renamed `discount_amount_ghs` (same values, same type) and `exported_at` 7 days later (`work/jobs/drill2_make_export.py`). The 9,226 dev exports were linked, never copied or changed. The dev folder stays read-only.
 - **Why it would have been silent without the gate:** a production read names its columns (`schemas.ORDERS_V2`, explicit, by name). Spark fills a column the file lacks with NULL and raises no error. The order-lines step rejects a line only when an id or a timestamp is NULL, not the discount. So the lines would have loaded.
 - **Contributing factor in the drill tooling (found by the gate):** the file differed from its source in two ways, not one. `pyarrow.parquet.read_table` on one file inside an `export_date=…` folder reads the folder name as a partition column. The tool then wrote that column into the new file. The gate reported it as `unexpected 'export_date:dictionary<…>'`. The rename alone fails the gate (`missing discount_ghs`), so the drill's verdict holds. The counterfactual is not affected either: the explicit schema has no `export_date`, so the extra column is ignored. Fixed in the tool (`partitioning=None`, checked in the container: footer columns only). The same pitfall had been caught once before, in Phase 4, by the 3× copy tool's own test (`evidence/phase4_replicate_tests_run1_partition_column.txt`); the lesson stayed in that tool and was not carried to the new one, which had no test of its own. Any new tool that rewrites an export should check that the new file's footer equals the source's apart from the intended change. The drill2 folder was not rebuilt, because nothing is deleted until all phases are done.
-- **Why the run stops instead of quarantining the file:** raw exports are evidence and are never moved (CLAUDE.md, rule 4). The gate checks every file before anything is written, so the only safe action is to stop the whole run.
+- **Why the run stops instead of quarantining the file:** raw exports are evidence and are never moved (the lab's hard rules, rule 4). The gate checks every file before anything is written, so the only safe action is to stop the whole run.
 
 ## What the runbook got right, and what it got wrong
 
@@ -6412,13 +6460,13 @@ incidents:
     table: lake.kk_dev.order_lines
     month: null
     symptom: "dev build 20261215T161144Z-34b1ac33 (--from-step order_lines) failed in the corrections step after 7.2 s: AnalysisException INVALID_NON_DETERMINISTIC_EXPRESSIONS on the MERGE condition ((order_id = order_id) AND (line_no = line_no)), exists(order_id, line_no)."
-    root_cause: "[high, reproduced read-only 2026-12-15, evidence/inc001_repro_dev.txt, work/scratch/inc001_repro.py] Copy-on-write MERGE is rewritten into ReplaceData whose condition is exists(subquery over the source); Spark requires that condition to be deterministic. The source view corrections_to_apply descends from read_corrections_raw, whose source_row is monotonically_increasing_id(), the only non-deterministic expression in its analysed plan. Proof by variants, analysed with command execution off (no write): A module as is -> same INVALID_NON_DETERMINISTIC_EXPRESSIONS text; B same plan with source_row = lit(0) -> analysis OK (so first()/collect_set in classify() are not the cause); C collect + createDataFrame and D localCheckpoint -> analysis OK and EXPLAIN plans, same 28 rows as A. Contributing factor: the crafted-row test checks classification only and never runs the MERGE. Open [guess]: B passes analysis but EXPLAIN reports a planning error with an empty message; not investigated, since the chosen fix must pass both."
+    root_cause: "[high, reproduced read-only 2026-12-15, evidence/inc001_repro_dev.txt, work/jobs/adhoc/inc001_repro.py] Copy-on-write MERGE is rewritten into ReplaceData whose condition is exists(subquery over the source); Spark requires that condition to be deterministic. The source view corrections_to_apply descends from read_corrections_raw, whose source_row is monotonically_increasing_id(), the only non-deterministic expression in its analysed plan. Proof by variants, analysed with command execution off (no write): A module as is -> same INVALID_NON_DETERMINISTIC_EXPRESSIONS text; B same plan with source_row = lit(0) -> analysis OK (so first()/collect_set in classify() are not the cause); C collect + createDataFrame and D localCheckpoint -> analysis OK and EXPLAIN plans, same 28 rows as A. Contributing factor: the crafted-row test checks classification only and never runs the MERGE. Open [guess]: B passes analysis but EXPLAIN reports a planning error with an empty message; not investigated, since the chosen fix must pass both."
     half_written_visible: false
     snapshots:
       before: "7346797631725199156 (step-3 post-review run 20261215T154007Z-7a4a4bc5)"
       failed: "none: no MERGE commit. 3032010900440558835 (16:12:32.998 UTC, overwrite, 101,727 records) is this run's step-3 write, correct and uncorrected, tagged before_corrections"
       recovered: "1170927676119751722 (MERGE, child of 5619627867202953105 = tag before_corrections), dev run 20261216T021911Z-e5d04f28"
-    state_verified: "[high, read-only 2026-12-15, evidence/inc001_state_dev.txt, work/scratch/inc001_state.py] main = tag before_corrections = 3032010900440558835; no snapshot after it; corrections_applied does not exist; rejects hold no source 'corrections' rows (order_lines 4,296 from this run, events_new 8,288 from run 20261215T151712Z-64714718); reconciliation has 0 rows for this run, last three runs 53 rows each, 0 unbalanced; current totals 101,727 lines, discount GHS 2,575,744.09, net GHS 117,984,455.60 and 28 promotion lines (not FREEGIFT) with discount 0, all equal to the step-4 dry run's before figures."
+    state_verified: "[high, read-only 2026-12-15, evidence/inc001_state_dev.txt, work/jobs/adhoc/inc001_state.py] main = tag before_corrections = 3032010900440558835; no snapshot after it; corrections_applied does not exist; rejects hold no source 'corrections' rows (order_lines 4,296 from this run, events_new 8,288 from run 20261215T151712Z-64714718); reconciliation has 0 rows for this run, last three runs 53 rows each, 0 unbalanced; current totals 101,727 lines, discount GHS 2,575,744.09, net GHS 117,984,455.60 and 28 promotion lines (not FREEGIFT) with discount 0, all equal to the step-4 dry run's before figures."
     recovery: "Fixed the code (follow-ups 1 and 3), then the student reran the dev build --from-step order_lines: run 20261216T021911Z-e5d04f28, exit 0, wall 3 min 54 s on 4 CPU / 6 GB (order lines 42.0 s, corrections 12.2 s, reconcile 149.7 s). Step 3 rewrote order_lines (5619627867202953105); CREATE OR REPLACE TAG moved before_corrections onto it; the MERGE committed 1170927676119751722 (1 data file rewritten, 4,520 records = all of 2026-03). Verified read-only (evidence/phase3_step4_state_dev_run1.txt): 28 applied, discount_before 0 on all, +GHS 2,209.00, only 2026-03 changes between tag and main."
     reconciled_detail: "run 20261216T021911Z-e5d04f28: 54 balance rows, 0 unbalanced; corrections 35 = 28 + 5 NO_MATCHING_LINE + 2 REPEATED_CORRECTION; row ids 0/0/0 for events, order_lines and corrections (work/reports/reconcile_dev.json)."
     cleanup: "none needed: no failed commit, so no orphan data files from the MERGE (it never planned). Superseded order_lines snapshots stay until maintenance (step 7)."
@@ -6526,7 +6574,7 @@ Work through these in order. Each phase has a finish line; don't start the next 
 
 The student wants to **understand** each phase, not just finish it. Before starting a phase, explain in a few sentences what it's for and how it serves Nana. At the end, summarise what was learned.
 
-Before marking any phase done: run `graded-project-guard`, check the phase's evidence against `context/grading_rubric.md`, and `/verify` the "done when". Review new code with `/python-review`.
+Before marking any phase done: run `graded-project-guard`, check the phase's evidence against the grading rubric, and `/verify` the "done when". Review new code with `/python-review`.
 
 Efficiency rules: develop on the small `--scale` copy, run the full history only to confirm and measure; reuse the skills; don't redo work that a later phase redoes anyway.
 
@@ -6595,9 +6643,9 @@ Evidence: `evidence/phase0_generate_dev.txt` and `evidence/phase0_generate_histo
 **Why:** you can't clean or trust what you haven't looked at; this phase produces `data_findings.md`, which is graded on its own.
 
 1. `/profile-exports` the dev copy, then confirm on the full history.
-2. Settle every item in `context/data_hypotheses.md` (confirmed → finding, plus a pipeline rule and a reason code; ruled out → "Looked wrong, is not wrong"; untested → "Could not verify"). Add every new problem found.
+2. Settle every item in [knowledge/data_hypotheses.md](knowledge/data_hypotheses.md) (confirmed → finding, plus a pipeline rule and a reason code; ruled out → "Looked wrong, is not wrong"; untested → "Could not verify"). Add every new problem found.
 3. Write explicit schemas to `work/jobs/schemas.py`.
-4. Draft `data_findings.md` using `h3lp/` templates, ranked by danger to the promotion decision, with counts that reconcile. Fill "Looked wrong, is not wrong": the decoys are graded.
+4. Draft `data_findings.md` using the course templates, ranked by danger to the promotion decision, with counts that reconcile. Fill "Looked wrong, is not wrong": the decoys are graded.
 5. The student writes a dated three-sentence guess: "does this job need Spark?" (kept for comparison in Phase 7). **Kept in [`evidence/phase1_spark_guess.md`](evidence/phase1_spark_guess.md)** (2026-12-15).
 
 **Done when:** every finding ranked with evidence; schemas written.
@@ -6629,7 +6677,7 @@ Evidence: `evidence/phase0_generate_dev.txt` and `evidence/phase0_generate_histo
 8. `customer_id`: v1 is an int; v2 is `C` + 7 zero-padded digits.
 9. Probable decoys: FREEGIFT zero-price lines (code not in calendar); web/desktop have no `app_version`; search events have no product/price; Lagos ~5%; Black Friday 24 h with category `ALL`; empty `year=2024/month=09` file; old-platform guests have NULL `customer_id` (never on purchases).
 
-**Done 2026-12-15:** lead 6's boundaries confirmed on history; full history profile run; `reports/profile_report.html` built: 8 charts, hover values, a table view per chart, light and dark mode; checked by headless-Edge screenshots (`work/jobs/profiling/build_profile_report.py` plus `report_charts.py`, `report_svg.py`, `report_content.py`, `report_assets.py`; standard library only; rerun with `python work/jobs/profiling/build_profile_report.py`); H1-H8 settled (results table at the end of `context/data_hypotheses.md`); `data_findings.md` drafted with F-01..F-09, the reconciliation, 10 decoys and "Could not verify"; Phase 1 claims added to `CLAIMS.md`. Correction made on the way: Finance's corrections add GHS 347,582.51 over the 1,884 distinct lines, not the 347,812.51 the profile sums (it counts the 2 repeated lines twice; `evidence/phase1_corrections_distinct_total.txt`).
+**Done 2026-12-15:** lead 6's boundaries confirmed on history; full history profile run; `reports/profile_report.html` built: 8 charts, hover values, a table view per chart, light and dark mode; checked by headless-Edge screenshots (`work/jobs/profiling/build_profile_report.py` plus `report_charts.py`, `report_svg.py`, `report_content.py`, `report_assets.py`; standard library only; rerun with `python work/jobs/profiling/build_profile_report.py`); H1-H8 settled (results table at the end of [knowledge/data_hypotheses.md](knowledge/data_hypotheses.md)); `data_findings.md` drafted with F-01..F-09, the reconciliation, 10 decoys and "Could not verify"; Phase 1 claims added to `CLAIMS.md`. Correction made on the way: Finance's corrections add GHS 347,582.51 over the 1,884 distinct lines, not the 347,812.51 the profile sums (it counts the 2 repeated lines twice; `evidence/phase1_corrections_distinct_total.txt`).
 
 **Next (to close Phase 1), done 2026-12-15:** the student reviews `data_findings.md`; the student writes the dated "does this need Spark?" guess; `/python-review` on `check_order_ts_shift.py` and `build_profile_report.py`; graded-project-guard check against rubric criterion 1; then set Status to done.
 
@@ -6650,7 +6698,7 @@ Evidence: `evidence/phase0_generate_dev.txt` and `evidence/phase0_generate_histo
 1. PySpark batch jobs in `work/jobs/`, built-ins only, explicit schemas, raw untouched.
 2. Curated Iceberg tables in `lake` with `COMMENT`s on every table and column: events, orders/order lines, products, promotions; a rejects/quarantine table with reason codes; the **schema gate** on every raw read.
 3. Duplicates handled per the profile findings; Finance's corrections merged so that **before and after** are both showable by time travel (record the snapshot before the corrections). Give each **awkward row** a stated rule: corrections that match no line, hit a line twice, conflict, or target a duplicated line.
-4. The **promotion-performance table**: per promotion, views, cart adds, purchases, orders and net revenue inside the window vs. comparable ordinary windows, plus lift (see `context/promotion_lift.md`).
+4. The **promotion-performance table**: per promotion, views, cart adds, purchases, orders and net revenue inside the window vs. comparable ordinary windows, plus lift (see the course's note on promotion lift).
 5. Commands: full rebuild; **single-month reprocess** (touches only that month); **maintenance job** (expire snapshots, remove orphan files, compact, rewrite manifests), recording its **effect** (file counts, snapshot counts, bytes before and after).
 6. A test in `work/tests/` proving a **single-month reprocess gives the same result as a full rebuild** (per-month row counts plus a checksum of key columns).
 7. `/reconcile-rows` after every build.
@@ -6701,7 +6749,7 @@ Evidence: `evidence/phase0_generate_dev.txt` and `evidence/phase0_generate_histo
 - **Caveat on the times:** the laptop was in Modern Standby from 14:19:26 to 14:35:24 (958 s; Windows System log, Kernel-Power 506/507), during reconcile. The step timer is `time.perf_counter` (monotonic, stops during suspend), the log clock is wall time, so the 65 min 9 s total and the 1,608 s include about 15–16 min of sleep `[high]`. Without it the run is about 49–50 min `[med]`. Events (2,237.8 s) agrees with its log clock; a 3 s standby at 13:42:59 is inside it. Phase 4 rule: sleep turned off for every timed run.
 - Counts, all equal to `data_findings.md`: kept 107,493,310 (old 35,338,131 + new 72,155,179); `DUPLICATE_EVENT` 429,495 (all 2026-02); `OUT_OF_HISTORY` 583 (113 in 2024-09, 470 in 2026-10); products 1,200 = 1,200 + 0, promotions 74 = 74 + 0. All 29 balance rows OK; gate = rows read for every source; row ids missing 0, written twice 0, no raw ancestor 0.
 - Table state (`evidence/phase3_step2_events_state_history.txt`, read-only check, 2 min 44 s on 4 CPU / 6 GB): `lake.kk.events` 24 monthly partitions, **33 files, 2,335,467,489 bytes**, one snapshot (overwrite); COMMENTs on every column of `events`, `rejects`, `reconciliation`; rejects all from this run; `reconciliation` one run, 29 rows, 0 unbalanced. Per-month rows and checksums saved there for the step-6 month-equals-rebuild test.
-- F-05 answered (`evidence/phase3_f05_repeats_in_windows_history.txt`, `work/scratch/feb_repeats_windows.py`, 56 s): 0 of 429,495 repeats fall inside the three February flash windows. They sit on 10–12 Feb (each day doubled) plus 124 on 9 Feb and 290 on 13 Feb. They would have doubled two baseline days (Thu 12 Feb for FS2602A, Wed 11 Feb for FS2602C), not the sales themselves. `data_findings.md` F-05 and ASSUMPTIONS A3 updated.
+- F-05 answered (`evidence/phase3_f05_repeats_in_windows_history.txt`, `work/jobs/adhoc/feb_repeats_windows.py`, 56 s): 0 of 429,495 repeats fall inside the three February flash windows. They sit on 10–12 Feb (each day doubled) plus 124 on 9 Feb and 290 on 13 Feb. They would have doubled two baseline days (Thu 12 Feb for FS2602A, Wed 11 Feb for FS2602C), not the sales themselves. `data_findings.md` F-05 and ASSUMPTIONS A3 updated.
 
 **Step 3 decisions, approved by the student (2026-12-15).** Convenient choice → alternative; the duplicates ADR cites 3.1–3.2, the layout ADR 3.9.
 - **3.1 F-01 winner:** one row per (`order_id`, `line_no`), latest `exported_at` wins; older copy → rejects `REEXPORT_DUPLICATE` with the superseding row and the status change in the detail. A tie on `exported_at` between valid copies **stops the run** (nothing says which is current). Rejected: keep earliest (31,012 lines stay `pending`, A2); an SCD history table (the rejects payload already keeps the raw row).
@@ -6721,9 +6769,9 @@ Evidence: `evidence/phase0_generate_dev.txt` and `evidence/phase0_generate_histo
 
 **Step 3 code (uncommitted):** `steps/load_order_lines.py`, `ddl/order_lines.sql`, test `work/tests/check_classify_order_lines.py`: PASS, 12 kept/rejected cases + 4 stop cases (the test was written with the code, so no failing "before" run exists). the quality-standards static check: 0 errors, 0 warnings. Fixed on the way: `schema_gate.Checked.path` comment claimed it equals Spark's `_metadata.file_path`; Spark reports `file:<path>` (it never mattered in step 2, which compares gate totals per source).
 
-**Step 3 dry run on dev (read only, nothing written, 2026-12-15, 4 CPU / 6 GB, wall 2 min 26 s, not a measurement; `evidence/phase3_step3_dry_run_dev.txt`, `work/scratch/order_lines_dry_run.py`):** no export tie, no unexplained time gap, no unknown promo code. Kept 101,727; `REEXPORT_DUPLICATE` 4,296 (all 2025-11): both equal `profile_dev.json`. Superseded copies whose status changed: 33 + 511 + 19 = 563, equal to the profile. Orders 57,909, equal to `order_ts_shift_dev.json`. Rules: `PURCHASE_EVENT` 76,258 lines, `ORDER_TS_APP_PLUS_1H` 25,469 lines; gaps only 0 min (app, web, whatsapp) and 60 min (app). Decision 3.4 check: purchase-time spread within an order is at most 54 s, 0 orders over 60 s, 0 orders without a purchase event, 0 purchase orders without lines, and purchase events per order = lines per order for all 57,909 orders (one purchase event per line, `[high]` on dev). 23 lines change month (shifted orders in a month's first hour move back one month). Products missing from the catalogue 0. Balance per export file: 25 of 25 files gate = re-read = kept + rejected; 2025-12-02 balances as 4,296 = 0 + 4,296.
+**Step 3 dry run on dev (read only, nothing written, 2026-12-15, 4 CPU / 6 GB, wall 2 min 26 s, not a measurement; `evidence/phase3_step3_dry_run_dev.txt`, `work/jobs/adhoc/order_lines_dry_run.py`):** no export tie, no unexplained time gap, no unknown promo code. Kept 101,727; `REEXPORT_DUPLICATE` 4,296 (all 2025-11): both equal `profile_dev.json`. Superseded copies whose status changed: 33 + 511 + 19 = 563, equal to the profile. Orders 57,909, equal to `order_ts_shift_dev.json`. Rules: `PURCHASE_EVENT` 76,258 lines, `ORDER_TS_APP_PLUS_1H` 25,469 lines; gaps only 0 min (app, web, whatsapp) and 60 min (app). Decision 3.4 check: purchase-time spread within an order is at most 54 s, 0 orders over 60 s, 0 orders without a purchase event, 0 purchase orders without lines, and purchase events per order = lines per order for all 57,909 orders (one purchase event per line, `[high]` on dev). 23 lines change month (shifted orders in a month's first hour move back one month). Products missing from the catalogue 0. Balance per export file: 25 of 25 files gate = re-read = kept + rejected; 2025-12-02 balances as 4,296 = 0 + 4,296.
 
-**V1 vs V2 order-export check (read only, 2026-12-15, 4 CPU / 6 GB, wall 3 min 24 s; `evidence/phase3_orders_by_version_history.txt`, `work/scratch/orders_by_version.py`):** closes a Phase 1 gap (the order profile pooled both contracts except row counts, `customer_id` patterns and the F-02 shift). The two contracts carry the same meaning: added to "Looked wrong, is not wrong". New: **F-10** (November 2025 statuses are final because they come from the re-export; about 11% `pending` elsewhere), an input to the D1 ADR on how `pending` counts.
+**V1 vs V2 order-export check (read only, 2026-12-15, 4 CPU / 6 GB, wall 3 min 24 s; `evidence/phase3_orders_by_version_history.txt`, `work/jobs/adhoc/orders_by_version.py`):** closes a Phase 1 gap (the order profile pooled both contracts except row counts, `customer_id` patterns and the F-02 shift). The two contracts carry the same meaning: added to "Looked wrong, is not wrong". New: **F-10** (November 2025 statuses are final because they come from the re-export; about 11% `pending` elsewhere), an input to the D1 ADR on how `pending` counts.
 
 **Reconciliation storage (option A, taken on the student's "continue", 2026-12-15):** order lines balance per export file in `reconciliation` through a new nullable `source_file` column (NULL for events and reference rows), added to existing tables with `ALTER TABLE … ADD COLUMNS` (no rewrite). Rejected (B): storing the export label in `data_month` (two meanings in one column).
 
@@ -6738,7 +6786,7 @@ Evidence: `evidence/phase0_generate_dev.txt` and `evidence/phase0_generate_histo
 **Step 3 rerun check, run 20261215T153035Z-170cec50 (`--from-step order_lines`, 4 CPU / 6 GB, wall 2 min 44 s; order lines 39.0 s, reconcile 108.0 s):** products, promotions and events reused at their logged snapshots (events 299858771367792379), all still balancing. Per-month and per-file rows and checksums, rules, orders, comments and files identical to run 1 (`diff` empty; `evidence/phase3_step3_order_lines_state_dev_run1.txt`, `evidence/phase3_step3_order_lines_state_dev_run2.txt`). One snapshot added (overwrite), live files still 24 / 2,446,738 bytes; rejects still 4,296 from one run (not doubled); `reconciliation` holds both runs, 53 rows each, 0 unbalanced, 25 per-file rows each. The `reconciliation` migration did not run twice.
 
 **Step 3 code review (python-reviewer, 2026-12-15), each point checked:** no defect that crashes, loses, doubles or mislabels a kept row.
-- Disproved: "`''` in a SQL COMMENT drops the apostrophe": the migrated `lake.kk_dev.reconciliation.data_month` comment reads "row's" (`work/scratch/comment_check.py`), as step 2 found.
+- Disproved: "`''` in a SQL COMMENT drops the apostrophe": the migrated `lake.kk_dev.reconciliation.data_month` comment reads "row's" (`work/jobs/adhoc/comment_check.py`), as step 2 found.
 - Fixed: `migrate` decided "done" from the column alone, so a run failing after `ADD COLUMNS` would leave the comments stale for good. It now also needs the new table comment, skips only `ADD COLUMNS` when the column exists, and repeats the safe comment statements.
 - Fixed: a partial run looked like a full rebuild in the audit. The log and `reconcile_<dataset>.json` now carry `from_step`, `full_rebuild`, the reused snapshot ids and the events snapshot `order_ts` was taken from.
 - Fixed: an unbalanced export file was reported as "order_lines None"; the failure now names the file.
@@ -6770,13 +6818,13 @@ Evidence: `evidence/phase0_generate_dev.txt` and `evidence/phase0_generate_histo
 
 **Step 4 code (uncommitted):** `steps/apply_corrections.py`, `ddl/corrections_applied.sql`, `common/lake.current_snapshot` (moved from `build_history.py`, now shared); `build_history.py` runs corrections straight after order lines and reconciles corrections in total with a row-id check. Test `work/tests/check_classify_corrections.py` written **before** the module: first run failed (`ModuleNotFoundError`, exit 1), then PASS with 11 row cases and 2 stop cases. the quality-standards static check: 0 errors, 0 warnings.
 
-**Step 4 dry run on dev (read only: no tag, no MERGE; 2026-12-15, 4 CPU / 6 GB, wall 43 s; `evidence/phase3_step4_dry_run_dev.txt`, `work/scratch/corrections_dry_run.py`):** decidable (no conflicting values, no line already discounted). 35 = 28 applied + 5 `NO_MATCHING_LINE` + 2 `REPEATED_CORRECTION`, equal to `profile_dev.json` (30 matched rows, 2 repeats, 5 unmatched). Discount added GHS 2,209.00 on 28 app lines (all 2026-03 on dev); the 5 orphans total GHS 1,136.00, as in F-03. Promotion lines (not FREEGIFT) with discount 0: 28 before, 0 left after. Before totals: 101,727 lines, discount GHS 2,575,744.09, net GHS 117,984,455.60.
+**Step 4 dry run on dev (read only: no tag, no MERGE; 2026-12-15, 4 CPU / 6 GB, wall 43 s; `evidence/phase3_step4_dry_run_dev.txt`, `work/jobs/adhoc/corrections_dry_run.py`):** decidable (no conflicting values, no line already discounted). 35 = 28 applied + 5 `NO_MATCHING_LINE` + 2 `REPEATED_CORRECTION`, equal to `profile_dev.json` (30 matched rows, 2 repeats, 5 unmatched). Discount added GHS 2,209.00 on 28 app lines (all 2026-03 on dev); the 5 orphans total GHS 1,136.00, as in F-03. Promotion lines (not FREEGIFT) with discount 0: 28 before, 0 left after. Before totals: 101,727 lines, discount GHS 2,575,744.09, net GHS 117,984,455.60.
 
 **Step 4 dev build FAILED, run 20261215T161144Z-34b1ac33 (`--from-step order_lines`, 2026-12-15, wall 1 min 13 s):** order lines ok (same counts as before, 41.8 s); corrections failed after 7.2 s with `INVALID_NON_DETERMINISTIC_EXPRESSIONS` on the MERGE. Logged as **INC-001** in `knowledge/incidents.yaml`. Likely cause `[med]`: the MERGE source descends from `monotonically_increasing_id()` (CSV row numbers); the crafted-row test never runs the MERGE. Expected state `[med, not yet verified]`: order lines correct and uncorrected, tag `before_corrections` already created, no MERGE, no `corrections_applied`, no corrections rejects, no reconciliation row for this run.
 
 **INC-001 diagnosis (read only, 2026-12-15, 4 CPU / 6 GB):**
-- State as expected `[high]` (`evidence/inc001_state_dev.txt`, `work/scratch/inc001_state.py`, 24 s): `main` = tag `before_corrections` = 3032010900440558835 (this run's step-3 write, 101,727 lines, uncorrected); no MERGE commit; no `corrections_applied`; no corrections rejects; 0 reconciliation rows for the run; totals equal the dry run's before figures. No half-result was visible, nothing to clean up.
-- Root cause confirmed `[high]` (`evidence/inc001_repro_dev.txt`, `work/scratch/inc001_repro.py`): the MERGE analysed with command execution off (no write). Source as built → the same `INVALID_NON_DETERMINISTIC_EXPRESSIONS`; same plan with `source_row` = constant → analysis OK, so `monotonically_increasing_id()` is the cause, not `first()`/`collect_set`; collected + `createDataFrame` and `localCheckpoint` → OK, same 28 rows. The constant-id variant still fails at planning with an empty message `[guess]`, not investigated.
+- State as expected `[high]` (`evidence/inc001_state_dev.txt`, `work/jobs/adhoc/inc001_state.py`, 24 s): `main` = tag `before_corrections` = 3032010900440558835 (this run's step-3 write, 101,727 lines, uncorrected); no MERGE commit; no `corrections_applied`; no corrections rejects; 0 reconciliation rows for the run; totals equal the dry run's before figures. No half-result was visible, nothing to clean up.
+- Root cause confirmed `[high]` (`evidence/inc001_repro_dev.txt`, `work/jobs/adhoc/inc001_repro.py`): the MERGE analysed with command execution off (no write). Source as built → the same `INVALID_NON_DETERMINISTIC_EXPRESSIONS`; same plan with `source_row` = constant → analysis OK, so `monotonically_increasing_id()` is the cause, not `first()`/`collect_set`; collected + `createDataFrame` and `localCheckpoint` → OK, same 28 rows. The constant-id variant still fails at planning with an empty message `[guess]`, not investigated.
 
 **INC-001 fix, approved by the student (2026-12-15):**
 - **4.10 Freeze the classified corrections on the driver before any write** (`apply_corrections.freeze`: collect, `createDataFrame` with the same schema; stop above `MAX_CORRECTIONS_IN_MEMORY` = 100,000). The MERGE, `corrections_applied`, the rejects and the counts read the same fixed rows. It also removes a second risk `[med]`: a cached frame reading `order_lines` could be recomputed after the MERGE and record corrected values as `discount_before`. Rejected: `localCheckpoint` (rows on executors, lost if one fails); deterministic row ids alone (still fails planning, keeps the recompute risk).
@@ -6785,7 +6833,7 @@ Evidence: `evidence/phase0_generate_dev.txt` and `evidence/phase0_generate_histo
 **Step 4 dev build, run 20261216T021911Z-e5d04f28 (`--from-step order_lines`, run by the student, 2026-12-16, 4 CPU / 6 GB, wall 3 min 54 s; gate 5.1 s, order lines 42.0 s, corrections 12.2 s, reconcile 149.7 s; not a tuned measurement):** exit 0; recovers INC-001.
 - Corrections: 35 = 28 applied + 5 `NO_MATCHING_LINE` (GHS 1,136.00) + 2 `REPEATED_CORRECTION` (GHS 94.50), equal to the dry run. Verify: lines changed 28, other columns changed 0, rows only one side 0, discount added GHS 2,209.00 = sum in `corrections_applied`, promotion lines with discount 0 after 0.
 - Before (`VERSION AS OF 'before_corrections'`) → after: 101,727 → 101,727 lines; discount GHS 2,575,744.09 → 2,577,953.09; net GHS 117,984,455.60 → 117,982,246.60 (−2,209.00).
-- Table state (`evidence/phase3_step4_state_dev_run1.txt`, `work/scratch/corrections_state.py`, read only, 40 s): tag = parent of `main`; the MERGE rewrote 1 of 24 data files (4,520 records, all of 2026-03; copy-on-write); per-month rows, discount and full-row checksums differ between tag and main in 2026-03 only. `corrections_applied` 28 rows, all 12 columns commented, `discount_before_ghs` 0 on all (the recompute risk of 4.10 did not occur), snapshot ids equal the tag and `main`. Rejects for corrections all from this run.
+- Table state (`evidence/phase3_step4_state_dev_run1.txt`, `work/jobs/adhoc/corrections_state.py`, read only, 40 s): tag = parent of `main`; the MERGE rewrote 1 of 24 data files (4,520 records, all of 2026-03; copy-on-write); per-month rows, discount and full-row checksums differ between tag and main in 2026-03 only. `corrections_applied` 28 rows, all 12 columns commented, `discount_before_ghs` 0 on all (the recompute risk of 4.10 did not occur), snapshot ids equal the tag and `main`. Rejects for corrections all from this run.
 - Reconciliation: 54 rows, 0 unbalanced; corrections 35 = 28 + 7; row ids 0 / 0 / 0 for events, order lines and corrections; the other units as before.
 - Log noise, not a defect: `WindowExec: No Partition Defined` comes from numbering the distinct source files in `reconcile.id_check` (at most 9,257 rows on history).
 
@@ -6812,18 +6860,18 @@ Evidence: `evidence/phase0_generate_dev.txt` and `evidence/phase0_generate_histo
 - Corrections: 1,891 = 1,884 applied + 5 `NO_MATCHING_LINE` (GHS 1,136.00) + 2 `REPEATED_CORRECTION` (GHS 230.00). `INVALID_VALUE` 0 and `NO_CHANGE` 0. Equal to `data_findings.md` F-03.
 - Verify: lines changed 1,884; discount added GHS 347,582.51, equal to the sum in `corrections_applied`; per-line mismatches 0; duplicate keys 0; other columns changed 0; rows only one side 0; promotion lines (not FREEGIFT) with discount 0 after the MERGE: 0.
 - Before (`VERSION AS OF 'before_corrections'`) → after (`main`): lines 5,089,479 → 5,089,479. Discount GHS 113,329,123.69 → 113,676,706.20. Net (all statuses, as stored) GHS 6,359,239,344.68 → 6,358,891,762.17, which is −347,582.51.
-- Table state (`evidence/phase3_step4_state_history.txt`, `work/scratch/corrections_state.py`, read only, 38 s on 4 CPU / 6 GB): tag `before_corrections` (874195001694858532) is the parent of `main` (1849824966093061331). The MERGE rewrote 1 of 24 data files (233,851 records, the whole of 2026-03; copy-on-write). Per-month rows, discount and full-row checksums are identical between tag and `main` in 23 months, and differ only in 2026-03: discount 1,766,617.45 → 2,114,199.96. **All 1,884 corrected lines are app lines in order month 2026-03** (new fact on history, as on dev). `corrections_applied` 1,884 rows, all 12 columns commented, `discount_before_ghs` 0 on all, its snapshot ids equal the tag and `main`. Corrections rejects all from this run. The comment migration (`ddl/corrections_comments_no_change.sql`) ran on `lake.kk`: `rejects.reason_code` and the `corrections_applied` table comment both list NO_CHANGE. `sync_comments` logs nothing, so this was confirmed from the comments, not from the log.
+- Table state (`evidence/phase3_step4_state_history.txt`, `work/jobs/adhoc/corrections_state.py`, read only, 38 s on 4 CPU / 6 GB): tag `before_corrections` (874195001694858532) is the parent of `main` (1849824966093061331). The MERGE rewrote 1 of 24 data files (233,851 records, the whole of 2026-03; copy-on-write). Per-month rows, discount and full-row checksums are identical between tag and `main` in 23 months, and differ only in 2026-03: discount 1,766,617.45 → 2,114,199.96. **All 1,884 corrected lines are app lines in order month 2026-03** (new fact on history, as on dev). `corrections_applied` 1,884 rows, all 12 columns commented, `discount_before_ghs` 0 on all, its snapshot ids equal the tag and `main`. Corrections rejects all from this run. The comment migration (`ddl/corrections_comments_no_change.sql`) ran on `lake.kk`: `rejects.reason_code` and the `corrections_applied` table comment both list NO_CHANGE. `sync_comments` logs nothing, so this was confirmed from the comments, not from the log.
 - Reconciliation: 55 rows, 0 unbalanced (dev 54; history adds `events_old` 2024-09). Corrections 1,891 = 1,884 + 7; all 25 export files and all 28 event months balance; row ids missing / written twice / no raw ancestor 0 / 0 / 0 for events, order lines and corrections.
 - Log noise, as on dev: `WindowExec: No Partition Defined` from `reconcile.id_check`.
 
 **Step 4 done (dev and history), 2026-12-16.** INC-001 closed in `knowledge/incidents.yaml`.
 
-**Step 5 decisions, approved by the student (2026-12-16).** Written up as `decisions/ADR-001-net-revenue-definition.md` (D1) and `decisions/ADR-002-promotion-baseline.md` (D2). Facts behind them: `evidence/phase3_step5_inputs_history.txt` (`work/scratch/promo_inputs_check.py`, read only, 30 s on 4 CPU / 6 GB).
+**Step 5 decisions, approved by the student (2026-12-16).** Written up as `decisions/ADR-001-net-revenue-definition.md` (D1) and `decisions/ADR-002-promotion-baseline.md` (D2). Facts behind them: `evidence/phase3_step5_inputs_history.txt` (`work/jobs/adhoc/promo_inputs_check.py`, read only, 30 s on 4 CPU / 6 GB).
 - **5.1 What a window counts:** the promotion's category inside the window (ALL = every category), for the promotion and for its comparison windows alike. Coded lines alone cannot have a comparison, because ordinary days carry no code. The promotion's own coded lines, their net revenue and their discount are stored as extra columns. Rejected: coded lines as the headline (no lift possible).
 - **5.2 `pending` counts in the headline** (90.7% of pending lines settled as delivered in the one month we see settled, F-01), with `pending_net_revenue_ghs` stored, so delivered-only is the headline minus it. `net_revenue_incl_returns_ghs` keeps the analyst's rule. Rejected: delivered only (understates the 23 months exported two days after month end by about 11% against November 2025); scaling by 90.7% (an estimate presented as a measurement).
 - **5.3 Up to 8 weeks back for 4 clean windows; fewer are used and counted** (`baseline_windows`). The low-traffic line is 50% of the centred 15-day median, the Phase 1 rule. Checked on the history: only the two outage days fall under 60%; next are 2025-11-30 (0.615, in Black Friday week) and 2025-12-25 (0.713). FS2410A and FS2410B have no clean window before them (history starts 2024-10-01), and FS2410C has 2. Their lift is NULL or rests on 2 windows. Rejected: looking forward after the sale (post-sale dip).
 - **5.4 Audit table `promo_windows`:** every candidate window, used or skipped with its reason, the day's events and 15-day median, and the measures of every used window (all three revenue figures).
-- **5.5 Window membership by event time** (purchase event for order lines), decided 2026-12-16 and reported to the student. 1,665 coded lines (984 orders, net GHS 3,208,539.52, all statuses) have a purchase event under 1 minute before their window starts and a recorded time inside it (`evidence/phase3_step5_coded_outside_history.txt`, `work/scratch/coded_outside_check.py`). They stay out of the window measures, and are shown per promotion as `coded_lines_outside_window`. Rejected: the recorded time at the edge (two clocks in one table; F-02 chose the purchase event). ADR-002, alternative D.
+- **5.5 Window membership by event time** (purchase event for order lines), decided 2026-12-16 and reported to the student. 1,665 coded lines (984 orders, net GHS 3,208,539.52, all statuses) have a purchase event under 1 minute before their window starts and a recorded time inside it (`evidence/phase3_step5_coded_outside_history.txt`, `work/jobs/adhoc/coded_outside_check.py`). They stay out of the window measures, and are shown per promotion as `coded_lines_outside_window`. Rejected: the recorded time at the edge (two clocks in one table; F-02 chose the purchase event). ADR-002, alternative D.
 - **5.6 Black Friday week** = the Monday before a whole-day promotion to the Monday after (Cyber Monday), inclusive. A whole-day promotion is found by its 1,440-minute window, not by name.
 - **5.7 Median, exact** (`median`, the mean of the middle two for an even count); lift NULL when there is no comparison window, lift % NULL when the comparison value is 0.
 - **5.8 Lineage:** both tables store the `events` and `order_lines` snapshot ids they were computed from; the job reads those tables `VERSION AS OF` the ids.
@@ -6832,17 +6880,17 @@ Evidence: `evidence/phase0_generate_dev.txt` and `evidence/phase0_generate_histo
 
 **Step 5 code (uncommitted):** `steps/promo_windows.py` (window choice, plain Python over the 74 promotions and 730 daily counts, not a UDF over events), `steps/promo_performance.py` (Spark built-ins: window measures by a date equi-join plus range condition, coded figures, median and lift, checks, writes), `build_promo_performance.py`, `ddl/promo_windows.sql` (20 columns), `ddl/promo_performance.sql` (37 columns), all commented. Test `work/tests/check_promo_performance.py` written **before** the modules: first run exit 1 with `ModuleNotFoundError` (`evidence/phase3_step5_tests_before.txt`), then PASS (7 crafted promotions for window choice incl. both Black Friday week edges, the history start and exactly 50% traffic; 2 stop cases; window edges, category, search events, a two-category order, all four statuses, a coded line 30 s early, the median of 4, a comparison of 0, and a promotion without comparison windows). the static check: 0 errors, 1 warning: the shared `step`/`spark.stop()` tail of the two entry scripts (boilerplate, not logic).
 
-**Step 5 dry runs (read only, `work/scratch/promo_dry_run.py`, compute and all checks, nothing written; 4 CPU / 6 GB; not measurements):**
+**Step 5 dry runs (read only, `work/jobs/adhoc/promo_dry_run.py`, compute and all checks, nothing written; 4 CPU / 6 GB; not measurements):**
 - Dev (`evidence/phase3_step5_dry_run_dev.txt`, compute 21.5 s): checks pass; 74 promotions, 286 comparison windows; coded lines 5,655. Lift percentages are not meaningful on dev (comparison values of 0.5 to 3.5 orders at 2% scale).
 - History (`evidence/phase3_step5_dry_run_history.txt`, compute 50.4 s, wall 1 min 18 s): checks pass. 74 promotions; 666 window rows; 286 comparison windows used, from 1 to 7 weeks back (66, 64, 63, 62, 25, 4, 2). Skips: `NOT_NEEDED` 212, `OTHER_PROMOTION` 55, `BEFORE_HISTORY` 28, `BLACK_FRIDAY_WEEK` 10, `LOW_TRAFFIC` 1 (2025-07-12). Coded lines (delivered and pending) 288,257, equal to the independent count; 1,502 outside their window (the 1,665 above less 84 cancelled and 79 returned).
 - First look at the answer `[high]` for the window figures, not yet interpreted: in their category, flash sales show 10.5× (FS2501A) to 61.7× (FS2410C, on 2 comparison windows) the views and 7.3× (FS2501A) to 41.5× (FS2410C) the orders of comparable ordinary windows; Black Friday +145% to +167% orders. Net revenue in the 74 windows GHS 444,069,971.69; lift GHS 413,655,038.02 over the 72 with a comparison; discount on coded lines GHS 104,566,791.86. Pull-forward is not measured (ADR-002).
-- ADR-001 sensitivity (net revenue lift %, 72 promotions): returns included moves it by a median of 39.4 points, no sign change. Delivered only moves it by a median of 118.0 points and turns BLACKFRI24 from +164.2% to negative. Likely cause `[med]`: Black Friday 2024 is 3 days before its export, so many of its lines were still pending, while its comparison Fridays had weeks to settle. To be confirmed by the pending share per window after the write (`work/scratch/promo_state.py`).
+- ADR-001 sensitivity (net revenue lift %, 72 promotions): returns included moves it by a median of 39.4 points, no sign change. Delivered only moves it by a median of 118.0 points and turns BLACKFRI24 from +164.2% to negative. Likely cause `[med]`: Black Friday 2024 is 3 days before its export, so many of its lines were still pending, while its comparison Fridays had weeks to settle. To be confirmed by the pending share per window after the write (`work/jobs/adhoc/promo_state.py`).
 
 **Step 5 writes, run by the student (2026-12-16, 4 CPU / 6 GB, sleep off; not tuned measurements):**
 - Dev, `build_history.py --from-step order_lines`, run 20261216T032521Z-6bf08f9e (wall 3 min 27.7 s; order lines 43.2 s, corrections 21.2 s, reconcile 115.8 s, promo performance 8.2 s): exit 0. Order lines, corrections and reconciliation are as in the post-review step-4 run (every unit OK, row ids 0/0/0). The lift step ran after the reconciliation and equals the dev dry run (74 promotions, 286 comparison windows, coded lines 5,655, 38 outside their window).
 - Dev, `build_promo_performance.py`, run 20261216T032912Z-2c984f81 (wall 33.6 s, step 23.7 s): same counts.
 - History, `build_promo_performance.py`, run 20261216T033009Z-dbb00489 (wall 1 min 0.7 s, step 51.0 s): equals the history dry run (coded lines 288,257, 1,502 outside their window), computed from events 1665176054662540038 and order lines 1849824966093061331 (the corrected `main`).
-- State (`evidence/phase3_step5_state_dev_run1.txt`, `evidence/phase3_step5_state_history_run1.txt`, `work/scratch/promo_state.py`, read only): all 20 + 37 columns commented, table comments set; 666 window rows (360 used = 74 own + 286 comparison); lineage equals the current `events` and `order_lines` snapshots. History totals: net revenue in the windows GHS 444,069,971.69, lift GHS 413,655,038.02.
+- State (`evidence/phase3_step5_state_dev_run1.txt`, `evidence/phase3_step5_state_history_run1.txt`, `work/jobs/adhoc/promo_state.py`, read only): all 20 + 37 columns commented, table comments set; 666 window rows (360 used = 74 own + 286 comparison); lineage equals the current `events` and `order_lines` snapshots. History totals: net revenue in the windows GHS 444,069,971.69, lift GHS 413,655,038.02.
 - **BLACKFRI24 confirmed** `[high]`: pending lines are 71.8% of net revenue in Black Friday 2024's own window (dev 82.5%), and 0.0% in each of its four comparison Fridays (2024-11-01 to 11-22). Pending sits in the last days before an export. So "delivered only" (ADR-001 alternative B) would punish a sale for falling just before an export date.
 
 **Step 5 code review (python-reviewer, 2026-12-16), each point checked by me before acting (approved by the student):**
@@ -6858,14 +6906,14 @@ Evidence: `evidence/phase0_generate_dev.txt` and `evidence/phase0_generate_histo
 
 **Step 5 rerun with the fixed code, run by the student (2026-12-16, 4 CPU / 6 GB):** dev run 20261216T033933Z-3dbd3971 (wall 32.4 s, step 23.2 s); history run 20261216T034007Z-d18e7b79 (wall 1 min 7.8 s, step 57.0 s). Both exit 0, same counts as run 1. State run 2 (`evidence/phase3_step5_state_dev_run2.txt`, `evidence/phase3_step5_state_history_run2.txt`) diffed against run 1 without the `ID` lines: the fingerprints (rows and checksums) of both tables are identical on dev and on history, so the rerun is safe and the review fixes moved no number `[high]`. The only new line is the reworded `base_*` comment, brought into the existing tables by `sync_column_comments`. Each table gained one snapshot (overwrite).
 
-**Step 5 findings recorded** (`evidence/phase3_step5_findings_history.txt`, `work/scratch/step5_findings_check.py`, read only): all 1,884 corrected lines belong to FS2603A (1,872 in its window; GHS 307,125.81 of the added discount on delivered or pending lines), so the corrections lower one promotion only (F-03). The outage day 2025-07-12 was skipped as FS2508C's sixth-week candidate (F-06, A6 now tested). FS2602C and FS2602A use the days F-05 doubled as comparison days, which the repeat removal keeps right (F-05). The Black Friday 2024 pending shares went into F-10 and ADR-001. ASSUMPTIONS A10 (comparison windows) and A11 (pending settles) added; CLAIMS.md rows added for steps 4 and 5.
+**Step 5 findings recorded** (`evidence/phase3_step5_findings_history.txt`, `work/jobs/adhoc/step5_findings_check.py`, read only): all 1,884 corrected lines belong to FS2603A (1,872 in its window; GHS 307,125.81 of the added discount on delivered or pending lines), so the corrections lower one promotion only (F-03). The outage day 2025-07-12 was skipped as FS2508C's sixth-week candidate (F-06, A6 now tested). FS2602C and FS2602A use the days F-05 doubled as comparison days, which the repeat removal keeps right (F-05). The Black Friday 2024 pending shares went into F-10 and ADR-001. ASSUMPTIONS A10 (comparison windows) and A11 (pending settles) added; CLAIMS.md rows added for steps 4 and 5.
 
 **Step 5 done (dev and history), 2026-12-16.**
 
 **Next:** step 6: write `work/tests/check_month_equals_rebuild.py` first and keep its failing "before"; then the `--month` code.
 
-**Step 6 design, approved by the student (2026-12-16), 6.1–6.9 with 6.7 kept; nothing built yet.** Tie to the deliverables, checked with the student: 6.1, 6.2 and 6.8 are the deliverable and its graded evidence (brief lines 26 and 79; rubric criterion 2); 6.6 is required by hard rule 6 and the `reconcile-rows` skill; 6.3–6.5 make the month equal the full rebuild; 6.7 is optional, kept so the lift table never goes stale; 6.9 feeds `runbooks/recovery.md` (brief line 90). The brief: "one month reprocessed in under 3 minutes without touching the others, measured, not estimated" (`context/lab_brief.md`, line 26); "a command that reprocesses a single month on its own" (line 79). Facts used: folder lag from `work/reports/profile_history.json` (`folder_lag`): old platform at most one month folder late (158,061 events); new platform at most 7 days late (124 events at 7 days, none later).
-- **6.1 Command:** `build_history.py --dataset <ds> --month YYYY-MM` (the name `context/conventions.md` gives), not combinable with `--from-step`. Order: gate on the month's files only → events of M → order lines of M → corrections of M → month reconciliation → lift tables rebuilt whole. Rejected: a separate script (two orchestrators drift apart).
+**Step 6 design, approved by the student (2026-12-16), 6.1–6.9 with 6.7 kept; nothing built yet.** Tie to the deliverables, checked with the student: 6.1, 6.2 and 6.8 are the deliverable and its graded evidence (brief lines 26 and 79; rubric criterion 2); 6.6 is required by hard rule 6 and the `reconcile-rows` skill; 6.3–6.5 make the month equal the full rebuild; 6.7 is optional, kept so the lift table never goes stale; 6.9 feeds `runbooks/recovery.md` (brief line 90). The brief: "one month reprocessed in under 3 minutes without touching the others, measured, not estimated" (the lab brief, line 26); "a command that reprocesses a single month on its own" (line 79). Facts used: folder lag from `work/reports/profile_history.json` (`folder_lag`): old platform at most one month folder late (158,061 events); new platform at most 7 days late (124 events at 7 days, none later).
+- **6.1 Command:** `build_history.py --dataset <ds> --month YYYY-MM` (the name the course conventions give), not combinable with `--from-step`. Order: gate on the month's files only → events of M → order lines of M → corrections of M → month reconciliation → lift tables rebuilt whole. Rejected: a separate script (two orchestrators drift apart).
 - **6.2 Writes touch month M only:** each partitioned table is replaced with `overwrite(<partition column> in M)`, one atomic commit per table. Rejects: delete (source, `data_month` = M), then append, as today. Rejected: dynamic `overwritePartitions()`, because a month that came out empty would leave its old rows in place.
 - **6.3 Events read set:** old platform folders M and M+1; new platform `ingest_date` folders from M's first day to M's last day + `LATE_DAYS` = 7. Only events timed in M are kept. The same `classify()` runs, and both copies of every F-05 repeat lie inside this set, so the kept copy is the one a full run keeps. Risk: an event filed more than 7 days late would be missed by a month run, not by a full run, and the month reconciliation cannot see it (both of its sides read the same files). The full rebuild's reconciliation would catch it. Rejected: reading every events folder (that is the full run's cost).
 - **6.4 Order lines:** read all 25 exports with a filter on the raw time, [M start − 2 min, M end + 62 min). That holds every line whose corrected time can be in M: unshifted lines sit within 2 min of their event, shifted ones 60 ± 2 min after it. Parquet statistics skip the other months' files. Purchase times come from curated events in [M start − 63 min, M end + 64 min). The same `classify()` and stop rules run; lines whose corrected month is not M are dropped (they belong to a neighbouring month's run). All copies of a line share their raw time (F-01: only `status` differs), so all are in the filter and the newest export wins as in a full run. Rejected: reading the full exports (about 2 min of the 3).
@@ -6883,7 +6931,7 @@ Evidence: `evidence/phase0_generate_dev.txt` and `evidence/phase0_generate_histo
   - Corrections of other months are not classified in a month run. Their lines are already corrected, so the full-run rules would call them `NO_CHANGE` or stop on "discount not 0".
   - Order-line gate totals and the per-export-file balance stay full-run checks. A month run reads a filtered part of each export, which no footer count describes.
   - The test's check 3 no longer requires `rejects` to get a new snapshot (changed before any month run). A month without rejects (2026-03) deletes and appends nothing, which may commit nothing `[med]`. Rejects content is still compared in checks 1–2.
-- **Read-only checks before the first month run (2026-12-16, 4 CPU / 6 GB, `work/scratch/month_scope_check.py`):** bounds, ranges and validation as designed (2024-09, 2026-10, `2026-3` refused). Read sets on dev: 2024-10 reads old folders 2024-10 and 2024-11; 2025-07 reads old 2025-07 plus new 2025-07-14 to 2025-08-07; 2025-11 reads 37 new folders (to 2025-12-07); 2026-09 reads to 2026-10-03, the last folder. Every month reads all 25 exports and both reference files. The classify tests for events, order lines and corrections and `check_promo_performance.py` still PASS. `--month` with `--from-step`, `2026-13` and `2026-10` are refused before Spark starts. the static check: 0 errors, 1 warning (identical import lines in the two loaders, not logic).
+- **Read-only checks before the first month run (2026-12-16, 4 CPU / 6 GB, `work/jobs/adhoc/month_scope_check.py`):** bounds, ranges and validation as designed (2024-09, 2026-10, `2026-3` refused). Read sets on dev: 2024-10 reads old folders 2024-10 and 2024-11; 2025-07 reads old 2025-07 plus new 2025-07-14 to 2025-08-07; 2025-11 reads 37 new folders (to 2025-12-07); 2026-09 reads to 2026-10-03, the last folder. Every month reads all 25 exports and both reference files. The classify tests for events, order lines and corrections and `check_promo_performance.py` still PASS. `--month` with `--from-step`, `2026-13` and `2026-10` are refused before Spark starts. the static check: 0 errors, 1 warning (identical import lines in the two loaders, not logic).
 - **Dev month 2026-03, run 20261216T041712Z-59089aad (run by the student, 2026-12-16, 4 CPU / 6 GB, wall 1 min 40.8 s; gate 0.4 s on 66 files, events 28.0 s, order lines 22.7 s, corrections 12.8 s, reconcile 13.9 s, promo 8.9 s; not a tuned measurement):** exit 0. Events kept 99,302; order lines 4,520 (2,587 orders; `PURCHASE_EVENT` 2,485, `ORDER_TS_APP_PLUS_1H` 2,035) from 4,522 rows read in the raw range; corrections of the month 28 applied + 2 `REPEATED_CORRECTION`; 28 old `corrections_applied` rows replaced; verify as in the full run (+GHS 2,209.00, per-line mismatches 0); reconciliation 2 rows, 0 unbalanced, row ids 0/0/0. **`compare` PASS** (`evidence/phase3_step6_month_dev_2026-03.txt`): every fingerprint equal to the full rebuild (24 + 24 months, 4 reject groups, corrections, both lift tables); the other 23 months' files unchanged; new `events` and `order_lines` snapshots; tag unchanged. Noise to tidy in the phase review: `DataSource: All paths were ignored` when a month has no old-platform files (an empty frame, counts right).
 - **Dev months 2024-10, 2025-07, 2025-11, 2026-02, 2026-09 (run by the student in one loop, 2026-12-16, 4 CPU / 6 GB; not tuned measurements): all exit 0, all `compare` PASS** (`evidence/phase3_step6_month_dev_<M>.txt`, step logs `..._run.log`). Wall 93 / 155 / 97 / 93 / 96 s. Each awkward case was exercised:
   - 2024-10: history start; old folders 2024-10 and 2024-11 read (30 files); 65,105 events, 2,890 lines.
@@ -6928,19 +6976,19 @@ Evidence: `evidence/phase0_generate_dev.txt` and `evidence/phase0_generate_histo
 - `reconcile_report.py`: the gate tile is coloured from its value; the row-id problem count is fixed; it refuses a log that is not a full rebuild; the run id is escaped; it logs instead of printing.
 - `maintain_tables.py`: a failing table is recorded in the report before re-raising; the report folder is created if missing.
 Documented, not fixed: rows with a NULL time are never selected by a month run (0 in the profile; a full rebuild rejects them); the corrections snapshot guard cannot fail inside a run (accepted in 4.2); the month test assumes `months()` partitioning (revisit in Phase 5); `MissingTableError` exists in two modules (style).
-Checks after the fixes (read only, `evidence/phase3_review_fix_checks.txt`, `work/scratch/review_fix_check.py`): newline and padded months refused; shrink guard refuses 99,302 → 99,301 on dev events and allows it with the flag; the four in-memory tests PASS; the report page refuses a month log and rebuilds unchanged (55 units, 0 unbalanced). the static check: 0 errors, 7 warnings (repeated import lines and test tails, not logic). The full-rebuild data path is unchanged: both platforms are still read, in the same order, so run 20261216T043530Z-523e3555 stays the final full-rebuild evidence.
+Checks after the fixes (read only, `evidence/phase3_review_fix_checks.txt`, `work/jobs/adhoc/review_fix_check.py`): newline and padded months refused; shrink guard refuses 99,302 → 99,301 on dev events and allows it with the flag; the four in-memory tests PASS; the report page refuses a month log and rebuilds unchanged (55 units, 0 unbalanced). the static check: 0 errors, 7 warnings (repeated import lines and test tails, not logic). The full-rebuild data path is unchanged: both platforms are still read, in the same order, so run 20261216T043530Z-523e3555 stays the final full-rebuild evidence.
 **Post-review dev regression of the month path (run by the student, 2026-12-16, 4 CPU / 6 GB; not tuned measurements): both exit 0, both `compare` PASS** (`evidence/phase3_review_month_dev_2025-07.txt`, `evidence/phase3_review_month_dev_2026-03.txt`, step logs `..._run.log`; exit status shown in the student's terminal by the loop, which stops on any non-zero exit). 2025-07, run 20261216T072223Z-5a97398a, wall 145 s: events 80,018 (both platforms), lines 3,668, no correction for the month (no MERGE). 2026-03, run 20261216T072528Z-fcde5417, wall 98 s: events 99,302 (new platform only; the empty old platform is skipped, 0 `All paths were ignored` lines), lines 4,520, 28 corrections applied (+GHS 2,209.00, as in step 6). In both: `allow_shrink=False` and no shrink; every fingerprint equals the dev full rebuild 20261216T035651Z-de95e8e7 (24 + 24 months, 4 reject groups, corrections, both lift tables); other months' files unchanged; tag `before_corrections` unchanged; gate mismatches none; row ids 0/0/0; reconciliation 0 unbalanced; 0 ERROR or Traceback lines. The review's fixes changed no month result `[high]`.
 
 **Tidy before the phase review:** `load_events.present()` skips a platform with no files, so a month after the platform switch no longer logs `DataSource: All paths were ignored`; it stops if neither platform has a file. `check_classify_events.py` still PASS.
 
 **Order of the remaining work (decided with the student, 2026-12-16; short on time, write-ups before tuning, facts before prose):** (1) `runbooks/recovery.md` draft; (2) ADRs on duplicates and corrections, and table layout; (3) `runtime_report.md` up to tuning; (4) Phase 4 measurements first: a full rebuild with the Spark UI captured, and one run at 3× on Spark and on the single-machine alternative; (5) the distributed-justified and skew ADRs, and `client_memo.md`; (6) Phase 4 tuning; (7) Phase 5; (8) the drills whenever they arrive; (9) the improvement. Alternative rejected: all four ADRs and the memo before Phase 4, as first asked. The distributed ADR needs the 3× run (rubric criterion 5), the skew ADR needs Spark UI evidence (none yet) and the memo needs the target outcome, so they would be written with gaps and then again. Cost if wrong: if time runs out inside step 6, items 1–5 still stand on measured, untuned numbers.
 
-**Why slow, from the event logs (2026-12-16, read only):** `evidence/phase4_why_slow_rebuild_523e3555_stages.txt` and `evidence/phase4_why_slow_month_history_2026-03_stages.txt` (parser `work/scratch/eventlog_stages.py`, to move to `work/tools/`). Full rebuild: the events de-duplication window shuffles every column of 107.9M rows (10.7 GB; stages 28 + 30, 934 s, 46% of the run); the Iceberg write shuffles them again (10.0 GB, 368 s); 9,199 files are listed one by one twice (~105 s); reconcile scans the raw rows about 6 times and spills 818 MB to disk. Month: the month reconcile scans all 107.5M events, because it filters on `date_format(event_ts)` (`steps/reconcile_month.py:42`), which skips no partition. **Step 6 (tuning) = the student's fix plan, in order, one at a time:** (1) month filters on an `event_ts` range; (2) narrow de-duplication (duplicate ids by `xxhash64` count, broadcast, window only over candidates, real `event_id` compared; no full-frame persist); (3) read folders, not 9,199 paths; (4) write distribution (check month-contiguity, `write.distribution-mode=none`; check no duplicate spans two months before a single shuffle on (month, event_id)); (5) reconcile by per-file fingerprints, exact anti join only on files that differ; (6) promo lift from an hourly × category summary, month run recomputes only touched promotions. Each: a before/after row with shuffle, spill, tasks, GC; reconcile to zero and the month test after each. Then 1/4, 1/2, full (and 2.0) scale, fit T(n), project 3×. Open before step 6: the ADR count (fix 5's ADR would be a 7th; fold it into the duplicates-and-corrections ADR or merge two); the 0.25 and 0.5 copies must be generated by the student; fix 6 is first to cut if time runs short.
+**Why slow, from the event logs (2026-12-16, read only):** `evidence/phase4_why_slow_rebuild_523e3555_stages.txt` and `evidence/phase4_why_slow_month_history_2026-03_stages.txt` (parser since moved to `work/jobs/tools/eventlog_stages.py`). Full rebuild: the events de-duplication window shuffles every column of 107.9M rows (10.7 GB; stages 28 + 30, 934 s, 46% of the run); the Iceberg write shuffles them again (10.0 GB, 368 s); 9,199 files are listed one by one twice (~105 s); reconcile scans the raw rows about 6 times and spills 818 MB to disk. Month: the month reconcile scans all 107.5M events, because it filters on `date_format(event_ts)` (`steps/reconcile_month.py:42`), which skips no partition. **Step 6 (tuning) = the student's fix plan, in order, one at a time:** (1) month filters on an `event_ts` range; (2) narrow de-duplication (duplicate ids by `xxhash64` count, broadcast, window only over candidates, real `event_id` compared; no full-frame persist); (3) read folders, not 9,199 paths; (4) write distribution (check month-contiguity, `write.distribution-mode=none`; check no duplicate spans two months before a single shuffle on (month, event_id)); (5) reconcile by per-file fingerprints, exact anti join only on files that differ; (6) promo lift from an hourly × category summary, month run recomputes only touched promotions. Each: a before/after row with shuffle, spill, tasks, GC; reconcile to zero and the month test after each. Then 1/4, 1/2, full (and 2.0) scale, fit T(n), project 3×. Open before step 6: the ADR count (fix 5's ADR would be a 7th; fold it into the duplicates-and-corrections ADR or merge two); the 0.25 and 0.5 copies must be generated by the student; fix 6 is first to cut if time runs short.
 
 **Progress (2026-12-16):** item 1 done: `runbooks/recovery.md` drafted, its `spark-sql` commands checked (`evidence/phase6_runbook_sparksql_check.txt`); rehearsal in Phase 6. Item 2 done, approved by the student (2026-12-16; ADR-004 may be updated by the Phase 4 layout measurements, with the old reasoning kept and the evidence cited): `decisions/ADR-003-duplicates-and-corrections.md` (2.4–2.6, 3.1–3.2, 4.1–4.11) and `decisions/ADR-004-table-layout.md` (3.9, 6.2; file sizes `evidence/phase3_layout_state_history.txt`). ADR-004 is accepted for the first build; its layout experiments are Phase 4 step 3. Found while writing it: neither `events` nor `order_lines` has a category column, so "by category" in Phase 5 needs a design choice (sort order or a stored category), not only `ADD PARTITION FIELD`. ADR numbering: 005 distributed justified, 006 skew; that is the brief's maximum of 6.
 Item 3 done (2026-12-16, for the student's review): `runtime_report.md` with the template headings: targets, method, results (Pandas failure, the alternative, untuned Spark with step and stage evidence), an empty before/after with the fix order, caveats. Found while writing it: the single-machine alternative reproduces the analyst's report, logic included (no F-01, F-02, F-03 or F-05 fixes, no curated tables), so 46 s against 34 min compares two different jobs. ADR-005 needs a like-for-like single-machine run (the corrected report, at 1× and 3×), added to item 4.
 
-**Item 4 plan, approved by the student (2026-12-16), with the four recommendations:** 4a read-only checks (disk, ID formats, ID assumptions in code); 4b `work/tools/replicate_history.py` writes `/home/jovyan/data/scale_3.0x/` (3 copies of events, order lines and corrections with shifted IDs in the same format; products and promotions once; `history` only read), run by the student; 4c checks: raw counts exactly ×3, gate passes, lift % equal to 1× after a build; 4d a corrected Pandas baseline (`baseline_corrected`, planned here, never written: replaced by `work/jobs/baseline_duckdb.py`) (Pandas + pyarrow, F-01/F-02/F-03/F-05, ADR-001/002), test first: equal to `promo_performance` on dev for 74 of 74; 4e runs by the student; 4f record. Choices: (1) 3× by replicating `history` with shifted IDs; rejected: combining the 1× and 2× copies (same cohort, sequential order IDs from KK-1000000, so the IDs collide [med] and de-duplication would remove the extra data). (2) The corrected alternative runs on the 2 CPU / 2 GB laptop and on the 4 CPU / 6 GB Spark container (both already pinned, no limit raised); rejected: laptop only (cannot separate "needs Spark" from "needs more memory"). (3) 1× rebuild 3 runs in total, months and the alternative 1 first + 3 repeats; rejected: 4 rebuilds (about 2.3 h); the shortfall is stated in the report. (4) Spark at 3× once now, untuned, so ADR-005 has a 3× figure if tuning is cut; rejected: 3× only after tuning (saves about 100 min, risks no 3× number).
+**Item 4 plan, approved by the student (2026-12-16), with the four recommendations:** 4a read-only checks (disk, ID formats, ID assumptions in code); 4b `work/jobs/tools/replicate_history.py` writes `/home/jovyan/data/scale_3.0x/` (3 copies of events, order lines and corrections with shifted IDs in the same format; products and promotions once; `history` only read), run by the student; 4c checks: raw counts exactly ×3, gate passes, lift % equal to 1× after a build; 4d a corrected Pandas baseline (`baseline_corrected`, planned here, never written: replaced by `work/jobs/baseline_duckdb.py`) (Pandas + pyarrow, F-01/F-02/F-03/F-05, ADR-001/002), test first: equal to `promo_performance` on dev for 74 of 74; 4e runs by the student; 4f record. Choices: (1) 3× by replicating `history` with shifted IDs; rejected: combining the 1× and 2× copies (same cohort, sequential order IDs from KK-1000000, so the IDs collide [med] and de-duplication would remove the extra data). (2) The corrected alternative runs on the 2 CPU / 2 GB laptop and on the 4 CPU / 6 GB Spark container (both already pinned, no limit raised); rejected: laptop only (cannot separate "needs Spark" from "needs more memory"). (3) 1× rebuild 3 runs in total, months and the alternative 1 first + 3 repeats; rejected: 4 rebuilds (about 2.3 h); the shortfall is stated in the report. (4) Spark at 3× once now, untuned, so ADR-005 has a 3× figure if tuning is cut; rejected: 3× only after tuning (saves about 100 min, risks no 3× number).
 
 **Item 4 progress and decision (2026-12-16):** 4b done: `work/jobs/tools/replicate_history.py` tested on dev (`evidence/phase4_replicate_tests_before.txt`, `evidence/phase4_replicate_tests_after.txt`; the test caught pyarrow adding the folder's partition column to the copies, `evidence/phase4_replicate_tests_run1_partition_column.txt`), dry run on history (`evidence/phase4_replicate_dry_run_history.txt`), real copy by the student (exit 0, 379 s, `evidence/phase4_replicate_history_x3.txt`). 4c raw checks PASS (`evidence/phase4_scale_copy_check.txt`, `work/tests/check_scale_copy.py`): gate on 27,765 files, every source exactly 3×, 40 sampled files exact. `config.py`: dataset `scale_3.0x` → namespace `lake.kk_3x`. **Decision 4.d1 (student, 2026-12-16): the corrected single-machine competitor is DuckDB, pinned, installed once with `pip install --target work/.alt-libs duckdb==<pinned>` (git-ignored, documented in the README), used by both pinned machines; image and compose file unchanged.** Why: the image has neither DuckDB nor Polars (`evidence/phase4_single_machine_libraries.txt`); DuckDB spills to disk itself, so the exact de-duplication fits a small machine, and it is the strongest single-machine competitor, which makes ADR-005 fair. Rejected: A, Pandas + a hand-written disk-bucket de-duplication (no setup change, but 2.5–3 h and a weaker competitor); B, a custom image (larger setup change, image build). Cost: one documented setup addition and a one-time download.
 
@@ -6958,7 +7006,7 @@ Dev runs took 12–16 s with 2 threads / 1500 MB inside the Spark container (4 C
 
 **Series note (2026-12-16 ~13:40 UTC):** rebuild run 2 (20261216T125417Z-247ffff0) ran on an overloaded laptop: Windows CPU at 100%, the history server using a full CPU (104%) replaying the live event log, desktop apps open; its events step passed 43 min against 23.6 min in run 1. Its time is kept in the report, marked "laptop overloaded, not a baseline"; the run itself rebuilt the lake normally. The student was asked to stop the history server and close desktop apps for the rest of the series. **Decision (student): add a clean rebuild run 4** after the series (`work/jobs/run_rebuild_once.sh 4`, a separate script so the running series file is not edited), giving three clean rebuild runs (1, 3, 4). Rule added for every later timed run: history server stopped, desktop apps closed.
 
-**Pending at hand-over (2026-12-16 ~09:10 UTC):** (1) Running, started by the student 08:29:51 UTC: the first Spark build at 3×, `build_history.py --dataset scale_3.0x`, run 20261216T082951Z-108ccf3a, writing only `lake.kk_3x`; output `evidence/phase4_full_rebuild_3x_run1.log` (empty until the end: grep buffers), progress in `work/logs/build_history.log`. At 09:01 it was in the events step (started 08:30:34), 4 CPUs busy, 5.27 of 6 GiB. Sleep on AC was 180 min at the start; the student set it to never at about 09:10, so check Kernel-Power 506/507 between 08:29 and the end before reporting the time. A failure (for example out of memory) is a real 3× result. (2) Then 4c's last check: every promotion's lift % in `lake.kk_3x.promo_performance` equals `lake.kk` (all counts are ×3). (3) 4d, written and linted, not yet run: `work/jobs/baseline_duckdb.py` and `work/tests/check_duckdb_equals_spark.py`. Next: install DuckDB into `work/.alt-libs` (git-ignored), pin the exact version in `work/requirements-alt.txt`, add the install line to the README; capture the test's failing before; run on dev until it equals `lake.kk_dev.promo_performance` 74 of 74 (record every fix). (4) Then the timed runs (student): DuckDB at 1× and 3× on the laptop (2 CPU / 2 GB, `--memory-limit` below 2 GiB, `--threads 2`) and on the Spark container (4 CPU / 6 GB); the 1× rebuild twice more; months 2026-03 and 2025-11 three times each. `measure_laptop_run.sh` needs a `duckdb` engine added. (5) Then 4f: `measurements.csv`, `runtime_report.md` (3× rows, like-for-like rows), CLAIMS.md, move `work/scratch/eventlog_stages.py` to `work/jobs/tools/`. Not committed since `d9fbb7f`: everything from items 1–4 (runbook, ADR-003, ADR-004, runtime_report.md, tools, tests, config, evidence).
+**Pending at hand-over (2026-12-16 ~09:10 UTC):** (1) Running, started by the student 08:29:51 UTC: the first Spark build at 3×, `build_history.py --dataset scale_3.0x`, run 20261216T082951Z-108ccf3a, writing only `lake.kk_3x`; output `evidence/phase4_full_rebuild_3x_run1.log` (empty until the end: grep buffers), progress in `work/logs/build_history.log`. At 09:01 it was in the events step (started 08:30:34), 4 CPUs busy, 5.27 of 6 GiB. Sleep on AC was 180 min at the start; the student set it to never at about 09:10, so check Kernel-Power 506/507 between 08:29 and the end before reporting the time. A failure (for example out of memory) is a real 3× result. (2) Then 4c's last check: every promotion's lift % in `lake.kk_3x.promo_performance` equals `lake.kk` (all counts are ×3). (3) 4d, written and linted, not yet run: `work/jobs/baseline_duckdb.py` and `work/tests/check_duckdb_equals_spark.py`. Next: install DuckDB into `work/.alt-libs` (git-ignored), pin the exact version in `work/requirements-alt.txt`, add the install line to the README; capture the test's failing before; run on dev until it equals `lake.kk_dev.promo_performance` 74 of 74 (record every fix). (4) Then the timed runs (student): DuckDB at 1× and 3× on the laptop (2 CPU / 2 GB, `--memory-limit` below 2 GiB, `--threads 2`) and on the Spark container (4 CPU / 6 GB); the 1× rebuild twice more; months 2026-03 and 2025-11 three times each. `measure_laptop_run.sh` needs a `duckdb` engine added. (5) Then 4f: `measurements.csv`, `runtime_report.md` (3× rows, like-for-like rows), CLAIMS.md, move the event-log parser to `work/jobs/tools/eventlog_stages.py`. Not committed since `d9fbb7f`: everything from items 1–4 (runbook, ADR-003, ADR-004, runtime_report.md, tools, tests, config, evidence).
 
 ## Phase 4: Measure and tune
 **Graded under:** 2 Pipeline quality; 4 File layout; 1 Analyze (Spark UI evidence).
@@ -6993,7 +7041,7 @@ Phase 4 (in order):
 Phase 5: partition evolution for the last 90 days by day and category, ADD COLUMNS correction_reason with no backfill; then update check_month_equals_rebuild (assumes months()), re-time a rebuild and a month to show the targets still hold, update ADR-004.
 Phase 6: both drills, blameless post-mortems within a day, runbook rehearsal and fixes, close INC-002.
 Phase 7: client memo (no jargon, caveats first), the improvement beyond the brief (built), the graded-project-guard audit and bundle scripts with every blocker fixed, cold read, REQUIREMENTS.md ticked with file:line, final commit (never pushed).
-**Revision (student, 2026-12-16 ~15:30 UTC): cut to what the brief and rubric require.** The estimate for the plan above was ~35-45 h (~16 h of runs); this revision brings it to ~25-30 h (~9 h of runs) `[guess]`. What each item is required by: tuning as before/after rows and both targets met or honestly missed (`context/grading_rubric.md:8`, `context/lab_brief.md:83`); first run plus at least 3 repeats for a reported figure (`.claude/skills/measure-run/SKILL.md:16`); margin for 3x growth (CLAUDE.md, Targets). Decisions:
+**Revision (student, 2026-12-16 ~15:30 UTC): cut to what the brief and rubric require.** The estimate for the plan above was ~35-45 h (~16 h of runs); this revision brings it to ~25-30 h (~9 h of runs) `[guess]`. What each item is required by: tuning as before/after rows and both targets met or honestly missed (the grading rubric, line 8, the lab brief, line 83); first run plus at least 3 repeats for a reported figure (the project's measurement rule); margin for 3x growth (project instructions, Targets). Decisions:
 - 4.r1 Fix 2 is split: **2a** ranks only hash candidates (the cache kept); **2b** drops the full-frame cache. 2b is held in reserve: dropping the cache means each action re-reads the raw files, so it is not sure to help. Rejected: one combined fix, which would not show which change moved the time.
 - 4.r2 The rebuild fixes are timed as **one chain in one sitting**: baseline, +2a, +3, +4. Each run is the "before" of the next and still back to back, so the drift that INC-002 found is still controlled. 4 rebuilds, against 6 for a separate old+new pair per fix. Each run still gets the conditions check. Rejected: a pair per fix, which costs ~2 h more and proves no more.
 - 4.r3 Fixes **2b, 5 and 6 are held in reserve.** They are used only if the rebuild or the month still misses its target after fixes 1, 2a, 3, 4 and 7 (model: ~18.5-19 min for the rebuild, thin margin `[med]`; fix 5 is first in line). Fix 7 stays, because the 3-minute month needs it. Fix 1 keeps its 3 month pairs (running now).
@@ -7001,11 +7049,11 @@ Phase 7: client memo (no jargon, caveats first), the improvement beyond the brie
 - 4.r5 No file is deleted, and the Docker disk (`docker_data.vhdx`, 200.6 GB on 2026-12-16) is not compacted, until all phases are done; the only exception is the planned maintenance in 4.6, with the student's yes. Before each long run, C: free space is checked, and the run does not start below ~60 GB (147 GB free on 2026-12-16).
 
 **One-day plan (student, 2026-12-16 ~16:00 UTC; one day left), replaces 4.r2-4.r4 where they differ.**
-- 4.d1 Each fix's before/after is measured on **dev** (a full dev rebuild, ~7 min): wall time per step, plus shuffle, spill and task time from the event log. The rubric asks for measured before/after steps (`context/grading_rubric.md:8`), not history pairs. Rejected: the rebuild chain on the history (~2 h), which does not fit the day.
-- 4.d2 The history is timed **once**, in the final series: the rebuild and one month, each first run plus 3 repeats (`.claude/skills/measure-run/SKILL.md:16`). The "before" is the untuned run 1 (34 min 4.6 s). The two sittings' comparability is shown by task CPU seconds per step, and the report states it either way.
+- 4.d1 Each fix's before/after is measured on **dev** (a full dev rebuild, ~7 min): wall time per step, plus shuffle, spill and task time from the event log. The rubric asks for measured before/after steps (the grading rubric, line 8), not history pairs. Rejected: the rebuild chain on the history (~2 h), which does not fit the day.
+- 4.d2 The history is timed **once**, in the final series: the rebuild and one month, each first run plus 3 repeats (the project's measurement rule). The "before" is the untuned run 1 (34 min 4.6 s). The two sittings' comparability is shown by task CPU seconds per step, and the report states it either way.
 - 4.d3 **Phase 5 runs before the final series**, so the series also proves the targets hold after the change, and its last rebuild is the submitted asset (4.6). It first needs a dev check that a full rebuild keeps the evolved partition spec.
 - 4.d4 Fixes in scope: 1 (done, A/B on the history running), 2a, 3, 4. Fixes 2b, 5, 6, 7 and a tuned 3x run happen only if time is left. If they do not run, the report says they were not run. A target still missed after 2a-4 is reported as missed, with the measured gap and the next fix named.
-- 4.d5 Skills per step, as `context/skills_map.md` assigns: `impact` before each fix; `verification-loop` after it; one `/python-review` of fixes 1-4 before the final series; `measure-run` for the series; `reconcile-rows` after every build.
+- 4.d5 Skills per step, as the course's skills map assigns: `impact` before each fix; `verification-loop` after it; one `/python-review` of fixes 1-4 before the final series; `measure-run` for the series; `reconcile-rows` after every build.
 - 4.d6 Fix **3b** (student, 2026-12-16): the reconcile row-id check numbers raw files with `row_number()` over a window with no partition (`steps/reconcile.py:90,126`), which moves the file list to one task and logs "No Partition Defined" on every plan. Replace with `xxhash64(source_file)`, and stop the run if distinct hashes != distinct files (so a collision cannot pass silently). Timed on dev after fix 3. Expected effect small (a list of at most 9,199 names) `[med]`; measured from the event log, kept even if ~0.
 - Order: fix 1 row, fixes 2a/3/3b/4 on dev, layout experiments, Phase 5, final series, Phase 6 rehearsals, write-up, final gate.
 
@@ -7064,11 +7112,11 @@ Circle back further if: a fix breaks correctness (revert, keep the row); targets
 **Graded under:** 5 Reasoning; 6 What reaches the client; and the final check covers all seven.
 **Why:** the documents carry most of the marks, and the memo is what Nana actually reads.
 
-1. 4–6 ADRs in `decisions/` (template in `h3lp/`). Minimum: is distributed justified now and at 3× (with the alternative actually run and the flip point); curated table layout; duplicates and corrections; skew. Candidates: comparable-day baseline; schema gate / Drill 2 handling.
+1. 4–6 ADRs in `decisions/` (course template). Minimum: is distributed justified now and at 3× (with the alternative actually run and the flip point); curated table layout; duplicates and corrections; skew. Candidates: comparable-day baseline; schema gate / Drill 2 handling.
 2. Finalise `runtime_report.md` and `data_findings.md`.
 3. `client_memo.md`: one page, business language, **no tool names**.
 4. One improvement beyond the brief, built, plus `improvement.md`.
-5. Final check: every line of `context/must_dos.md` and the brief's deliverables ticked, with a path to the evidence. Compare the Phase 1 guess ([`evidence/phase1_spark_guess.md`](evidence/phase1_spark_guess.md)) with the final verdict.
+5. Final check: every line of the course's must-do list and the brief's deliverables ticked, with a path to the evidence. Compare the Phase 1 guess ([`evidence/phase1_spark_guess.md`](evidence/phase1_spark_guess.md)) with the final verdict.
 
 **Decisions (2026-12-18):**
 - **7.i1 The improvement: does each promotion's gain survive outside its window?** (`lake.<ns>.promo_net_effect`, `work/jobs/steps/promo_net_effect.py`, test `work/tests/check_promo_net_effect.py` written first, before `evidence/phase7_net_effect_tests_before.txt`, after `evidence/phase7_net_effect_tests_after.txt`). For each promotion and each comparison window the lift used, a 5-day span: day before, sale day, 3 days after, by order day; net revenue, discount and sales before discount of the category; comparison = median over clean spans. Plus the break-even margin (A12). First choice, approved by the student: a test of each lift against ordinary week-to-week variation. Dropped (student, 2026-12-18) after measuring it: even the weakest promotion's window had 1.96 times the best ordinary window it was compared with (`evidence/phase7_noise_probe_history.txt`), so it would mark all 72 as real and add nothing. Rejected alternatives: (a) break-even margin only, which leaves Finance's pull-forward objection untested; (b) a span of the whole week, which would hold another promotion far more often (several flash sales a month) and drop most comparisons.
@@ -7077,12 +7125,13 @@ Circle back further if: a fix breaks correctness (revert, keep the row); targets
 - **7.p1 The lab's own material leaves the repository and its history (student, 2026-12-18):** `context/` (brief, rubric, conventions, textbook chapters and papers, 21 MB) and `templates_unused/` are git-ignored and removed from every commit and tag with `git filter-branch --index-filter 'git rm -r --cached --ignore-unmatch context templates_unused'`; both stay on disk. Every commit hash changed; the old-to-new map is `evidence/git_history_rewrite_map.txt`, and the hashes quoted in CLAIMS.md, PHASES.md, runtime_report.md, runbooks/recovery.md, evidence/final_root_causes.md and `work/jobs/run_ab_months.sh` were rewritten to the new ones (evidence logs keep the old ones, as recorded). Backup before the rewrite: `../kloudkart-backup-2026-12-18.bundle` (all 13 refs, verified). The remote still holds the old history until the student force-pushes. Alternative: `git rm --cached` from now on only; rejected because the material, including third-party textbook text, would stay in the published history.
 - **7.p2 One run script per stage in `work/run/` (student request, 2026-12-18):** `00_start.sh` to `10_answer.sh`, `tests.sh` and `pipeline.sh`, sharing `_lib.sh` (strict mode, dataset check, the running-job guard, logs in `work/logs/`); thin wrappers over the existing jobs, documented in `PIPELINE.md`. Checked: `bash -n` on all, bad arguments exit 2 before any container call; not run against the lake by me (the student runs lake writes). Alternative: a root-level `run/` folder; rejected because the conventions keep code under `work/`.
 - **7.p3 `SUBMISSION_BUNDLE.md` is committed:** it is the grader's single entry point and the cold read is done on it; rebuilt by `work/jobs/tools/submission_bundle.py` after every document change. Alternative: git-ignore it and build on demand; rejected because a grader cloning the repo would not have it.
-- **7.p4 Second cold read (2026-12-18, fresh agent, bundle and rubric only):** bands full for reasoning, full or most for the memo, most for the rest. Fixed: README and PIPELINE wording (no "links" claim; 3× equality shown on the first 3× run only; cited logs inlined with `.txt` added to the name; F-01 to F-10; fingerprint described; `events` now day files only after the final rebuilds; which scripts check for a running job; `scale_3.0x` accepted and how the 3× copy is made); 03 and 09 now refuse to start beside a Spark job; CLAIMS (5.4× row marked superseded by 4.3×, "ADR-005 (to write)" cells, the 18 short rows given their own header, `work/scratch` scripts labelled ad hoc and not submitted, `eventlog_stages.py` pointed at `work/jobs/tools/`); runtime_report (the layout verdict now states the cost of decision 5.5; the 2,108 MiB peak above the 2,048 MiB limit explained as `[guess]`); README Known limits names the open INC-003; REQUIREMENTS R26 unticked (30 of 31) until the orphan removal runs. Not fixed: the orphan removal itself (24-hour guard, student runs it on or after 2026-12-19 02:24 UTC); the four layout queries were not rerun on the final day-partitioned table.
+- **7.p4 Second cold read (2026-12-18, fresh agent, bundle and rubric only):** bands full for reasoning, full or most for the memo, most for the rest. Fixed: README and PIPELINE wording (no "links" claim; 3× equality shown on the first 3× run only; cited logs inlined with `.txt` added to the name; F-01 to F-10; fingerprint described; `events` now day files only after the final rebuilds; which scripts check for a running job; `scale_3.0x` accepted and how the 3× copy is made); 03 and 09 now refuse to start beside a Spark job; CLAIMS (5.4× row marked superseded by 4.3×, "ADR-005 (to write)" cells, the 18 short rows given their own header, `work/scratch` scripts labelled ad hoc (then copied to `work/jobs/adhoc/`, 7.p5), `eventlog_stages.py` pointed at `work/jobs/tools/`); runtime_report (the layout verdict now states the cost of decision 5.5; the 2,108 MiB peak above the 2,048 MiB limit explained as `[guess]`); README Known limits names the open INC-003; REQUIREMENTS R26 unticked (30 of 31) until the orphan removal runs. Not fixed: the orphan removal itself (24-hour guard, student runs it on or after 2026-12-19 02:24 UTC); the four layout queries were not rerun on the final day-partitioned table.
+- **7.p5 No document points at a file that is not in the repository (student, 2026-12-18):** every reference in a tracked Markdown or YAML file to the lab's material (`context/`, the course templates, the project instructions, the measure-run skill) now names it in words, keeping the quoted text and line numbers (README has a note). The 16 read-only scratch scripts that produced cited evidence are copied unchanged (one docstring added) to `work/jobs/adhoc/` with a README, and every reference points there; the event-log parser references point at `work/jobs/tools/eventlog_stages.py`. Our own hypotheses file (H1-H8 and their results) is copied to `knowledge/data_hypotheses.md`. Fixed on the way: `decisions/decisions/` in three CLAIMS cells (from 7.p4) and two `work/tools/` paths. A sweep of every full path in the docs against git finds only patterns, prefixes and files created at run time (`.env`, `work/baseline_report.csv`, `work/.alt-libs`, `work/logs/run_*`). Alternative: keep the paths and add one note; rejected because a reader on GitHub would still meet dead paths.
 
 **Done when:** every deliverable is present and checked.
 **Status:** in progress (2026-12-18). Read-only business summary `evidence/phase7_promo_answer_history.txt` (`work/jobs/tools/promo_answer.py`). Improvement built and tested; dry run on the history `evidence/phase7_net_effect_dry_run_history.txt` (74 promotions: 67 OK, 5 another promotion near, 2 no comparison). Table written by the student (run 20261218T031654Z-85c21882, 28.5 s, 4 CPU / 6 GB, `evidence/phase7_net_effect_history_run.log`): equal to the dry run, 74 rows, 27 columns all with a COMMENT, one snapshot. `improvement.md`, `client_memo.md`, REQUIREMENTS 31 of 31 ticked; audit 62 blockers to 20, all false positives (`evidence/phase7_audit_before.log`, `evidence/phase7_audit_after.log`); bundle built from the deliverables only (context, raw run outputs and logs left out), documents first. Cold read (fresh agent, bundle and rubric only): bands full for layout and reasoning, most for the rest. Fixed after it: the bundle (anchors one section off and the END marker mid-file, both from my reordering; cited logs and report JSON now inlined; built by `work/jobs/tools/submission_bundle.py`); the memo ("new, not borrowed" softened to "mostly new", 8 of 67 kept under half; the Black Friday 2024 pending caveat; the six weak sales named by date and category; plain wording for every reference); stale RISK_REGISTER rows (D-1, F-03, F-05, F-06 now measured); data_findings (eleven decoys; 2.8 instead of 1.4 times); ADR-004 consequences (day files); runbook status and known gaps; CLAIMS ratio and 14% bases; `evidence/spark_ui/README.md` maps the rubric's Spark UI folder to the event-log stage files. The 20 audit blockers left are false positives: file names with a dot inside (`scale_3.0x`, `scale_0.03`) cut by the audit's pattern, `spark.sql` read as a file, and references inside the lab's own material, raw stack traces and git-ignored scratch (`evidence/phase7_audit_after.log`). Not done: the history-server screenshots (the event-log text stands in) and a `rollback_to_snapshot` rehearsal. Phase 7 done apart from the INC-003 orphan removal (Phase 6).
 
-*(end of `PHASES.md`, 561 lines)*
+*(end of `PHASES.md`, 562 lines)*
 
 ---
 
@@ -8060,6 +8109,908 @@ if __name__ == "__main__":
 ```
 
 *(end of `generate_history.py`, 874 lines)*
+
+---
+
+<a id="work-jobs-adhoc-coded-outside-check-py"></a>
+## FILE: `work/jobs/adhoc/coded_outside_check.py`
+
+```python
+"""Read-only: coded order lines whose corrected order_ts is outside their promotion's window. Writes nothing.
+Usage: spark-submit coded_outside_check.py <dev|history>"""
+import sys
+sys.path.insert(0, "/home/jovyan/work/jobs")
+import config
+ns = config.namespace(sys.argv[1]); spark = config.spark_session("coded_outside_check")
+spark.sql(f"""CREATE OR REPLACE TEMP VIEW o AS
+  SELECT l.*, p.starts_at, p.ends_at, p.window_minutes,
+         CASE WHEN l.order_ts < p.starts_at THEN 'before' ELSE 'after' END AS side,
+         CASE WHEN l.order_ts < p.starts_at
+              THEN (unix_timestamp(p.starts_at) - unix_timestamp(l.order_ts)) / 60.0
+              ELSE (unix_timestamp(l.order_ts) - unix_timestamp(p.ends_at)) / 60.0 END AS minutes_out
+  FROM {ns}.order_lines l JOIN {ns}.promotions p ON l.promo_code = p.promo_code
+  WHERE NOT (l.order_ts >= p.starts_at AND l.order_ts < p.ends_at)""")
+show = lambda s: [print("  ", r) for r in spark.sql(s).collect()]
+print("BY_SIDE_WINDOW"); show("SELECT window_minutes, side, count(*) n, count(DISTINCT order_id) orders, min(minutes_out) mn, max(minutes_out) mx, percentile(minutes_out, 0.5) med FROM o GROUP BY 1,2 ORDER BY 1,2")
+print("MINUTES_OUT_BUCKETS"); show("SELECT side, CASE WHEN minutes_out < 1 THEN '<1' WHEN minutes_out < 5 THEN '1-5' WHEN minutes_out < 30 THEN '5-30' WHEN minutes_out < 60 THEN '30-60' ELSE '60+' END b, count(*) n FROM o GROUP BY 1,2 ORDER BY 1,2")
+print("BY_CHANNEL_RULE"); show("SELECT channel, order_ts_rule, count(*) n FROM o GROUP BY 1,2 ORDER BY 3 DESC")
+print("BY_STATUS"); show("SELECT status, count(*) n FROM o GROUP BY 1 ORDER BY 2 DESC")
+print("RAW_TS_INSIDE_WINDOW"); show("SELECT sum(CASE WHEN order_ts_raw >= starts_at AND order_ts_raw < ends_at THEN 1 ELSE 0 END) raw_inside, count(*) n FROM o")
+print("PER_PROMO_TOP"); show("SELECT promo_code, side, count(*) n FROM o GROUP BY 1,2 ORDER BY 3 DESC LIMIT 8")
+print("NET_GHS"); show("SELECT cast(sum(quantity*unit_price_ghs-discount_ghs) AS decimal(18,2)) net, cast(sum(discount_ghs) AS decimal(18,2)) disc FROM o")
+print("SAMPLE"); show("SELECT promo_code, order_id, line_no, channel, order_ts, order_ts_raw, order_ts_rule, starts_at, ends_at, minutes_out FROM o ORDER BY minutes_out DESC LIMIT 3")
+```
+
+*(end of `work/jobs/adhoc/coded_outside_check.py`, 23 lines)*
+
+---
+
+<a id="work-jobs-adhoc-comment-check-py"></a>
+## FILE: `work/jobs/adhoc/comment_check.py`
+
+```python
+"""Read-only: the stored data_month comment of lake.kk_dev.reconciliation (review point 1)."""
+import sys
+sys.path.insert(0, "/home/jovyan/work/jobs")
+import config
+spark = config.spark_session("comment_check")
+for r in spark.sql("DESCRIBE TABLE lake.kk_dev.reconciliation").collect():
+    if r.col_name == "data_month":
+        print("DATA_MONTH_COMMENT", r.comment)
+spark.stop()
+```
+
+*(end of `work/jobs/adhoc/comment_check.py`, 9 lines)*
+
+---
+
+<a id="work-jobs-adhoc-corrections-dry-run-py"></a>
+## FILE: `work/jobs/adhoc/corrections_dry_run.py`
+
+```python
+"""Read-only dry run of steps/apply_corrections.py: classify and predict, no tag, no MERGE.
+
+Usage: spark-submit corrections_dry_run.py <dev|history>
+Runs against the current lake.<ns>.order_lines (uncorrected while step 4 has never run).
+"""
+import sys
+sys.path.insert(0, "/home/jovyan/work/jobs")
+import config
+from steps import apply_corrections as ac
+from pyspark.sql import functions as F
+
+ds = sys.argv[1]; ns = config.namespace(ds); table = f"{ns}.order_lines"
+spark = config.spark_session("corrections_dry_run")
+path = str(config.dataset_dir(ds) / "corrections/finance_corrections.csv")
+cl = ac.classify(ac.type_corrections(ac.read_corrections_raw(spark, path)), spark.table(table)).cache()
+ac.require_decidable(cl)
+print("DECIDABLE ok (no conflicting values, no line already discounted)")
+print("TABLE_TAGS", [tuple(r) for r in spark.sql(f"SELECT name, type, snapshot_id FROM {table}.refs").collect()])
+print("OUTCOMES", sorted(tuple(r) for r in cl.groupBy(F.coalesce("_reason", F.lit("applied")).alias("o")).count().collect()))
+print("REJECT_DETAILS", sorted(tuple(r) for r in cl.where("_reason is not null").groupBy("_reason", "_detail").count().collect()))
+applied = cl.where("_reason is null")
+print("APPLIED", applied.agg(F.count("*").alias("rows"), F.countDistinct("order_id", "line_no").alias("lines"),
+      F.sum(F.col("correct_discount_ghs") - F.col("discount_before")).alias("discount_added"),
+      F.min("correct_discount_ghs"), F.max("correct_discount_ghs")).first())
+print("ORPHAN_SUM", cl.where("_reason = 'NO_MATCHING_LINE'").agg(F.sum("correct_discount_ghs")).first()[0])
+promo0 = spark.table(table).where(F.col("promo_code").isNotNull() & (F.col("promo_code") != "FREEGIFT") & (F.col("discount_ghs") == 0))
+print("PROMO_ZERO_DISCOUNT before", promo0.count(), "left after (not corrected)", promo0.join(applied.select(*ac.KEY), ac.KEY, "left_anti").count())
+print("APPLIED_BY_CHANNEL_MONTH", sorted(tuple(r) for r in applied.join(spark.table(table).select(*ac.KEY, "channel", F.date_format("order_ts", "yyyy-MM").alias("m")), ac.KEY)
+      .groupBy("channel", "m").count().collect()))
+print("BEFORE_TOTALS", ac.totals(spark, table, str(spark.sql(f"SELECT snapshot_id FROM {table}.snapshots ORDER BY committed_at DESC LIMIT 1").first()[0])))
+spark.stop()
+```
+
+*(end of `work/jobs/adhoc/corrections_dry_run.py`, 31 lines)*
+
+---
+
+<a id="work-jobs-adhoc-corrections-state-py"></a>
+## FILE: `work/jobs/adhoc/corrections_state.py`
+
+```python
+"""Read-only state of step 4 (corrections): order_lines before/after by time travel, corrections_applied,
+corrections rejects, the latest reconciliation run. Writes nothing.
+
+Usage: spark-submit corrections_state.py <dev|history> [<before_snapshot> <after_snapshot>]
+The optional snapshot ids choose the two versions fingerprinted (time travel), e.g.
+an earlier run's tag and MERGE snapshot. Fingerprints hash every column except loaded_run_id,
+which differs on every run by design.
+For the rerun check, diff two outputs without the lines starting "ID " (snapshot and run ids
+change by design on every run).
+"""
+import sys
+sys.path.insert(0, "/home/jovyan/work/jobs")
+import config
+from steps import apply_corrections as ac
+from common.lake import column_comment, table_comment
+from pyspark.sql import functions as F
+
+ns = config.namespace(sys.argv[1]); t = f"{ns}.order_lines"; ca = f"{ns}.corrections_applied"
+spark = config.spark_session("corrections_state")
+
+if len(sys.argv) == 4:
+    versions = (("FP_BEFORE", sys.argv[2]), ("FP_AFTER", sys.argv[3]))
+else:
+    versions = None
+refs = {r.name: r.snapshot_id for r in spark.sql(f"SELECT name, snapshot_id FROM {t}.refs").collect()}
+main = spark.sql(f"""SELECT snapshot_id, parent_id, operation, summary FROM {t}.snapshots
+                     WHERE snapshot_id = {refs['main']}""").first()
+s = main.summary
+print("ID REFS", refs, "| main parent", main.parent_id)
+print("TAG_IS_PARENT_OF_MAIN", refs.get(ac.TAG) == main.parent_id, "| main is not the tag", refs["main"] != refs.get(ac.TAG))
+print("MERGE_SNAPSHOT operation", main.operation, "| added-records", s.get("added-records"), "deleted-records",
+      s.get("deleted-records"), "total-records", s.get("total-records"), "| added-data-files", s.get("added-data-files"),
+      "deleted-data-files", s.get("deleted-data-files"), "total-data-files", s.get("total-data-files"))
+
+cols = spark.sql(f"DESCRIBE TABLE {ca}").where("col_name not like '#%' and col_name != ''").collect()
+props = {r.col_name: r.data_type for r in spark.sql(f"DESCRIBE TABLE EXTENDED {ca}").collect()}
+print("COMMENTS corrections_applied columns", len(cols), "without comment", [r.col_name for r in cols if not r.comment],
+      "| table comment:", (props.get("Comment") or "")[:80])
+print("NO_CHANGE_IN_COMMENTS rejects.reason_code", "NO_CHANGE" in column_comment(spark, f"{ns}.rejects", "reason_code"),
+      "| corrections_applied table", "NO_CHANGE" in table_comment(spark, ca))
+print("CORRECTIONS_APPLIED", spark.table(ca).agg(
+    F.count("*").alias("rows"), F.countDistinct(*ac.KEY).alias("lines"),
+    F.sum("discount_change_ghs").alias("change_sum"), F.sum((F.col("discount_before_ghs") != 0).cast("int")).alias("before_not_zero"),
+    F.min("discount_after_ghs").alias("min_after"), F.max("discount_after_ghs").alias("max_after")).first())
+ids = spark.table(ca).select("before_snapshot_id", "after_snapshot_id", "applied_run_id").distinct().collect()
+print("ID CORRECTIONS_APPLIED snapshots/run", [tuple(r) for r in ids])
+print("APPLIED_IDS_MATCH_REFS", len(ids) == 1 and (ids[0].before_snapshot_id, ids[0].after_snapshot_id) == (refs.get(ac.TAG), refs["main"]))
+print("APPLIED_BY_MONTH_CHANNEL", sorted(tuple(r) for r in spark.table(ca).join(
+    spark.table(t).select(*ac.KEY, F.date_format("order_ts", "yyyy-MM").alias("m"), "channel"), ac.KEY)
+    .groupBy("m", "channel").agg(F.count("*"), F.sum("discount_change_ghs")).collect()))
+
+rej = spark.table(f"{ns}.rejects").where(F.col("source") == ac.SOURCE)
+print("CORRECTIONS_REJECTS", sorted(tuple(r) for r in rej.groupBy("reason_code").agg(
+    F.count("*"), F.sum(F.get_json_object("payload", "$.correct_discount_ghs").cast("decimal(12,2)"))).collect()))
+print("ID CORRECTIONS_REJECTS runs", [r.run_id for r in rej.select("run_id").distinct().collect()])
+
+rec = spark.table(f"{ns}.reconciliation")
+last = rec.agg(F.max("run_id")).first()[0]
+lr = rec.where(F.col("run_id") == last)
+print("ID RECON_LAST_RUN", last)
+print("RECON_LAST_RUN rows", lr.count(), "unbalanced", lr.where(~F.col("balance_ok")).count(), "| corrections",
+      [tuple(r) for r in lr.where(F.col("source") == ac.SOURCE).select("raw_rows", "curated_rows", "rejected_rows", "rejected_by_reason", "balance_ok").collect()])
+
+print("TOTALS before (VERSION AS OF tag)", ac.totals(spark, t, f"'{ac.TAG}'"))
+print("TOTALS after  (main)", ac.totals(spark, t, str(refs["main"])))
+key = F.xxhash64(*[c for c in spark.table(t).columns if c != "loaded_run_id"]).cast("decimal(38,0)")
+for label, version in versions or (("FP_BEFORE", f"'{ac.TAG}'"), ("FP_AFTER", str(refs["main"]))):
+    rows = (spark.sql(f"SELECT * FROM {t} VERSION AS OF {version}").groupBy(F.date_format("order_ts", "yyyy-MM").alias("m"))
+            .agg(F.count("*").alias("n"), F.sum("discount_ghs").alias("d"), F.sum(key).alias("c")).orderBy("m").collect())
+    print(label, "lines", sum(r.n for r in rows), "months", len(rows))
+    for r in rows:
+        print("  ", label, r.m, r.n, r.d, r.c)
+spark.stop()
+```
+
+*(end of `work/jobs/adhoc/corrections_state.py`, 73 lines)*
+
+---
+
+<a id="work-jobs-adhoc-feb-repeats-windows-py"></a>
+## FILE: `work/jobs/adhoc/feb_repeats_windows.py`
+
+```python
+"""Read-only: share of the February 2026 repeats (F-05, DUPLICATE_EVENT) inside the February flash windows.
+
+Usage: spark-submit feb_repeats_windows.py <dev|history>
+Repeats come from lake.<ns>.rejects (event_ts parsed from the stored raw payload); kept events
+from lake.<ns>.events. A window is [starts_at, ends_at) from lake.<ns>.promotions, by time only
+(any category). Raw events in a window = kept + repeats there.
+"""
+import sys
+sys.path.insert(0, "/home/jovyan/work/jobs")
+import config
+from pyspark.sql import functions as F
+
+FEB_START, MAR_START = "2026-02-01", "2026-03-01"
+
+ns = config.namespace(sys.argv[1])
+spark = config.spark_session("feb_repeats_windows")
+feb = (F.col("ts") >= F.lit(FEB_START).cast("timestamp")) & (F.col("ts") < F.lit(MAR_START).cast("timestamp"))
+
+windows = (spark.table(f"{ns}.promotions")
+           .where((F.col("starts_at") < F.lit(MAR_START).cast("timestamp"))
+                  & (F.col("ends_at") > F.lit(FEB_START).cast("timestamp")))
+           .select("promo_code", "category", "starts_at", "ends_at", "window_minutes"))
+print("WINDOWS", [tuple(map(str, r)) for r in windows.orderBy("starts_at").collect()])
+
+repeats = (spark.table(f"{ns}.rejects")
+           .where((F.col("source") == "events_new") & (F.col("reason_code") == "DUPLICATE_EVENT"))
+           .select(F.get_json_object("payload", "$.event_ts").cast("timestamp").alias("ts"),
+                   F.get_json_object("payload", "$.event_type").alias("event_type"))
+           .withColumn("kind", F.lit("repeat")))
+kept = (spark.table(f"{ns}.events").where(F.col("platform") == "new")
+        .select(F.col("event_ts").alias("ts"), "event_type_raw").withColumnRenamed("event_type_raw", "event_type")
+        .where(feb).withColumn("kind", F.lit("kept")))
+both = repeats.unionByName(kept).cache()
+
+checks = repeats.agg(F.count("*").alias("n"), F.sum(F.col("ts").isNull().cast("int")).alias("null_ts"),
+                     F.sum((~feb).cast("int")).alias("outside_feb")).first()
+print("REPEATS total", checks.n, "null_ts", checks.null_ts, "outside_feb", checks.outside_feb)
+
+in_win = both.join(F.broadcast(windows), (F.col("ts") >= F.col("starts_at")) & (F.col("ts") < F.col("ends_at")))
+per_promo = (in_win.groupBy("promo_code", "category", "starts_at")
+             .pivot("kind", ["kept", "repeat"]).count().na.fill(0).orderBy("starts_at").collect())
+for r in per_promo:
+    raw = r.kept + r.repeat
+    print("WINDOW", r.promo_code, r.category, r.starts_at, "kept", r.kept, "repeat", r.repeat,
+          "raw", raw, "repeat_share_of_raw_pct", round(100 * r.repeat / raw, 3) if raw else None)
+
+tot_rep = sum(r.repeat for r in per_promo)
+tot_kept = sum(r.kept for r in per_promo)
+feb_kept = kept.count()
+print("INSIDE_WINDOWS repeats", tot_rep, "of", checks.n, "share_pct", round(100 * tot_rep / checks.n, 3))
+print("INSIDE_WINDOWS kept", tot_kept, "of", feb_kept, "share_pct", round(100 * tot_kept / feb_kept, 3))
+print("FEB repeat_share_of_raw_pct", round(100 * checks.n / (feb_kept + checks.n), 3))
+print("REPEATS_BY_TYPE", sorted(tuple(r) for r in repeats.groupBy("event_type").count().collect()))
+print("REPEATS_BY_TYPE_IN_WINDOWS", sorted(tuple(r) for r in in_win.where(F.col("kind") == "repeat")
+                                           .groupBy("event_type").count().collect()))
+days = (both.groupBy(F.to_date("ts").alias("d")).pivot("kind", ["kept", "repeat"]).count()
+        .na.fill(0).orderBy("d").collect())
+for r in days:
+    print("DAY", r.d, f"{r.d:%a}", "kept", r.kept, "repeat", r.repeat,
+          "repeat_share_of_raw_pct", round(100 * r.repeat / (r.kept + r.repeat), 3))
+spark.stop()
+```
+
+*(end of `work/jobs/adhoc/feb_repeats_windows.py`, 61 lines)*
+
+---
+
+<a id="work-jobs-adhoc-inc001-repro-py"></a>
+## FILE: `work/jobs/adhoc/inc001_repro.py`
+
+```python
+"""INC-001 read-only repro: which expressions make the MERGE source non-deterministic, and which fix clears it?
+
+Usage: spark-submit inc001_repro.py <dev|history>
+Uses EXPLAIN MERGE: the analyser runs (where INVALID_NON_DETERMINISTIC_EXPRESSIONS is raised) but
+nothing executes, so nothing is written. Temp views are session-only.
+Variants of the MERGE source (order_id, line_no, correct_discount_ghs of the applied corrections):
+  A as the module builds it (source_row = monotonically_increasing_id, classified persisted)
+  B as A but source_row = lit(0): isolates first()/collect_set in classify()
+  C A collected to the driver and rebuilt with createDataFrame (candidate fix)
+  D A.localCheckpoint() (candidate fix)
+"""
+import sys
+sys.path.insert(0, "/home/jovyan/work/jobs")
+import config
+from steps import apply_corrections as ac
+from pyspark.sql import functions as F
+
+ds = sys.argv[1]; ns = config.namespace(ds); table = f"{ns}.order_lines"
+spark = config.spark_session("inc001_repro")
+path = str(config.dataset_dir(ds) / "corrections/finance_corrections.csv")
+COLS = ac.KEY + ["correct_discount_ghs"]
+
+
+def seq(s):
+    return [s.apply(i) for i in range(s.size())]
+
+
+def nondeterministic_leaves(df):
+    """Expressions that are non-deterministic while all their children are deterministic, with their operator."""
+    found, plans = set(), [df._jdf.queryExecution().analyzed()]
+    while plans:
+        p = plans.pop()
+        plans.extend(seq(p.children()))
+        exprs = seq(p.expressions())
+        while exprs:
+            e = exprs.pop()
+            kids = seq(e.children())
+            exprs.extend(kids)
+            if not e.deterministic() and all(k.deterministic() for k in kids):
+                found.add((p.nodeName(), e.prettyName()))
+    return sorted(found)
+
+
+def explain_merge(view):
+    try:
+        plan = spark.sql(f"""EXPLAIN MERGE INTO {table} t USING {view} c
+            ON t.order_id = c.order_id AND t.line_no = c.line_no
+            WHEN MATCHED THEN UPDATE SET t.discount_ghs = c.correct_discount_ghs""").first()[0]
+        # EXPLAIN may print an analysis error into its output instead of raising it
+        if "rror" in plan:
+            return "FAILS (in EXPLAIN output): " + repr(plan)[:2500]
+        return "analysis OK; plan head: " + plan.splitlines()[0][:120]
+    except Exception as exc:                       # report the class only; any other error is shown in full
+        msg = str(exc)
+        return "FAILS: " + (msg.split("]")[0] + "]" if msg.startswith("[") else msg[:300])
+
+
+def analyse_merge(view):
+    """Parse and analyse the MERGE with command execution off (SKIP): the real exception text, no write."""
+    jss = spark._jsparkSession
+    parsed = jss.sessionState().sqlParser().parsePlan(f"""MERGE INTO {table} t USING {view} c
+        ON t.order_id = c.order_id AND t.line_no = c.line_no
+        WHEN MATCHED THEN UPDATE SET t.discount_ghs = c.correct_discount_ghs""")
+    mode = spark._jvm.org.apache.spark.sql.execution.CommandExecutionMode.SKIP()
+    try:
+        jss.sessionState().executePlan(parsed, mode).assertAnalyzed()
+        return "analysis OK"
+    except Exception as exc:                       # Py4JJavaError wrapping the AnalysisException
+        java = getattr(exc, "java_exception", None)
+        return "FAILS: " + (str(java.getMessage()) if java is not None else str(exc))[:1500].replace("\n", " ")
+
+
+def applied_from(raw):
+    cl = ac.classify(ac.type_corrections(raw), spark.table(table)).persist()
+    return cl.where(F.col("_reason").isNull()).select(*COLS)
+
+
+a = applied_from(ac.read_corrections_raw(spark, path))
+b_raw = (spark.read.schema(ac.schemas.CORRECTIONS_RAW).option("header", "true").option("mode", "FAILFAST").csv(path)
+         .withColumn("source_file", F.col("_metadata.file_path")).withColumn("source_row", F.lit(0).cast("long")))
+b = applied_from(b_raw)
+c = spark.createDataFrame(a.collect(), a.schema)
+d = a.localCheckpoint()
+for name, df in {"A module as is": a, "B source_row=lit(0)": b, "C collect+createDataFrame": c, "D localCheckpoint": d}.items():
+    view = "inc001_" + name[0]
+    df.createOrReplaceTempView(view)
+    print(f"VARIANT {name}: rows={df.count()} | non-deterministic leaves={nondeterministic_leaves(df)} | EXPLAIN MERGE: {explain_merge(view)}")
+    print(f"    ANALYSE MERGE {name}: {analyse_merge(view)}")
+print("SAME_ROWS A=C", sorted(map(tuple, a.collect())) == sorted(map(tuple, c.collect())),
+      "A=D", sorted(map(tuple, a.collect())) == sorted(map(tuple, d.collect())))
+spark.stop()
+```
+
+*(end of `work/jobs/adhoc/inc001_repro.py`, 91 lines)*
+
+---
+
+<a id="work-jobs-adhoc-inc001-state-py"></a>
+## FILE: `work/jobs/adhoc/inc001_state.py`
+
+```python
+"""INC-001 read-only state check: what did failed run 20261215T161144Z-34b1ac33 leave in the lake?
+
+Usage: spark-submit inc001_state.py <dev|history>
+Reads Iceberg metadata tables and counts only; writes nothing.
+"""
+import sys
+sys.path.insert(0, "/home/jovyan/work/jobs")
+import config
+from steps import apply_corrections as ac
+from pyspark.sql import functions as F
+
+RUN = "20261215T161144Z-34b1ac33"
+ds = sys.argv[1]; ns = config.namespace(ds); table = f"{ns}.order_lines"
+spark = config.spark_session("inc001_state")
+
+print("RUN", RUN, "namespace", ns)
+print("TABLES", sorted(r.tableName for r in spark.sql(f"SHOW TABLES IN {ns}").collect()))
+print("ORDER_LINES_SNAPSHOTS (newest first)")
+for r in spark.sql(f"""SELECT snapshot_id, parent_id, committed_at, operation,
+        summary['added-records'] added, summary['deleted-records'] deleted, summary['total-records'] total
+        FROM {table}.snapshots ORDER BY committed_at DESC""").collect():
+    print("  ", tuple(r))
+print("ORDER_LINES_HISTORY (newest first)")
+for r in spark.sql(f"SELECT made_current_at, snapshot_id, is_current_ancestor FROM {table}.history ORDER BY made_current_at DESC").collect():
+    print("  ", tuple(r))
+refs = spark.sql(f"SELECT name, type, snapshot_id FROM {table}.refs").collect()
+print("ORDER_LINES_REFS", [tuple(r) for r in refs])
+current = ac.current_snapshot(spark, table)
+tag = [r.snapshot_id for r in refs if r.name == ac.TAG]
+print("CURRENT_SNAPSHOT", current, "| tag", ac.TAG, "->", tag, "| tag on current:", bool(tag) and tag[0] == current)
+print("CORRECTIONS_APPLIED_EXISTS", spark.catalog.tableExists(f"{ns}.corrections_applied"))
+print("REJECTS_BY_SOURCE_RUN", sorted(tuple(r) for r in spark.table(f"{ns}.rejects")
+      .groupBy("source", "run_id").count().collect()))
+rec = spark.table(f"{ns}.reconciliation")
+print("RECONCILIATION_ROWS_FOR_RUN", rec.where(F.col("run_id") == RUN).count())
+print("RECONCILIATION_LAST_RUNS", sorted(tuple(r) for r in rec.groupBy("run_id")
+      .agg(F.count("*").alias("rows"), F.sum((~F.col("balance_ok")).cast("int")).alias("unbalanced")).collect())[-3:])
+print("CURRENT_TOTALS", ac.totals(spark, table, str(current)))
+print("PROMO_LINES_ZERO_DISCOUNT_NOW", spark.table(table).where(F.col("promo_code").isNotNull()
+      & (F.col("promo_code") != "FREEGIFT") & (F.col("discount_ghs") == 0)).count())
+spark.stop()
+```
+
+*(end of `work/jobs/adhoc/inc001_state.py`, 41 lines)*
+
+---
+
+<a id="work-jobs-adhoc-month-scope-check-py"></a>
+## FILE: `work/jobs/adhoc/month_scope_check.py`
+
+```python
+"""Read-only check of steps/month_scope.py: ranges, validation and the dev read set per month.
+
+    spark-submit /home/jovyan/work/scratch/month_scope_check.py
+No Spark session: the gate reads Parquet footers with pyarrow only.
+"""
+
+import sys
+
+sys.path.insert(0, "/home/jovyan/work/jobs")
+
+import config  # noqa: E402
+from schema_gate import run_gate  # noqa: E402
+from steps import month_scope as ms  # noqa: E402
+
+fails = []
+for month, want in {"2024-10": ("2024-10-01 00:00:00", "2024-11-01 00:00:00"),
+                    "2025-12": ("2025-12-01 00:00:00", "2026-01-01 00:00:00")}.items():
+    got = tuple(str(t) for t in ms.bounds(month))
+    print("BOUNDS", month, got)
+    fails += [f"bounds {month} {got}"] if got != want else []
+print("RAW_RANGE 2026-03", [str(t) for t in ms.order_raw_range("2026-03")])
+print("PURCHASE_RANGE 2026-03", [str(t) for t in ms.purchase_range("2026-03")])
+print("LANDING_RANGE 2024-10", [str(t) for t in ms.landing_range("2024-10")])
+print("LANDING_RANGE 2026-09", [str(t) for t in ms.landing_range("2026-09")])
+for bad in ("2024-09", "2026-10", "2026-3", "x"):
+    try:
+        ms.validate(bad)
+        fails.append(f"validate accepted {bad}")
+    except ms.MonthError as exc:
+        print("REFUSED", bad, "-", exc)
+
+full, _ = run_gate(config.dataset_dir("dev"))
+for month in ("2024-10", "2025-07", "2025-11", "2026-02", "2026-03", "2026-09"):
+    part, _ = run_gate(config.dataset_dir("dev"), lambda rel, m=month: ms.in_read_set(rel, m))
+    by = {}
+    for c in part:
+        by.setdefault(c.source, []).append("/".join(c.path.split("/clickstream/")[-1].split("/")[:-1]) if "clickstream" in c.path else c.path)
+    old = sorted(set(by.get("events_old", [])))
+    new = sorted(set(by.get("events_new", [])))
+    others = {s: len(v) for s, v in by.items() if not s.startswith("events")}
+    print(f"READ_SET {month}: old folders {old}; new folders {len(new)} "
+          f"({new[0] if new else '-'} .. {new[-1] if new else '-'}); other files {others}")
+    if others != {s: sum(1 for c in full if c.source == s) for s in others}:
+        fails.append(f"{month}: non-clickstream files differ from the full gate")
+print("FULL_GATE files", len(full))
+for f in fails:
+    print("FAIL", f)
+print("PASS" if not fails else f"{len(fails)} FAILURES")
+sys.exit(1 if fails else 0)
+```
+
+*(end of `work/jobs/adhoc/month_scope_check.py`, 49 lines)*
+
+---
+
+<a id="work-jobs-adhoc-noise-probe-py"></a>
+## FILE: `work/jobs/adhoc/noise_probe.py`
+
+```python
+"""Read-only: how far apart a promotion's ordinary comparison windows are (evidence/phase7_noise_probe_history.txt)."""
+import sys
+sys.path.insert(0, "/home/jovyan/work/jobs")
+import config
+spark = config.spark_session("noise_probe")
+spark.sql("""
+WITH w AS (SELECT promo_code, weeks_before, net_revenue_ghs n FROM lake.kk.promo_windows WHERE used),
+c AS (SELECT promo_code, min(n) lo, max(n) hi, percentile_cont(0.5) WITHIN GROUP (ORDER BY n) med
+      FROM w WHERE weeks_before > 0 GROUP BY promo_code),
+p AS (SELECT promo_code, n FROM w WHERE weeks_before = 0)
+SELECT count(*) promos, min(p.n / c.hi) min_ratio_to_best_ordinary,
+       percentile_cont(0.5) WITHIN GROUP (ORDER BY (c.hi - c.lo) / c.med) median_spread_of_ordinary,
+       max((c.hi - c.lo) / c.med) max_spread_of_ordinary
+FROM p JOIN c USING (promo_code)""").show(truncate=False)
+spark.stop()
+```
+
+*(end of `work/jobs/adhoc/noise_probe.py`, 15 lines)*
+
+---
+
+<a id="work-jobs-adhoc-order-lines-dry-run-py"></a>
+## FILE: `work/jobs/adhoc/order_lines_dry_run.py`
+
+```python
+"""Read-only dry run of steps/load_order_lines.py: classify, check, count. Writes nothing.
+
+Usage: spark-submit order_lines_dry_run.py <dev|history>
+Purchase times come from lake.<ns>.events (built in step 2). Balance per export file uses an
+independent re-read (row ids and file path only), as decision 3.8 plans for reconciliation.
+"""
+import sys
+sys.path.insert(0, "/home/jovyan/work/jobs")
+import json
+from collections import Counter
+import config
+from schema_gate import run_gate
+from steps import load_order_lines as lo
+from pyspark.sql import functions as F
+
+dataset = sys.argv[1]
+ns = config.namespace(dataset)
+checked, _ = run_gate(config.dataset_dir(dataset))
+files = lo.files_by_contract(checked)
+gate = Counter({"file:" + c.path: c.rows for c in checked if c.source == lo.SOURCE})  # Spark reports file: URIs
+spark = config.spark_session("order_lines_dry_run")
+purchases = lo.purchase_times(spark.table(f"{ns}.events")).persist()
+cl = lo.classify(lo.read_exports(spark, files), purchases).persist()
+codes = [r.promo_code for r in spark.table(f"{ns}.promotions").select("promo_code").collect()]
+lo.require_decidable(cl, codes)
+print("DECIDABLE ok (no export tie, no unexplained gap, no unknown promo code)")
+print("COUNTS", json.dumps(lo.outcome_counts(cl, spark.table(f"{ns}.products").select("product_id"))))
+print("REJECT_MONTHS", sorted(tuple(r) for r in cl.where("_reason is not null").groupBy("_reason", "data_month").count().collect()))
+print("STATUS_CHANGES", sorted(tuple(r) for r in cl.where("_reason = 'REEXPORT_DUPLICATE'")
+      .groupBy(F.regexp_extract("_detail", "status (.*)$", 1).alias("change")).count().collect()))
+print("SAMPLE_REEXPORT", cl.where("_reason = 'REEXPORT_DUPLICATE'").select("source_file", "source_row", "_detail").first())
+
+kept = cl.where("_reason is null")
+per_order = kept.groupBy("order_id").agg(F.count("*").alias("lines"), F.first("_purchase_events").alias("pe"),
+                                          F.first(F.col("_purchase_ts_last").cast("long") - F.col("_purchase_ts").cast("long")).alias("spread_s"))
+print("PURCHASE_SPREAD", per_order.agg(F.max("spread_s").alias("max_s"), F.sum((F.col("spread_s") > 60).cast("int")).alias("orders_over_60s"),
+      F.sum(F.col("pe").isNull().cast("int")).alias("orders_without_event")).first())
+print("EVENTS_PER_ORDER_VS_LINES", sorted(tuple(r) for r in per_order.groupBy(
+    F.when(F.col("pe") == F.col("lines"), "equal").when(F.col("pe") > F.col("lines"), "more_events").otherwise("fewer_events").alias("k")).count().collect()))
+print("PURCHASE_ORDERS_WITHOUT_LINES", purchases.join(kept.select("order_id").distinct(), "order_id", "left_anti").count())
+print("GAP_MINUTES", sorted(tuple(r) for r in kept.groupBy("channel", "order_ts_rule", F.floor(F.col("_gap_s") / 60).alias("gap_min")).count().collect()))
+moved = kept.where(F.date_format("order_ts", "yyyy-MM") != F.date_format("order_ts_raw", "yyyy-MM"))
+print("MONTH_MOVED", sorted(tuple(r) for r in moved.groupBy(F.date_format("order_ts_raw", "yyyy-MM").alias("raw_m"),
+      F.date_format("order_ts", "yyyy-MM").alias("m")).count().collect()))
+print("KEPT_PER_MONTH", sorted(tuple(r) for r in kept.groupBy("data_month").count().collect()))
+
+raw_ids = spark.read.schema(lo.RAW_SCHEMAS["ORDERS_V2"]).parquet(*files["ORDERS_V2"]).select(
+    F.col("_metadata.file_path").alias("f")).unionByName(
+    spark.read.schema(lo.RAW_SCHEMAS["ORDERS_V1"]).parquet(*files["ORDERS_V1"]).select(F.col("_metadata.file_path").alias("f")))
+raw = {r.f: r["count"] for r in raw_ids.groupBy("f").count().collect()}
+out = {(r.source_file, r.o): r["count"] for r in cl.groupBy("source_file", F.coalesce("_reason", F.lit("kept")).alias("o")).count().collect()}
+bad = 0
+for f in sorted(raw):
+    k, rej = out.get((f, "kept"), 0), {o: n for (ff, o), n in out.items() if ff == f and o != "kept"}
+    ok = raw[f] == k + sum(rej.values()) == gate[f]
+    bad += not ok
+    print("FILE", f.split("orders/")[-1], "gate", gate[f], "raw", raw[f], "kept", k, "rejected", rej, "OK" if ok else "FAIL")
+print("FILES_UNBALANCED", bad, "of", len(raw))
+spark.stop()
+```
+
+*(end of `work/jobs/adhoc/order_lines_dry_run.py`, 59 lines)*
+
+---
+
+<a id="work-jobs-adhoc-orders-by-version-py"></a>
+## FILE: `work/jobs/adhoc/orders_by_version.py`
+
+```python
+"""Read-only: order exports V1 (to 2025-07-02) against V2 (from 2025-08-02), check by check.
+
+Usage: spark-submit orders_by_version.py <dev|history>
+Closes the Phase 1 gap: the order profile pooled both export contracts except for row counts,
+customer_id patterns and the F-02 shift. Raw rows read with the explicit contract schemas from
+the gate's file list; "lines" = one row per (order_id, line_no) with the latest exported_at
+(F-01 rule), so the November 2025 re-export does not double V2's shares. Days by raw order_ts.
+"""
+import sys
+sys.path.insert(0, "/home/jovyan/work/jobs")
+import config
+from schema_gate import run_gate
+from steps import load_order_lines as lo
+from pyspark.sql import Window
+from pyspark.sql import functions as F
+
+ns = config.namespace(sys.argv[1])
+checked, _ = run_gate(config.dataset_dir(sys.argv[1]))
+spark = config.spark_session("orders_by_version")
+raw = lo.read_exports(spark, lo.files_by_contract(checked))
+latest = Window.partitionBy("order_id", "line_no").orderBy(F.col("exported_at").desc(), F.col("source_file").desc())
+lines = (raw.withColumn("_n", F.row_number().over(latest)).where("_n = 1")
+         .withColumn("v", F.concat(F.lit("V"), F.col("schema_version"))).cache())
+v = "v"
+
+
+def shares(col: str) -> None:
+    rows = lines.groupBy(v, col).count().withColumn(
+        "pct", F.round(100 * F.col("count") / F.sum("count").over(Window.partitionBy(v)), 2)).orderBy(v, F.desc("count")).collect()
+    for r in rows:
+        print("SHARE", col, r.v, r[col], r["count"], f"{r.pct}%")
+
+
+print("ROWS raw", sorted(tuple(r) for r in raw.groupBy("schema_version").count().collect()))
+print("LINES_ORDERS", [tuple(r) for r in lines.groupBy(v).agg(
+    F.count("*").alias("lines"), F.countDistinct("order_id").alias("orders"),
+    F.round(F.count("*") / F.countDistinct("order_id"), 3).alias("lines_per_order"),
+    F.min("order_ts_raw").cast("string"), F.max("order_ts_raw").cast("string")).orderBy(v).collect()])
+cols = [c for c in raw.columns if c not in ("source_file", "source_row", "schema_version")]
+print("NULLS", [tuple(r) for r in lines.groupBy(v).agg(*[F.sum(F.col(c).isNull().cast("int")).alias(c) for c in cols]).orderBy(v).collect()])
+print("NULL_COLUMNS", cols)
+for c in ("channel", "status", "city"):
+    shares(c)
+print("VALUES", [r.asDict() for r in lines.groupBy(v).agg(
+    F.min("quantity").alias("qty_min"), F.max("quantity").alias("qty_max"), F.round(F.avg("quantity"), 3).alias("qty_avg"),
+    F.min("unit_price_ghs").alias("price_min"), F.max("unit_price_ghs").alias("price_max"),
+    F.min("discount_ghs").alias("disc_min"), F.max("discount_ghs").alias("disc_max"),
+    F.sum((F.col("discount_ghs") > F.col("quantity") * F.col("unit_price_ghs")).cast("int")).alias("disc_gt_line"),
+    F.sum((F.col("discount_ghs") > 0).cast("int")).alias("disc_pos"),
+    F.sum(((F.col("discount_ghs") > 0) & F.col("promo_code").isNull()).cast("int")).alias("disc_without_promo"),
+    F.sum(F.col("promo_code").isNotNull().cast("int")).alias("promo_lines"),
+    F.sum((F.col("promo_code") == "FREEGIFT").cast("int")).alias("freegift")).orderBy(v).collect()])
+promo = lines.where(F.col("promo_code").isNotNull() & (F.col("promo_code") != "FREEGIFT"))
+print("PROMO_ZERO_DISCOUNT_BY_CHANNEL", sorted(tuple(r) for r in promo.groupBy(v, "channel").agg(
+    F.count("*").alias("promo_lines"), F.sum((F.col("discount_ghs") == 0).cast("int")).alias("zero_discount")).collect()))
+promos = spark.table(f"{ns}.promotions").select("promo_code", "discount_pct")
+rate = (promo.join(promos, "promo_code").where("discount_ghs > 0")
+        .withColumn("rate_pct", F.round(100 * F.col("discount_ghs") / (F.col("quantity") * F.col("unit_price_ghs")), 0)))
+print("DISCOUNT_RATE_VS_ADVERTISED", sorted(tuple(r) for r in rate.groupBy(
+    v, (F.col("rate_pct") == F.col("discount_pct")).alias("equal")).count().collect()))
+lp = spark.table(f"{ns}.products").select("product_id", "list_price_ghs")
+print("UNIT_VS_LIST", sorted(tuple(r) for r in lines.join(lp, "product_id", "left").groupBy(
+    v, F.when(F.col("list_price_ghs").isNull(), "no_product").when(F.col("unit_price_ghs") == 0, "zero")
+    .when(F.col("unit_price_ghs") == F.col("list_price_ghs"), "equal").otherwise("differs").alias("k")).count().collect()))
+day = F.to_date("order_ts_raw")
+print("SWITCH_DAYS", [tuple(map(str, r)) for r in lines.where(
+    (day >= F.lit("2025-06-28")) & (day <= F.lit("2025-07-27"))).groupBy(day.alias("d"), v).agg(
+    F.countDistinct("order_id").alias("orders"), F.count("*").alias("lines")).orderBy("d", v).collect()])
+month = F.date_format("order_ts_raw", "yyyy-MM")
+for col in ("status", "channel"):
+    piv = lines.groupBy(month.alias("m"), v).pivot(col).count().na.fill(0).orderBy("m").collect()
+    for r in piv:
+        d = r.asDict(); tot = sum(x for k, x in d.items() if k not in ("m", "v"))
+        print("MONTH", col, d["m"], d["v"], {k: f"{100 * x / tot:.1f}%" for k, x in d.items() if k not in ("m", "v")})
+spark.stop()
+```
+
+*(end of `work/jobs/adhoc/orders_by_version.py`, 75 lines)*
+
+---
+
+<a id="work-jobs-adhoc-promo-dry-run-py"></a>
+## FILE: `work/jobs/adhoc/promo_dry_run.py`
+
+```python
+"""Read-only dry run of step 5: compute and check promo_windows and promo_performance, write nothing.
+
+Usage: spark-submit promo_dry_run.py <dev|history>
+Prints the summary, skip reasons, one line per promotion, and the ADR-001 sensitivity: the net
+revenue lift (%) under the headline, the analyst's rule (returns included) and delivered only.
+"""
+import sys
+import time
+sys.path.insert(0, "/home/jovyan/work/jobs")
+import config
+from pyspark.sql import functions as F
+from steps import promo_performance as pp
+
+ns = config.namespace(sys.argv[1])
+spark = config.spark_session("promo_dry_run")
+t0 = time.perf_counter()
+res = pp.compute(spark, ns)
+w = res["windows"].cache()
+perf = res["perf"]
+print(f"COMPUTE {time.perf_counter() - t0:.1f}s (4 CPU / 6 GB, includes the checks)")
+print("SUMMARY", res["summary"])
+print("WINDOW_ROWS", w.count(), "| used comparison", w.where("used AND weeks_before > 0").count())
+print("WEEKS_BACK_OF_USED", sorted((r.weeks_before, r.n) for r in
+      w.where("used AND weeks_before > 0").groupBy("weeks_before").agg(F.count("*").alias("n")).collect()))
+print("LOW_TRAFFIC_DAYS", sorted({str(r.window_start.date()) for r in w.where("skip_reason = 'LOW_TRAFFIC'").collect()}))
+cols = ["promo_code", "category", "baseline_windows", "views", "base_views", "lift_views_pct", "orders", "base_orders",
+        "lift_orders_pct", "net_revenue_ghs", "base_net_revenue_ghs", "lift_net_revenue_ghs", "lift_net_revenue_ghs_pct",
+        "coded_discount_ghs", "coded_lines_outside_window"]
+print("PERF " + " | ".join(cols))
+for r in perf.orderBy("starts_at").collect():
+    print("   " + " | ".join(str(r[c]) for c in cols))
+
+# ADR-001 sensitivity: lift of net revenue (%) under three definitions, from the used windows.
+alt = (w.where("used").withColumn("delivered_only", F.col("net_revenue_ghs") - F.col("pending_net_revenue_ghs"))
+       .groupBy("promo_code").agg(
+           *[F.first(F.when(F.col("weeks_before") == 0, F.col(c)), ignorenulls=True).alias(f"own_{c}")
+             for c in ("net_revenue_ghs", "net_revenue_incl_returns_ghs", "delivered_only")],
+           *[F.median(F.when(F.col("weeks_before") > 0, F.col(c))).alias(f"base_{c}")
+             for c in ("net_revenue_ghs", "net_revenue_incl_returns_ghs", "delivered_only")]))
+for c in ("net_revenue_ghs", "net_revenue_incl_returns_ghs", "delivered_only"):
+    alt = alt.withColumn(f"pct_{c}", F.when(F.col(f"base_{c}") != 0,
+                         F.round(100 * (F.col(f"own_{c}") - F.col(f"base_{c}")) / F.col(f"base_{c}"), 1)))
+rows = alt.where("pct_net_revenue_ghs IS NOT NULL").collect()
+sign = lambda x: (x > 0) - (x < 0)
+for c in ("net_revenue_incl_returns_ghs", "delivered_only"):
+    rows = [r for r in alt.where("pct_net_revenue_ghs IS NOT NULL").collect() if r[f"pct_{c}"] is not None]
+    diffs = sorted(abs(r[f"pct_{c}"] - r["pct_net_revenue_ghs"]) for r in rows)
+    flips = [r.promo_code for r in rows if sign(r[f"pct_{c}"]) != sign(r["pct_net_revenue_ghs"])]
+    print(f"SENSITIVITY {c}: promotions {len(rows)}, |diff in lift % points| median {diffs[len(diffs)//2]:.1f} "
+          f"max {diffs[-1]:.1f}; sign flips {flips}")
+tot = perf.agg(*[F.sum(c).alias(c) for c in ("net_revenue_ghs", "lift_net_revenue_ghs", "coded_discount_ghs",
+                                              "coded_net_revenue_ghs", "coded_lines")]).first()
+print("TOTALS (all promotions; lift sums only promotions with a comparison)", tot.asDict())
+```
+
+*(end of `work/jobs/adhoc/promo_dry_run.py`, 53 lines)*
+
+---
+
+<a id="work-jobs-adhoc-promo-inputs-check-py"></a>
+## FILE: `work/jobs/adhoc/promo_inputs_check.py`
+
+```python
+"""Read-only facts for the step-5 ADRs (promotion lift). Writes nothing.
+
+Usage: spark-submit promo_inputs_check.py <dev|history>
+Prints: promotion window alignment, categories, weekday, overlaps; events per day against the
+centred 15-day median (same rule as profiling/helpers.daily_gaps); line status shares; coded
+lines inside / outside their own window by corrected order_ts; how many of the 8 same-weekday
+candidates per promotion fall on a day with another promotion.
+"""
+import sys
+sys.path.insert(0, "/home/jovyan/work/jobs")
+import datetime as dt
+import config
+
+ns = config.namespace(sys.argv[1])
+spark = config.spark_session("promo_inputs_check")
+q = lambda s: spark.sql(s).collect()
+
+promos = q(f"""SELECT promo_code, category, starts_at, ends_at, window_minutes,
+                      date_format(starts_at, 'E') AS dow FROM {ns}.promotions ORDER BY starts_at""")
+print("PROMOS", len(promos), "| not on a whole minute",
+      sum(1 for p in promos if p.starts_at.second or p.ends_at.second),
+      "| not on the hour", sum(1 for p in promos if p.starts_at.minute))
+print("PROMO_WINDOW_MINUTES", sorted({p.window_minutes for p in promos}))
+print("PROMO_CATEGORIES", sorted({p.category for p in promos}))
+print("PRODUCT_CATEGORIES", [r[0] for r in q(f"SELECT DISTINCT category FROM {ns}.products ORDER BY 1")])
+print("PROMO_DOW", sorted({(p.dow, sum(1 for x in promos if x.dow == p.dow)) for p in promos}))
+print("PROMO_START_HOURS", sorted({p.starts_at.hour for p in promos}))
+days = {}
+for p in promos:
+    days.setdefault(p.starts_at.date(), []).append(p.promo_code)
+print("DAYS_WITH_2PLUS_PROMOS", {str(d): c for d, c in days.items() if len(c) > 1})
+for p in promos:
+    if p.window_minutes != 120:
+        print("   LONG_WINDOW", p.promo_code, p.category, p.starts_at, p.ends_at, p.dow)
+
+daily = {r.d: r.n for r in q(f"SELECT to_date(event_ts) AS d, count(*) AS n FROM {ns}.events GROUP BY 1")}
+start, end = min(daily), max(daily)
+series = [start + dt.timedelta(i) for i in range((end - start).days + 1)]
+ratios = []
+for i, d in enumerate(series):
+    win = sorted(daily.get(x, 0) for x in series[max(0, i - 7): i + 8])
+    med = win[len(win) // 2]
+    ratios.append((daily.get(d, 0) / med if med else 0.0, d, daily.get(d, 0), med))
+ratios.sort()
+print("DAYS", len(series), "| lowest 12 ratios to the centred 15-day median:")
+for r, d, n, med in ratios[:12]:
+    print(f"   {d} {d:%a} events={n} median15={med} ratio={r:.3f}")
+cuts = [0.3, 0.5, 0.6, 0.7, 0.8, 0.9]
+print("DAYS_BELOW", {c: sum(1 for r in ratios if r[0] < c) for c in cuts})
+print("HIGHEST 5 ratios:", [(str(d), round(r, 3)) for r, d, n, med in ratios[-5:]])
+
+print("STATUS_SHARE", q(f"""SELECT status, count(*) AS lines,
+        round(100 * count(*) / sum(count(*)) OVER (), 2) AS pct,
+        cast(sum(quantity * unit_price_ghs - discount_ghs) AS decimal(18,2)) AS net
+        FROM {ns}.order_lines GROUP BY status ORDER BY lines DESC"""))
+print("CODED_LINES_BY_WINDOW", q(f"""SELECT p.window_minutes,
+        sum(CASE WHEN l.order_ts >= p.starts_at AND l.order_ts < p.ends_at THEN 1 ELSE 0 END) AS inside,
+        sum(CASE WHEN l.order_ts >= p.starts_at AND l.order_ts < p.ends_at THEN 0 ELSE 1 END) AS outside,
+        sum(CASE WHEN p.category <> 'ALL' AND pr.category <> p.category THEN 1 ELSE 0 END) AS other_category
+        FROM {ns}.order_lines l JOIN {ns}.promotions p ON l.promo_code = p.promo_code
+        JOIN {ns}.products pr ON l.product_id = pr.product_id GROUP BY 1"""))
+
+promo_days = set(days)
+bf = [p for p in promos if p.window_minutes == 1440]
+hist_start = dt.date.fromisoformat(config.HISTORY_START)
+outage = {dt.date(2025, 7, 12), dt.date(2025, 7, 13)}
+clean_counts = {}
+for p in promos:
+    d0, clean = p.starts_at.date(), 0
+    reasons = []
+    for k in range(1, 9):
+        d = d0 - dt.timedelta(weeks=k)
+        bfw = any(b.starts_at.date() - dt.timedelta(days=4) <= d <= b.starts_at.date() + dt.timedelta(days=3)
+                  for b in bf)
+        r = ("BEFORE_HISTORY" if d < hist_start else "OUTAGE" if d in outage else
+             "OTHER_PROMOTION" if d in promo_days else "BLACK_FRIDAY_WEEK" if bfw else None)
+        reasons.append(r)
+        if r is None and clean < 4:
+            clean += 1
+    clean_counts[p.promo_code] = (clean, reasons)
+print("CLEAN_IN_8_WEEKS (before the low-traffic rule)", sorted({c for c, _ in clean_counts.values()}),
+      "| promos with < 4:", {k: v[0] for k, v in clean_counts.items() if v[0] < 4})
+weeks_needed = []
+for code, (c, reasons) in clean_counts.items():
+    got, k = 0, 0
+    for k, r in enumerate(reasons, 1):
+        got += r is None
+        if got == 4:
+            break
+    weeks_needed.append(k if got == 4 else None)
+print("WEEKS_BACK_NEEDED_FOR_4", sorted((w or 99) for w in weeks_needed))
+```
+
+*(end of `work/jobs/adhoc/promo_inputs_check.py`, 91 lines)*
+
+---
+
+<a id="work-jobs-adhoc-promo-state-py"></a>
+## FILE: `work/jobs/adhoc/promo_state.py`
+
+```python
+"""Read-only state of step 5 (promotion lift): promo_windows and promo_performance. Writes nothing.
+
+Usage: spark-submit promo_state.py <dev|history>
+Prints comments (missing ones listed), row counts, snapshots, lineage, a fingerprint per table
+(rows + sum of xxhash64 over every column except loaded_run_id, as decimal(38,0)), and the
+pending share of net revenue in each Black Friday's own and comparison windows (ADR-001).
+For the rerun check, diff two outputs without the lines starting "ID ".
+"""
+import sys
+sys.path.insert(0, "/home/jovyan/work/jobs")
+import config
+from common.lake import table_comment
+from pyspark.sql import functions as F
+
+ns = config.namespace(sys.argv[1])
+spark = config.spark_session("promo_state")
+for name in ("promo_windows", "promo_performance"):
+    t = f"{ns}.{name}"
+    cols = spark.sql(f"DESCRIBE TABLE {t}").collect()
+    data_cols = [r.col_name for r in cols if r.col_name and not r.col_name.startswith("#") and r.data_type]
+    missing = [r.col_name for r in cols if r.col_name in data_cols and not (r.comment or "").strip()]
+    print(f"COMMENTS {name} columns {len(set(data_cols))} without comment {missing} | table comment set",
+          bool(table_comment(spark, t)))
+    df = spark.table(t)
+    keep = [c for c in df.columns if c != "loaded_run_id"]
+    fp = df.agg(F.count("*").alias("rows"),
+                F.sum(F.xxhash64(*keep).cast("decimal(38,0)")).alias("checksum")).first()
+    print(f"FP {name} rows {fp.rows} checksum {fp.checksum}")
+    snaps = spark.sql(f"SELECT count(*) AS n FROM {t}.snapshots").first().n
+    lin = df.select("events_snapshot_id", "order_lines_snapshot_id", "loaded_run_id").distinct().collect()
+    print(f"ID {name} snapshots {snaps} lineage {[r.asDict() for r in lin]}")
+print("COMMENT base_net_revenue_ghs:", [r.comment for r in spark.sql(f"DESCRIBE TABLE {ns}.promo_performance").collect()
+      if r.col_name == "base_net_revenue_ghs"][0][-60:])
+refs = {t: spark.sql(f"SELECT snapshot_id FROM {ns}.{t}.refs WHERE name = 'main'").first().snapshot_id
+        for t in ("events", "order_lines")}
+lin = spark.table(f"{ns}.promo_performance").select("events_snapshot_id", "order_lines_snapshot_id").first()
+print("LINEAGE_IS_CURRENT", lin.events_snapshot_id == refs["events"], lin.order_lines_snapshot_id == refs["order_lines"])
+w = spark.table(f"{ns}.promo_windows")
+print("WINDOWS used/skip", sorted((r.skip_reason or "used", r.n) for r in
+      w.groupBy("skip_reason").agg(F.count("*").alias("n")).collect()))
+bf = spark.table(f"{ns}.promotions").where("window_minutes = 1440").select("promo_code")
+print("BLACK_FRIDAY pending share of net revenue (own window, then each comparison window):")
+for r in (w.join(bf, "promo_code").where("used").orderBy("promo_code", "weeks_before")
+          .select("promo_code", "weeks_before", "window_start", "net_revenue_ghs", "pending_net_revenue_ghs",
+                  F.round(100 * F.try_divide(F.col("pending_net_revenue_ghs"), F.col("net_revenue_ghs")), 1).alias("pending_pct"))
+          .collect()):
+    print("  ", r.promo_code, r.weeks_before, r.window_start.date(), r.net_revenue_ghs, r.pending_pct)
+print("PERF_TOTALS", spark.table(f"{ns}.promo_performance").agg(
+    F.count("*").alias("rows"), F.sum("baseline_windows").alias("windows"), F.sum("coded_lines").alias("coded"),
+    F.sum("net_revenue_ghs").alias("net"), F.sum("lift_net_revenue_ghs").alias("lift_net")).first().asDict())
+```
+
+*(end of `work/jobs/adhoc/promo_state.py`, 50 lines)*
+
+---
+
+<a id="work-jobs-adhoc-review-fix-check-py"></a>
+## FILE: `work/jobs/adhoc/review_fix_check.py`
+
+```python
+"""Read-only checks of the step 6-7 review fixes (2026-12-16). Writes nothing to the lake."""
+import sys
+sys.path.insert(0, "/home/jovyan/work/jobs")
+import config  # noqa: E402
+from common.lake import MonthShrinkError, require_no_shrink  # noqa: E402
+from steps import month_scope as ms  # noqa: E402
+
+fails = []
+for bad in ("2026-03\n", " 2026-03", "2026-03 "):
+    try:
+        ms.validate(bad); fails.append(f"validate accepted {bad!r}")
+    except ms.MonthError:
+        print("REFUSED", repr(bad))
+print("ACCEPTED", ms.validate("2026-03"))
+spark = config.spark_session("review_fix_check")
+try:
+    t, b = "lake.kk_dev.events", ms.bounds("2026-03")
+    n = require_no_shrink(spark, t, "event_ts", *b, 10**9, False)
+    print("EQUAL_OR_MORE passes, month rows", n)
+    for allow in (False, True):
+        try:
+            require_no_shrink(spark, t, "event_ts", *b, n - 1, allow)
+            print("SHRINK allowed with allow=%s" % allow)
+            fails += [] if allow else ["shrink not refused"]
+        except MonthShrinkError as exc:
+            print("SHRINK refused:", str(exc)[:110])
+            fails += ["shrink refused despite allow"] if allow else []
+finally:
+    spark.stop()
+print("PASS" if not fails else fails)
+sys.exit(1 if fails else 0)
+```
+
+*(end of `work/jobs/adhoc/review_fix_check.py`, 31 lines)*
 
 ---
 
@@ -69987,6 +70938,87 @@ volumes:
 ```
 
 *(end of `docker-compose.yml`, 116 lines)*
+
+---
+
+<a id="knowledge-data-hypotheses-md"></a>
+## FILE: `knowledge/data_hypotheses.md`
+
+# Initial hypotheses: things to check, not facts
+
+Written before seeing any data, from the brief alone. Every item is `[guess]` until the `profile-exports` skill confirms or rules it out. Move confirmed items into `data_findings.md` as findings, and ruled-out items into "Looked wrong, is not wrong".
+
+## Likely problems in the exports
+
+| # | Hypothesis | Why I suspect it | How to check |
+|---|---|---|---|
+| H1 | The mid-2025 platform move changed something: event names, ID formats, timestamp format or **time zone**, column names or types | The brief names it, and that's a classic trap | Profile each column before and after the cut-over date; compare distinct values, formats and hourly distributions |
+| H2 | Duplicate rows in events and/or order lines (re-exports, overlapping files) | The brief requires a duplicates ADR | Count by candidate business key; compare full-row duplicates against key-only duplicates |
+| H3 | Finance corrections are keyed oddly: by order and line, some lines corrected twice, some pointing at lines that don't exist | "Corrections applied, with before and after" | Anti join corrections → order lines; count corrections per key |
+| H4 | Discount and net revenue are inconsistent (net > gross, negative prices, discount outside the promo window) | "Revenue net of discount" is the contested number | Range and consistency checks per line |
+| H5 | Promotion calendar overlaps, wrong time zone, or windows that don't match the traffic spikes | The lift depends on the windows | Plot events per 15 min around each window |
+| H6 | Events with no matching product, or orders with no matching events | Joins change row counts silently | Left anti joins; reconcile |
+| H7 | Gaps: days or hours with no events (an export failure, not a quiet day) | Breaks comparable-day baselines | Count per hour across the 730 days |
+| H8 | Late or out-of-order records; events after the history end or before it starts | Common in exports | Min/max per file vs. 2024-10-01..2026-09-30 |
+
+## Likely false positives (look wrong, are fine)
+
+- **Traffic spikes** in flash-sale windows and on Black Friday: real behaviour, not bad data.
+- **Uneven daily volume growth** (~2,600 → ~4,000 orders/day): the business growing.
+- **Viewing without purchasing**: most shoppers don't buy.
+- **One order with many lines**, or one product dominating a sale: plausible.
+- **Zero-priced or heavily discounted lines** inside a promotion: possibly legitimate.
+
+## Engineering expectations
+
+- **Skew**: flash-sale windows and one big category concentrate the rows, so expect one slow task when grouping by promotion, hour or category.
+- **Scale estimate** `[guess]`: ~2.4 M orders over two years, events likely tens of millions to ~150 M rows. One machine with a better-written job may well be enough. **Measure it.**
+- **The Pandas failure** is probably memory (loading everything, string/object dtypes, join blow-up), not CPU. Get exit code 137, peak memory and the largest surviving `--scale`.
+
+## Results (settled 2026-12-15 on the full history, cohort_1)
+
+Evidence: `work/reports/profile_history.json`, `work/reports/order_ts_shift_history.json`,
+`evidence/phase1_findings_details_history.txt`. Finding IDs refer to `data_findings.md`.
+
+| # | Verdict | What the data showed | Finding |
+|---|---|---|---|
+| H1 | **Confirmed**, except the time zone | Event names, price column and type, ID formats, `customer_id` type and a new `app_version` all changed at the move. The time zone did not: both platforms peak at 20:00 `[high]`. | F-04, F-09; time zone is a decoy |
+| H2 | **Confirmed** | Orders: the Nov 2025 export was delivered twice, 220,811 lines. Events: 429,495 identical repeats in Feb 2026. The old platform has none. `[high]` | F-01, F-05 |
+| H3 | **Confirmed** | Keyed by (order_id, line_no). 5 corrections match no order, and 2 lines are corrected twice with the same value. None conflict, and none hit a duplicated line. `[high]` | F-03 |
+| H4 | **Ruled out**, apart from F-03 | 0 negative values, 0 discounts larger than the line, 0 discounts without a code. The 13,521 coded lines with no discount are 11,637 FREEGIFT lines plus 1,884 app lines that Finance corrects. `[high]` | F-03; FREEGIFT is a decoy |
+| H5 | **Ruled out** on the calendar, **confirmed** on the orders | 74 promotions, 0 overlaps, 0 outside the history. 72 of 72 flash windows see their event peak in the first 2 hours. Orders, though, are shifted out of the windows for app. `[high]` | F-02 |
+| H6 | **Ruled out** | 0 products missing from the catalogue, 0 purchase events without an order, 0 orders without a purchase event. `[high]` | none |
+| H7 | **Confirmed** (one gap) | A 47-hour outage on 2025-07-12/13. No other missing day in 730. `[high]` | F-06 |
+| H8 | **Confirmed** (small) | 583 events fall outside the history. Up to 7 days' late filing on the new platform, and next-month filing on the old one. `[high]` | F-07, F-08 |
+
+*(end of `knowledge/data_hypotheses.md`, 46 lines)*
+
+---
+
+<a id="work-jobs-adhoc-readme-md"></a>
+## FILE: `work/jobs/adhoc/README.md`
+
+# Ad hoc checks
+
+These are one-off, read-only checks.
+Each one produced an evidence file that a document cites.
+They were written in the git-ignored scratch folder while the work was in progress.
+They are kept here, unchanged apart from one added docstring, so a reader can see and rerun how each cited figure was produced.
+They are not part of the pipeline, and no job imports them.
+
+Run any of them inside the Spark container:
+
+```bash
+docker compose exec -T spark spark-submit /home/jovyan/work/jobs/adhoc/<script>.py [args]
+```
+
+Each script's docstring says what it reads and what it prints.
+None of them writes to the lake.
+`inc001_repro.py` analyses a MERGE with command execution off, and only explains it.
+Most scripts read the history namespace `lake.kk` or the dev namespace `lake.kk_dev` named in their code, at the tables' current state.
+A rerun after a later build can therefore print different numbers from the evidence file, which records the state on its date.
+
+*(end of `work/jobs/adhoc/README.md`, 19 lines)*
 
 ---
 
