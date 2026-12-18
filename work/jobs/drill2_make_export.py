@@ -1,6 +1,6 @@
 """Drill 2 setup: a new order export with one changed column, dropped beside the dev history.
 
-    docker compose exec -T spark python3 /home/jovyan/work/jobs/drill2_make_export.py
+    docker compose exec -T spark spark-submit /home/jovyan/work/jobs/drill2_make_export.py   # spark-submit puts pyspark on the path; no Spark session is started
 
 Builds /home/jovyan/data/drill2, a folder beside dev and history:
   * every dev export, as a symbolic link to the dev file (the raw exports are evidence: they are
