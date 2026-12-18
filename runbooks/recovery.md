@@ -1,6 +1,6 @@
 # Recovery runbook: Kloud Kart curated history
 
-**Status:** draft, 2026-12-16. Built from the Phase 3 code and from incident INC-001; updated for the Phase 5 change (section 8) and for the redesign of 2026-12-17 (per-file reconcile, `--deep-reconcile`, current timings). Rehearsed by drill 1 (a rebuild killed mid-write, dev, 2026-12-18, `postmortems/2026-12-18-drill1-killed-events-write.md`) and drill 2 (a renamed column in a new export, dev, 2026-12-18, `postmortems/2026-12-18-drill2-changed-column.md`). The changelog at the end records every fix.
+**Status:** in use, rehearsed by both drills (2026-12-18); first drafted 2026-12-16. Built from the Phase 3 code and from incident INC-001; updated for the Phase 5 change (section 8) and for the redesign of 2026-12-17 (per-file reconcile, `--deep-reconcile`, current timings). Rehearsed by drill 1 (a rebuild killed mid-write, dev, 2026-12-18, `postmortems/2026-12-18-drill1-killed-events-write.md`) and drill 2 (a renamed column in a new export, dev, 2026-12-18, `postmortems/2026-12-18-drill2-changed-column.md`). The changelog at the end records every fix.
 
 **Who this is for:** whoever is on call when a `build_history.py` or `maintain_tables.py` run fails or is stopped. It assumes no knowledge of the code.
 
@@ -199,10 +199,10 @@ sql "SELECT count(*) FROM lake.$NS.order_lines WHERE correction_reason IS NOT NU
 4. A snapshot rollback (section 6) does **not** undo either change `[med]`: Iceberg keeps the table's current schema and partition spec when the main branch moves to an older snapshot.
 5. Rerun the affected month or the order lines (section 3), then reconcile (section 7).
 
-## Known gaps (to close in the Phase 6 rehearsal)
+## Known gaps
 
 - `rollback_to_snapshot` has not been run on these tables [guess that it works on the file-system catalog; the drill will show it].
-- No single command yet reports "did run X finish" across all tables; section 1 is three manual checks.
+- Closed by drill 1: section 1 now has one command for every table's state (`tools/table_history.py`). Whether a given run finished is still read from its log and the `reconciliation` rows (two checks).
 - `--deep-reconcile` has run on dev only (`work/tests/check_reconcile_fingerprints.py`, check 3; drill 1 recovery, reconcile 115.5 s); its time on the history is not known.
 - Section 8's rollback of the Phase 5 change has not been run, and the claim that a snapshot rollback keeps the current spec and schema is `[med]`.
 

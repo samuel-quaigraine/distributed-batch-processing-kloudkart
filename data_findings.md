@@ -10,7 +10,7 @@ Two problems would change the answer on their own:
 
 **F-03:** Finance's corrections add GHS 347,582.51 of discount that was never recorded on 1,884 app promotion lines. Without them, net revenue from promotions is overstated.
 
-The other findings are handled by pipeline rules and move the answer much less. Ten things that look wrong are fine; they are listed below so nobody "fixes" them. No column holds a name, phone number, email or address; `customer_id` is a pseudonymous number.
+The other findings are handled by pipeline rules and move the answer much less. Eleven things that look wrong are fine; they are listed below so nobody "fixes" them. No column holds a name, phone number, email or address; `customer_id` is a pseudonymous number.
 
 ## Reconciliation
 
@@ -38,7 +38,7 @@ Raw rows from the export manifest (`evidence/raw_manifest_history.sha256`), and 
 - **What it is:** the file `orders/export_date=2026-01-05` is a second copy of the 2025-12-02 export. It holds the same 220,811 lines, for order dates 2025-11-01 00:00:26 to 2025-12-01 00:59:11. 189,799 lines are identical. The other 31,012 differ only in `status`, and every one moved from `pending` to a final status: 28,123 delivered, 1,751 cancelled, 1,138 returned.
 - **How I detected it:** I counted rows per (order_id, line_no) key across all exports, and listed which exports share keys (`orders.duplicates` in `work/reports/profile_history.json`). Then I compared status per key between the two files (`evidence/phase1_findings_details_history.txt`). `[high]`
 - **Scale:** 220,811 lines, 4.2% of all raw order lines. 100% of November 2025 is doubled.
-- **Effect on the client's number:** Black Friday 2025 reads 30,064 lines but has 15,032: exactly 15,032 in each export. The November flash sales FS2511A/B/C read 7,122 / 8,230 / 8,814 lines and have half of that. The ordinary November days used as their baseline double too, so the absolute lift doubles. The % lift moves less, depending on how many baseline days fall in October `[med]`. Without this fix, Black Friday 2025 looks about twice as big as Black Friday 2024 (10,792 lines), which is the strongest single argument for Marketing's side.
+- **Effect on the client's number:** Black Friday 2025 reads 30,064 lines but has 15,032: exactly 15,032 in each export. The November flash sales FS2511A/B/C read 7,122 / 8,230 / 8,814 lines and have half of that. The ordinary November days used as their baseline double too, so the absolute lift doubles. The % lift moves less, depending on how many baseline days fall in October `[med]`. Without this fix, Black Friday 2025 looks 2.8 times as big as Black Friday 2024 (30,064 against 10,792 lines) instead of 1.4 times (15,032), which is the strongest single argument for Marketing's side.
 - **What I did about it:** pipeline rule: one row per (order_id, line_no), keeping the row from the latest `exported_at`. The newer export carries the final status. The older copy is never counted, and it stays in the raw folder untouched.
 - **Residual risk:** a future re-export could repeat a month again. The rule handles that by key, whatever the file name. A re-export that changed prices rather than status would need its own rule. None exists here: only `status` differs.
 
@@ -93,7 +93,7 @@ Raw rows from the export manifest (`evidence/raw_manifest_history.sha256`), and 
 - **Scale:** 2 days of 730.
 - **Effect on the client's number:** if these days become baseline days for a sale on the same weekday, that baseline falls and the lift rises. FS2507A falls in July 2025.
 - **What I did about it:** a day with fewer than 50% of the median events of the 15 days centred on it never serves as a comparison day (`decisions/ADR-002`, `LOW_TRAFFIC`). Only 2025-07-12 (ratio 0.002) and 2025-07-13 (0.001) fall under it. On the built table, 2025-07-12 came up once, as FS2508C's sixth-week candidate, and was skipped; 2025-07-13 was never a candidate.
-- **Residual risk:** sales lost during the outage can't be recovered. The memo says so.
+- **Residual risk:** sales lost during the outage can't be recovered. No promotion window or comparison day uses those two days, so the memo does not raise it.
 
 ### F-07: Events filed in a later folder than their date — Severity: Medium
 

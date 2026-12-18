@@ -104,7 +104,7 @@ The month is the unit of everything else: the month reprocess replaces exactly o
 ## Consequences
 
 - **What this buys:**
-  - A month is one partition, so a month reprocess replaces it in one commit and leaves the other 23 months' files untouched (proved 8 of 8).
+  - A month reprocess replaces that month's partitions (its day files in `events`, its one file in `order_lines`) in one commit per table and leaves the other 23 months' files untouched: proved 8 of 8 with month partitions (Phase 3) and again with day files (Phase 5, `evidence/phase5_dev_run3.log`).
   - Every time-range query skips the months it doesn't need.
   - Before the change, 48 files held the two large tables, so planning was cheap. By day, `events` alone has about 730.
 - **What this costs:**
@@ -121,5 +121,5 @@ The month is the unit of everything else: the month reprocess replaces exactly o
 ## What this survives
 
 - **The mid-lab change:** done on the history without rewriting a file. After it, a month run wrote 2026-02 by day (28 files) and left the other 23 months' files untouched. Every month's content and the 90-day answer were unchanged, and maintenance moved no old month to days (`evidence/phase5_history_run.log`, all checks PASS).
-- **3× volume:** the month stays the unit, and files grow from about 96 MB to about 290 MB (median), still under the target `[guess]`.
-- **Maintenance:** compaction brings each month back to one file after reprocesses (events: 33 → 24 current files, `evidence/phase3_step7_effect.md`).
+- **3× volume:** the month stays the unit of reprocess. An events day file grows from about 2.5 MB to about 7.4 MB on average (3 × today's mean of 2.46 MB, `evidence/gate3_files_history.txt`), and order-line month files from 3.3–7.2 MB to about 10–22 MB, all far under the 512 MB target `[med]`.
+- **Maintenance:** compaction brings each partition (a day of events, a month of order lines) back to one file after reprocesses. Measured with month partitions: events 33 → 24 current files (`evidence/phase3_step7_effect.md`).

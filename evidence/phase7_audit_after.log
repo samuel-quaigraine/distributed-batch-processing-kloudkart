@@ -3,7 +3,7 @@
 
   OK       REQUIREMENTS.md: 31 rows ticked
   OK       ASSUMPTIONS.md: 12 row(s)
-  OK       CLAIMS.md: 69 row(s)
+  OK       CLAIMS.md: 70 row(s)
   OK       RISK_REGISTER.md: 18 row(s)
   OK       Ranked risk table present
   OK       6 ADR(s), 4 analytical
@@ -18,8 +18,6 @@
   WARN     Placeholder in work\scratch\ab\50c7816\work\jobs\profiling\run_profile.py:78: for name in todo:
   WARN     Placeholder in work\scratch\ab\475e154\work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
   WARN     Placeholder in work\scratch\ab\475e154\work\jobs\profiling\run_profile.py:78: for name in todo:
-  WARN     Placeholder in work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
-  WARN     Placeholder in work\jobs\profiling\run_profile.py:78: for name in todo:
   WARN     Placeholder in work\.alt-libs\duckdb\query_graph\__main__.py:284: # TODO: can only add timings for same-phase nodes  # noqa: TD002, TD003
   WARN     Placeholder in work\.alt-libs\duckdb\query_graph\__main__.py:386: # TODO: Expand on timing. Usually available from a detailed profiling  # noqa: TD002, TD003
   WARN     Placeholder in work\.alt-libs\duckdb\query_graph\__main__.py:551: # TODO: make sure json output first level always has only 1 level  # noqa: TD002, TD003
@@ -149,6 +147,7 @@
   WARN     Ends mid-sentence? context\references\textbooks\ddia_ch10_batch_processing.txt: '...424 | Chapter 10: Batch Processing'
   WARN     SQL project but no EXPLAIN ANALYZE output in evidence/.
   WARN     Numbers in README.md not in CLAIMS.md: 18080, 4.1, 4040, 4041, 8888
+  WARN     Numbers in evidence\spark_ui\README.md not in CLAIMS.md: 18080
   WARN     Numbers in context\references\README.md not in CLAIMS.md: 1.11, 128MB, 200, 256 MB, 4.1, 64 MB
   BLOCKER  Referenced but missing: 0.txt  (in CLAIMS.md)
   BLOCKER  Referenced but missing: 03.txt  (in CLAIMS.md, runtime_report.md)
@@ -170,5 +169,5 @@
   BLOCKER  Referenced but missing: zip/py4j/protocol.py  (in evidence\inc001_merge_check_before_fix.txt, evidence\inc001_repro_dev.txt)
   BLOCKER  Referenced but missing: zip/pyspark/errors/exceptions/captured.py  (in evidence\inc001_merge_check_before_fix.txt, evidence\inc001_repro_dev.txt)
 
-19 blocker(s), 142 warning(s).
+19 blocker(s), 141 warning(s).
 Fix every BLOCKER. Review every WARN. Then run build_bundle.py and do the cold-read check.
