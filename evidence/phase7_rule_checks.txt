@@ -1,0 +1,35 @@
+# Phase 7 rule checks, 2026-12-18T03:07Z, commit 091e9c3 plus working tree
+
+## R12 no Python or pandas UDFs over events or order lines: grep -rniE 'udf|pandas_udf|mapInPandas|applyInPandas' work/jobs --include=*.py
+work/jobs/steps/promo_windows.py:4:order lines themselves, so this is not a UDF on the hot path (lab rule 2).
+
+## R13 no schema inference or merging: grep -rniE 'inferSchema|mergeSchema' work/jobs --include=*.py
+(no matches)
+
+## R13 raw reads declare a schema: grep -rn '\.schema(' work/jobs --include=*.py
+work/jobs/steps/apply_corrections.py:57:    raw = (spark.read.schema(schemas.CORRECTIONS_RAW).option("header", "true")
+work/jobs/steps/load_events.py:96:    raw = spark.read.schema(RAW_SCHEMAS[platform]).parquet(*files)
+work/jobs/steps/load_events.py:272:    frames = [spark.read.schema(RAW_SCHEMAS[p]).parquet(*files[p]).select(
+work/jobs/steps/load_order_lines.py:75:    df = spark.read.schema(RAW_SCHEMAS[contract]).parquet(*paths)
+work/jobs/steps/load_reference.py:33:    raw = (spark.read.schema(schemas.PRODUCTS).parquet(str(path))
+work/jobs/steps/load_reference.py:58:    raw = (spark.read.schema(schemas.PROMOTIONS_RAW).option("header", "true")
+work/jobs/tools/drill2_silent_read.py:37:    new = spark.read.schema(schemas.ORDERS_V2).parquet(str(config.dataset_dir("drill2") / NEW_EXPORT))
+work/jobs/tools/drill2_silent_read.py:38:    old = spark.read.schema(schemas.ORDERS_V2).parquet(str(config.dataset_dir("dev") / SOURCE_EXPORT))
+
+## R15 curated tables are Iceberg: grep -c 'USING iceberg' work/jobs/ddl/*.sql
+work/jobs/ddl/corrections_applied.sql:1
+work/jobs/ddl/events.sql:1
+work/jobs/ddl/order_lines.sql:1
+work/jobs/ddl/products.sql:1
+work/jobs/ddl/promo_net_effect.sql:1
+work/jobs/ddl/promo_performance.sql:1
+work/jobs/ddl/promo_windows.sql:1
+work/jobs/ddl/promotions.sql:1
+work/jobs/ddl/reconciliation.sql:1
+work/jobs/ddl/rejects.sql:1
+work/jobs/ddl/source_files.sql:1
+
+## R18 .env never committed: git ls-files .env; git log --all --oneline -- .env
+(empty above = never tracked)
+41:.env
+42:.env.*

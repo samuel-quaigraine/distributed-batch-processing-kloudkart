@@ -48,7 +48,7 @@ def main() -> int:
     ap.add_argument("--dataset", required=True, choices=["dev", "history"])
     ap.add_argument("--only", nargs="*", choices=SECTIONS)
     args = ap.parse_args()
-    todo = args.only or SECTIONS
+    chosen = args.only or SECTIONS
     log = get_logger(f"profile_{args.dataset}")
     out_path = config.REPORT_DIR / f"profile_{args.dataset}.json"
     result = json.loads(out_path.read_text()) if args.only and out_path.exists() else {}
@@ -75,7 +75,7 @@ def main() -> int:
         "followup": lambda: checks_followup.run(old, new, orders, promos,
                                                 readers.corrections(spark, root)),
     }
-    for name in todo:
+    for name in chosen:
         with step(log, f"{args.dataset}:{name}"):
             result[name] = runs[name]()
         config.REPORT_DIR.mkdir(parents=True, exist_ok=True)

@@ -61,7 +61,7 @@ The rules above are unchanged. What changed is how the events rule is computed a
 **STEP 3: the events rule in one shuffle** (`work/jobs/steps/dedupe_events.py`):
 - Each raw row carries `raw_key` = file number × 2^32 + row position (STEP 1). File numbers follow path order, and the run stops if they do not (`source_files.require_path_order`). So the lowest `raw_key` of an event id is the lowest (`source_file`, `source_row`): the first delivered copy, exactly the rule in decision item 1. Probe P3 found 0 differences between the two keep rules on dev and on the history.
 - Valid rows are sent to one task per day, then grouped by the day and every business column. Each group keeps `min(raw_key)` and its row count. That is one shuffle, with no sort and no cache.
-- **Precondition:** this keeps one row per event id only if every copy of an id is identical in every business column. Checked on the raw data: 107,493,893 distinct business rows for 107,493,893 distinct ids on the history, and the same on dev (`evidence/step3_precondition_{dev,history}.txt`). F-05 already said every pair is identical.
+- **Precondition:** this keeps one row per event id only if every copy of an id is identical in every business column. Checked on the raw data: 107,493,893 distinct business rows for 107,493,893 distinct ids on the history, and the same on dev (`evidence/step3_precondition_dev.txt`, `evidence/step3_precondition_history.txt`). F-05 already said every pair is identical.
 - The rejected copies still come from ranking only the repeated-id candidates (fix 2a), so their `reason_detail` still names the kept copy.
 - **Proof that nothing changed:** every raw event has the same outcome as the rank-everything rule on dev (0 rows differ, `work/tests/check_classify_equals_reference.py` check 5, which also asserts 1 shuffle and 0 sorts in the plan). On the history, the golden check passed after the change (`evidence/gate3_golden_history.txt`).
 
@@ -135,7 +135,7 @@ The rules above are unchanged. What changed is how the events rule is computed a
 - **What this buys:**
   - Every dropped row has a reason and a pointer, in `lake.kk.rejects`. The reconciliation balances to zero for every source and month (55 units, `reports/reconcile_report.html`).
   - Finance's change can be shown line by line, before and after, from the table itself.
-  - A rerun gives the same tables: the tag moves to the new step-3 snapshot, and `corrections_applied` is rebuilt (proved by dev runs 1–3, `evidence/phase3_step4_fp_dev_run{1,2}.txt`).
+  - A rerun gives the same tables: the tag moves to the new step-3 snapshot, and `corrections_applied` is rebuilt (proved by dev runs 1–3, `evidence/phase3_step4_fp_dev_run1.txt`, `evidence/phase3_step4_fp_dev_run2.txt`).
 - **What this costs:**
   - Before tuning, the duplicate check sorted all 107.9 million events, which was 934 s of the 34-minute rebuild (`evidence/phase4_why_slow_rebuild_523e3555_stages.txt`, stages 28 and 30). Tuning fix 2a ranked only the events whose id hash repeats, and the redesign (STEP 3) folded the check into the write's own shuffle. The events step is now 837.8 s at the median of the final redesign series, with every raw event's outcome unchanged (`runtime_report.md`).
   - The repeated-hash count still spills 1,931 MB to disk on the history (about 55 s); it is the only spill left in the rebuild.

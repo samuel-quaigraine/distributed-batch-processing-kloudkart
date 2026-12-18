@@ -10,7 +10,7 @@ The brief asks for a decision note on "how you dealt with uneven work across tas
 
 In Spark, a stage finishes when its slowest task finishes. If one task gets far more work than the others, the other cores sit idle. The usual sign is a longest task far above the median task.
 
-**How it was measured.** Every stage of the full rebuild at 1× (run 20261216T043530Z-523e3555) and at 3× (run 20261216T082951Z-108ccf3a), and of the month 2026-03, was read from Spark's event logs. The parser is `work/jobs/tools/eventlog_stages.py` (its step boundaries: `evidence/phase4_eventlog_steps_*.txt`); the output is in `evidence/phase4_why_slow_rebuild_523e3555_stages.txt`, `evidence/phase4_why_slow_rebuild_3x_108ccf3a_stages.txt` and `evidence/phase4_why_slow_month_history_2026-03_stages.txt`. All runs used 4 CPU / 6 GB, untuned.
+**How it was measured.** Every stage of the full rebuild at 1× (run 20261216T043530Z-523e3555) and at 3× (run 20261216T082951Z-108ccf3a), and of the month 2026-03, was read from Spark's event logs. The parser is `work/jobs/tools/eventlog_stages.py` (its step boundaries: `evidence/phase4_eventlog_steps_month_history_2026-03.txt`, `evidence/phase4_eventlog_steps_rebuild_3x_108ccf3a.txt`, `evidence/phase4_eventlog_steps_rebuild_523e3555.txt`, `evidence/phase4_eventlog_steps_rebuild_run2_247ffff0.txt`); the output is in `evidence/phase4_why_slow_rebuild_523e3555_stages.txt`, `evidence/phase4_why_slow_rebuild_3x_108ccf3a_stages.txt` and `evidence/phase4_why_slow_month_history_2026-03_stages.txt`. All runs used 4 CPU / 6 GB, untuned.
 
 ### What the event logs show
 

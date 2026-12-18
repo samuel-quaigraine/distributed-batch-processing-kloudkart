@@ -1,0 +1,14 @@
+# Phase 7 noise probe (read only), history, 2026-12-18, 4 CPU / 6 GB. Run: spark-submit work/scratch/noise_probe.py
+# Query:
+spark.sql("""
+WITH w AS (SELECT promo_code, weeks_before, net_revenue_ghs n FROM lake.kk.promo_windows WHERE used),
+c AS (SELECT promo_code, min(n) lo, max(n) hi, percentile_cont(0.5) WITHIN GROUP (ORDER BY n) med
+      FROM w WHERE weeks_before > 0 GROUP BY promo_code),
+p AS (SELECT promo_code, n FROM w WHERE weeks_before = 0)
+SELECT count(*) promos, min(p.n / c.hi) min_ratio_to_best_ordinary,
+       percentile_cont(0.5) WITHIN GROUP (ORDER BY (c.hi - c.lo) / c.med) median_spread_of_ordinary,
+       max((c.hi - c.lo) / c.med) max_spread_of_ordinary
+FROM p JOIN c USING (promo_code)""").show(truncate=False)
+# Result:
+promos=72 min_ratio_to_best_ordinary=1.9631700586968678310 median_spread_of_ordinary=0.9487978620059689 max_spread_of_ordinary=4.93416592368462
+# Reading: the weakest promotion window had 1.96x the net revenue of the BEST ordinary window it was compared with; ordinary windows of one promotion spread by a median 95% of their median (max 493%).

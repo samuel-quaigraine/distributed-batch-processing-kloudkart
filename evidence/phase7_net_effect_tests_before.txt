@@ -1,0 +1,7 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/18 02:59:40 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Traceback (most recent call last):
+  File "/home/jovyan/work/tests/check_promo_net_effect.py", line 41, in <module>
+    from steps.promo_net_effect import net_effect  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'steps.promo_net_effect'

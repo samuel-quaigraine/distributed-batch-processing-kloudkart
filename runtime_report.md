@@ -21,7 +21,7 @@
 - **Versions:** Spark 4.1.2, Iceberg 1.11.0, Python 3.13.14, image `pyspark-notebook:2026-07-13`.
 - **Pandas and the alternative:** `work/jobs/measure_laptop_run.sh <engine> <dataset> <scale> <first|repeat> <n>`. Timed from process start to process exit. Peak memory is the script's own resident peak (`ru_maxrss`, via `work/jobs/peak_rss_launcher.py`). The container's counter also counts file cache, so it is not used for peaks. One first run, then 3 repeats; the median and worst of the repeats are reported. The analyst script is unchanged (its sha256 is checked before and after every run).
 - **Spark:** `time` on the host around `spark-submit work/jobs/build_history.py`, so wall time includes Spark start-up. Step times come from the job's own step logger (`work/logs/build_history.log`). Laptop sleep was off, and the Windows event log shows no standby inside any reported run.
-- **Why it is slow:** the Spark event log of each run, parsed per stage by `work/jobs/tools/eventlog_stages.py` (step boundaries in `evidence/phase4_eventlog_steps_*.txt`): stage time, tasks, the median and longest task, shuffle, spill, GC.
+- **Why it is slow:** the Spark event log of each run, parsed per stage by `work/jobs/tools/eventlog_stages.py` (step boundaries in `evidence/phase4_eventlog_steps_month_history_2026-03.txt`, `evidence/phase4_eventlog_steps_rebuild_3x_108ccf3a.txt`, `evidence/phase4_eventlog_steps_rebuild_523e3555.txt`, `evidence/phase4_eventlog_steps_rebuild_run2_247ffff0.txt`): stage time, tasks, the median and longest task, shuffle, spill, GC.
 - **Every run** is in `evidence/measurements.csv` (Pandas and the alternative) or `CLAIMS.md` (Spark), with its log.
 
 ## Results
@@ -82,7 +82,7 @@ It gives the analyst's output exactly: 74 of 74 promotions match at 0.02 and 0.0
 
 `work/jobs/baseline_duckdb.py` goes from the raw exports to the same table as `lake.kk.promo_performance`, under the same rules as the Spark pipeline (F-01, F-02, F-03, F-05, the windows and the medians), in one DuckDB 2.0.1 process with 2 threads and a 1,500 MB memory limit. DuckDB writes to disk when a step needs more. It is installed from `work/requirements-alt.txt`.
 
-**It gives the same answer** `[high]`: 74 of 74 promotions equal Spark's table in all 34 columns, on dev and on the full history (`evidence/phase4_duckdb_laptop_history_equals_spark.txt`, and again after the last repeat, `..._r4_equals_spark.txt`). It took eight dev runs to get there; each fix is in PHASES.md (4d).
+**It gives the same answer** `[high]`: 74 of 74 promotions equal Spark's table in all 34 columns, on dev and on the full history (`evidence/phase4_duckdb_laptop_history_equals_spark.txt`, and again after the last repeat, `evidence/phase4_duckdb_laptop_history_r4_equals_spark.txt`). It took eight dev runs to get there; each fix is in PHASES.md (4d).
 
 | Step | First run (s) | Repeats (s) | Median of repeats (s) | Spark untuned, 4 CPU / 6 GB (s) |
 |---|---|---|---|---|
@@ -92,7 +92,7 @@ It gives the analyst's output exactly: 74 of 74 promotions match at 0.02 and 0.0
 | windows and lift | 212.4 | 151.7, 105.4, 115.8 | 115.8 | 34.8 (reads the curated tables) |
 | **whole run, wall** | **438.1** | **351.5, 221.3, 227.5** | **227.5** | 2,044.6 (whole rebuild) |
 
-Source: `evidence/phase4_duckdb_history_r{1..4}.log`, `evidence/measurements.csv`. Spark column: run 20261216T043530Z-523e3555 (`evidence/phase3_full_rebuild_history_run1.log`).
+Source: `evidence/phase4_duckdb_history_r1.log`, `evidence/phase4_duckdb_history_r2.log`, `evidence/phase4_duckdb_history_r3.log`, `evidence/phase4_duckdb_history_r4.log`, `evidence/measurements.csv`. Spark column: run 20261216T043530Z-523e3555 (`evidence/phase3_full_rebuild_history_run1.log`).
 
 What this shows:
 - **One 2-CPU, 2 GB machine produces the corrected answer at today's volume in under 4 minutes** (median of 3 repeats, 227.5 s; worst 351.5 s) `[high]`.
@@ -110,9 +110,9 @@ What this shows:
 | windows and lift | 35.9 | 45.7, 38.0, 42.1 | 42.1 | 104.1 | 84.9 |
 | **whole run, wall** | **208.4** | **232.2, 221.6, 218.2** | **221.6** | **648.6** | 5,796 (whole rebuild) |
 
-Source: `evidence/phase4_duckdb_history_r{5..8}.log`, `evidence/phase4_duckdb_scale_3.0x_r2.log`, `evidence/measurements.csv`; equality `evidence/phase4_duckdb_v2_laptop_{history,scale_3.0x}_equals_spark.txt`. 0 Kernel-Power events 11:40–12:06 UTC.
+Source: `evidence/phase4_duckdb_history_r5.log`, `evidence/phase4_duckdb_history_r6.log`, `evidence/phase4_duckdb_history_r7.log`, `evidence/phase4_duckdb_history_r8.log`, `evidence/phase4_duckdb_scale_3.0x_r2.log`, `evidence/measurements.csv`; equality `evidence/phase4_duckdb_v2_laptop_history_equals_spark.txt`, `evidence/phase4_duckdb_v2_laptop_scale_3.0x_equals_spark.txt`. 0 Kernel-Power events 11:40–12:06 UTC.
 
-3× repeats (added 2026-12-17): 818.3, 736.7 and 958.5 s, median **818.3 s**, process peak 1,768–1,791 MiB, 0 kills (`evidence/phase4_duckdb_scale_3.0x_r{3,4,5}.log`, `evidence/measurements.csv` lines 37–39). 0 Kernel-Power events 12:00–13:10 UTC. The repeats were slower than the first run, by 88–310 s; the cause is not known. The series ran one job at a time, so no Spark job overlapped them `[high]` (`work/jobs/run_before_series.sh`).
+3× repeats (added 2026-12-17): 818.3, 736.7 and 958.5 s, median **818.3 s**, process peak 1,768–1,791 MiB, 0 kills (`evidence/phase4_duckdb_scale_3.0x_r3.log`, `evidence/phase4_duckdb_scale_3.0x_r4.log`, `evidence/phase4_duckdb_scale_3.0x_r5.log`, `evidence/measurements.csv` lines 37–39). 0 Kernel-Power events 12:00–13:10 UTC. The repeats were slower than the first run, by 88–310 s; the cause is not known. The series ran one job at a time, so no Spark job overlapped them `[high]` (`work/jobs/run_before_series.sh`).
 
 What version 2 shows:
 - **One 2-CPU, 2 GB machine gives the corrected answer at triple volume in 10.8–16.0 minutes** (median of the repeats 818.3 s, 13.6 min) `[high]`. It equals Spark's 3× table on all 74 promotions.
@@ -211,12 +211,12 @@ All rows: Spark 4.1.2 local mode, 4 CPU / 6 GB, sleep off.
 | 1 | Month reconcile step, wall (3 back-to-back pairs) | 122.7, 103.4, 101.9 s (median 103.4) | 91.0, 77.9, 66.5 s (median 77.9) | −31.7 s median per pair (−25.5 to −35.4); new faster in 3 of 3 |
 | 1 | Whole month run 2026-03, host wall (3 pairs) | 629, 537, 466 s (median 537) | 533, 502, 461 s (median 502) | new faster in 3 of 3, by 5 to 96 s; within the run-to-run spread of 163 s |
 
-**Fix 1, hypothesis:** the month reconcile read all 107.5M curated events because it selected the month with `date_format(event_ts)`, which Iceberg cannot use to skip files; selecting by an `event_ts` range reads only month M. **Held.** The scan now carries the range (`evidence/phase4_fix1_test_before.txt` FAIL, `..._after.txt` PASS, same rows in 5 of 5 months on dev) and reads 5.0M rows instead of 107.5M. The dev month still equals the full rebuild (`evidence/phase4_fix1_month_dev_2026-03_check.log`). Every run reconciled (row ids 0/0/0).
-- Method: `work/jobs/run_ab_months.sh fix1 f8aeaf8 2026-03 3`, old code (`f8aeaf8`) against new (`6b5df5b`), order alternating per pair; logs `evidence/phase4_fix1_ab_2026-03_{old,new}_p{1,2,3}.log`; stages `evidence/phase4_fix1_ab_stages_p3_{old,new}.txt` (`work/jobs/tools/eventlog_stages.py`).
+**Fix 1, hypothesis:** the month reconcile read all 107.5M curated events because it selected the month with `date_format(event_ts)`, which Iceberg cannot use to skip files; selecting by an `event_ts` range reads only month M. **Held.** The scan now carries the range (`evidence/phase4_fix1_test_before.txt` FAIL, `evidence/phase4_fix1_test_after.txt` PASS, same rows in 5 of 5 months on dev) and reads 5.0M rows instead of 107.5M. The dev month still equals the full rebuild (`evidence/phase4_fix1_month_dev_2026-03_check.log`). Every run reconciled (row ids 0/0/0).
+- Method: `work/jobs/run_ab_months.sh fix1 f8aeaf8 2026-03 3`, old code (`f8aeaf8`) against new (`6b5df5b`), order alternating per pair; logs `evidence/phase4_fix1_ab_2026-03_old_p1.log`, `evidence/phase4_fix1_ab_2026-03_old_p2.log`, `evidence/phase4_fix1_ab_2026-03_old_p3.log`, `evidence/phase4_fix1_ab_2026-03_new_p1.log`, `evidence/phase4_fix1_ab_2026-03_new_p2.log`, `evidence/phase4_fix1_ab_2026-03_new_p3.log`; stages `evidence/phase4_fix1_ab_stages_p3_old.txt`, `evidence/phase4_fix1_ab_stages_p3_new.txt` (`work/jobs/tools/eventlog_stages.py`).
 - Conditions: the laptop was slower than in the morning: the same month took 292-326 s at 05:21 and 461-629 s in this series. Both sides ran in the same sitting, alternating, so the comparison holds; these whole-run times are not target figures. In pair 3, the steps fix 1 does not touch differed between old and new by +1% to +13% in executor time (events 456 / 461 s, corrections 323 / 364 s), under the 20% conditions limit (INC-002).
 - Not the month target: the month run is still 461-533 s here, because the events, corrections and order-line steps still do work across the whole history. Fixes 2a, 3 and 4 address the shared cost.
 
-**Fix 2a (dev before/after, 4.d1):** full dev rebuild, old `c5db4db` then new `e98ef48`, back to back (`run_ab_months.sh fix2a_dev c5db4db full 1 dev`; logs `evidence/phase4_fix2a_dev_ab_full_{old,new}_p1.log`; stages `evidence/phase4_fix2a_dev_stages_{old,new}.txt`).
+**Fix 2a (dev before/after, 4.d1):** full dev rebuild, old `c5db4db` then new `e98ef48`, back to back (`run_ab_months.sh fix2a_dev c5db4db full 1 dev`; logs `evidence/phase4_fix2a_dev_ab_full_old_p1.log`, `evidence/phase4_fix2a_dev_ab_full_new_p1.log`; stages `evidence/phase4_fix2a_dev_stages_old.txt`, `evidence/phase4_fix2a_dev_stages_new.txt`).
 
 | Fix | Query or stage | Before | After | Change |
 |---|---|---|---|---|
@@ -227,11 +227,11 @@ All rows: Spark 4.1.2 local mode, 4 CPU / 6 GB, sleep off.
 | 2a | Whole dev rebuild, host wall | 423 s | 329 s | −22% (one pair; supporting only) |
 | 2a | Spill (dev, every step) | 0 | 0 | none either side at dev size |
 
-**Fix 2a, hypothesis:** sorting every event to find 0.4% repeats is the largest cost of the rebuild; ranking only ids whose hash repeats removes most of that shuffle without changing any outcome. **Held on dev.** The duplicate check's shuffle fell from 231 MB to 30 MB. Every raw event has the same outcome as the rank-everything rule (2,165,073 rows, 0 differ; `evidence/phase4_fix2a_check_classify_equals_reference_{before,after}.txt`), the crafted cases pass under forced hash collisions (`..._check_classify_events_{before,after}.txt`), the rebuild reconciles (row ids 0/0/0), and month 2026-02, where all the duplicates are, equals the full rebuild including its 8,242 rejected repeats (compare PASS, same fingerprint). Cost seen: the raw files are now read twice (the hash count, then the classification; stage walls 24.7 s + 17.9 s against 37.8 s for the one old read). At dev size there is no spill either side, so the 3× spill (28,983 MB) can only be checked on the history, in the final series.
+**Fix 2a, hypothesis:** sorting every event to find 0.4% repeats is the largest cost of the rebuild; ranking only ids whose hash repeats removes most of that shuffle without changing any outcome. **Held on dev.** The duplicate check's shuffle fell from 231 MB to 30 MB. Every raw event has the same outcome as the rank-everything rule (2,165,073 rows, 0 differ; `evidence/phase4_fix2a_check_classify_equals_reference_before.txt`, `evidence/phase4_fix2a_check_classify_equals_reference_after.txt`), the crafted cases pass under forced hash collisions (`evidence/phase4_fix2a_check_classify_events_before.txt`, `evidence/phase4_fix2a_check_classify_events_after.txt`), the rebuild reconciles (row ids 0/0/0), and month 2026-02, where all the duplicates are, equals the full rebuild including its 8,242 rejected repeats (compare PASS, same fingerprint). Cost seen: the raw files are now read twice (the hash count, then the classification; stage walls 24.7 s + 17.9 s against 37.8 s for the one old read). At dev size there is no spill either side, so the 3× spill (28,983 MB) can only be checked on the history, in the final series.
 
 **Fix 3b, measured before it is built:** the single-task window stages that log "No Partition Defined" took 3.1 s in total (9 stages, longest 2.76 s) of a 451 s month run, so 3b can save at most 0.7% of a month run. It removes a misleading warning; it is not a speed fix (`evidence/phase4_fix3b_window_stages_month_2026-03.txt`).
 
-**Fixes 3 and 3b (dev before/after, 4.d1):** full dev rebuild, old `475e154` (fix 2a) then new `50c7816` (fixes 3 and 3b), back to back (`run_ab_months.sh fix3_dev 475e154 full 1 dev`; logs `evidence/phase4_fix3_dev_ab_full_{old,new}_p1.log`; stages `evidence/phase4_fix3_dev_stages_{old,new}.txt`). Both fixes are in one commit range, so one pair measures them together; the stages show which part each removed.
+**Fixes 3 and 3b (dev before/after, 4.d1):** full dev rebuild, old `475e154` (fix 2a) then new `50c7816` (fixes 3 and 3b), back to back (`run_ab_months.sh fix3_dev 475e154 full 1 dev`; logs `evidence/phase4_fix3_dev_ab_full_old_p1.log`, `evidence/phase4_fix3_dev_ab_full_new_p1.log`; stages `evidence/phase4_fix3_dev_stages_old.txt`, `evidence/phase4_fix3_dev_stages_new.txt`). Both fixes are in one commit range, so one pair measures them together; the stages show which part each removed.
 
 | Fix | Query or stage | Before | After | Change |
 |---|---|---|---|---|
@@ -244,14 +244,14 @@ All rows: Spark 4.1.2 local mode, 4 CPU / 6 GB, sleep off.
 | 3 + 3b | Whole dev rebuild, host wall | 316 s | 226 s | −90 s (−28%; one pair; supporting only) |
 | 3 + 3b | Spill (dev, every step) | 0 | 0 | none either side at dev size |
 
-**Fix 3, hypothesis:** with 9,198 raw files, above Spark's default of 32 paths, every raw read starts a distributed listing job of one task per file, and that overhead is paid in the events step and again in reconcile. Listing on the driver removes it. **Held on dev.** Both 9,188-task stages are gone (89.9 s of stage wall), which accounts for the 90 s saved. The test went from FAIL to PASS with the same rows and hash (`evidence/phase4_fix3_test_{before,after}.txt`).
+**Fix 3, hypothesis:** with 9,198 raw files, above Spark's default of 32 paths, every raw read starts a distributed listing job of one task per file, and that overhead is paid in the events step and again in reconcile. Listing on the driver removes it. **Held on dev.** Both 9,188-task stages are gone (89.9 s of stage wall), which accounts for the 90 s saved. The test went from FAIL to PASS with the same rows and hash (`evidence/phase4_fix3_test_before.txt`, `evidence/phase4_fix3_test_after.txt`).
 
-**Fix 3b, result:** as bounded above, it is not a speed fix. The single-partition window stages are replaced by hash numbering with a collision check (`evidence/phase4_fix3b_test_{before,after}.txt`). The warnings are gone, and the reconcile step reads the raw files once fewer, not once more.
+**Fix 3b, result:** as bounded above, it is not a speed fix. The single-partition window stages are replaced by hash numbering with a collision check (`evidence/phase4_fix3b_test_before.txt`, `evidence/phase4_fix3b_test_after.txt`). The warnings are gone, and the reconcile step reads the raw files once fewer, not once more.
 
 - Conditions: the steps the fixes do not touch matched: order lines 50 / 50 s executor time, corrections 18 / 17 s. Promo performance was 17 / 13 s, a 4 s difference on a small step.
 - Correctness: both runs balance in every source and month, with 0 missing, 0 written twice and 0 without a raw ancestor. Month 2026-02 reprocessed alone equals the new rebuild in all 24 months (compare PASS, `evidence/phase4_fix3_dev_month_2026-02_compare.txt`).
 
-**Fix 4 (dev before/after, 4.d1): measured, not kept.** Full dev rebuild, old `50c7816` (fixes 1-3b) then new `999c882`, back to back (`run_ab_months.sh fix4_dev 50c7816 full 1 dev`; logs `evidence/phase4_fix4_dev_ab_full_{old,new}_p1.log`; stages `evidence/phase4_fix4_dev_stages_{old,new}.txt`). The new code wrote events with the Iceberg write option `distribution-mode=none`, so there was no shuffle by month, then compacted each month back to one file (`rewrite_data_files`). The test went from FAIL to PASS on a throwaway table (`evidence/phase4_fix4_test_{before,after}.txt`). The code was reverted after this run.
+**Fix 4 (dev before/after, 4.d1): measured, not kept.** Full dev rebuild, old `50c7816` (fixes 1-3b) then new `999c882`, back to back (`run_ab_months.sh fix4_dev 50c7816 full 1 dev`; logs `evidence/phase4_fix4_dev_ab_full_old_p1.log`, `evidence/phase4_fix4_dev_ab_full_new_p1.log`; stages `evidence/phase4_fix4_dev_stages_old.txt`, `evidence/phase4_fix4_dev_stages_new.txt`). The new code wrote events with the Iceberg write option `distribution-mode=none`, so there was no shuffle by month, then compacted each month back to one file (`rewrite_data_files`). The test went from FAIL to PASS on a throwaway table (`evidence/phase4_fix4_test_before.txt`, `evidence/phase4_fix4_test_after.txt`). The code was reverted after this run.
 
 | Fix | Query or stage | Before | After | Change |
 |---|---|---|---|---|
@@ -273,10 +273,10 @@ What was timed: the code as submitted (fixes 1, 2a, 3 and 3b; the mid-lab change
 - **Method:** `work/jobs/run_final_series.sh`, started 2026-12-17 00:19:46 UTC, ended 02:47:36 UTC. It ran 4 full rebuilds of the history, then 4 runs of month 2026-03, one at a time. It refuses to start if another Spark job is running or the limits are not 4 CPU / 6 GB, and it stops at the first failure.
 - **Conditions:** Spark 4.1.2, local mode, 4 CPU / 6 GB, sleep off. The Windows event log shows one power event in the window, a wake at 00:09:04, ten minutes before run 1 started, so no timed run was interrupted.
 - **Logs:**
-  - `evidence/final_rebuild_history_run{1..4}.log` and `evidence/final_month_history_2026-03_run{1..4}.log`;
+  - `evidence/final_rebuild_history_run1.log`, `evidence/final_rebuild_history_run2.log`, `evidence/final_rebuild_history_run3.log`, `evidence/final_rebuild_history_run4.log` and `evidence/final_month_history_2026-03_run1.log`, `evidence/final_month_history_2026-03_run2.log`, `evidence/final_month_history_2026-03_run3.log`, `evidence/final_month_history_2026-03_run4.log`;
   - `evidence/final_month_check.log`;
   - `evidence/final_series_console.log`;
-  - stages of rebuild run 2 and month run 2 in `evidence/final_{rebuild_history_run2,month_history_2026-03_run2}_stages.txt` (step boundaries `evidence/final_eventlog_steps_*.txt`).
+  - stages of rebuild run 2 and month run 2 in `evidence/final_rebuild_history_run2_stages.txt`, `evidence/final_month_history_2026-03_run2_stages.txt` (step boundaries `evidence/final_eventlog_steps_final_month_history_2026-03_run2.txt`, `evidence/final_eventlog_steps_final_rebuild_history_run2.txt`).
 - **Correctness:** every run exited 0. Every rebuild balanced in all reconciliation units, with row ids 0/0/0 and 1,884 corrections applied with 0 reason mismatches. Month 2026-03 run alone equals the fourth full rebuild in every group of every table (24 of 24 months, files 31 -> 31). The `before_corrections` tag is unchanged (compare PASS, `evidence/final_month_check.log`).
 
 | Run, 4 CPU / 6 GB | Run 1 (first) | Run 2 | Run 3 | Run 4 | Median of 4 | Median of the 3 repeats | Worst | Target |
@@ -332,7 +332,7 @@ The rebuild items above were then taken up as the redesign below; the month item
   - P1: rewriting the 107,493,310 cleaned events into a new day-partitioned table, with no other work, took 340.5 s (730 files; `evidence/probe_p1_write_floor.log`). That is the floor for the events step under this layout.
   - P2 and P3: a raw row's position in its file is stable, and keeping the lowest file number keeps the same copy as keeping the lowest path (0 differences on dev and history).
   - P4: the same month run twice differed by 9 s (3.3%), the noise to expect between back-to-back runs.
-- **Each STEP:** tests written first and failing (the "before" is kept in `evidence/step{3,4}_test_before.txt`), then the dev chain (rebuild reconciles, golden PASS, a month equals the rebuild), then a **gate** on the history: 1 first + 2 repeat rebuilds, or 1 run for gate 2 (`run_probes.sh gate N`), golden PASS, stages from every run's event log. One change per gate.
+- **Each STEP:** tests written first and failing (the "before" is kept in `evidence/step3_test_before.txt`, `evidence/step4_test_before.txt`), then the dev chain (rebuild reconciles, golden PASS, a month equals the rebuild), then a **gate** on the history: 1 first + 2 repeat rebuilds, or 1 run for gate 2 (`run_probes.sh gate N`), golden PASS, stages from every run's event log. One change per gate.
 - All gates: Spark 4.1.2, local mode, 4 CPU / 6 GB, sleep off.
 
 **Before / after, per STEP (history, 4 CPU / 6 GB, medians unless one run):**
@@ -344,7 +344,7 @@ The rebuild items above were then taken up as the redesign below; the month item
 | 3 | Remove duplicates in one shuffle: rows go to one task per day, are grouped by every business column, and the first delivered copy is kept (`min(raw_key)`); no cache; write without a second shuffle (`write.distribution-mode=none`, fanout) | events step | 1,308.2 s (gate 2) | 818.9 s | **yes:** rebuild 1,871 → 1,384 s (−26%); the 552.7 s cache stage and its disk writes are gone; write shuffle 10,357 → 8,917 MB; 0 spill in the dedupe and write stages; 730 files for 730 days |
 | 4 | Reconcile events per file: footer row counts against one narrow aggregate of curated events plus rejects (count, sum and sum of squares of row positions, min, max); the exact row-id join only for a file that does not balance | reconcile step | 313.1 s, 1,190 MB spill | 134.1 s, 0 spill | **yes:** rebuild 1,384 → 1,254 s |
 
-Sources: `evidence/gate{1,2,3,4}_rebuild_history_run*.log` and `_stages.txt`, `evidence/gate{1,2,3,4}_golden_history.txt` (all PASS), `CLAIMS.md` (Redesign rows), `evidence/final_root_causes.md` (Gate 1–4 results). The STEP 3 precondition, that copies of an event id are identical in every business column, holds on dev and on the history (107,493,893 distinct business rows = 107,493,893 distinct ids; `evidence/step3_precondition_{dev,history}.txt`). The build does not re-check it on every run. If a future export broke it, the later copy would land both in the table and in `rejects` (the rejects still rank by event id), and the reconcile gate would fail the run with that row written twice `[med: reasoned from the code; the doubled-row case itself is tested, `work/tests/check_reconcile_fingerprints.py` check 5]`.
+Sources: `evidence/gate1_rebuild_history_run1.log`, `evidence/gate1_rebuild_history_run2.log`, `evidence/gate1_rebuild_history_run3.log`, `evidence/gate2_rebuild_history_run1.log`, `evidence/gate3_rebuild_history_run1.log`, `evidence/gate3_rebuild_history_run2.log`, `evidence/gate3_rebuild_history_run3.log`, `evidence/gate4_rebuild_history_run1.log`, `evidence/gate4_rebuild_history_run2.log`, `evidence/gate4_rebuild_history_run3.log` and `evidence/gate4_rebuild_history_run3_stages.txt`, `evidence/gate1_golden_history.txt`, `evidence/gate2_golden_history.txt`, `evidence/gate3_golden_history.txt`, `evidence/gate4_golden_history.txt` (all PASS), `CLAIMS.md` (Redesign rows), `evidence/final_root_causes.md` (Gate 1–4 results). The STEP 3 precondition, that copies of an event id are identical in every business column, holds on dev and on the history (107,493,893 distinct business rows = 107,493,893 distinct ids; `evidence/step3_precondition_dev.txt`, `evidence/step3_precondition_history.txt`). The build does not re-check it on every run. If a future export broke it, the later copy would land both in the table and in `rejects` (the rejects still rank by event id), and the reconcile gate would fail the run with that row written twice `[med: reasoned from the code; the doubled-row case itself is tested, `work/tests/check_reconcile_fingerprints.py` check 5]`.
 
 STEPs 1 and 2 are failed experiments, kept here with their numbers. Neither made the rebuild faster. STEP 1 was kept because STEP 4 depends on it. STEP 2 was kept because it removes repeated work, even though the time did not reach the wall clock.
 
@@ -356,7 +356,7 @@ STEPs 1 and 2 are failed experiments, kept here with their numbers. Neither made
 | Month 2026-03, host wall | 277 s | 282 s | 278 s | **278 s** | 282 s | 180 s: **missed by 98 s** |
 
 - **Correctness:** every run exited 0 and reconciled, with 0 unbalanced files. Month 2026-03 run alone equals the third rebuild in every group of every table; the other 23 months are unchanged (files for 2026-03: 31 → 31; `evidence/final2_month_check.log`). The `before_corrections` tag is unchanged. Golden check PASS, 10 of 10 tables (`evidence/final2_golden_history.txt`).
-- **Logs:** `evidence/final2_rebuild_history_run{1,2,3}.log`, `evidence/final2_month_history_2026-03_run{1,2,3}.log`; stages of all six runs in `evidence/final2_*_stages.txt`.
+- **Logs:** `evidence/final2_rebuild_history_run1.log`, `evidence/final2_rebuild_history_run2.log`, `evidence/final2_rebuild_history_run3.log`, `evidence/final2_month_history_2026-03_run1.log`, `evidence/final2_month_history_2026-03_run2.log`, `evidence/final2_month_history_2026-03_run3.log`; stages of all six runs in `evidence/final2_month_history_2026-03_run1_stages.txt`, `evidence/final2_month_history_2026-03_run2_stages.txt`, `evidence/final2_month_history_2026-03_run3_stages.txt`, `evidence/final2_rebuild_history_run1_stages.txt`, `evidence/final2_rebuild_history_run2_stages.txt`, `evidence/final2_rebuild_history_run3_stages.txt`.
 
 Steps across the three measured states (median of each series; untuned is one run):
 
@@ -447,6 +447,18 @@ Steps across the three measured states (median of each series; untuned is one ru
 - Correctness is not affected, only maintenance time and rewritten bytes.
 - Under decision 5.5 the final timed rebuilds write every month by day, so the submitted table has one spec. Its maintenance takes the single-spec path, which is the Phase 3 behaviour.
 - Cost if it matters later: about 400 s more per maintenance run while a table holds two specs, and 2.2 GB rewritten each time.
+
+### The Phase 1 guess against the measured verdict
+
+The guess was written on 2026-12-15, before any Phase 2 measurement (`evidence/phase1_spark_guess.md`, not edited since). Each of its three points against what was measured:
+
+| Phase 1 guess `[guess]` | Measured | Held? |
+|---|---|---|
+| Adwoa's Pandas script runs out of memory at 2 CPU / 2 GB on the full history | killed after 29.0–37.0 s, 3 of 3 runs ("Where and why the analyst's Pandas script fails") | yes |
+| A single-machine column engine gives the same table in minutes, today and at 3× | DuckDB at 2 CPU / 2 GB: 221.6 s today, 818.3 s at 3× (medians of 3 repeats), 74 of 74 rows equal to Spark at both volumes; version 1 ran out of memory at 3× and had to work a month at a time | yes, with one change: it had to process month by month |
+| Spark on one machine stays for the curated history; no cluster | ADR-005: one small machine is enough for Nana's answer; Spark kept for the asset's table work. Full rebuild median 1,217 s at 4 CPU / 6 GB, 17 s over the 20-minute target | yes; the time target itself was missed narrowly |
+
+What the guess did not foresee: the job's time went into checking and correcting the data (repeat checks, row-by-row reconciliation), not into computing the lift (`runtime_report.md`, "Why the Spark build is slow").
 
 ## Caveats
 
