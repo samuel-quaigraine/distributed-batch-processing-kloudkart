@@ -1,6 +1,6 @@
 {
-  "run_id": "20261218T030250Z-8fa35a4d",
-  "dry_run": true,
+  "run_id": "20261218T031654Z-85c21882",
+  "dry_run": false,
   "promotions": 74,
   "statuses": {
     "OK": 67,
@@ -120,7 +120,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "28108597.33",
       "base_gross_5_days_ghs": "18853077.92",
-      "break_even_margin_pct": "13.8"
+      "break_even_margin_pct": "13.8",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2410A",
@@ -146,7 +149,10 @@
       "base_discount_5_days_ghs": null,
       "gross_5_days_ghs": "3295531.50",
       "base_gross_5_days_ghs": null,
-      "break_even_margin_pct": null
+      "break_even_margin_pct": null,
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2602B",
@@ -172,7 +178,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "1002750.03",
       "base_gross_5_days_ghs": "767507.88",
-      "break_even_margin_pct": "32.9"
+      "break_even_margin_pct": "32.9",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2607A",
@@ -198,7 +207,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "28953335.52",
       "base_gross_5_days_ghs": "17796706.69",
-      "break_even_margin_pct": "8.2"
+      "break_even_margin_pct": "8.2",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2503C",
@@ -224,7 +236,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "27854550.45",
       "base_gross_5_days_ghs": "18972036.46",
-      "break_even_margin_pct": "24.6"
+      "break_even_margin_pct": "24.6",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2607B",
@@ -250,7 +265,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "1277686.65",
       "base_gross_5_days_ghs": "875104.71",
-      "break_even_margin_pct": "9.9"
+      "break_even_margin_pct": "9.9",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2410B",
@@ -276,7 +294,10 @@
       "base_discount_5_days_ghs": null,
       "gross_5_days_ghs": "625631.04",
       "base_gross_5_days_ghs": null,
-      "break_even_margin_pct": null
+      "break_even_margin_pct": null,
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2601C",
@@ -302,7 +323,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "57388383.22",
       "base_gross_5_days_ghs": "16972375.31",
-      "break_even_margin_pct": "26.9"
+      "break_even_margin_pct": "26.9",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2501B",
@@ -328,7 +352,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "21769291.33",
       "base_gross_5_days_ghs": "16450908.35",
-      "break_even_margin_pct": "11.2"
+      "break_even_margin_pct": "11.2",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2509A",
@@ -354,7 +381,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "1376991.18",
       "base_gross_5_days_ghs": "529516.83",
-      "break_even_margin_pct": "17.8"
+      "break_even_margin_pct": "17.8",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2606B",
@@ -380,7 +410,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "5811454.31",
       "base_gross_5_days_ghs": "4265892.03",
-      "break_even_margin_pct": "26.7"
+      "break_even_margin_pct": "26.7",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2510A",
@@ -406,7 +439,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "47803537.97",
       "base_gross_5_days_ghs": "11488978.05",
-      "break_even_margin_pct": "18.0"
+      "break_even_margin_pct": "18.0",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2602A",
@@ -432,7 +468,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "1604337.19",
       "base_gross_5_days_ghs": "775044.51",
-      "break_even_margin_pct": null
+      "break_even_margin_pct": null,
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2601B",
@@ -458,7 +497,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "55193112.72",
       "base_gross_5_days_ghs": "18994556.55",
-      "break_even_margin_pct": "29.6"
+      "break_even_margin_pct": "29.6",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2412A",
@@ -484,7 +526,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "5449808.89",
       "base_gross_5_days_ghs": "2518714.58",
-      "break_even_margin_pct": "7.6"
+      "break_even_margin_pct": "7.6",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2503A",
@@ -510,7 +555,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "1149017.17",
       "base_gross_5_days_ghs": "484636.24",
-      "break_even_margin_pct": "10.8"
+      "break_even_margin_pct": "10.8",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2601A",
@@ -536,7 +584,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "1077394.29",
       "base_gross_5_days_ghs": "1247232.82",
-      "break_even_margin_pct": null
+      "break_even_margin_pct": null,
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2605A",
@@ -562,7 +613,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "6942734.11",
       "base_gross_5_days_ghs": "4132255.40",
-      "break_even_margin_pct": "12.2"
+      "break_even_margin_pct": "12.2",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2508B",
@@ -588,7 +642,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "34109314.43",
       "base_gross_5_days_ghs": "18765230.73",
-      "break_even_margin_pct": "23.1"
+      "break_even_margin_pct": "23.1",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2604A",
@@ -614,7 +671,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "9119977.15",
       "base_gross_5_days_ghs": "3843647.95",
-      "break_even_margin_pct": null
+      "break_even_margin_pct": null,
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2512A",
@@ -640,7 +700,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "42923971.04",
       "base_gross_5_days_ghs": "21244002.45",
-      "break_even_margin_pct": "7.5"
+      "break_even_margin_pct": "7.5",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "BLACKFRI24",
@@ -666,7 +729,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "46711648.14",
       "base_gross_5_days_ghs": "28391740.63",
-      "break_even_margin_pct": "16.5"
+      "break_even_margin_pct": "16.5",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2609A",
@@ -692,7 +758,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "28025312.23",
       "base_gross_5_days_ghs": "22881416.99",
-      "break_even_margin_pct": "10.1"
+      "break_even_margin_pct": "10.1",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2507C",
@@ -718,7 +787,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "38714440.24",
       "base_gross_5_days_ghs": "12660612.54",
-      "break_even_margin_pct": "22.0"
+      "break_even_margin_pct": "22.0",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2504C",
@@ -744,7 +816,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "1121984.57",
       "base_gross_5_days_ghs": "624239.75",
-      "break_even_margin_pct": "16.0"
+      "break_even_margin_pct": "16.0",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2603A",
@@ -770,7 +845,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "6860556.63",
       "base_gross_5_days_ghs": "3947106.25",
-      "break_even_margin_pct": "21.1"
+      "break_even_margin_pct": "21.1",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2507B",
@@ -796,7 +874,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "4093279.96",
       "base_gross_5_days_ghs": "3179211.48",
-      "break_even_margin_pct": "17.5"
+      "break_even_margin_pct": "17.5",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2603B",
@@ -822,7 +903,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "1294893.65",
       "base_gross_5_days_ghs": "752005.09",
-      "break_even_margin_pct": "24.9"
+      "break_even_margin_pct": "24.9",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2511B",
@@ -848,7 +932,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "31278021.10",
       "base_gross_5_days_ghs": "21244002.45",
-      "break_even_margin_pct": "41.6"
+      "break_even_margin_pct": "41.6",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2605C",
@@ -874,7 +961,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "6014997.46",
       "base_gross_5_days_ghs": "4226078.30",
-      "break_even_margin_pct": "35.4"
+      "break_even_margin_pct": "35.4",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2602C",
@@ -900,7 +990,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "33627193.91",
       "base_gross_5_days_ghs": "15475807.79",
-      "break_even_margin_pct": "12.1"
+      "break_even_margin_pct": "12.1",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2510C",
@@ -926,7 +1019,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "1235377.02",
       "base_gross_5_days_ghs": "736801.73",
-      "break_even_margin_pct": "27.0"
+      "break_even_margin_pct": "27.0",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2512B",
@@ -952,7 +1048,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "1798140.60",
       "base_gross_5_days_ghs": "666044.89",
-      "break_even_margin_pct": "18.2"
+      "break_even_margin_pct": "18.2",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2605B",
@@ -978,7 +1077,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "32843585.36",
       "base_gross_5_days_ghs": "15097471.65",
-      "break_even_margin_pct": "9.0"
+      "break_even_margin_pct": "9.0",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2504A",
@@ -1004,7 +1106,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "19755376.76",
       "base_gross_5_days_ghs": "18896721.91",
-      "break_even_margin_pct": "99.1"
+      "break_even_margin_pct": "99.1",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2506B",
@@ -1030,7 +1135,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "20010257.23",
       "base_gross_5_days_ghs": "11741180.75",
-      "break_even_margin_pct": "20.7"
+      "break_even_margin_pct": "20.7",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "BLACKFRI25",
@@ -1056,7 +1164,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "56437211.99",
       "base_gross_5_days_ghs": "37287075.42",
-      "break_even_margin_pct": "19.3"
+      "break_even_margin_pct": "19.3",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2410C",
@@ -1082,7 +1193,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "15253330.56",
       "base_gross_5_days_ghs": "7539594.62",
-      "break_even_margin_pct": "35.1"
+      "break_even_margin_pct": "35.1",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2411B",
@@ -1108,7 +1222,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "21747718.19",
       "base_gross_5_days_ghs": "17503170.59",
-      "break_even_margin_pct": "30.2"
+      "break_even_margin_pct": "30.2",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2411A",
@@ -1134,7 +1251,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "792698.31",
       "base_gross_5_days_ghs": "420622.69",
-      "break_even_margin_pct": "10.2"
+      "break_even_margin_pct": "10.2",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2604C",
@@ -1160,7 +1280,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "7582902.87",
       "base_gross_5_days_ghs": "4084103.62",
-      "break_even_margin_pct": null
+      "break_even_margin_pct": null,
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2412C",
@@ -1186,7 +1309,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "5723355.35",
       "base_gross_5_days_ghs": "2455470.41",
-      "break_even_margin_pct": "5.0"
+      "break_even_margin_pct": "5.0",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2501A",
@@ -1212,7 +1338,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "2518365.03",
       "base_gross_5_days_ghs": "4259556.31",
-      "break_even_margin_pct": null
+      "break_even_margin_pct": null,
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2507A",
@@ -1238,7 +1367,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "22427196.30",
       "base_gross_5_days_ghs": "19134699.67",
-      "break_even_margin_pct": "10.1"
+      "break_even_margin_pct": "10.1",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2608C",
@@ -1264,7 +1396,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "1416982.65",
       "base_gross_5_days_ghs": "881058.64",
-      "break_even_margin_pct": "25.3"
+      "break_even_margin_pct": "25.3",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2505C",
@@ -1290,7 +1425,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "856412.77",
       "base_gross_5_days_ghs": "625219.53",
-      "break_even_margin_pct": "28.4"
+      "break_even_margin_pct": "28.4",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2606C",
@@ -1316,7 +1454,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "31607695.09",
       "base_gross_5_days_ghs": "15504849.77",
-      "break_even_margin_pct": "15.8"
+      "break_even_margin_pct": "15.8",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2604B",
@@ -1342,7 +1483,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "8996526.49",
       "base_gross_5_days_ghs": "3876872.52",
-      "break_even_margin_pct": null
+      "break_even_margin_pct": null,
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2412B",
@@ -1368,7 +1512,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "1086199.15",
       "base_gross_5_days_ghs": "517776.56",
-      "break_even_margin_pct": "19.6"
+      "break_even_margin_pct": "19.6",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2411C",
@@ -1394,7 +1541,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "13521880.05",
       "base_gross_5_days_ghs": "7391162.20",
-      "break_even_margin_pct": "30.3"
+      "break_even_margin_pct": "30.3",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2608B",
@@ -1420,7 +1570,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "72304541.01",
       "base_gross_5_days_ghs": "13400317.81",
-      "break_even_margin_pct": "12.1"
+      "break_even_margin_pct": "12.1",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2509B",
@@ -1446,7 +1599,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "4738825.42",
       "base_gross_5_days_ghs": "3332133.70",
-      "break_even_margin_pct": "13.8"
+      "break_even_margin_pct": "13.8",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2508A",
@@ -1472,7 +1628,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "1065124.33",
       "base_gross_5_days_ghs": "574877.59",
-      "break_even_margin_pct": "23.4"
+      "break_even_margin_pct": "23.4",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2510B",
@@ -1498,7 +1657,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "35914822.78",
       "base_gross_5_days_ghs": "19815107.41",
-      "break_even_margin_pct": "25.6"
+      "break_even_margin_pct": "25.6",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2504B",
@@ -1524,7 +1686,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "3901817.54",
       "base_gross_5_days_ghs": "2613757.65",
-      "break_even_margin_pct": "27.8"
+      "break_even_margin_pct": "27.8",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2511C",
@@ -1550,7 +1715,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "29574499.17",
       "base_gross_5_days_ghs": "14191860.41",
-      "break_even_margin_pct": "9.3"
+      "break_even_margin_pct": "9.3",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2511A",
@@ -1576,7 +1744,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "1094733.00",
       "base_gross_5_days_ghs": "691684.59",
-      "break_even_margin_pct": "13.1"
+      "break_even_margin_pct": "13.1",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2505B",
@@ -1602,7 +1773,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "20012285.71",
       "base_gross_5_days_ghs": "11061133.98",
-      "break_even_margin_pct": "7.7"
+      "break_even_margin_pct": "7.7",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2503B",
@@ -1628,7 +1802,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "966991.91",
       "base_gross_5_days_ghs": "572279.48",
-      "break_even_margin_pct": "15.1"
+      "break_even_margin_pct": "15.1",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2512C",
@@ -1654,7 +1831,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "20935009.89",
       "base_gross_5_days_ghs": "21172591.73",
-      "break_even_margin_pct": null
+      "break_even_margin_pct": null,
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2508C",
@@ -1680,7 +1860,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "794930.78",
       "base_gross_5_days_ghs": "579218.95",
-      "break_even_margin_pct": "29.6"
+      "break_even_margin_pct": "29.6",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2609C",
@@ -1706,7 +1889,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "20321177.11",
       "base_gross_5_days_ghs": "15533124.48",
-      "break_even_margin_pct": "37.2"
+      "break_even_margin_pct": "37.2",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2505A",
@@ -1732,7 +1918,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "4022575.88",
       "base_gross_5_days_ghs": "3122843.02",
-      "break_even_margin_pct": "22.1"
+      "break_even_margin_pct": "22.1",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2502A",
@@ -1758,7 +1947,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "19156518.45",
       "base_gross_5_days_ghs": "18723256.26",
-      "break_even_margin_pct": "66.3"
+      "break_even_margin_pct": "66.3",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2606A",
@@ -1784,7 +1976,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "42495186.39",
       "base_gross_5_days_ghs": "13519693.93",
-      "break_even_margin_pct": "27.2"
+      "break_even_margin_pct": "27.2",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2509C",
@@ -1810,7 +2005,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "20074614.97",
       "base_gross_5_days_ghs": "11154440.16",
-      "break_even_margin_pct": "11.6"
+      "break_even_margin_pct": "11.6",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2609B",
@@ -1836,7 +2034,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "5483034.79",
       "base_gross_5_days_ghs": "4457240.25",
-      "break_even_margin_pct": "26.0"
+      "break_even_margin_pct": "26.0",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2506C",
@@ -1862,7 +2063,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "926677.36",
       "base_gross_5_days_ghs": "553058.13",
-      "break_even_margin_pct": "13.2"
+      "break_even_margin_pct": "13.2",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2506A",
@@ -1888,7 +2092,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "20062277.30",
       "base_gross_5_days_ghs": "19894708.24",
-      "break_even_margin_pct": "723.6"
+      "break_even_margin_pct": "723.6",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2607C",
@@ -1914,7 +2121,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "5537678.85",
       "base_gross_5_days_ghs": "4571189.24",
-      "break_even_margin_pct": "30.5"
+      "break_even_margin_pct": "30.5",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2501C",
@@ -1940,7 +2150,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "4334068.02",
       "base_gross_5_days_ghs": "2445310.87",
-      "break_even_margin_pct": "24.2"
+      "break_even_margin_pct": "24.2",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2608A",
@@ -1966,7 +2179,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "1610125.37",
       "base_gross_5_days_ghs": "905422.87",
-      "break_even_margin_pct": "20.3"
+      "break_even_margin_pct": "20.3",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2502B",
@@ -1992,7 +2208,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "1012805.32",
       "base_gross_5_days_ghs": "498467.42",
-      "break_even_margin_pct": null
+      "break_even_margin_pct": null,
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     },
     {
       "promo_code": "FS2502C",
@@ -2018,7 +2237,10 @@
       "base_discount_5_days_ghs": "0.00",
       "gross_5_days_ghs": "895227.15",
       "base_gross_5_days_ghs": "515046.89",
-      "break_even_margin_pct": "7.3"
+      "break_even_margin_pct": "7.3",
+      "order_lines_snapshot_id": 7487725243245877611,
+      "promo_windows_snapshot_id": 2612244079883201085,
+      "loaded_run_id": "20261218T031654Z-85c21882"
     }
   ]
 }
