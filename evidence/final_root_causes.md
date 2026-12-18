@@ -194,7 +194,7 @@ What this shows:
 
 ## Final redesign series (final2, 2026-12-17): rebuild median 1,217 s, month median 278 s
 
-Run with `SERIES=final2 REBUILDS=3 MONTH_RUNS=3 work/jobs/run_final_series.sh` at commit `da08233`, history, 4 CPU / 6 GB, sleep off, 15:08–16:25 UTC. The container was restarted just before, so rebuild run 1 is the first run. Every run reconciled (0 unbalanced files). Golden check PASS on the tables left after the month runs (`evidence/final2_golden_history.txt`). Compare check PASS: the month equals the rebuild in every group, and the other 23 months kept the same snapshot content (`evidence/final2_month_check.log`).
+Run with `SERIES=final2 REBUILDS=3 MONTH_RUNS=3 work/jobs/run_final_series.sh` at commit `de07d35`, history, 4 CPU / 6 GB, sleep off, 15:08–16:25 UTC. The container was restarted just before, so rebuild run 1 is the first run. Every run reconciled (0 unbalanced files). Golden check PASS on the tables left after the month runs (`evidence/final2_golden_history.txt`). Compare check PASS: the month equals the rebuild in every group, and the other 23 months kept the same snapshot content (`evidence/final2_month_check.log`).
 
 | Rebuild run | Wall | Events step | Group-and-write stage | Reconcile |
 |---|---|---|---|---|

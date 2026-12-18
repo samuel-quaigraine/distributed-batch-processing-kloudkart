@@ -28,11 +28,11 @@ from common.logs import get_logger  # noqa: E402
 
 log = get_logger("submission_bundle")
 BUILD_BUNDLE = Path.home() / ".claude/skills/graded-project-guard/scripts/build_bundle.py"
-LEFT_OUT = re.compile(r"^(context/|h3lp/|work/reports/|work/logs/|templates_unused/|\.claude/|work/requirements-alt)")
+LEFT_OUT = re.compile(r"^(SUBMISSION_BUNDLE\.md$|context/|h3lp/|work/reports/|work/logs/|templates_unused/|\.claude/|work/requirements-alt)")
 CITING = ["*.md", "decisions/*.md", "postmortems/*.md", "runbooks/*.md", "evidence/spark_ui/*.md"]
 CITED = re.compile(r"(?:evidence|work/reports)/[A-Za-z0-9_./-]+\.(?:log|json)")
 MAX_JSON_BYTES = 1_000_000
-EARLY = ["runtime_report.md", "runbooks/recovery.md", "postmortems/2026-12-18-drill1-killed-events-write.md",
+EARLY = ["PIPELINE.md", "runtime_report.md", "runbooks/recovery.md", "postmortems/2026-12-18-drill1-killed-events-write.md",
          "postmortems/2026-12-18-drill2-changed-column.md", "knowledge/incidents.yaml", "PHASES.md"]
 END = "\n\n---\n\n*(END OF SUBMISSION BUNDLE)*\n"
 

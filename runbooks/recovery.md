@@ -185,7 +185,7 @@ sql "SELECT count(*) FROM lake.$NS.order_lines WHERE correction_reason IS NOT NU
 **Maintenance with two specs (known limit, not fixed).** While `events` holds files of both specs, maintenance compacts each spec into itself, so it never moves an old month to days. But it rewrites every month-spec file, single-file months included. On the history that took 613.8 s instead of about 213 s (`runtime_report.md`, "Mid-lab change: maintenance with two partition specs"). This is slow, not wrong: let it finish. After a full rebuild every file is by day, and maintenance is back to its normal time.
 
 **Rolling the change back.** Do this only if the owner asks for it. These are writes to the lake, and none of them has been rehearsed `[guess]`.
-1. **Revert the code first.** The jobs re-apply the change on their next run. So without a code revert, a rollback lasts until the next run. Revert commit `7aa4970` (Phase 5 code) on a branch, and keep the tests.
+1. **Revert the code first.** The jobs re-apply the change on their next run. So without a code revert, a rollback lasts until the next run. Revert commit `fd5370d` (Phase 5 code) on a branch, and keep the tests.
 2. **Partitioning back to months:**
    ```sql
    ALTER TABLE lake.kk.events REPLACE PARTITION FIELD days(event_ts) WITH months(event_ts);

@@ -70,7 +70,7 @@
 
 It gives the analyst's output exactly: 74 of 74 promotions match at 0.02 and 0.03 (`evidence/phase2_compare_dev.txt`, `phase2_compare_scale_0.03.txt`).
 - On the full history it reads 107,923,388 events and 5,310,290 order lines, keeps 8,358,577 and 383,032, and finishes in a median of 46.3 s with a peak of 1,303 MiB at most.
-- At 2× (scale 2.0, the generator's maximum) it is killed after 54.4 s, at 2,108 MiB. It had kept 16,722,022 of 216,001,964 events and died joining categories onto them.
+- At 2× (scale 2.0, the generator's maximum) it is killed after 54.4 s, at 2,108 MiB. This peak, like the 0.03 one, is above the 2,048 MiB container limit. It is the process's own `ru_maxrss`, which counts every resident page, including file-backed pages that the cgroup charges and reclaims differently `[guess]`. Reading `memory.stat` (anon against file) at the kill would confirm it. It had kept 16,722,022 of 216,001,964 events and died joining categories onto them.
 - So its limit on 2 GiB lies between 1× and 2× `[high]`. 3× is beyond it on this machine, unless it is changed again.
 
 **Scope, and why this is not yet a like-for-like comparison with Spark** `[high]`:
@@ -212,11 +212,11 @@ All rows: Spark 4.1.2 local mode, 4 CPU / 6 GB, sleep off.
 | 1 | Whole month run 2026-03, host wall (3 pairs) | 629, 537, 466 s (median 537) | 533, 502, 461 s (median 502) | new faster in 3 of 3, by 5 to 96 s; within the run-to-run spread of 163 s |
 
 **Fix 1, hypothesis:** the month reconcile read all 107.5M curated events because it selected the month with `date_format(event_ts)`, which Iceberg cannot use to skip files; selecting by an `event_ts` range reads only month M. **Held.** The scan now carries the range (`evidence/phase4_fix1_test_before.txt` FAIL, `evidence/phase4_fix1_test_after.txt` PASS, same rows in 5 of 5 months on dev) and reads 5.0M rows instead of 107.5M. The dev month still equals the full rebuild (`evidence/phase4_fix1_month_dev_2026-03_check.log`). Every run reconciled (row ids 0/0/0).
-- Method: `work/jobs/run_ab_months.sh fix1 f8aeaf8 2026-03 3`, old code (`f8aeaf8`) against new (`6b5df5b`), order alternating per pair; logs `evidence/phase4_fix1_ab_2026-03_old_p1.log`, `evidence/phase4_fix1_ab_2026-03_old_p2.log`, `evidence/phase4_fix1_ab_2026-03_old_p3.log`, `evidence/phase4_fix1_ab_2026-03_new_p1.log`, `evidence/phase4_fix1_ab_2026-03_new_p2.log`, `evidence/phase4_fix1_ab_2026-03_new_p3.log`; stages `evidence/phase4_fix1_ab_stages_p3_old.txt`, `evidence/phase4_fix1_ab_stages_p3_new.txt` (`work/jobs/tools/eventlog_stages.py`).
+- Method: `work/jobs/run_ab_months.sh fix1 57016ac 2026-03 3`, old code (`57016ac`) against new (`92076ad`), order alternating per pair; logs `evidence/phase4_fix1_ab_2026-03_old_p1.log`, `evidence/phase4_fix1_ab_2026-03_old_p2.log`, `evidence/phase4_fix1_ab_2026-03_old_p3.log`, `evidence/phase4_fix1_ab_2026-03_new_p1.log`, `evidence/phase4_fix1_ab_2026-03_new_p2.log`, `evidence/phase4_fix1_ab_2026-03_new_p3.log`; stages `evidence/phase4_fix1_ab_stages_p3_old.txt`, `evidence/phase4_fix1_ab_stages_p3_new.txt` (`work/jobs/tools/eventlog_stages.py`).
 - Conditions: the laptop was slower than in the morning: the same month took 292-326 s at 05:21 and 461-629 s in this series. Both sides ran in the same sitting, alternating, so the comparison holds; these whole-run times are not target figures. In pair 3, the steps fix 1 does not touch differed between old and new by +1% to +13% in executor time (events 456 / 461 s, corrections 323 / 364 s), under the 20% conditions limit (INC-002).
 - Not the month target: the month run is still 461-533 s here, because the events, corrections and order-line steps still do work across the whole history. Fixes 2a, 3 and 4 address the shared cost.
 
-**Fix 2a (dev before/after, 4.d1):** full dev rebuild, old `c5db4db` then new `e98ef48`, back to back (`run_ab_months.sh fix2a_dev c5db4db full 1 dev`; logs `evidence/phase4_fix2a_dev_ab_full_old_p1.log`, `evidence/phase4_fix2a_dev_ab_full_new_p1.log`; stages `evidence/phase4_fix2a_dev_stages_old.txt`, `evidence/phase4_fix2a_dev_stages_new.txt`).
+**Fix 2a (dev before/after, 4.d1):** full dev rebuild, old `6ee5130` then new `4b19065`, back to back (`run_ab_months.sh fix2a_dev 6ee5130 full 1 dev`; logs `evidence/phase4_fix2a_dev_ab_full_old_p1.log`, `evidence/phase4_fix2a_dev_ab_full_new_p1.log`; stages `evidence/phase4_fix2a_dev_stages_old.txt`, `evidence/phase4_fix2a_dev_stages_new.txt`).
 
 | Fix | Query or stage | Before | After | Change |
 |---|---|---|---|---|
@@ -231,7 +231,7 @@ All rows: Spark 4.1.2 local mode, 4 CPU / 6 GB, sleep off.
 
 **Fix 3b, measured before it is built:** the single-task window stages that log "No Partition Defined" took 3.1 s in total (9 stages, longest 2.76 s) of a 451 s month run, so 3b can save at most 0.7% of a month run. It removes a misleading warning; it is not a speed fix (`evidence/phase4_fix3b_window_stages_month_2026-03.txt`).
 
-**Fixes 3 and 3b (dev before/after, 4.d1):** full dev rebuild, old `475e154` (fix 2a) then new `50c7816` (fixes 3 and 3b), back to back (`run_ab_months.sh fix3_dev 475e154 full 1 dev`; logs `evidence/phase4_fix3_dev_ab_full_old_p1.log`, `evidence/phase4_fix3_dev_ab_full_new_p1.log`; stages `evidence/phase4_fix3_dev_stages_old.txt`, `evidence/phase4_fix3_dev_stages_new.txt`). Both fixes are in one commit range, so one pair measures them together; the stages show which part each removed.
+**Fixes 3 and 3b (dev before/after, 4.d1):** full dev rebuild, old `f3248bf` (fix 2a) then new `cfd2dd3` (fixes 3 and 3b), back to back (`run_ab_months.sh fix3_dev f3248bf full 1 dev`; logs `evidence/phase4_fix3_dev_ab_full_old_p1.log`, `evidence/phase4_fix3_dev_ab_full_new_p1.log`; stages `evidence/phase4_fix3_dev_stages_old.txt`, `evidence/phase4_fix3_dev_stages_new.txt`). Both fixes are in one commit range, so one pair measures them together; the stages show which part each removed.
 
 | Fix | Query or stage | Before | After | Change |
 |---|---|---|---|---|
@@ -251,7 +251,7 @@ All rows: Spark 4.1.2 local mode, 4 CPU / 6 GB, sleep off.
 - Conditions: the steps the fixes do not touch matched: order lines 50 / 50 s executor time, corrections 18 / 17 s. Promo performance was 17 / 13 s, a 4 s difference on a small step.
 - Correctness: both runs balance in every source and month, with 0 missing, 0 written twice and 0 without a raw ancestor. Month 2026-02 reprocessed alone equals the new rebuild in all 24 months (compare PASS, `evidence/phase4_fix3_dev_month_2026-02_compare.txt`).
 
-**Fix 4 (dev before/after, 4.d1): measured, not kept.** Full dev rebuild, old `50c7816` (fixes 1-3b) then new `999c882`, back to back (`run_ab_months.sh fix4_dev 50c7816 full 1 dev`; logs `evidence/phase4_fix4_dev_ab_full_old_p1.log`, `evidence/phase4_fix4_dev_ab_full_new_p1.log`; stages `evidence/phase4_fix4_dev_stages_old.txt`, `evidence/phase4_fix4_dev_stages_new.txt`). The new code wrote events with the Iceberg write option `distribution-mode=none`, so there was no shuffle by month, then compacted each month back to one file (`rewrite_data_files`). The test went from FAIL to PASS on a throwaway table (`evidence/phase4_fix4_test_before.txt`, `evidence/phase4_fix4_test_after.txt`). The code was reverted after this run.
+**Fix 4 (dev before/after, 4.d1): measured, not kept.** Full dev rebuild, old `cfd2dd3` (fixes 1-3b) then new `0d73b9f`, back to back (`run_ab_months.sh fix4_dev cfd2dd3 full 1 dev`; logs `evidence/phase4_fix4_dev_ab_full_old_p1.log`, `evidence/phase4_fix4_dev_ab_full_new_p1.log`; stages `evidence/phase4_fix4_dev_stages_old.txt`, `evidence/phase4_fix4_dev_stages_new.txt`). The new code wrote events with the Iceberg write option `distribution-mode=none`, so there was no shuffle by month, then compacted each month back to one file (`rewrite_data_files`). The test went from FAIL to PASS on a throwaway table (`evidence/phase4_fix4_test_before.txt`, `evidence/phase4_fix4_test_after.txt`). The code was reverted after this run.
 
 | Fix | Query or stage | Before | After | Change |
 |---|---|---|---|---|
@@ -348,7 +348,7 @@ Sources: `evidence/gate1_rebuild_history_run1.log`, `evidence/gate1_rebuild_hist
 
 STEPs 1 and 2 are failed experiments, kept here with their numbers. Neither made the rebuild faster. STEP 1 was kept because STEP 4 depends on it. STEP 2 was kept because it removes repeated work, even though the time did not reach the wall clock.
 
-**The final redesign series** (`SERIES=final2 REBUILDS=3 MONTH_RUNS=3 work/jobs/run_final_series.sh` at commit `da08233`, 2026-12-17 15:08–16:25 UTC; 4 CPU / 6 GB, sleep off; the Spark container restarted just before, so run 1 is a first run):
+**The final redesign series** (`SERIES=final2 REBUILDS=3 MONTH_RUNS=3 work/jobs/run_final_series.sh` at commit `de07d35`, 2026-12-17 15:08–16:25 UTC; 4 CPU / 6 GB, sleep off; the Spark container restarted just before, so run 1 is a first run):
 
 | Run, 4 CPU / 6 GB | Run 1 (first) | Run 2 | Run 3 | Median of 3 | Worst | Target |
 |---|---|---|---|---|---|---|
@@ -429,6 +429,7 @@ Steps across the three measured states (median of each series; untuned is one ru
 - **Snappy saves no time and costs 42% more disk** (3,155.2 against 2,227.3 MB). zstd stays.
 - **Uncompacted small files** cost 0.84 s on the full read and 0.17 s on the promotion query. They make a one-month read 0.21 s faster, because 28 files spread over 4 cores while one file is read by one task. Compaction stays.
 - **Decision for ADR-004:** months, zstd and compaction are confirmed. The mid-lab change (Phase 5) is made as partition evolution for new data, but rewriting the existing 90 days by day is not worth its cost: it would not speed up the 90-day query.
+- **Amended later (decision 5.5, ADR-004):** the submitted `events` table is by day, not by month: 730 files of 2.46 MB on average (`evidence/gate3_files_history.txt`). This experiment prices that choice. Module 5B's full read is about 2.05 s slower (16.27 against 14.22 s), with about 730 files instead of 24–33. A promotion's windows get faster (0.23 against 0.44 s), and the 90-day query is unchanged. It was accepted because a rebuild from the raw exports writes in the current spec, so keeping months would have meant undoing the mid-lab change. The four queries were not rerun on the final table.
 - **Not used:** the stage input bytes. Iceberg reads report almost none (54,550 bytes for q1 on base), so that column is not a measure of data read here. The scan metrics above are.
 
 ### Mid-lab change: maintenance with two partition specs (known limit, not fixed)

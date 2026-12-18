@@ -1,5 +1,9 @@
 # folders and environments
 h3lp/
+# The lab's own material (brief, rubric, references) and unused templates: kept on disk, never
+# committed; removed from the whole git history on 2026-12-18 (evidence/git_history_rewrite_map.txt)
+context/
+templates_unused/
 
 
 # Python

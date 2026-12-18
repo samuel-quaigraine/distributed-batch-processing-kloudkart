@@ -5,8 +5,8 @@
 # Usage (host, Git Bash, project root; spark service up; quiet laptop, sleep off, standalone window):
 #   export MSYS2_ARG_CONV_EXCL='*'; export MSYS_NO_PATHCONV=1
 #   bash work/jobs/run_ab_months.sh <label> <old git ref> <month YYYY-MM | full> <pairs> [dataset]
-#   e.g. bash work/jobs/run_ab_months.sh fix1 f8aeaf8 2026-03 3            (history month)
-#        bash work/jobs/run_ab_months.sh fix2a c5db4db full 1 dev          (dev full rebuild, 4.d1)
+#   e.g. bash work/jobs/run_ab_months.sh fix1 57016ac 2026-03 3            (history month)
+#        bash work/jobs/run_ab_months.sh fix2a 6ee5130 full 1 dev          (dev full rebuild, 4.d1)
 #
 # Why pairs, in alternating order: laptop speed drifts (INC-002), so each old run sits next to a new
 # run, and the order flips each pair (old,new / new,old / ...) so drift does not favour one side.
