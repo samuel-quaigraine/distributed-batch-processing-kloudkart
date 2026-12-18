@@ -40,7 +40,10 @@ READ_FILE_OPEN_COST_BYTES = "1m"
 CATALOG = "lake"
 # scale_3.0x: the history three times over, built by tools/replicate_history.py (PHASES.md item 4,
 # the 3x measurement); its own namespace, so a 3x build never touches lake.kk.
-NAMESPACES = {"dev": "kk_dev", "history": "kk", "scale_3.0x": "kk_3x"}
+# drill2: drill 2 (a changed column in a new export, Phase 6). Its folder mirrors dev (links to the
+# dev exports, never copies or changes them) plus one new export; it targets kk_dev on purpose, so the
+# drill shows the gate stopping a real nightly rebuild of existing tables before any write.
+NAMESPACES = {"dev": "kk_dev", "history": "kk", "scale_3.0x": "kk_3x", "drill2": "kk_dev"}
 
 
 def namespace(dataset: str) -> str:
