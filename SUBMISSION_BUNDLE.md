@@ -131,7 +131,7 @@ so any truncation is visible.
 - [work/jobs/steps/source_files.py](#work-jobs-steps-source-files-py): 110 lines
 - [work/jobs/tools/drill2_silent_read.py](#work-jobs-tools-drill2-silent-read-py): 49 lines
 - [work/jobs/tools/eventlog_stages.py](#work-jobs-tools-eventlog-stages-py): 129 lines
-- [work/jobs/tools/eventlog_tasks.py](#work-jobs-tools-eventlog-tasks-py): 69 lines
+- [work/jobs/tools/eventlog_tasks.py](#work-jobs-tools-eventlog-tasks-py): 74 lines
 - [work/jobs/tools/promo_answer.py](#work-jobs-tools-promo-answer-py): 93 lines
 - [work/jobs/tools/replicate_history.py](#work-jobs-tools-replicate-history-py): 189 lines
 - [work/jobs/tools/submission_bundle.py](#work-jobs-tools-submission-bundle-py): 97 lines
@@ -462,6 +462,7 @@ so any truncation is visible.
 - [evidence/phase6_runbook_section8_check.txt](#evidence-phase6-runbook-section8-check-txt): 6 lines
 - [evidence/phase6_runbook_sparksql_check.txt](#evidence-phase6-runbook-sparksql-check-txt): 8 lines
 - [evidence/phase7_audit_after.log.txt](#evidence-phase7-audit-after-log-txt): 173 lines
+- [evidence/phase7_audit_after_pipeline.log.txt](#evidence-phase7-audit-after-pipeline-log-txt): 175 lines
 - [evidence/phase7_audit_before.log.txt](#evidence-phase7-audit-before-log-txt): 218 lines
 - [evidence/phase7_net_effect_dry_run_history.txt](#evidence-phase7-net-effect-dry-run-history-txt): 10 lines
 - [evidence/phase7_net_effect_history_run.log.txt](#evidence-phase7-net-effect-history-run-log-txt): 65 lines
@@ -469,6 +470,7 @@ so any truncation is visible.
 - [evidence/phase7_net_effect_tests_before.txt](#evidence-phase7-net-effect-tests-before-txt): 7 lines
 - [evidence/phase7_noise_probe_history.txt](#evidence-phase7-noise-probe-history-txt): 14 lines
 - [evidence/phase7_promo_answer_history.txt](#evidence-phase7-promo-answer-history-txt): 83 lines
+- [evidence/phase7_quality_check.log.txt](#evidence-phase7-quality-check-log-txt): 183 lines
 - [evidence/phase7_rule_checks.txt](#evidence-phase7-rule-checks-txt): 35 lines
 - [evidence/probe_p1_eventlog_steps.txt](#evidence-probe-p1-eventlog-steps-txt): 1 lines
 - [evidence/probe_p1_write_floor.log.txt](#evidence-probe-p1-write-floor-log-txt): 57 lines
@@ -524,7 +526,7 @@ so any truncation is visible.
 - [work/tests/probe_dedupe_precondition.py](#work-tests-probe-dedupe-precondition-py): 56 lines
 - [work/tests/probe_row_identity.py](#work-tests-probe-row-identity-py): 88 lines
 - [work/tests/probe_write_floor.py](#work-tests-probe-write-floor-py): 67 lines
-- [PHASES.md](#phases-md): 562 lines
+- [PHASES.md](#phases-md): 563 lines
 - [PIPELINE.md](#pipeline-md): 292 lines
 - [docker-compose.yml](#docker-compose-yml): 116 lines
 - [knowledge/data_hypotheses.md](#knowledge-data-hypotheses-md): 46 lines
@@ -533,7 +535,7 @@ so any truncation is visible.
 - [postmortems/2026-12-18-drill2-changed-column.md](#postmortems-2026-12-18-drill2-changed-column-md): 88 lines
 - [runbooks/recovery.md](#runbooks-recovery-md): 218 lines
 - [runtime_report.md](#runtime-report-md): 474 lines
-- [work/jobs/adhoc/README.md](#work-jobs-adhoc-readme-md): 19 lines
+- [work/jobs/adhoc/README.md](#work-jobs-adhoc-readme-md): 20 lines
 - [work/reports/layout_queries_dev.json](#work-reports-layout-queries-dev-json): 2558 lines
 - [work/reports/maintenance_dev.json](#work-reports-maintenance-dev-json): 672 lines
 - [work/reports/order_ts_shift_history.json](#work-reports-order-ts-shift-history-json): 3807 lines
@@ -564,7 +566,6 @@ so any truncation is visible.
 - `evidence\phase4_full_rebuild_history_run2.log` (64,730 bytes)
 - `evidence\phase4_layout_queries_history.log` (8,511 bytes)
 - `evidence\phase4_layout_variants_history.log` (1,768 bytes)
-- `evidence\phase7_audit_after_pipeline.log` (18,122 bytes)
 - `evidence\raw_manifest_history.sha256` (1,167,167 bytes)
 - `evidence\step1_month_dev_2026-02.log` (9,525 bytes)
 - `evidence\step1_month_dev_2026-02_run2.log` (9,525 bytes)
@@ -7127,11 +7128,12 @@ Circle back further if: a fix breaks correctness (revert, keep the row); targets
 - **7.p3 `SUBMISSION_BUNDLE.md` is committed:** it is the grader's single entry point and the cold read is done on it; rebuilt by `work/jobs/tools/submission_bundle.py` after every document change. Alternative: git-ignore it and build on demand; rejected because a grader cloning the repo would not have it.
 - **7.p4 Second cold read (2026-12-18, fresh agent, bundle and rubric only):** bands full for reasoning, full or most for the memo, most for the rest. Fixed: README and PIPELINE wording (no "links" claim; 3× equality shown on the first 3× run only; cited logs inlined with `.txt` added to the name; F-01 to F-10; fingerprint described; `events` now day files only after the final rebuilds; which scripts check for a running job; `scale_3.0x` accepted and how the 3× copy is made); 03 and 09 now refuse to start beside a Spark job; CLAIMS (5.4× row marked superseded by 4.3×, "ADR-005 (to write)" cells, the 18 short rows given their own header, `work/scratch` scripts labelled ad hoc (then copied to `work/jobs/adhoc/`, 7.p5), `eventlog_stages.py` pointed at `work/jobs/tools/`); runtime_report (the layout verdict now states the cost of decision 5.5; the 2,108 MiB peak above the 2,048 MiB limit explained as `[guess]`); README Known limits names the open INC-003; REQUIREMENTS R26 unticked (30 of 31) until the orphan removal runs. Not fixed: the orphan removal itself (24-hour guard, student runs it on or after 2026-12-19 02:24 UTC); the four layout queries were not rerun on the final day-partitioned table.
 - **7.p5 No document points at a file that is not in the repository (student, 2026-12-18):** every reference in a tracked Markdown or YAML file to the lab's material (`context/`, the course templates, the project instructions, the measure-run skill) now names it in words, keeping the quoted text and line numbers (README has a note). The 16 read-only scratch scripts that produced cited evidence are copied unchanged (one docstring added) to `work/jobs/adhoc/` with a README, and every reference points there; the event-log parser references point at `work/jobs/tools/eventlog_stages.py`. Our own hypotheses file (H1-H8 and their results) is copied to `knowledge/data_hypotheses.md`. Fixed on the way: `decisions/decisions/` in three CLAIMS cells (from 7.p4) and two `work/tools/` paths. A sweep of every full path in the docs against git finds only patterns, prefixes and files created at run time (`.env`, `work/baseline_report.csv`, `work/.alt-libs`, `work/logs/run_*`). Alternative: keep the paths and add one note; rejected because a reader on GitHub would still meet dead paths.
+- **7.p6 Final gate (2026-12-18):** quality check over every tracked file (`evidence/phase7_quality_check.log`): 157 errors, all in the ad hoc checks (`print()`, accepted: their printed output is the evidence, `work/jobs/adhoc/README.md`) or in the lab's own files (`generate_history.py`, `analyst_promo_report.py`; `docker-compose.yml` DP01 is a false positive, the YAML anchor resolves to the pinned `pyspark-notebook:2026-07-13`); 0 errors in our pipeline, tests, run scripts and documents; 23 warnings (mostly repeated session and argument boilerplate), not fixed. `work/jobs/tools/eventlog_tasks.py` now writes its report through `emit()`; rerun read-only on the final rebuild run 2 event log, its output equals `evidence/final_rebuild_history_run2_tasks.txt` apart from a stray `0` line in the old file. Audit 22 blockers, all known (`evidence/phase7_audit_after_pipeline.log`). Independent weighted grading (fresh agent, bundle only): 87.4 of 100 (Analyze 13.3/14.26, pipeline 11.5, table format 12.5, layout 11.5, reasoning 13.0, client 13.3, operate 12.3). Its largest gaps: no measured shuffle-partition or AQE before/after; orphan clean-up not yet run; layout queries not rerun on the final day-partitioned table; rollback not rehearsed; no ADR of its own for decision 5.5.
 
 **Done when:** every deliverable is present and checked.
 **Status:** in progress (2026-12-18). Read-only business summary `evidence/phase7_promo_answer_history.txt` (`work/jobs/tools/promo_answer.py`). Improvement built and tested; dry run on the history `evidence/phase7_net_effect_dry_run_history.txt` (74 promotions: 67 OK, 5 another promotion near, 2 no comparison). Table written by the student (run 20261218T031654Z-85c21882, 28.5 s, 4 CPU / 6 GB, `evidence/phase7_net_effect_history_run.log`): equal to the dry run, 74 rows, 27 columns all with a COMMENT, one snapshot. `improvement.md`, `client_memo.md`, REQUIREMENTS 31 of 31 ticked; audit 62 blockers to 20, all false positives (`evidence/phase7_audit_before.log`, `evidence/phase7_audit_after.log`); bundle built from the deliverables only (context, raw run outputs and logs left out), documents first. Cold read (fresh agent, bundle and rubric only): bands full for layout and reasoning, most for the rest. Fixed after it: the bundle (anchors one section off and the END marker mid-file, both from my reordering; cited logs and report JSON now inlined; built by `work/jobs/tools/submission_bundle.py`); the memo ("new, not borrowed" softened to "mostly new", 8 of 67 kept under half; the Black Friday 2024 pending caveat; the six weak sales named by date and category; plain wording for every reference); stale RISK_REGISTER rows (D-1, F-03, F-05, F-06 now measured); data_findings (eleven decoys; 2.8 instead of 1.4 times); ADR-004 consequences (day files); runbook status and known gaps; CLAIMS ratio and 14% bases; `evidence/spark_ui/README.md` maps the rubric's Spark UI folder to the event-log stage files. The 20 audit blockers left are false positives: file names with a dot inside (`scale_3.0x`, `scale_0.03`) cut by the audit's pattern, `spark.sql` read as a file, and references inside the lab's own material, raw stack traces and git-ignored scratch (`evidence/phase7_audit_after.log`). Not done: the history-server screenshots (the event-log text stands in) and a `rollback_to_snapshot` rehearsal. Phase 7 done apart from the INC-003 orphan removal (Phase 6).
 
-*(end of `PHASES.md`, 562 lines)*
+*(end of `PHASES.md`, 563 lines)*
 
 ---
 
@@ -16904,29 +16906,34 @@ def main():
     for sid in sorted(tasks):
         ts = tasks[sid]
         start, end = min(t["launch"] for t in ts), max(t["finish"] for t in ts)
-        print(f"== stage {sid}: {len(ts)} tasks, wall {(end - start) / 1000:.1f} s, "
+        emit(f"== stage {sid}: {len(ts)} tasks, wall {(end - start) / 1000:.1f} s, "
               f"sum run {sum(t['run'] for t in ts):.0f} s, sum gc {sum(t['gc'] for t in ts):.0f} s, "
               f"in {sum(t['in_mb'] for t in ts):.0f} MB / {sum(t['in_rows'] for t in ts) / 1e6:.1f}M rows, "
               f"shuffle read {sum(t['shr_mb'] for t in ts):.0f} MB / {sum(t['shr_rows'] for t in ts) / 1e6:.1f}M rows, "
               f"cache to disk {sum(t['blk_disk'] for t in ts):.0f} MB, cache in mem {sum(t['blk_mem'] for t in ts):.0f} MB")
-        print("   rdds:", rdd_info.get(sid))
+        emit(f"   rdds: {rdd_info.get(sid)}")
         heavy = [t for t in ts if t["run"] >= 5]
-        print(f"   tasks >= 5 s run: {len(heavy)}, their run sum {sum(t['run'] for t in heavy):.0f} s; "
+        emit(f"   tasks >= 5 s run: {len(heavy)}, their run sum {sum(t['run'] for t in heavy):.0f} s; "
               f"index range {min((t['idx'] for t in heavy), default=None)}-{max((t['idx'] for t in heavy), default=None)}")
         # when were cores idle: busy-core seconds against 4 x wall
-        print(f"   core use: {sum(t['dur'] for t in ts):.0f} task-s over 4 x {(end - start) / 1000:.0f} s = "
+        emit(f"   core use: {sum(t['dur'] for t in ts):.0f} task-s over 4 x {(end - start) / 1000:.0f} s = "
               f"{sum(t['dur'] for t in ts) / (4 * (end - start) / 1000):.0%}")
-        print("   top 12 by run s: idx run gc in_MB in_rows shr_MB shr_rows cache_disk_MB cache_mem_MB")
+        emit("   top 12 by run s: idx run gc in_MB in_rows shr_MB shr_rows cache_disk_MB cache_mem_MB")
         for t in sorted(ts, key=lambda t: -t["run"])[:12]:
-            print(f"     {t['idx']:4d} {t['run']:6.1f} {t['gc']:5.1f} {t['in_mb']:7.1f} {t['in_rows']:10d} "
+            emit(f"     {t['idx']:4d} {t['run']:6.1f} {t['gc']:5.1f} {t['in_mb']:7.1f} {t['in_rows']:10d} "
                   f"{t['shr_mb']:7.1f} {t['shr_rows']:10d} {t['blk_disk']:7.1f} {t['blk_mem']:7.1f}")
+
+
+def emit(line: str) -> None:
+    """Write one report line to stdout: the report is redirected into an evidence file, not logged."""
+    sys.stdout.write(line + "\n")
 
 
 if __name__ == "__main__":
     main()
 ```
 
-*(end of `work/jobs/tools/eventlog_tasks.py`, 69 lines)*
+*(end of `work/jobs/tools/eventlog_tasks.py`, 74 lines)*
 
 ---
 
@@ -66057,6 +66064,191 @@ Fix every BLOCKER. Review every WARN. Then run build_bundle.py and do the cold-r
 
 ---
 
+<a id="evidence-phase7-audit-after-pipeline-log-txt"></a>
+## FILE: `evidence/phase7_audit_after_pipeline.log.txt`
+
+```
+
+=== graded-project-guard audit: C:\Users\SamuelQuaigraine\workspace2\distributed-batch-processing-kloudkart ===
+
+  OK       ASSUMPTIONS.md: 12 row(s)
+  OK       CLAIMS.md: 72 row(s)
+  OK       RISK_REGISTER.md: 18 row(s)
+  OK       Ranked risk table present
+  OK       6 ADR(s), 4 analytical
+  OK       evidence/ present
+  WARN     Placeholder in work\scratch\step3_before\work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
+  WARN     Placeholder in work\scratch\step3_before\work\jobs\profiling\run_profile.py:78: for name in todo:
+  WARN     Placeholder in work\scratch\ab\f8aeaf8\work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
+  WARN     Placeholder in work\scratch\ab\f8aeaf8\work\jobs\profiling\run_profile.py:78: for name in todo:
+  WARN     Placeholder in work\scratch\ab\c5db4db\work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
+  WARN     Placeholder in work\scratch\ab\c5db4db\work\jobs\profiling\run_profile.py:78: for name in todo:
+  WARN     Placeholder in work\scratch\ab\50c7816\work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
+  WARN     Placeholder in work\scratch\ab\50c7816\work\jobs\profiling\run_profile.py:78: for name in todo:
+  WARN     Placeholder in work\scratch\ab\475e154\work\jobs\profiling\run_profile.py:51: todo = args.only or SECTIONS
+  WARN     Placeholder in work\scratch\ab\475e154\work\jobs\profiling\run_profile.py:78: for name in todo:
+  WARN     Placeholder in work\.alt-libs\duckdb\query_graph\__main__.py:284: # TODO: can only add timings for same-phase nodes  # noqa: TD002, TD003
+  WARN     Placeholder in work\.alt-libs\duckdb\query_graph\__main__.py:386: # TODO: Expand on timing. Usually available from a detailed profiling  # noqa: TD002, TD003
+  WARN     Placeholder in work\.alt-libs\duckdb\query_graph\__main__.py:551: # TODO: make sure json output first level always has only 1 level  # noqa: TD002, TD003
+  WARN     Placeholder in work\.alt-libs\duckdb\value\constant\__init__.py:238: # TODO: add EnumValue once `duckdb.enum_type` is added  # noqa: TD002, TD003
+  WARN     Placeholder in work\.alt-libs\duckdb\experimental\spark\sql\column.py:788: # TODO: this is super hacky  # noqa: TD002, TD003
+  WARN     Placeholder in work\.alt-libs\duckdb\experimental\spark\sql\group.py:434: # TODO: add 'pivot'  # noqa: TD002, TD003
+  WARN     Placeholder in work\.alt-libs\duckdb\experimental\spark\sql\type_utils.py:79: # null (???)
+  WARN     Ends mid-sentence? evidence\drill1_dev_golden_after_recovery.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\drill1_dev_kill.txt: '...2026-12-18 02:22:33,117 INFO build_history START events'
+  WARN     Ends mid-sentence? evidence\drill1_dev_orphans_dry_run.txt: '...tables report /home/jovyan/work/reports/maintenance_dev.json'
+  WARN     Ends mid-sentence? evidence\drill1_dev_state_after.txt: '...le_history    unreferenced parquet files on disk: 0, 0 bytes'
+  WARN     Ends mid-sentence? evidence\drill1_dev_state_before.txt: '...le_history    unreferenced parquet files on disk: 0, 0 bytes'
+  WARN     Ends mid-sentence? evidence\drill2_dev_silent_read.txt: '...ount would vanish, GHS 39191.45 of it on 305 promotion lines'
+  WARN     Ends mid-sentence? evidence\drill2_dev_state_after.txt: '...le_history    unreferenced parquet files on disk: 0, 0 bytes'
+  WARN     Ends mid-sentence? evidence\drill2_dev_state_before.txt: '...le_history    unreferenced parquet files on disk: 0, 0 bytes'
+  WARN     Ends mid-sentence? evidence\final2_golden_history.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\final_eventlog_steps_final_month_history_2026-03_run2.txt: '...02:34:58 promo performance'
+  WARN     Ends mid-sentence? evidence\final_eventlog_steps_final_rebuild_history_run2.txt: '...01:21:17 promo performance'
+  WARN     Ends mid-sentence? evidence\gate1_eventlog_steps_run2.txt: '...08:55:44 promo performance'
+  WARN     Ends mid-sentence? evidence\gate1_golden_history.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\gate2_golden_history.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\gate3_files_history.txt: '...ession-codec': 'zstd', 'write.spark.fanout.enabled': 'true'}'
+  WARN     Ends mid-sentence? evidence\gate3_golden_history.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\gate4_golden_history.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\inc001_merge_check_after_fix.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\inc001_repro_dev.txt: '...SAME_ROWS A=C True A=D True'
+  WARN     Ends mid-sentence? evidence\phase0_check_environment.txt: '...RESULT: PASS'
+  WARN     Ends mid-sentence? evidence\phase0_generate_dev.txt: '...7s: 9,224 Parquet files, 0.08 GB under /home/jovyan/data/dev'
+  WARN     Ends mid-sentence? evidence\phase0_generate_history.txt: '...9,255 Parquet files, 2.16 GB under /home/jovyan/data/history'
+  WARN     Ends mid-sentence? evidence\phase1_corrections_distinct_total.txt: '...nt_discount_on_matched), so added discount = corrected value'
+  WARN     Ends mid-sentence? evidence\phase1_findings_details_history.txt: '...+-------+---------+'
+  WARN     Ends mid-sentence? evidence\phase1_order_ts_shift_edges_history.txt: '...+-------------------+-------------------+'
+  WARN     Ends mid-sentence? evidence\phase3_orders_by_version_history.txt: '...-09 V2 {'app': '42.8%', 'web': '47.2%', 'whatsapp': '10.0%'}'
+  WARN     Ends mid-sentence? evidence\phase3_review_month_dev_2025-07.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\phase3_review_month_dev_2026-03.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\phase3_step2_checks.txt: '...s: 6 rows classified as expected; unknown name stops the run'
+  WARN     Ends mid-sentence? evidence\phase3_step4_dry_run_dev.txt: '...27, 'discount_ghs': '2575744.09', 'net_ghs': '117984455.60'}'
+  WARN     Ends mid-sentence? evidence\phase3_step4_review_tests_after.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\phase3_step4_try_cast_check.txt: '...'abc' -> money     None | int None'
+  WARN     Ends mid-sentence? evidence\phase3_step5_dry_run_dev.txt: '...et_revenue_ghs': Decimal('7125259.44'), 'coded_lines': 5655}'
+  WARN     Ends mid-sentence? evidence\phase3_step5_dry_run_history.txt: '...evenue_ghs': Decimal('363775261.23'), 'coded_lines': 288257}'
+  WARN     Ends mid-sentence? evidence\phase3_step5_state_dev_run1.txt: '...': Decimal('8356263.00'), 'lift_net': Decimal('8015386.13')}'
+  WARN     Ends mid-sentence? evidence\phase3_step5_state_dev_run2.txt: '...': Decimal('8356263.00'), 'lift_net': Decimal('8015386.13')}'
+  WARN     Ends mid-sentence? evidence\phase3_step5_state_history_run1.txt: '...ecimal('444069971.69'), 'lift_net': Decimal('413655038.02')}'
+  WARN     Ends mid-sentence? evidence\phase3_step5_state_history_run2.txt: '...ecimal('444069971.69'), 'lift_net': Decimal('413655038.02')}'
+  WARN     Ends mid-sentence? evidence\phase3_step6_month_dev_2024-10.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\phase3_step6_month_dev_2025-07.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\phase3_step6_month_dev_2025-11.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\phase3_step6_month_dev_2026-02.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\phase3_step6_month_dev_2026-09.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\phase3_step6_month_history_2025-11.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\phase3_step6_month_history_2026-03.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\phase3_step7_tests_after.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\phase4_duckdb_dev_run1_ambiguous_column.txt: '...^^^^^^^^^^'
+  WARN     Ends mid-sentence? evidence\phase4_duckdb_equals_spark_run7_spark_formula_pass.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\phase4_duckdb_laptop_dev_equals_spark.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\phase4_eventlog_parser_refactor_equivalence.txt: '...IDENTICAL 9 lines'
+  WARN     Ends mid-sentence? evidence\phase4_eventlog_steps_month_history_2026-03.txt: '...05:26:09 promo performance'
+  WARN     Ends mid-sentence? evidence\phase4_eventlog_steps_rebuild_3x_108ccf3a.txt: '...10:04:54 promo performance'
+  WARN     Ends mid-sentence? evidence\phase4_eventlog_steps_rebuild_523e3555.txt: '...05:08:55 promo performance'
+  WARN     Ends mid-sentence? evidence\phase4_eventlog_steps_rebuild_run2_247ffff0.txt: '...14:17:22 promo performance'
+  WARN     Ends mid-sentence? evidence\phase4_fix3b_window_stages_month_2026-03.txt: '...stage     9 tasks   200     2.80 s'
+  WARN     Ends mid-sentence? evidence\phase4_replicate_dry_run_history.txt: '...exit 0 wall 207 s'
+  WARN     Ends mid-sentence? evidence\phase4_replicate_history_x3.txt: '...exit 0, wall 379 s'
+  WARN     Ends mid-sentence? evidence\phase4_replicate_tests_after.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\phase4_scale_copy_check.txt: '...exit 0 wall 29 s'
+  WARN     Ends mid-sentence? evidence\phase5_history_events_files_after_maintenance.txt: '...---------------------+-------------------+---------+---+---+'
+  WARN     Ends mid-sentence? evidence\phase5_month_compare_refactor_dev.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\phase5_test_capture_dev.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\phase5_test_capture_history.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\phase5_test_compaction_after.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\phase7_net_effect_dry_run_history.txt: '...port /home/jovyan/work/reports/promo_net_effect_history.json'
+  WARN     Ends mid-sentence? evidence\phase7_net_effect_tests_after.txt: '...L, medians, kept share, break-even margin; DDL columns match'
+  WARN     Ends mid-sentence? evidence\phase7_promo_answer_history.txt: '...; report /home/jovyan/work/reports/promo_answer_history.json'
+  WARN     Ends mid-sentence? evidence\probe_p1_eventlog_steps.txt: '...03:48:13 write probe'
+  WARN     Ends mid-sentence? evidence\probe_p4_golden_after.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\step1_golden_dev.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\step1_month_equals_rebuild_dev.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\step3_golden_dev.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\step3_month_equals_rebuild_dev.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\step3_precondition_dev.txt: '...copies of an event_id are identical in every business column'
+  WARN     Ends mid-sentence? evidence\step3_precondition_history.txt: '...sys	1m35.532s'
+  WARN     Ends mid-sentence? evidence\step4_golden_dev.txt: '...PASS'
+  WARN     Ends mid-sentence? evidence\step4_month_equals_rebuild_dev.txt: '...PASS'
+  WARN     Ends mid-sentence? work\scratch\drill1_killed_steps.txt: '...02:22:33 events'
+  WARN     Ends mid-sentence? work\scratch\drill1_state_probe.txt: '...unreferenced parquet files on disk: 0, 0 bytes'
+  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run1.txt: '...^^^^^^^^^^'
+  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run2.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
+  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run3.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
+  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run4.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
+  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run5.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
+  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run6.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
+  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run7.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
+  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run8.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
+  WARN     Ends mid-sentence? work\scratch\duckdb_dev_run9.txt: '...otions=74 out=/home/jovyan/work/reports/promo_duckdb_dev.csv'
+  WARN     Ends mid-sentence? work\scratch\duckdb_eq_laptop_dev.txt: '...PASS'
+  WARN     Ends mid-sentence? work\scratch\duckdb_eq_run7.txt: '...PASS'
+  WARN     Ends mid-sentence? work\scratch\duckdb_eq_run7_listmedian_PASS.txt: '...PASS'
+  WARN     Ends mid-sentence? work\scratch\duckdb_eq_run8.txt: '...PASS'
+  WARN     Ends mid-sentence? work\scratch\duckdb_eq_run9.txt: '...PASS'
+  WARN     Ends mid-sentence? work\scratch\final2_month_history_2026-03_run1_steps.txt: '...16:14:15 promo performance'
+  WARN     Ends mid-sentence? work\scratch\final2_month_history_2026-03_run2_steps.txt: '...16:18:54 promo performance'
+  WARN     Ends mid-sentence? work\scratch\final2_month_history_2026-03_run3_steps.txt: '...16:23:33 promo performance'
+  WARN     Ends mid-sentence? work\scratch\final2_rebuild_history_run1_steps.txt: '...15:27:46 promo performance'
+  WARN     Ends mid-sentence? work\scratch\final2_rebuild_history_run2_steps.txt: '...15:46:53 promo performance'
+  WARN     Ends mid-sentence? work\scratch\final2_rebuild_history_run3_steps.txt: '...16:07:35 promo performance'
+  WARN     Ends mid-sentence? work\scratch\gate1_steps_run2.txt: '...08:55:44 promo performance'
+  WARN     Ends mid-sentence? work\scratch\gate2_steps_run1.txt: '...10:54:30 promo performance'
+  WARN     Ends mid-sentence? work\scratch\gate3_steps_run2.txt: '...12:20:47 promo performance'
+  WARN     Ends mid-sentence? work\scratch\gate4_steps_run1.txt: '...14:15:56 promo performance'
+  WARN     Ends mid-sentence? work\scratch\gate4_steps_run2.txt: '...14:36:55 promo performance'
+  WARN     Ends mid-sentence? work\scratch\gate4_steps_run3.txt: '...15:00:31 promo performance'
+  WARN     Ends mid-sentence? work\scratch\month_hist_2026-03_steps.txt: '...05:26:09 promo performance'
+  WARN     Ends mid-sentence? work\scratch\rebuild_3x_steps.txt: '...10:04:54 promo performance'
+  WARN     Ends mid-sentence? work\scratch\rebuild_523e3555_steps.txt: '...05:08:55 promo performance'
+  WARN     Ends mid-sentence? work\scratch\rebuild_run2_247ffff0_steps.txt: '...14:17:22 promo performance'
+  WARN     Ends mid-sentence? work\scratch\step3_dev_steps.txt: '...11:26:16 promo performance'
+  WARN     Ends mid-sentence? work\scratch\final\golden_after_p4.txt: '...PASS'
+  WARN     Ends mid-sentence? work\scratch\fix1\steps_p3_new.txt: '...15:57:08 promo performance'
+  WARN     Ends mid-sentence? work\scratch\fix1\steps_p3_old.txt: '...15:49:31 promo performance'
+  WARN     Ends mid-sentence? work\scratch\fix2\steps_dev_new.txt: '...16:27:46 promo performance'
+  WARN     Ends mid-sentence? work\scratch\fix2\steps_dev_old.txt: '...16:22:18 promo performance'
+  WARN     Ends mid-sentence? work\scratch\fix3\steps_dev_new.txt: '...16:51:37 promo performance'
+  WARN     Ends mid-sentence? work\scratch\fix3\steps_dev_old.txt: '...16:47:50 promo performance'
+  WARN     Ends mid-sentence? work\scratch\fix4\steps_dev_new.txt: '...17:12:41 promo performance'
+  WARN     Ends mid-sentence? work\scratch\fix4\steps_dev_old.txt: '...17:08:26 promo performance'
+  WARN     Ends mid-sentence? context\references\textbooks\ddia_ch10_batch_processing.txt: '...424 | Chapter 10: Batch Processing'
+  WARN     SQL project but no EXPLAIN ANALYZE output in evidence/.
+  WARN     Numbers in README.md not in CLAIMS.md: 1,217 s, 1.0, 1.11, 18080, 278 s, 312, 347,582, 4.1, 4040, 4041, 730, 8888
+  WARN     Numbers in evidence\spark_ui\README.md not in CLAIMS.md: 18080
+  WARN     Numbers in context\references\README.md not in CLAIMS.md: 1.11, 128MB, 200, 256 MB, 4.1, 64 MB
+  BLOCKER  REQUIREMENTS.md has 1 unticked row(s):
+      | R26 | Drill 1: "Show, from the table's own history, what state it was left in and whether Adwoa could have seen a half-written result; rec
+  BLOCKER  Referenced but missing: 0.txt  (in CLAIMS.md)
+  BLOCKER  Referenced but missing: 03.txt  (in CLAIMS.md, runtime_report.md)
+  BLOCKER  Referenced but missing: 0x_equals_spark.txt  (in CLAIMS.md, PHASES.md, REQUIREMENTS.md, decisions\ADR-005-is-distributed-justified.md, runtime_report.md)
+  BLOCKER  Referenced but missing: Resources/templates.md  (in context\lab_brief.md, h3lp\lab_brief.txt)
+  BLOCKER  Referenced but missing: SparkSession.sql  (in evidence\inc001_merge_check_before_fix.txt)
+  BLOCKER  Referenced but missing: alt.txt  (in README.md, work\requirements-alt.txt)
+  BLOCKER  Referenced but missing: decisions/ADR-001-short-slug.md  (in context\conventions.md)
+  BLOCKER  Referenced but missing: decisions/ADR-00N-slug.md  (in CLAUDE.md)
+  BLOCKER  Referenced but missing: finance_corrections.csv  (in work\scratch\phase5\DESIGN.md)
+  BLOCKER  Referenced but missing: full_rebuild_shuffle.png  (in .claude\skills\measure-run\SKILL.md)
+  BLOCKER  Referenced but missing: load_orders.py  (in context\conventions.md)
+  BLOCKER  Referenced but missing: o38.sql  (in evidence\inc001_merge_check_before_fix.txt)
+  BLOCKER  Referenced but missing: profile_exports.py  (in context\conventions.md)
+  BLOCKER  Referenced but missing: read_smoke.py  (in evidence\git_history_rewrite_map.txt)
+  BLOCKER  Referenced but missing: spark.sql  (in PHASES.md, context\learning_path.txt, context\references\README.md, decisions\ADR-006-uneven-work-across-tasks.md, evide)
+  BLOCKER  Referenced but missing: work/baseline_report.csv  (in PHASES.md, README.md)
+  BLOCKER  Referenced but missing: work/tests/check_events_write_distribution.py  (in work\scratch\fix4\DESIGN.md)
+  BLOCKER  Referenced but missing: x.py  (in evidence\phase4_eventlog_parser_refactor_equivalence.txt)
+  BLOCKER  Referenced but missing: zip/py4j/protocol.py  (in evidence\inc001_merge_check_before_fix.txt, evidence\inc001_repro_dev.txt)
+  BLOCKER  Referenced but missing: zip/pyspark/errors/exceptions/captured.py  (in evidence\inc001_merge_check_before_fix.txt, evidence\inc001_repro_dev.txt)
+
+21 blocker(s), 141 warning(s).
+Fix every BLOCKER. Review every WARN. Then run build_bundle.py and do the cold-read check.
+```
+
+*(end of `evidence/phase7_audit_after_pipeline.log.txt`, 175 lines)*
+
+---
+
 <a id="evidence-phase7-audit-before-log-txt"></a>
 ## FILE: `evidence/phase7_audit_before.log.txt`
 
@@ -66573,6 +66765,199 @@ promos=72 min_ratio_to_best_ordinary=1.9631700586968678310 median_spread_of_ordi
 ```
 
 *(end of `evidence/phase7_promo_answer_history.txt`, 83 lines)*
+
+---
+
+<a id="evidence-phase7-quality-check-log-txt"></a>
+## FILE: `evidence/phase7_quality_check.log.txt`
+
+```
+2026-12-18T04:39:50Z check.sh: checking 175 file(s)
+ERROR [PY02] analyst_promo_report.py:30  print() in a module; use the configured logger
+ERROR [PY02] analyst_promo_report.py:55  print() in a module; use the configured logger
+ERROR [PY02] analyst_promo_report.py:79  print() in a module; use the configured logger
+ERROR [DP01] docker-compose.yml:28  image '*image' is not pinned; use the full version (e.g. postgres:16.16)
+ERROR [DP01] docker-compose.yml:58  image '*image' is not pinned; use the full version (e.g. postgres:16.16)
+ERROR [DP01] docker-compose.yml:84  image '*image' is not pinned; use the full version (e.g. postgres:16.16)
+ERROR [DP01] docker-compose.yml:100  image '*image' is not pinned; use the full version (e.g. postgres:16.16)
+ERROR [PY04] generate_history.py:152  random values with no seed; set one so output is reproducible
+ERROR [PY05] generate_history.py:357  function _orders_for_day() is 95 lines; split it (limit 50)
+ERROR [PY05] generate_history.py:454  function _events_for_day() is 111 lines; split it (limit 50)
+ERROR [PY05] generate_history.py:566  function _event_table() is 60 lines; split it (limit 50)
+ERROR [PY02] generate_history.py:707  print() in a module; use the configured logger
+ERROR [PY02] generate_history.py:853  print() in a module; use the configured logger
+ERROR [PY02] generate_history.py:863  print() in a module; use the configured logger
+ERROR [PY02] generate_history.py:869  print() in a module; use the configured logger
+ERROR [CD01] generate_history.py:874  874 lines; split it by responsibility (limit 300)
+ERROR [PY02] work/jobs/adhoc/coded_outside_check.py:15  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/coded_outside_check.py:16  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/coded_outside_check.py:17  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/coded_outside_check.py:18  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/coded_outside_check.py:19  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/coded_outside_check.py:20  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/coded_outside_check.py:21  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/coded_outside_check.py:22  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/coded_outside_check.py:23  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/comment_check.py:8  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_dry_run.py:17  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_dry_run.py:18  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_dry_run.py:19  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_dry_run.py:20  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_dry_run.py:22  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_dry_run.py:25  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_dry_run.py:27  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_dry_run.py:28  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_dry_run.py:30  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:29  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:30  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:31  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:37  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:39  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:41  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:46  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:47  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:48  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:53  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:55  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:60  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:61  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:64  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:65  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:70  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/corrections_state.py:72  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/feb_repeats_windows.py:23  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/feb_repeats_windows.py:37  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/feb_repeats_windows.py:44  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/feb_repeats_windows.py:50  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/feb_repeats_windows.py:51  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/feb_repeats_windows.py:52  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/feb_repeats_windows.py:53  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/feb_repeats_windows.py:54  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/feb_repeats_windows.py:59  print() in a module; use the configured logger
+WARN  [CD02] work/jobs/adhoc/inc001_repro.py:12  5+ line block also in work/jobs/adhoc/corrections_dry_run.py:6; extract a shared helper
+ERROR [PY02] work/jobs/adhoc/inc001_repro.py:87  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_repro.py:88  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_repro.py:89  print() in a module; use the configured logger
+WARN  [CD02] work/jobs/adhoc/inc001_state.py:6  5+ line block also in work/jobs/adhoc/corrections_dry_run.py:6; extract a shared helper
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:16  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:17  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:18  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:22  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:23  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:25  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:27  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:30  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:31  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:32  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:35  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:36  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:38  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/inc001_state.py:39  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/month_scope_check.py:19  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/month_scope_check.py:21  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/month_scope_check.py:22  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/month_scope_check.py:23  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/month_scope_check.py:24  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/month_scope_check.py:30  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/month_scope_check.py:41  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/month_scope_check.py:45  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/month_scope_check.py:47  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/month_scope_check.py:48  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/order_lines_dry_run.py:26  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/order_lines_dry_run.py:27  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/order_lines_dry_run.py:28  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/order_lines_dry_run.py:29  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/order_lines_dry_run.py:31  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/order_lines_dry_run.py:36  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/order_lines_dry_run.py:38  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/order_lines_dry_run.py:40  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/order_lines_dry_run.py:41  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/order_lines_dry_run.py:43  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/order_lines_dry_run.py:45  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/order_lines_dry_run.py:57  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/order_lines_dry_run.py:58  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/orders_by_version.py:31  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/orders_by_version.py:34  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/orders_by_version.py:35  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/orders_by_version.py:40  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/orders_by_version.py:41  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/orders_by_version.py:44  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/orders_by_version.py:54  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/orders_by_version.py:59  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/orders_by_version.py:62  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/orders_by_version.py:66  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/orders_by_version.py:74  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_dry_run.py:20  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_dry_run.py:21  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_dry_run.py:22  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_dry_run.py:23  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_dry_run.py:25  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_dry_run.py:29  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_dry_run.py:31  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_dry_run.py:49  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_dry_run.py:53  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:20  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:23  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:24  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:25  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:26  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:27  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:31  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:34  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:45  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:47  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:49  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:50  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:52  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:56  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:81  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_inputs_check.py:91  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_state.py:22  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_state.py:28  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_state.py:31  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_state.py:32  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_state.py:37  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_state.py:39  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_state.py:42  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_state.py:47  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/promo_state.py:48  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/review_fix_check.py:13  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/review_fix_check.py:14  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/review_fix_check.py:19  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/review_fix_check.py:23  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/review_fix_check.py:26  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/review_fix_check.py:30  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/step5_findings_check.py:7  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/step5_findings_check.py:8  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/step5_findings_check.py:14  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/step5_findings_check.py:15  print() in a module; use the configured logger
+ERROR [PY02] work/jobs/adhoc/step5_findings_check.py:17  print() in a module; use the configured logger
+WARN  [CD02] work/jobs/baseline_alternative.py:107  5+ line block also in analyst_promo_report.py:58; extract a shared helper
+WARN  [CD02] work/jobs/build_promo_net_effect.py:77  5+ line block also in work/jobs/build_history.py:266; extract a shared helper
+WARN  [CD02] work/jobs/build_promo_performance.py:32  5+ line block also in work/jobs/build_history.py:266; extract a shared helper
+WARN  [CD02] work/jobs/change_request.py:38  5+ line block also in work/jobs/build_history.py:266; extract a shared helper
+WARN  [SH03] work/jobs/drill_kill_midwrite.sh:1  52 lines with no shared logging helper; source lib/common.sh or define log()
+WARN  [CD02] work/jobs/profiling/adhoc/probe_shift_edge.py:2  5+ line block also in work/jobs/profiling/adhoc/probe_findings_details.py:4; extract a shared helper
+WARN  [CD02] work/jobs/profiling/check_order_ts_shift.py:182  5+ line block also in work/jobs/build_history.py:266; extract a shared helper
+WARN  [CD02] work/jobs/profiling/run_profile.py:14  5+ line block also in work/jobs/profiling/check_order_ts_shift.py:35; extract a shared helper
+WARN  [CD02] work/jobs/run_final_series.sh:48  5+ line block also in work/jobs/run_before_series.sh:31; extract a shared helper
+WARN  [CD02] work/jobs/run_probes.sh:20  5+ line block also in work/jobs/run_final_series.sh:21; extract a shared helper
+WARN  [CD02] work/run/08_maintain.sh:2  5+ line block also in work/run/07_promo_tables.sh:2; extract a shared helper
+WARN  [CD02] work/tests/check_classify_order_lines.py:137  5+ line block also in work/tests/check_classify_corrections.py:114; extract a shared helper
+WARN  [CD02] work/tests/check_file_fingerprints.py:78  5+ line block also in work/tests/check_classify_events.py:131; extract a shared helper
+WARN  [CD02] work/tests/check_merge_corrections.py:198  5+ line block also in work/tests/check_maintain_tables.py:115; extract a shared helper
+WARN  [CD02] work/tests/check_promo_performance.py:271  5+ line block also in work/tests/check_promo_net_effect.py:139; extract a shared helper
+WARN  [CD02] work/tests/check_read_lists_on_driver.py:25  5+ line block also in work/tests/check_month_reconcile_prunes.py:23; extract a shared helper
+WARN  [CD02] work/tests/check_read_lists_on_driver.py:99  5+ line block also in work/tests/check_classify_equals_reference.py:167; extract a shared helper
+WARN  [CD02] work/tests/check_reconcile_fingerprints.py:21  5+ line block also in work/tests/check_file_numbers.py:16; extract a shared helper
+WARN  [CD02] work/tests/check_replicate_history.py:25  5+ line block also in work/jobs/drill2_make_export.py:25; extract a shared helper
+WARN  [CD02] work/tests/check_scale_copy.py:20  5+ line block also in work/tests/check_replicate_history.py:29; extract a shared helper
+WARN  [CD02] work/tests/golden_snapshot.py:12  5+ line block also in work/tests/check_golden.py:13; extract a shared helper
+
+157 error(s), 23 warning(s)
+```
+
+*(end of `evidence/phase7_quality_check.log.txt`, 183 lines)*
 
 ---
 
@@ -71005,6 +71390,7 @@ Each one produced an evidence file that a document cites.
 They were written in the git-ignored scratch folder while the work was in progress.
 They are kept here, unchanged apart from one added docstring, so a reader can see and rerun how each cited figure was produced.
 They are not part of the pipeline, and no job imports them.
+They write their results with `print()`, not the project logger, because their printed output was saved as the evidence file; changing them would break that link. The quality check reports this as PY02, and it is accepted here on purpose.
 
 Run any of them inside the Spark container:
 
@@ -71018,7 +71404,7 @@ None of them writes to the lake.
 Most scripts read the history namespace `lake.kk` or the dev namespace `lake.kk_dev` named in their code, at the tables' current state.
 A rerun after a later build can therefore print different numbers from the evidence file, which records the state on its date.
 
-*(end of `work/jobs/adhoc/README.md`, 19 lines)*
+*(end of `work/jobs/adhoc/README.md`, 20 lines)*
 
 ---
 

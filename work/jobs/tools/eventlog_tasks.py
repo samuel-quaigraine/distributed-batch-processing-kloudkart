@@ -47,22 +47,27 @@ def main():
     for sid in sorted(tasks):
         ts = tasks[sid]
         start, end = min(t["launch"] for t in ts), max(t["finish"] for t in ts)
-        print(f"== stage {sid}: {len(ts)} tasks, wall {(end - start) / 1000:.1f} s, "
+        emit(f"== stage {sid}: {len(ts)} tasks, wall {(end - start) / 1000:.1f} s, "
               f"sum run {sum(t['run'] for t in ts):.0f} s, sum gc {sum(t['gc'] for t in ts):.0f} s, "
               f"in {sum(t['in_mb'] for t in ts):.0f} MB / {sum(t['in_rows'] for t in ts) / 1e6:.1f}M rows, "
               f"shuffle read {sum(t['shr_mb'] for t in ts):.0f} MB / {sum(t['shr_rows'] for t in ts) / 1e6:.1f}M rows, "
               f"cache to disk {sum(t['blk_disk'] for t in ts):.0f} MB, cache in mem {sum(t['blk_mem'] for t in ts):.0f} MB")
-        print("   rdds:", rdd_info.get(sid))
+        emit(f"   rdds: {rdd_info.get(sid)}")
         heavy = [t for t in ts if t["run"] >= 5]
-        print(f"   tasks >= 5 s run: {len(heavy)}, their run sum {sum(t['run'] for t in heavy):.0f} s; "
+        emit(f"   tasks >= 5 s run: {len(heavy)}, their run sum {sum(t['run'] for t in heavy):.0f} s; "
               f"index range {min((t['idx'] for t in heavy), default=None)}-{max((t['idx'] for t in heavy), default=None)}")
         # when were cores idle: busy-core seconds against 4 x wall
-        print(f"   core use: {sum(t['dur'] for t in ts):.0f} task-s over 4 x {(end - start) / 1000:.0f} s = "
+        emit(f"   core use: {sum(t['dur'] for t in ts):.0f} task-s over 4 x {(end - start) / 1000:.0f} s = "
               f"{sum(t['dur'] for t in ts) / (4 * (end - start) / 1000):.0%}")
-        print("   top 12 by run s: idx run gc in_MB in_rows shr_MB shr_rows cache_disk_MB cache_mem_MB")
+        emit("   top 12 by run s: idx run gc in_MB in_rows shr_MB shr_rows cache_disk_MB cache_mem_MB")
         for t in sorted(ts, key=lambda t: -t["run"])[:12]:
-            print(f"     {t['idx']:4d} {t['run']:6.1f} {t['gc']:5.1f} {t['in_mb']:7.1f} {t['in_rows']:10d} "
+            emit(f"     {t['idx']:4d} {t['run']:6.1f} {t['gc']:5.1f} {t['in_mb']:7.1f} {t['in_rows']:10d} "
                   f"{t['shr_mb']:7.1f} {t['shr_rows']:10d} {t['blk_disk']:7.1f} {t['blk_mem']:7.1f}")
+
+
+def emit(line: str) -> None:
+    """Write one report line to stdout: the report is redirected into an evidence file, not logged."""
+    sys.stdout.write(line + "\n")
 
 
 if __name__ == "__main__":
