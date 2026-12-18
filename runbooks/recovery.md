@@ -148,6 +148,8 @@ Use this only when a run **finished** but its numbers are wrong and a rerun cann
 3. Snapshots older than the last 5 are expired by maintenance and cannot be rolled back to. The tag `before_corrections` is kept: `SELECT ... FROM lake.kk.order_lines VERSION AS OF 'before_corrections'` reads the order lines before Finance's corrections.
 4. Reconcile (section 7). Then find and fix why the run was wrong, and rerun.
 
+**Rehearsed on dev, 2026-12-18** (`bash work/jobs/rehearse_rollback.sh`, log `evidence/phase7_rollback_rehearsal_dev.log`, report `work/reports/rollback_rehearsal_dev.json`): golden check PASS, capture of all 10 tables (snapshot, schema id, partition spec), a month run of 2026-02, then `rollback_to_snapshot` on the 6 tables that run changed (`events`, `rejects`, `order_lines`, `reconciliation`, `promo_windows`, `promo_performance`). All 10 tables came back to the captured snapshot, schema and spec, and the golden check passed again. The whole rehearsal took 3 min 50 s on 4 CPU / 6 GB. The `before_corrections` tag still pointed at the step-3 snapshot under `main`. A rollback leaves the rolled-back files on disk until snapshot expiry and orphan removal (section 7).
+
 ## 7. After any recovery: reconcile and clean up
 
 1. **Reconcile.** Every run reconciles itself, and fails if anything does not balance. Check its rows:
@@ -202,7 +204,7 @@ sql "SELECT count(*) FROM lake.$NS.order_lines WHERE correction_reason IS NOT NU
 
 ## Known gaps
 
-- `rollback_to_snapshot` has not been run on these tables [guess that it works on the file-system catalog; the drill will show it].
+- Closed 2026-12-18: `rollback_to_snapshot` was rehearsed on dev across every table a month run writes (section 6). It has not been run on the history.
 - Closed by drill 1: section 1 now has one command for every table's state (`tools/table_history.py`). Whether a given run finished is still read from its log and the `reconciliation` rows (two checks).
 - `--deep-reconcile` has run on dev only (`work/tests/check_reconcile_fingerprints.py`, check 3; drill 1 recovery, reconcile 115.5 s); its time on the history is not known.
 - Section 8's rollback of the Phase 5 change has not been run, and the claim that a snapshot rollback keeps the current spec and schema is `[med]`.
@@ -211,6 +213,7 @@ sql "SELECT count(*) FROM lake.$NS.order_lines WHERE correction_reason IS NOT NU
 
 | Date | Change | Why |
 |---|---|---|
+| 2026-12-18 | Section 6: rollback rehearsed on dev, 10 of 10 tables back to the captured state; known gap closed | Rehearsal B3 (`evidence/phase7_rollback_rehearsal_dev.log`). |
 | 2026-12-18 | Section 8: maintenance with two specs now compacts per spec and month (fix tested first) | The cause of the slow two-spec maintenance was confirmed in a throwaway catalog and fixed. |
 | 2026-12-18 | Section 5 step 1: a failed gate now writes `schema_gate_<dataset>_failed.json`; section 2: a full build loads events before products and promotions, so a kill in the events write leaves them untouched | Drill 1 and drill 2 follow-ups, actions taken (PHASES 7.p7) |
 | 2026-12-18 | Drill 2: section 5 step 1 now says where the gate's message is when it fails (no report file), how to check nothing changed, and how to size a silent read | Step 1 pointed at a report a failed gate never writes (`postmortems/2026-12-18-drill2-changed-column.md`). Steps 2-5 held. |

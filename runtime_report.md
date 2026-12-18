@@ -268,6 +268,26 @@ All rows: Spark 4.1.2 local mode, 4 CPU / 6 GB, sleep off.
 - Correctness was not the issue: both runs balance in every source and month. Month 2026-02 equals the new rebuild, with 1 file per month (compare PASS, `evidence/phase4_fix4_dev_month_2026-02_compare.txt`).
 - Not tested: the history, where the shuffle was 10.0 GB in run 1 (stage 34). The trade could differ there `[guess]`; the compaction would also have to re-read all 107.5M events. It is not re-run, for lack of time; the final series measures the kept code.
 
+### Shuffle partitions and adaptive execution, before / after (dev, 2026-12-18)
+
+**Question:** do Spark's two main shuffle settings, left at their defaults so far, cost time? `spark.sql.shuffle.partitions` is 200 by default; adaptive query execution (AQE) is on by default and merges small shuffle partitions after each stage. Neither was set by the pipeline (`config.spark_session` sets only the time zone and the read split sizes).
+
+**Method:** `work/jobs/run_conf_ab.sh`. The same commit (725e9eb) on both sides; only a `--conf` on `spark-submit` differs. Dev full rebuilds (2,156,785 events), 3 back-to-back pairs per setting, order alternated (A then B, B then A, A then B). 4 CPU / 6 GB, Spark 4.1.2 local mode. Host wall time per run from the log's HOST line; step times from the job's END lines. Every one of the 12 runs reconciled with no mismatch (`gate mismatches none`). Logs: `evidence/phase7_conf_shuffle64_full_{A,B}_p{1,2,3}.log`, `evidence/phase7_conf_aqe_full_{A,B}_p{1,2,3}.log`.
+
+| Setting | Pair 1 | Pair 2 | Pair 3 | Median | Events step, median | Change |
+|---|---|---|---|---|---|---|
+| default (200 shuffle partitions) | 255 s | 262 s | 252 s | 255 s | 136.3 s | |
+| `spark.sql.shuffle.partitions=64` | 236 s | 215 s | 225 s | 225 s | 123.4 s | **−30 s (−11.8%)**; faster in 3 of 3 pairs, by 19 to 47 s |
+| default (AQE on) | 285 s | 238 s | 228 s | 238 s | 129.9 s | |
+| `spark.sql.adaptive.enabled=false` | 280 s | 272 s | 261 s | 272 s | 136.6 s | **+34 s (+14.3%)**; slower in 2 of 3 pairs (+34, +33 s), 5 s faster in pair 1 |
+
+**What this shows:**
+- **AQE stays on** `[high]` on dev. Turning it off cost 34 s at the median, mostly in the corrections step (median 11.1 s on, 20.4 s off) and the events step. Without AQE's merging, the small `promo_windows` table (666 rows) was written as 190 files instead of 1 (`evidence/phase7_rollback_rehearsal_dev.log`, table history). The output was otherwise unchanged: the golden check passed on the last AQE-off rebuild (same log, step 1).
+- **64 shuffle partitions are faster on dev, but the setting is not adopted yet.** Dev is 2% of the history (2,156,785 of 107,493,310 events). On the history the events write shuffle is 8,917 MB (redesign section), so 64 partitions would mean about 140 MB per task against about 45 MB with 200 `[med]`, with a risk of spill under 6 GB `[guess]`. The two defaults differ in the same direction across all 3 pairs, but a dev gain does not prove a history gain.
+- **Next measurement, not run:** the same A/B on the history month 2026-03 (`bash work/jobs/run_conf_ab.sh shuffle64m history 2026-03 2 default spark.sql.shuffle.partitions=64`, about 20 minutes, writes that month). If it holds there, the setting goes into `config.spark_session` and the month target miss (278 s against 180 s) shrinks; if not, 200 stays.
+- **The default side differs between the two series** (255 against 238 s median) with the same code and setting: the run-to-run spread on dev is about 7%, which is why only within-pair differences are compared.
+- **Output equality:** every run reconciled; the golden fingerprints were checked only after the AQE-off series, not on the 64-partition output `[med]` that it is equal.
+
 ### Final timed series (tuned code, events by day; targets missed)
 
 What was timed: the code as submitted (fixes 1, 2a, 3 and 3b; the mid-lab change, so every event is written by day under decision 5.5).

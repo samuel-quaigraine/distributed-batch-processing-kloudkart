@@ -11,7 +11,7 @@ so any truncation is visible.
 - [README.md](#readme-md): 285 lines
 - [client_memo.md](#client-memo-md): 41 lines
 - [ASSUMPTIONS.md](#assumptions-md): 18 lines
-- [CLAIMS.md](#claims-md): 92 lines
+- [CLAIMS.md](#claims-md): 94 lines
 - [REQUIREMENTS.md](#requirements-md): 54 lines
 - [RISK_REGISTER.md](#risk-register-md): 31 lines
 - [data_findings.md](#data-findings-md): 157 lines
@@ -26,7 +26,7 @@ so any truncation is visible.
 - [work/jobs/steps/reconcile.py](#work-jobs-steps-reconcile-py): 206 lines
 - [work/jobs/steps/reconcile_events.py](#work-jobs-steps-reconcile-events-py): 78 lines
 - [work/jobs/steps/reconcile_month.py](#work-jobs-steps-reconcile-month-py): 102 lines
-- [work/reports/reconcile_dev.json](#work-reports-reconcile-dev-json): 682 lines
+- [work/reports/reconcile_dev.json](#work-reports-reconcile-dev-json): 64 lines
 - [work/reports/reconcile_history.json](#work-reports-reconcile-history-json): 86 lines
 - [work/reports/reconcile_scale_3.0x.json](#work-reports-reconcile-scale-3-0x-json): 1241 lines
 - [work/run/05_reconcile_report.sh](#work-run-05-reconcile-report-sh): 22 lines
@@ -48,6 +48,7 @@ so any truncation is visible.
 - [work/jobs/adhoc/feb_repeats_windows.py](#work-jobs-adhoc-feb-repeats-windows-py): 61 lines
 - [work/jobs/adhoc/inc001_repro.py](#work-jobs-adhoc-inc001-repro-py): 91 lines
 - [work/jobs/adhoc/inc001_state.py](#work-jobs-adhoc-inc001-state-py): 41 lines
+- [work/jobs/adhoc/layout_file_shape.py](#work-jobs-adhoc-layout-file-shape-py): 57 lines
 - [work/jobs/adhoc/month_scope_check.py](#work-jobs-adhoc-month-scope-check-py): 49 lines
 - [work/jobs/adhoc/noise_probe.py](#work-jobs-adhoc-noise-probe-py): 15 lines
 - [work/jobs/adhoc/order_lines_dry_run.py](#work-jobs-adhoc-order-lines-dry-run-py): 59 lines
@@ -107,10 +108,12 @@ so any truncation is visible.
 - [work/jobs/profiling/report_content.py](#work-jobs-profiling-report-content-py): 141 lines
 - [work/jobs/profiling/report_svg.py](#work-jobs-profiling-report-svg-py): 190 lines
 - [work/jobs/profiling/run_profile.py](#work-jobs-profiling-run-profile-py): 97 lines
-- [work/jobs/run_ab_months.sh](#work-jobs-run-ab-months-sh): 82 lines
+- [work/jobs/rehearse_rollback.sh](#work-jobs-rehearse-rollback-sh): 39 lines
+- [work/jobs/run_ab_months.sh](#work-jobs-run-ab-months-sh): 83 lines
 - [work/jobs/run_before_series.sh](#work-jobs-run-before-series-sh): 58 lines
+- [work/jobs/run_conf_ab.sh](#work-jobs-run-conf-ab-sh): 81 lines
 - [work/jobs/run_final_series.sh](#work-jobs-run-final-series-sh): 91 lines
-- [work/jobs/run_probes.sh](#work-jobs-run-probes-sh): 92 lines
+- [work/jobs/run_probes.sh](#work-jobs-run-probes-sh): 93 lines
 - [work/jobs/run_rebuild_once.sh](#work-jobs-run-rebuild-once-sh): 37 lines
 - [work/jobs/schema_gate.py](#work-jobs-schema-gate-py): 146 lines
 - [work/jobs/schemas.py](#work-jobs-schemas-py): 66 lines
@@ -134,6 +137,7 @@ so any truncation is visible.
 - [work/jobs/tools/eventlog_tasks.py](#work-jobs-tools-eventlog-tasks-py): 74 lines
 - [work/jobs/tools/promo_answer.py](#work-jobs-tools-promo-answer-py): 93 lines
 - [work/jobs/tools/replicate_history.py](#work-jobs-tools-replicate-history-py): 189 lines
+- [work/jobs/tools/rollback_rehearsal.py](#work-jobs-tools-rollback-rehearsal-py): 113 lines
 - [work/jobs/tools/submission_bundle.py](#work-jobs-tools-submission-bundle-py): 97 lines
 - [work/jobs/tools/table_history.py](#work-jobs-tools-table-history-py): 79 lines
 - [work/run/00_start.sh](#work-run-00-start-sh): 17 lines
@@ -465,8 +469,17 @@ so any truncation is visible.
 - [evidence/phase7_audit_after_7p7.log.txt](#evidence-phase7-audit-after-7p7-log-txt): 181 lines
 - [evidence/phase7_audit_after_pipeline.log.txt](#evidence-phase7-audit-after-pipeline-log-txt): 175 lines
 - [evidence/phase7_audit_before.log.txt](#evidence-phase7-audit-before-log-txt): 218 lines
+- [evidence/phase7_compaction_test_after.txt](#evidence-phase7-compaction-test-after-txt): 21 lines
+- [evidence/phase7_compaction_test_before.txt](#evidence-phase7-compaction-test-before-txt): 8 lines
+- [evidence/phase7_conf_aqe_full_A_p1.log.txt](#evidence-phase7-conf-aqe-full-a-p1-log-txt): 132 lines
+- [evidence/phase7_conf_shuffle64_full_A_p1.log.txt](#evidence-phase7-conf-shuffle64-full-a-p1-log-txt): 132 lines
+- [evidence/phase7_followups_tests_after.txt](#evidence-phase7-followups-tests-after-txt): 6 lines
+- [evidence/phase7_followups_tests_before.txt](#evidence-phase7-followups-tests-before-txt): 20 lines
+- [evidence/phase7_layout_file_shape.txt](#evidence-phase7-layout-file-shape-txt): 54 lines
 - [evidence/phase7_layout_queries_final_history_run1.json](#evidence-phase7-layout-queries-final-history-run1-json): 2558 lines
 - [evidence/phase7_layout_queries_final_history_run2.json](#evidence-phase7-layout-queries-final-history-run2-json): 2558 lines
+- [evidence/phase7_merge_corrections_after_fix.txt](#evidence-phase7-merge-corrections-after-fix-txt): 1 lines
+- [evidence/phase7_merge_corrections_on_head.txt](#evidence-phase7-merge-corrections-on-head-txt): 2 lines
 - [evidence/phase7_net_effect_dry_run_history.txt](#evidence-phase7-net-effect-dry-run-history-txt): 10 lines
 - [evidence/phase7_net_effect_history_run.log.txt](#evidence-phase7-net-effect-history-run-log-txt): 65 lines
 - [evidence/phase7_net_effect_tests_after.txt](#evidence-phase7-net-effect-tests-after-txt): 52 lines
@@ -474,7 +487,11 @@ so any truncation is visible.
 - [evidence/phase7_noise_probe_history.txt](#evidence-phase7-noise-probe-history-txt): 14 lines
 - [evidence/phase7_promo_answer_history.txt](#evidence-phase7-promo-answer-history-txt): 83 lines
 - [evidence/phase7_quality_check.log.txt](#evidence-phase7-quality-check-log-txt): 183 lines
+- [evidence/phase7_rollback_rehearsal_dev.log.txt](#evidence-phase7-rollback-rehearsal-dev-log-txt): 988 lines
 - [evidence/phase7_rule_checks.txt](#evidence-phase7-rule-checks-txt): 35 lines
+- [evidence/phase7_tests_all_after_7p7.txt](#evidence-phase7-tests-all-after-7p7-txt): 2 lines
+- [evidence/phase7_two_spec_compaction_probe.txt](#evidence-phase7-two-spec-compaction-probe-txt): 4 lines
+- [evidence/phase7_two_spec_compaction_probe_after_fix.txt](#evidence-phase7-two-spec-compaction-probe-after-fix-txt): 4 lines
 - [evidence/probe_p1_eventlog_steps.txt](#evidence-probe-p1-eventlog-steps-txt): 1 lines
 - [evidence/probe_p1_write_floor.log.txt](#evidence-probe-p1-write-floor-log-txt): 57 lines
 - [evidence/probe_p1_write_floor_stages.txt](#evidence-probe-p1-write-floor-stages-txt): 7 lines
@@ -502,6 +519,7 @@ so any truncation is visible.
 - [evidence/step4_test_after.txt](#evidence-step4-test-after-txt): 10 lines
 - [evidence/step4_test_before.txt](#evidence-step4-test-before-txt): 5 lines
 - [work/run/tests.sh](#work-run-tests-sh): 22 lines
+- [work/tests/check_build_order.py](#work-tests-check-build-order-py): 78 lines
 - [work/tests/check_change_request.py](#work-tests-check-change-request-py): 188 lines
 - [work/tests/check_classify_corrections.py](#work-tests-check-classify-corrections-py): 124 lines
 - [work/tests/check_classify_equals_reference.py](#work-tests-check-classify-equals-reference-py): 176 lines
@@ -511,6 +529,7 @@ so any truncation is visible.
 - [work/tests/check_duckdb_equals_spark.py](#work-tests-check-duckdb-equals-spark-py): 88 lines
 - [work/tests/check_file_fingerprints.py](#work-tests-check-file-fingerprints-py): 84 lines
 - [work/tests/check_file_numbers.py](#work-tests-check-file-numbers-py): 95 lines
+- [work/tests/check_gate_report_on_failure.py](#work-tests-check-gate-report-on-failure-py): 100 lines
 - [work/tests/check_golden.py](#work-tests-check-golden-py): 71 lines
 - [work/tests/check_golden_detects_changes.py](#work-tests-check-golden-detects-changes-py): 44 lines
 - [work/tests/check_maintain_tables.py](#work-tests-check-maintain-tables-py): 125 lines
@@ -528,16 +547,17 @@ so any truncation is visible.
 - [work/tests/lake_files.py](#work-tests-lake-files-py): 56 lines
 - [work/tests/probe_dedupe_precondition.py](#work-tests-probe-dedupe-precondition-py): 56 lines
 - [work/tests/probe_row_identity.py](#work-tests-probe-row-identity-py): 88 lines
+- [work/tests/probe_two_spec_compaction.py](#work-tests-probe-two-spec-compaction-py): 107 lines
 - [work/tests/probe_write_floor.py](#work-tests-probe-write-floor-py): 67 lines
-- [PHASES.md](#phases-md): 572 lines
+- [PHASES.md](#phases-md): 577 lines
 - [PIPELINE.md](#pipeline-md): 293 lines
 - [docker-compose.yml](#docker-compose-yml): 116 lines
 - [knowledge/data_hypotheses.md](#knowledge-data-hypotheses-md): 46 lines
 - [knowledge/incidents.yaml](#knowledge-incidents-yaml): 151 lines
 - [postmortems/2026-12-18-drill1-killed-events-write.md](#postmortems-2026-12-18-drill1-killed-events-write-md): 93 lines
 - [postmortems/2026-12-18-drill2-changed-column.md](#postmortems-2026-12-18-drill2-changed-column-md): 88 lines
-- [runbooks/recovery.md](#runbooks-recovery-md): 221 lines
-- [runtime_report.md](#runtime-report-md): 505 lines
+- [runbooks/recovery.md](#runbooks-recovery-md): 224 lines
+- [runtime_report.md](#runtime-report-md): 525 lines
 - [work/jobs/adhoc/README.md](#work-jobs-adhoc-readme-md): 20 lines
 - [work/reports/layout_queries_dev.json](#work-reports-layout-queries-dev-json): 2558 lines
 - [work/reports/maintenance_dev.json](#work-reports-maintenance-dev-json): 672 lines
@@ -548,6 +568,7 @@ so any truncation is visible.
 - [work/reports/profile_history.json](#work-reports-profile-history-json): 9448 lines
 - [work/reports/promo_answer_history.json](#work-reports-promo-answer-history-json): 1472 lines
 - [work/reports/promo_net_effect_history.json](#work-reports-promo-net-effect-history-json): 2246 lines
+- [work/reports/rollback_rehearsal_dev.json](#work-reports-rollback-rehearsal-dev-json): 59 lines
 - [work/reports/schema_gate_dev_2025-07.json](#work-reports-schema-gate-dev-2025-07-json): 14583 lines
 - [work/reports/schema_gate_dev_2026-03.json](#work-reports-schema-gate-dev-2026-03-json): 405 lines
 - [work/reports/schema_gate_history_2026-03.json](#work-reports-schema-gate-history-2026-03-json): 406 lines
@@ -569,6 +590,11 @@ so any truncation is visible.
 - `evidence\phase4_full_rebuild_history_run2.log` (64,730 bytes)
 - `evidence\phase4_layout_queries_history.log` (8,511 bytes)
 - `evidence\phase4_layout_variants_history.log` (1,768 bytes)
+- `evidence\phase7_conf_aqe_full_A_p1_failed_no_msys_exports.log` (1,819 bytes)
+- `evidence\phase7_conf_shuffle64_full_A_p1_failed_no_msys_exports.log` (1,819 bytes)
+- `evidence\phase7_layout_queries_final_history_run1.log` (14,313 bytes)
+- `evidence\phase7_layout_queries_final_history_run2.log` (14,312 bytes)
+- `evidence\phase7_rollback_rehearsal_dev_failed_no_msys_exports.log` (1,857 bytes)
 - `evidence\raw_manifest_history.sha256` (1,167,167 bytes)
 - `evidence\step1_month_dev_2026-02.log` (9,525 bytes)
 - `evidence\step1_month_dev_2026-02_run2.log` (9,525 bytes)
@@ -707,7 +733,7 @@ Code layout:
 - **Both time targets are missed.** The full rebuild misses 20 min by 17 s at the median; one month misses 3 min by 98 s. The causes and the fixes not built are in [runtime_report.md](runtime_report.md).
 - **No cost data.** The history holds no cost of goods, so the break-even margin rests on assumption A12.
 - **Drill 1 clean-up still open.** The 312 files the killed write left can be removed only on or after 2026-12-19 02:24 UTC, after Iceberg's 24-hour guard. INC-003 stays open until then.
-- **Rollback not rehearsed.** `rollback_to_snapshot` is written in the runbook (section 6) but was never run in a drill.
+- **Rollback rehearsed on dev only.** `rollback_to_snapshot` brought all 10 dev tables back after a month run (runbook section 6, `evidence/phase7_rollback_rehearsal_dev.log`); it has not been run on the history.
 - **No history-server screenshots.** Spark UI evidence is stage and task metrics read from the event logs as text ([evidence/spark_ui/README.md](evidence/spark_ui/README.md)).
 
 ## Note on the lab material
@@ -1022,6 +1048,8 @@ Rows in a shorter shape (Phases 4 and 5): the value is part of the claim, and th
 | Known limit found: with two partition specs, compaction rewrote all 32 old-spec event files (2.24 GB, 23 months) into 27, single-file months included, and took 613.8 s against 213.3 s in Phase 3 (16 files into 7, single-file months untouched); layout and content stay correct | history, 4 CPU / 6 GB; maintenance report rewrite counts; files and snapshots metadata tables | `evidence/phase5_history_run.log`, `evidence/phase5_history_events_files_after_maintenance.txt`, `evidence/phase3_step7_maintenance_history.json` | `[high]` for the counts; cause confirmed 2026-12-18 `[high]` (next row) |
 | Two-spec compaction cause confirmed and fixed: one call over several months rewrites single-file months (probe T4), one call per month does not (T3); a second path wrote old-spec files into the current spec when only old-spec files existed (T2, never run on the lake); after the fix checks 5 and 6 PASS (FAIL before) and T2, T4 rewrite only multi-file months | throwaway catalog under `work/scratch` (never the lake), 3 single-file months + one 2-file month; `work/tests/check_compaction_keeps_old_spec.py` before and after the change | `evidence/phase7_two_spec_compaction_probe.txt`, `evidence/phase7_two_spec_compaction_probe_after_fix.txt`, `evidence/phase7_compaction_test_before.txt`, `evidence/phase7_compaction_test_after.txt` | `[high]`; maintenance on the history not rerun |
 | Layout queries rerun on the final day-partitioned table (run 2, warm medians): q1 3.19 s, q2 0.28 s, q3 0.36 s, q4 16.86 s; month snappy copy q2 0.46 s, q4 14.39 s (full read 2.47 s slower by day); day copy q1 2.60 s; run 1 q4 28.16 s not repeated | `work/jobs/layout_queries.py --dataset history`, read-only, twice back to back, 4 CPU / 6 GB, 1 cold + 3 warm per query; answers equal across layouts (PASS, both runs) | `evidence/phase7_layout_queries_final_history_run1.json`, `evidence/phase7_layout_queries_final_history_run2.json`, `evidence/phase7_layout_file_shape.txt` | `[high]` for the times; run 1 outlier and the q1 gap to the day copy unexplained `[guess]` |
+| Shuffle and AQE before/after on dev full rebuilds: 64 shuffle partitions 225 s median against 255 s (−30 s, faster in 3 of 3 pairs); AQE off 272 s against 238 s (+34 s, slower in 2 of 3); AQE off wrote `promo_windows` as 190 files instead of 1 | `work/jobs/run_conf_ab.sh`, same commit 725e9eb, `--conf` only, 3 alternating pairs each, 4 CPU / 6 GB, host wall from HOST lines; all 12 runs reconciled with no mismatch | `evidence/phase7_conf_shuffle64_full_A_p1.log` … `_B_p3.log`, `evidence/phase7_conf_aqe_full_A_p1.log` … `_B_p3.log`, `evidence/phase7_rollback_rehearsal_dev.log` | `[high]` on dev; not measured on the history, so 64 is not adopted |
+| Rollback rehearsed on dev: after a 2026-02 month run, `rollback_to_snapshot` on the 6 changed tables brought 10 of 10 tables back to the captured snapshot, schema id and spec; golden PASS before and after; 3 min 50 s | `bash work/jobs/rehearse_rollback.sh`, `work/jobs/tools/rollback_rehearsal.py`, 4 CPU / 6 GB | `evidence/phase7_rollback_rehearsal_dev.log`, `work/reports/rollback_rehearsal_dev.json` | `[high]` on dev; not run on the history |
 | Final timed series, targets missed: full rebuild median 1,862.5 s of 4 runs (1,867 first; 1,871, 1,858, 1,840 repeats) against 1,200 s; month 2026-03 median 294 s of 4 (297 first; 290, 309, 291) against 180 s; every run reconciled; the month equals the rebuild in every group, other 23 months untouched (files 31 -> 31); against the untuned run, rebuild −9% (2,044.6 s), month −10% (326 s); rebuild step medians: events 1,303.7, order lines 109.7, corrections 70.5, reconcile 305.0, promotion lift 45.5 s | `work/jobs/run_final_series.sh`, tuned code after the Phase 5 change, history, 4 CPU / 6 GB, sleep off, 0 power events 00:19–02:47 UTC 2026-12-17; host wall from the HOST lines, steps from the job's END lines | `evidence/final_rebuild_history_run1.log`, `evidence/final_rebuild_history_run2.log`, `evidence/final_rebuild_history_run3.log`, `evidence/final_rebuild_history_run4.log`, `evidence/final_month_history_2026-03_run1.log`, `evidence/final_month_history_2026-03_run2.log`, `evidence/final_month_history_2026-03_run3.log`, `evidence/final_month_history_2026-03_run4.log`, `evidence/final_month_check.log`, `evidence/final_series_console.log` | `[high]` |
 | Why the tuned rebuild is still slow: events step executor time 5,116 s (untuned 5,328 s); its shuffle write 11,125 MB (untuned 20,807 MB, −47%); spill to disk 4,546 MB (untuned 0); cache build stage 33: 566.8 s, 503 tasks, median 0.9 s, longest 107.0 s, GC 125.3 s; day write stages 37 + 40: 425.4 s, 28 write tasks 39.8 / 49.0 s; 255–261 cache blocks persisted to disk per rebuild; month write 5 tasks of 12.7 s (untuned 1 task of 19.7 s); longest raw-read task 18.7 s (untuned 37.2 s) | event logs of rebuild run 2 and month run 2 parsed by `work/jobs/tools/eventlog_stages.py`; warnings counted with grep | `evidence/final_rebuild_history_run2_stages.txt`, `evidence/final_month_history_2026-03_run2_stages.txt`, `evidence/final_eventlog_steps_final_month_history_2026-03_run2.txt`, `evidence/final_eventlog_steps_final_rebuild_history_run2.txt`, `evidence/phase4_why_slow_rebuild_523e3555_stages.txt` | `[high]` for the figures; cause of the large cache partitions `[guess]` |
 | DuckDB 3× repeats: 818.3, 736.7, 958.5 s, median 818.3 s (first run 648.6 s); peak 1,768–1,791 MiB, 0 kills; tuned Spark steps up to the same table 1,530.0 s median at 1× (6.9× DuckDB's 221.6 s); flip point about 4.3× today's volume (about 17,100 orders a day) on a straight line through 221.6 and 818.3 s | `measure_laptop_run.sh` 2 CPU / 2 GB; line fit (1,200 + 76.75) / 298.35 | `evidence/measurements.csv` lines 36–39, `evidence/phase4_duckdb_scale_3.0x_r2.log`, `evidence/phase4_duckdb_scale_3.0x_r3.log`, `evidence/phase4_duckdb_scale_3.0x_r4.log`, `evidence/phase4_duckdb_scale_3.0x_r5.log`, `evidence/final_rebuild_history_run1.log`, `evidence/final_rebuild_history_run2.log`, `evidence/final_rebuild_history_run3.log`, `evidence/final_rebuild_history_run4.log` | `[high]` for the runs; flip point `[med]` (projection) |
@@ -1048,7 +1076,7 @@ Rows in the full shape again (Phases 6 and 7):
 | Memo, added after the cold read: 8 of the 67 OK sales kept under half their window gain; Black Friday 2025 read 2.8 times Black Friday 2024 instead of 1.4 times (30,064 / 10,792 and 15,032 / 10,792); Black Friday 2024 had 72% of its window revenue pending (71.8%) and turns negative counted delivered-only | 8 of 67; 2.8; 1.4; 72% | `kept_under_50_pct` in the net-effect summary; ratios of the F-01 line counts; F-10 and ADR-001 | 67 OK promotions; line counts; Black Friday 2024 window | evidence/phase7_net_effect_history_run.log; data_findings.md; decisions/ADR-001-net-revenue-definition.md | client_memo.md |
 | Events at scales 0.03 and 0.04 (generator count) | 3,223,678 and 4,301,410 (dev by the same count 2,156,831, raw 2,165,073) | the generator's last "events so far" line | count before the injected repeated events, so 0.4% under raw rows on dev; not a raw-row count | evidence/phase2_generate_scale_0.03.txt; evidence/phase2_generate_scale_0.04.txt; evidence/phase0_generate_dev.txt | runtime_report.md |
 
-*(end of `CLAIMS.md`, 92 lines)*
+*(end of `CLAIMS.md`, 94 lines)*
 
 ---
 
@@ -2141,15 +2169,14 @@ def run(spark: SparkSession, ns: str, dataset: str, run_id: str, month: str, inp
 
 ```json
 {
- "run_id": "20261218T022445Z-c8f43fc6",
+ "run_id": "20261218T063439Z-7cd0cd2f",
  "dataset": "dev",
  "gate_mismatches": {},
  "row_ids": {
   "events": {
    "missing": 0,
    "written_twice": 0,
-   "no_raw_ancestor": 0,
-   "files_unbalanced": 0
+   "no_raw_ancestor": 0
   },
   "order_lines": {
    "missing": 0,
@@ -2164,84 +2191,7 @@ def run(spark: SparkSession, ns: str, dataset: str, run_id: str, month: str, inp
  },
  "balance": [
   {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "events_new",
-   "data_month": "2025-07",
-   "source_file": null,
-   "raw_rows": 45343,
-   "curated_rows": 45343,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "events_new",
-   "data_month": "2025-08",
-   "source_file": null,
-   "raw_rows": 83750,
-   "curated_rows": 83750,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "events_new",
-   "data_month": "2025-09",
-   "source_file": null,
-   "raw_rows": 83265,
-   "curated_rows": 83265,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "events_new",
-   "data_month": "2025-10",
-   "source_file": null,
-   "raw_rows": 90342,
-   "curated_rows": 90342,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "events_new",
-   "data_month": "2025-11",
-   "source_file": null,
-   "raw_rows": 93531,
-   "curated_rows": 93531,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "events_new",
-   "data_month": "2025-12",
-   "source_file": null,
-   "raw_rows": 136291,
-   "curated_rows": 136291,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "events_new",
-   "data_month": "2026-01",
-   "source_file": null,
-   "raw_rows": 90302,
-   "curated_rows": 90302,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
+   "run_id": "20261218T063439Z-7cd0cd2f",
    "source": "events_new",
    "data_month": "2026-02",
    "source_file": null,
@@ -2252,502 +2202,7 @@ def run(spark: SparkSession, ns: str, dataset: str, run_id: str, month: str, inp
    "balance_ok": true
   },
   {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "events_new",
-   "data_month": "2026-03",
-   "source_file": null,
-   "raw_rows": 99302,
-   "curated_rows": 99302,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "events_new",
-   "data_month": "2026-04",
-   "source_file": null,
-   "raw_rows": 100495,
-   "curated_rows": 100495,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "events_new",
-   "data_month": "2026-05",
-   "source_file": null,
-   "raw_rows": 104270,
-   "curated_rows": 104270,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "events_new",
-   "data_month": "2026-06",
-   "source_file": null,
-   "raw_rows": 102320,
-   "curated_rows": 102320,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "events_new",
-   "data_month": "2026-07",
-   "source_file": null,
-   "raw_rows": 107420,
-   "curated_rows": 107420,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "events_new",
-   "data_month": "2026-08",
-   "source_file": null,
-   "raw_rows": 111326,
-   "curated_rows": 111326,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "events_new",
-   "data_month": "2026-09",
-   "source_file": null,
-   "raw_rows": 106946,
-   "curated_rows": 106946,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "events_new",
-   "data_month": "2026-10",
-   "source_file": null,
-   "raw_rows": 46,
-   "curated_rows": 0,
-   "rejected_rows": 46,
-   "rejected_by_reason": "{\"OUT_OF_HISTORY\": 46}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "events_old",
-   "data_month": "2024-10",
-   "source_file": null,
-   "raw_rows": 65105,
-   "curated_rows": 65105,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "events_old",
-   "data_month": "2024-11",
-   "source_file": null,
-   "raw_rows": 69379,
-   "curated_rows": 69379,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "events_old",
-   "data_month": "2024-12",
-   "source_file": null,
-   "raw_rows": 99500,
-   "curated_rows": 99500,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "events_old",
-   "data_month": "2025-01",
-   "source_file": null,
-   "raw_rows": 66927,
-   "curated_rows": 66927,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "events_old",
-   "data_month": "2025-02",
-   "source_file": null,
-   "raw_rows": 67682,
-   "curated_rows": 67682,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "events_old",
-   "data_month": "2025-03",
-   "source_file": null,
-   "raw_rows": 75008,
-   "curated_rows": 75008,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "events_old",
-   "data_month": "2025-04",
-   "source_file": null,
-   "raw_rows": 76400,
-   "curated_rows": 76400,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "events_old",
-   "data_month": "2025-05",
-   "source_file": null,
-   "raw_rows": 80625,
-   "curated_rows": 80625,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "events_old",
-   "data_month": "2025-06",
-   "source_file": null,
-   "raw_rows": 78220,
-   "curated_rows": 78220,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "events_old",
-   "data_month": "2025-07",
-   "source_file": null,
-   "raw_rows": 34675,
-   "curated_rows": 34675,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "products",
-   "data_month": null,
-   "source_file": null,
-   "raw_rows": 1200,
-   "curated_rows": 1200,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "promotions",
-   "data_month": null,
-   "source_file": null,
-   "raw_rows": 74,
-   "curated_rows": 74,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/dev/orders/export_date=2024-11-02/part-00000.parquet",
-   "raw_rows": 2890,
-   "curated_rows": 2890,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/dev/orders/export_date=2024-12-02/part-00000.parquet",
-   "raw_rows": 3228,
-   "curated_rows": 3228,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/dev/orders/export_date=2025-01-02/part-00000.parquet",
-   "raw_rows": 4717,
-   "curated_rows": 4717,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/dev/orders/export_date=2025-02-02/part-00000.parquet",
-   "raw_rows": 3114,
-   "curated_rows": 3114,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/dev/orders/export_date=2025-03-02/part-00000.parquet",
-   "raw_rows": 3226,
-   "curated_rows": 3226,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/dev/orders/export_date=2025-04-02/part-00000.parquet",
-   "raw_rows": 3534,
-   "curated_rows": 3534,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/dev/orders/export_date=2025-05-02/part-00000.parquet",
-   "raw_rows": 3597,
-   "curated_rows": 3597,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/dev/orders/export_date=2025-06-02/part-00000.parquet",
-   "raw_rows": 3920,
-   "curated_rows": 3920,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/dev/orders/export_date=2025-07-02/part-00000.parquet",
-   "raw_rows": 3735,
-   "curated_rows": 3735,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/dev/orders/export_date=2025-08-02/part-00000.parquet",
-   "raw_rows": 3668,
-   "curated_rows": 3668,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/dev/orders/export_date=2025-09-02/part-00000.parquet",
-   "raw_rows": 3984,
-   "curated_rows": 3984,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/dev/orders/export_date=2025-10-02/part-00000.parquet",
-   "raw_rows": 3937,
-   "curated_rows": 3937,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/dev/orders/export_date=2025-11-02/part-00000.parquet",
-   "raw_rows": 4195,
-   "curated_rows": 4195,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/dev/orders/export_date=2025-12-02/part-00000.parquet",
-   "raw_rows": 4296,
-   "curated_rows": 0,
-   "rejected_rows": 4296,
-   "rejected_by_reason": "{\"REEXPORT_DUPLICATE\": 4296}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/dev/orders/export_date=2026-01-02/part-00000.parquet",
-   "raw_rows": 6523,
-   "curated_rows": 6523,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/dev/orders/export_date=2026-01-05/part-00000.parquet",
-   "raw_rows": 4296,
-   "curated_rows": 4296,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/dev/orders/export_date=2026-02-02/part-00000.parquet",
-   "raw_rows": 4198,
-   "curated_rows": 4198,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/dev/orders/export_date=2026-03-02/part-00000.parquet",
-   "raw_rows": 4287,
-   "curated_rows": 4287,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/dev/orders/export_date=2026-04-02/part-00000.parquet",
-   "raw_rows": 4520,
-   "curated_rows": 4520,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/dev/orders/export_date=2026-05-02/part-00000.parquet",
-   "raw_rows": 4809,
-   "curated_rows": 4809,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/dev/orders/export_date=2026-06-02/part-00000.parquet",
-   "raw_rows": 4931,
-   "curated_rows": 4931,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/dev/orders/export_date=2026-07-02/part-00000.parquet",
-   "raw_rows": 4829,
-   "curated_rows": 4829,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/dev/orders/export_date=2026-08-02/part-00000.parquet",
-   "raw_rows": 5073,
-   "curated_rows": 5073,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/dev/orders/export_date=2026-09-02/part-00000.parquet",
-   "raw_rows": 5283,
-   "curated_rows": 5283,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/dev/orders/export_date=2026-10-02/part-00000.parquet",
-   "raw_rows": 5233,
-   "curated_rows": 5233,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T022445Z-c8f43fc6",
+   "run_id": "20261218T063439Z-7cd0cd2f",
    "source": "corrections",
    "data_month": null,
    "source_file": null,
@@ -2758,73 +2213,28 @@ def run(spark: SparkSession, ns: str, dataset: str, run_id: str, month: str, inp
    "balance_ok": true
   }
  ],
- "order_lines_months": {
-  "curated_per_month": {
-   "2024-10": 2890,
-   "2024-11": 3228,
-   "2024-12": 4717,
-   "2025-01": 3114,
-   "2025-02": 3226,
-   "2025-03": 3534,
-   "2025-04": 3597,
-   "2025-05": 3920,
-   "2025-06": 3735,
-   "2025-07": 3668,
-   "2025-08": 3984,
-   "2025-09": 3937,
-   "2025-10": 4195,
-   "2025-11": 4296,
-   "2025-12": 6523,
-   "2026-01": 4198,
-   "2026-02": 4287,
-   "2026-03": 4520,
-   "2026-04": 4809,
-   "2026-05": 4931,
-   "2026-06": 4829,
-   "2026-07": 5073,
-   "2026-08": 5283,
-   "2026-09": 5233
-  },
-  "lines_moved_month": 23
- },
+ "month": "2026-02",
+ "order_lines_rows_read": 4290,
  "corrections": {
-  "corrections.applied": 28,
+  "corrections.applied": 0,
   "corrections.INVALID_VALUE": 0,
-  "corrections.NO_MATCHING_LINE": 5,
+  "corrections.NO_MATCHING_LINE": 0,
   "corrections.NO_CHANGE": 0,
-  "corrections.REPEATED_CORRECTION": 2,
-  "verify": {
-   "rows_only_one_side": 0,
-   "other_columns_changed": 0,
-   "lines_changed": 28,
-   "discount_added": "2209.00",
-   "applied_rows": 28,
-   "applied_change_sum": "2209.00",
-   "changed_not_in_applied": 0,
-   "per_line_mismatches": 0,
-   "reason_mismatches": 0,
-   "duplicate_keys": 0,
-   "promo_lines_zero_discount_after": 0
-  },
-  "before": {
-   "lines": 101727,
-   "discount_ghs": "2575744.09",
-   "net_ghs": "117984455.60"
-  },
-  "after": {
-   "lines": 101727,
-   "discount_ghs": "2577953.09",
-   "net_ghs": "117982246.60"
-  }
+  "corrections.REPEATED_CORRECTION": 0,
+  "corrections_applied.removed_for_month": 0,
+  "verify": "no correction for this month: no MERGE"
  },
- "from_step": "reference",
- "full_rebuild": true,
- "reused_snapshots": {},
- "order_lines_from_events_snapshot": 736282177018275774
+ "from_step": null,
+ "full_rebuild": false,
+ "reused_snapshots": {
+  "products": 8314579304951236201,
+  "promotions": 4882762084617704025
+ },
+ "order_lines_from_events_snapshot": 4582106695783093447
 }
 ```
 
-*(end of `work/reports/reconcile_dev.json`, 682 lines)*
+*(end of `work/reports/reconcile_dev.json`, 64 lines)*
 
 ---
 
@@ -5808,6 +5218,26 @@ All rows: Spark 4.1.2 local mode, 4 CPU / 6 GB, sleep off.
 - Correctness was not the issue: both runs balance in every source and month. Month 2026-02 equals the new rebuild, with 1 file per month (compare PASS, `evidence/phase4_fix4_dev_month_2026-02_compare.txt`).
 - Not tested: the history, where the shuffle was 10.0 GB in run 1 (stage 34). The trade could differ there `[guess]`; the compaction would also have to re-read all 107.5M events. It is not re-run, for lack of time; the final series measures the kept code.
 
+### Shuffle partitions and adaptive execution, before / after (dev, 2026-12-18)
+
+**Question:** do Spark's two main shuffle settings, left at their defaults so far, cost time? `spark.sql.shuffle.partitions` is 200 by default; adaptive query execution (AQE) is on by default and merges small shuffle partitions after each stage. Neither was set by the pipeline (`config.spark_session` sets only the time zone and the read split sizes).
+
+**Method:** `work/jobs/run_conf_ab.sh`. The same commit (725e9eb) on both sides; only a `--conf` on `spark-submit` differs. Dev full rebuilds (2,156,785 events), 3 back-to-back pairs per setting, order alternated (A then B, B then A, A then B). 4 CPU / 6 GB, Spark 4.1.2 local mode. Host wall time per run from the log's HOST line; step times from the job's END lines. Every one of the 12 runs reconciled with no mismatch (`gate mismatches none`). Logs: `evidence/phase7_conf_shuffle64_full_{A,B}_p{1,2,3}.log`, `evidence/phase7_conf_aqe_full_{A,B}_p{1,2,3}.log`.
+
+| Setting | Pair 1 | Pair 2 | Pair 3 | Median | Events step, median | Change |
+|---|---|---|---|---|---|---|
+| default (200 shuffle partitions) | 255 s | 262 s | 252 s | 255 s | 136.3 s | |
+| `spark.sql.shuffle.partitions=64` | 236 s | 215 s | 225 s | 225 s | 123.4 s | **−30 s (−11.8%)**; faster in 3 of 3 pairs, by 19 to 47 s |
+| default (AQE on) | 285 s | 238 s | 228 s | 238 s | 129.9 s | |
+| `spark.sql.adaptive.enabled=false` | 280 s | 272 s | 261 s | 272 s | 136.6 s | **+34 s (+14.3%)**; slower in 2 of 3 pairs (+34, +33 s), 5 s faster in pair 1 |
+
+**What this shows:**
+- **AQE stays on** `[high]` on dev. Turning it off cost 34 s at the median, mostly in the corrections step (median 11.1 s on, 20.4 s off) and the events step. Without AQE's merging, the small `promo_windows` table (666 rows) was written as 190 files instead of 1 (`evidence/phase7_rollback_rehearsal_dev.log`, table history). The output was otherwise unchanged: the golden check passed on the last AQE-off rebuild (same log, step 1).
+- **64 shuffle partitions are faster on dev, but the setting is not adopted yet.** Dev is 2% of the history (2,156,785 of 107,493,310 events). On the history the events write shuffle is 8,917 MB (redesign section), so 64 partitions would mean about 140 MB per task against about 45 MB with 200 `[med]`, with a risk of spill under 6 GB `[guess]`. The two defaults differ in the same direction across all 3 pairs, but a dev gain does not prove a history gain.
+- **Next measurement, not run:** the same A/B on the history month 2026-03 (`bash work/jobs/run_conf_ab.sh shuffle64m history 2026-03 2 default spark.sql.shuffle.partitions=64`, about 20 minutes, writes that month). If it holds there, the setting goes into `config.spark_session` and the month target miss (278 s against 180 s) shrinks; if not, 200 stays.
+- **The default side differs between the two series** (255 against 238 s median) with the same code and setting: the run-to-run spread on dev is about 7%, which is why only within-pair differences are compared.
+- **Output equality:** every run reconciled; the golden fingerprints were checked only after the AQE-off series, not on the 64-partition output `[med]` that it is equal.
+
 ### Final timed series (tuned code, events by day; targets missed)
 
 What was timed: the code as submitted (fixes 1, 2a, 3 and 3b; the mid-lab change, so every event is written by day under decision 5.5).
@@ -6044,7 +5474,7 @@ What the guess did not foresee: the job's time went into checking and correcting
 - **Spill figures:** the "spill to disk" column is bytes actually written to disk. Spark also reports the in-memory size of the spilled data, which is larger (11.3 GB across the reconcile step).
 - **The Pandas comparison is not like for like** (see the single-machine alternative section). It answers "can one machine run the analyst's report", not "can one machine build the curated history".
 
-*(end of `runtime_report.md`, 505 lines)*
+*(end of `runtime_report.md`, 525 lines)*
 
 ---
 
@@ -6201,6 +5631,8 @@ Use this only when a run **finished** but its numbers are wrong and a rerun cann
 3. Snapshots older than the last 5 are expired by maintenance and cannot be rolled back to. The tag `before_corrections` is kept: `SELECT ... FROM lake.kk.order_lines VERSION AS OF 'before_corrections'` reads the order lines before Finance's corrections.
 4. Reconcile (section 7). Then find and fix why the run was wrong, and rerun.
 
+**Rehearsed on dev, 2026-12-18** (`bash work/jobs/rehearse_rollback.sh`, log `evidence/phase7_rollback_rehearsal_dev.log`, report `work/reports/rollback_rehearsal_dev.json`): golden check PASS, capture of all 10 tables (snapshot, schema id, partition spec), a month run of 2026-02, then `rollback_to_snapshot` on the 6 tables that run changed (`events`, `rejects`, `order_lines`, `reconciliation`, `promo_windows`, `promo_performance`). All 10 tables came back to the captured snapshot, schema and spec, and the golden check passed again. The whole rehearsal took 3 min 50 s on 4 CPU / 6 GB. The `before_corrections` tag still pointed at the step-3 snapshot under `main`. A rollback leaves the rolled-back files on disk until snapshot expiry and orphan removal (section 7).
+
 ## 7. After any recovery: reconcile and clean up
 
 1. **Reconcile.** Every run reconciles itself, and fails if anything does not balance. Check its rows:
@@ -6255,7 +5687,7 @@ sql "SELECT count(*) FROM lake.$NS.order_lines WHERE correction_reason IS NOT NU
 
 ## Known gaps
 
-- `rollback_to_snapshot` has not been run on these tables [guess that it works on the file-system catalog; the drill will show it].
+- Closed 2026-12-18: `rollback_to_snapshot` was rehearsed on dev across every table a month run writes (section 6). It has not been run on the history.
 - Closed by drill 1: section 1 now has one command for every table's state (`tools/table_history.py`). Whether a given run finished is still read from its log and the `reconciliation` rows (two checks).
 - `--deep-reconcile` has run on dev only (`work/tests/check_reconcile_fingerprints.py`, check 3; drill 1 recovery, reconcile 115.5 s); its time on the history is not known.
 - Section 8's rollback of the Phase 5 change has not been run, and the claim that a snapshot rollback keeps the current spec and schema is `[med]`.
@@ -6264,6 +5696,7 @@ sql "SELECT count(*) FROM lake.$NS.order_lines WHERE correction_reason IS NOT NU
 
 | Date | Change | Why |
 |---|---|---|
+| 2026-12-18 | Section 6: rollback rehearsed on dev, 10 of 10 tables back to the captured state; known gap closed | Rehearsal B3 (`evidence/phase7_rollback_rehearsal_dev.log`). |
 | 2026-12-18 | Section 8: maintenance with two specs now compacts per spec and month (fix tested first) | The cause of the slow two-spec maintenance was confirmed in a throwaway catalog and fixed. |
 | 2026-12-18 | Section 5 step 1: a failed gate now writes `schema_gate_<dataset>_failed.json`; section 2: a full build loads events before products and promotions, so a kill in the events write leaves them untouched | Drill 1 and drill 2 follow-ups, actions taken (PHASES 7.p7) |
 | 2026-12-18 | Drill 2: section 5 step 1 now says where the gate's message is when it fails (no report file), how to check nothing changed, and how to size a silent read | Step 1 pointed at a report a failed gate never writes (`postmortems/2026-12-18-drill2-changed-column.md`). Steps 2-5 held. |
@@ -6273,7 +5706,7 @@ sql "SELECT count(*) FROM lake.$NS.order_lines WHERE correction_reason IS NOT NU
 | 2026-12-16 | `spark-sql` checked; added the `refs` query (where `before_corrections` points) | The draft marked `spark-sql` untested; it works, `evidence/phase6_runbook_sparksql_check.txt`. |
 | 2026-12-16 | First draft | Phase 3 closed; drills can start any time. Includes the INC-001 lesson: a corrections failure leaves `order_lines` uncorrected but tagged; rerun from `order_lines`. |
 
-*(end of `runbooks/recovery.md`, 221 lines)*
+*(end of `runbooks/recovery.md`, 224 lines)*
 
 ---
 
@@ -6372,7 +5805,7 @@ From the snapshot history of every table, before and after (`evidence/drill1_dev
 | Run `maintain_tables.py --dataset dev` on or after 2026-12-19 02:24 UTC, with no other job writing; expect `orphans=312` removed and the data check unchanged | student | not done |
 | Runbook: row for "stopped after reference", the state command, `--deep-reconcile` time on dev, `.inprogress` event logs | data engineer | done (runbook changelog 2026-12-18) |
 | Measure `--deep-reconcile` on the history once, so the runbook can give its cost there | data engineer | not done |
-| Write products and promotions after events, so a kill in the events step leaves no table changed | data engineer | done in code 2026-12-18 (PHASES 7.p7): `work/tests/check_build_order.py` FAILED before the change and PASSES after (`evidence/phase7_followups_tests_before.txt`, `evidence/phase7_followups_tests_after.txt`); a dev rebuild with the new order is for the student to run |
+| Write products and promotions after events, so a kill in the events step leaves no table changed | data engineer | done in code 2026-12-18 (PHASES 7.p7): `work/tests/check_build_order.py` FAILED before the change and PASSES after (`evidence/phase7_followups_tests_before.txt`, `evidence/phase7_followups_tests_after.txt`); confirmed on dev 2026-12-18: all 12 full rebuilds of the shuffle and AQE series ran events before reference (`evidence/phase7_conf_*_full_*_p*.log`, START lines) and reconciled with no mismatch |
 
 *(end of `postmortems/2026-12-18-drill1-killed-events-write.md`, 93 lines)*
 
@@ -7207,11 +6640,16 @@ Circle back further if: a fix breaks correctness (revert, keep the row); targets
   - The two new tests are part of `work/run/tests.sh` (`evidence/phase7_tests_all_after_7p7.txt`).
   - **INC-005:** the full suite found `check_merge_corrections` broken since redesign STEP 1 (its test namespace had no `source_files`; the same failure on the committed code). Test setup fixed, PASS; logged in `knowledge/incidents.yaml`. No pipeline code was wrong.
   - **Gate:** `work/run/tests.sh` PASS 13 of 13 (`evidence/phase7_tests_all_after_7p7.txt`); quality check 0 errors on every changed file; audit 23 blockers (`evidence/phase7_audit_after_7p7.log`): the 21 known, plus two of the same false-positive kinds (`04.txt` from `phase2_generate_scale_0.04.txt`, which exists; `_failed.json` from the pattern `schema_gate_<dataset>_failed.json`, a file only a failed run writes).
+- **7.p8 Student runs B1 and B3 (2026-12-18):** first attempt of all three stopped in 3 s before Spark started (no MSYS exports in the shell; scripts now set them, 725e9eb; nothing written). Rerun:
+  - **Shuffle and AQE A/B on dev** (`runtime_report.md`, "Shuffle partitions and adaptive execution"): 64 shuffle partitions −30 s (225 against 255 s median, 3 of 3 pairs); AQE off +34 s (272 against 238 s). Decision: AQE stays on (measured); 64 partitions not adopted until measured on the history month 2026-03, because dev is 2% of the volume and 64 tasks would each take about 140 MB of the history's events shuffle. Alternative rejected: adopt 64 now on the dev result alone.
+  - **Rollback rehearsal on dev:** 10 of 10 tables back to the captured state, golden PASS before and after (runbook section 6). Known gap closed.
+  - **Drill 1 reorder confirmed:** every one of the 12 dev rebuilds ran events before reference and reconciled.
+  - Side effect: dev's current `promo_windows` (from the last AQE-off rebuild) has 190 files for 666 rows; content equal (golden PASS). The next dev rebuild or maintenance run brings it back to 1 file.
 
 **Done when:** every deliverable is present and checked.
 **Status:** in progress (2026-12-18). Read-only business summary `evidence/phase7_promo_answer_history.txt` (`work/jobs/tools/promo_answer.py`). Improvement built and tested; dry run on the history `evidence/phase7_net_effect_dry_run_history.txt` (74 promotions: 67 OK, 5 another promotion near, 2 no comparison). Table written by the student (run 20261218T031654Z-85c21882, 28.5 s, 4 CPU / 6 GB, `evidence/phase7_net_effect_history_run.log`): equal to the dry run, 74 rows, 27 columns all with a COMMENT, one snapshot. `improvement.md`, `client_memo.md`, REQUIREMENTS 31 of 31 ticked; audit 62 blockers to 20, all false positives (`evidence/phase7_audit_before.log`, `evidence/phase7_audit_after.log`); bundle built from the deliverables only (context, raw run outputs and logs left out), documents first. Cold read (fresh agent, bundle and rubric only): bands full for layout and reasoning, most for the rest. Fixed after it: the bundle (anchors one section off and the END marker mid-file, both from my reordering; cited logs and report JSON now inlined; built by `work/jobs/tools/submission_bundle.py`); the memo ("new, not borrowed" softened to "mostly new", 8 of 67 kept under half; the Black Friday 2024 pending caveat; the six weak sales named by date and category; plain wording for every reference); stale RISK_REGISTER rows (D-1, F-03, F-05, F-06 now measured); data_findings (eleven decoys; 2.8 instead of 1.4 times); ADR-004 consequences (day files); runbook status and known gaps; CLAIMS ratio and 14% bases; `evidence/spark_ui/README.md` maps the rubric's Spark UI folder to the event-log stage files. The 20 audit blockers left are false positives: file names with a dot inside (`scale_3.0x`, `scale_0.03`) cut by the audit's pattern, `spark.sql` read as a file, and references inside the lab's own material, raw stack traces and git-ignored scratch (`evidence/phase7_audit_after.log`). Not done: the history-server screenshots (the event-log text stands in) and a `rollback_to_snapshot` rehearsal. Phase 7 done apart from the INC-003 orphan removal (Phase 6).
 
-*(end of `PHASES.md`, 572 lines)*
+*(end of `PHASES.md`, 577 lines)*
 
 ---
 
@@ -8588,6 +8026,73 @@ spark.stop()
 ```
 
 *(end of `work/jobs/adhoc/inc001_state.py`, 41 lines)*
+
+---
+
+<a id="work-jobs-adhoc-layout-file-shape-py"></a>
+## FILE: `work/jobs/adhoc/layout_file_shape.py`
+
+```python
+"""Read-only: why the submitted events table reads slower than the Phase 4 day copy (Phase 7, A1).
+
+    spark-submit /home/jovyan/work/jobs/adhoc/layout_file_shape.py [day, default 2026-03-15]
+
+For one day, the data file of lake.kk.events (the submitted table) and of lake.kk_layout.events_day (the
+Phase 4 copy, by day): file size, rows, row groups, whether event_ts is sorted inside the file, and how
+far the row groups' event_ts ranges overlap (overlap defeats min/max pruning). Also, over each whole
+table: files, row groups and average row-group size from the footers of 30 sampled files.
+Writes nothing; prints its findings (saved as evidence/phase7_layout_file_shape.txt).
+"""
+import random
+import sys
+
+import pyarrow.parquet as pq
+
+sys.path.insert(0, "/home/jovyan/work/jobs")
+import config  # noqa: E402
+
+DAY = sys.argv[1] if len(sys.argv) > 1 else "2026-03-15"
+TABLES = {"submitted": "lake.kk.events", "phase4_day_copy": "lake.kk_layout.events_day"}
+
+
+def local(path: str) -> str:
+    return path.replace("file:", "", 1)
+
+
+def shape(path: str) -> str:
+    f = pq.ParquetFile(local(path))
+    md = f.metadata
+    col = md.schema.to_arrow_schema().get_field_index("event_ts")
+    ranges = [(md.row_group(i).column(col).statistics.min, md.row_group(i).column(col).statistics.max)
+              for i in range(md.num_row_groups)]
+    overlaps = sum(1 for a, b in zip(ranges, ranges[1:]) if b[0] < a[1])
+    ts = f.read(columns=["event_ts"]).column(0).to_pylist()
+    is_sorted = all(x <= y for x, y in zip(ts, ts[1:]))
+    return (f"size {sum(md.row_group(i).total_byte_size for i in range(md.num_row_groups)) / 2**20:.1f} MB "
+            f"uncompressed, rows {md.num_rows:,}, row groups {md.num_row_groups}, event_ts sorted {is_sorted}, "
+            f"row groups overlapping the next {overlaps} of {max(md.num_row_groups - 1, 0)}")
+
+
+def main() -> None:
+    spark = config.spark_session("layout_file_shape")
+    for label, table in TABLES.items():
+        files = spark.sql(f"SELECT file_path, file_size_in_bytes, record_count FROM {table}.files").collect()
+        day_files = [r.file_path for r in files if f"event_ts_day={DAY}" in r.file_path]
+        print(f"{label} ({table}): {len(files)} files, {sum(r.file_size_in_bytes for r in files) / 2**20:,.1f} MB on disk")
+        for p in day_files:
+            print(f"  {DAY}: {shape(p)}")
+        sample = random.Random(7).sample(files, min(30, len(files)))
+        groups = [pq.ParquetFile(local(r.file_path)).metadata.num_row_groups for r in sample]
+        print(f"  30 sampled files: row groups per file min {min(groups)} median {sorted(groups)[len(groups) // 2]} "
+              f"max {max(groups)}; mean file {sum(r.file_size_in_bytes for r in sample) / len(sample) / 2**20:.2f} MB")
+    spark.stop()
+
+
+if __name__ == "__main__":
+    main()
+```
+
+*(end of `work/jobs/adhoc/layout_file_shape.py`, 57 lines)*
 
 ---
 
@@ -13965,6 +13470,55 @@ if __name__ == "__main__":
 
 ---
 
+<a id="work-jobs-rehearse-rollback-sh"></a>
+## FILE: `work/jobs/rehearse_rollback.sh`
+
+```bash
+#!/usr/bin/env bash
+# rehearse_rollback.sh: rehearse runbook section 6 on dev, end to end (Phase 7, B3). WRITES lake.kk_dev.
+#
+#   bash work/jobs/rehearse_rollback.sh [month]      # default month 2026-02; dev only
+#
+# Steps, each stopping the rehearsal if it fails:
+#   1 golden check of dev (must PASS: the starting state is the known-good one)
+#   2 capture every table's snapshot, schema and spec (tools/rollback_rehearsal.py capture; read only)
+#   3 a month run on dev: the run whose writes are rolled back (build_history.py --month)
+#   4 roll back every table that run wrote (tools/rollback_rehearsal.py rollback): each table must be at
+#     its captured snapshot, with its schema and spec unchanged
+#   5 golden check again: content equals the known-good state
+#   6 table history: snapshots after the rollback (tools/table_history.py --last 3)
+# Writes evidence/phase7_rollback_rehearsal_dev.log (refuses to overwrite it). Refuses if a Spark job runs.
+set -euo pipefail
+# Git Bash rewrites /home/... arguments into C:/... paths unless told not to (no-op elsewhere).
+export MSYS2_ARG_CONV_EXCL='*' MSYS_NO_PATHCONV=1
+
+month=${1:-2026-02}
+[[ $month =~ ^20[0-9]{2}-(0[1-9]|1[0-2])$ ]] || { echo "month must be YYYY-MM" >&2; exit 2; }
+root=$(cd "$(dirname "$0")/../.." && pwd)
+cd "$root"
+out=evidence/phase7_rollback_rehearsal_dev.log
+[[ ! -e $out ]] || { echo "$out exists; not overwriting a rehearsal record" >&2; exit 1; }
+
+log() { printf '%s %s\n' "$(date -u +%FT%TZ)" "$*" | tee -a "$out"; }
+submit() { docker compose exec -T spark spark-submit "$@" 2>&1 | tee -a "$out"; return "${PIPESTATUS[0]}"; }
+
+if docker compose exec -T spark pgrep -f "spark-submit|SparkSubmit" >/dev/null 2>&1; then
+  echo "a Spark job is already running in the container; not starting" >&2; exit 1
+fi
+log "START rollback rehearsal on dev, month $month (4 CPU / 6 GB), git $(git rev-parse --short HEAD)"
+log "STEP 1 golden check before";  submit /home/jovyan/work/tests/check_golden.py --dataset dev
+log "STEP 2 capture";              submit /home/jovyan/work/jobs/tools/rollback_rehearsal.py --dataset dev capture
+log "STEP 3 month run $month";     submit /home/jovyan/work/jobs/build_history.py --dataset dev --month "$month"
+log "STEP 4 rollback";             submit /home/jovyan/work/jobs/tools/rollback_rehearsal.py --dataset dev rollback
+log "STEP 5 golden check after";   submit /home/jovyan/work/tests/check_golden.py --dataset dev
+log "STEP 6 table history";        submit /home/jovyan/work/jobs/tools/table_history.py --dataset dev --last 3
+log "DONE rollback rehearsal: every step exited 0"
+```
+
+*(end of `work/jobs/rehearse_rollback.sh`, 39 lines)*
+
+---
+
 <a id="work-jobs-run-ab-months-sh"></a>
 ## FILE: `work/jobs/run_ab_months.sh`
 
@@ -13974,7 +13528,6 @@ if __name__ == "__main__":
 # (a git ref, before a fix) against new code (HEAD), for the Phase 4 one-fix-at-a-time method (INC-002).
 #
 # Usage (host, Git Bash, project root; spark service up; quiet laptop, sleep off, standalone window):
-#   export MSYS2_ARG_CONV_EXCL='*'; export MSYS_NO_PATHCONV=1
 #   bash work/jobs/run_ab_months.sh <label> <old git ref> <month YYYY-MM | full> <pairs> [dataset]
 #   e.g. bash work/jobs/run_ab_months.sh fix1 57016ac 2026-03 3            (history month)
 #        bash work/jobs/run_ab_months.sh fix2a 6ee5130 full 1 dev          (dev full rebuild, 4.d1)
@@ -13991,6 +13544,8 @@ if __name__ == "__main__":
 # measurement), or if work/jobs has uncommitted changes (the new side must be a commit). Stops at the
 # first failed run, with that run's exit code.
 set -euo pipefail
+# Git Bash rewrites /home/... arguments into C:/... paths unless told not to (no-op elsewhere).
+export MSYS2_ARG_CONV_EXCL='*' MSYS_NO_PATHCONV=1
 
 [[ ($# -eq 4 || $# -eq 5) && $3 =~ ^([0-9]{4}-[0-9]{2}|full)$ && $4 =~ ^[1-9]$ ]] || { sed -n '5,8p' "$0" >&2; exit 2; }
 label=$1 old_ref=$2 month=$3 pairs=$4 dataset=${5:-history}
@@ -14053,7 +13608,7 @@ log "A/B $label done"
 grep -h "^HOST" evidence/phase4_"${label}"_ab_"${month}"_*_p*.log
 ```
 
-*(end of `work/jobs/run_ab_months.sh`, 82 lines)*
+*(end of `work/jobs/run_ab_months.sh`, 83 lines)*
 
 ---
 
@@ -14122,6 +13677,97 @@ log "series done"
 ```
 
 *(end of `work/jobs/run_before_series.sh`, 58 lines)*
+
+---
+
+<a id="work-jobs-run-conf-ab-sh"></a>
+## FILE: `work/jobs/run_conf_ab.sh`
+
+```bash
+#!/usr/bin/env bash
+# run_conf_ab.sh: back-to-back timed A/B pairs of the SAME code under two Spark settings (Phase 7, item B1).
+#
+# Usage (host, Git Bash, project root; spark service up; quiet laptop, sleep off):
+#   bash work/jobs/run_conf_ab.sh <label> <dataset> <month YYYY-MM | full> <pairs> <conf A> <conf B>
+#   conf: "default" (spark-defaults.conf and the job's own settings only) or key=value[,key=value...]
+#   e.g. bash work/jobs/run_conf_ab.sh sp64  dev full 3 default spark.sql.shuffle.partitions=64
+#        bash work/jobs/run_conf_ab.sh aqeoff dev full 3 default spark.sql.adaptive.enabled=false
+#        bash work/jobs/run_conf_ab.sh sp64m history 2026-03 2 default spark.sql.shuffle.partitions=64
+#
+# Why: the rubric asks for tuning of partitions, shuffle and adaptive execution as measured before/after
+# steps. Spark 4.1.2's defaults are spark.sql.shuffle.partitions=200 and spark.sql.adaptive.enabled=true
+# (with partition coalescing); neither was varied before (ADR-006). Settings go in with spark-submit
+# --conf, so both sides run the identical commit and only the setting differs.
+# Pairs alternate the order (A,B / B,A / ...) so laptop drift (INC-002) does not favour one side.
+# Writes evidence/phase7_conf_<label>_<month>_<A|B>_p<k>.log, each ending with a HOST line (exit, wall
+# seconds on the host clock, start time, the conf, git sha, cpus=4 mem_gb=6). WRITES the dataset's
+# namespace: month <month>, or every table for "full". Every run reconciles itself; a failed run stops
+# the series with its exit code. Stage metrics: work/jobs/tools/eventlog_stages.py on each run's event log.
+# Edge cases: refuses if a Spark job is running, if any of its logs exist (never overwrites a
+# measurement), if work/jobs has uncommitted changes, or if a conf is not key=value pairs.
+set -euo pipefail
+# Git Bash rewrites /home/... arguments into C:/... paths unless told not to (no-op elsewhere).
+export MSYS2_ARG_CONV_EXCL='*' MSYS_NO_PATHCONV=1
+
+[[ $# -eq 6 && $3 =~ ^([0-9]{4}-[0-9]{2}|full)$ && $4 =~ ^[1-9]$ ]] || { sed -n '5,9p' "$0" >&2; exit 2; }
+label=$1 dataset=$2 month=$3 pairs=$4 conf_a=$5 conf_b=$6
+[[ $dataset =~ ^(history|dev|scale_3\.0x)$ ]] || { echo "unknown dataset $dataset" >&2; exit 2; }
+[[ $label =~ ^[A-Za-z0-9_-]+$ ]] || { echo "label must be letters, digits, _ or -" >&2; exit 2; }
+conf_re='^(default|spark\.[A-Za-z0-9_.]+=[A-Za-z0-9_.]+(,spark\.[A-Za-z0-9_.]+=[A-Za-z0-9_.]+)*)$'
+[[ $conf_a =~ $conf_re && $conf_b =~ $conf_re ]] || { echo "conf must be default or spark.key=value[,...]" >&2; exit 2; }
+[[ $conf_a != "$conf_b" ]] || { echo "conf A and conf B are the same" >&2; exit 2; }
+scope=(--month "$month"); [[ $month == full ]] && scope=()
+root=$(cd "$(dirname "$0")/../.." && pwd)
+cd "$root"
+
+log() { printf '%s %s\n' "$(date -u +%FT%TZ)" "$*"; }
+
+sha=$(git rev-parse --short HEAD)
+[[ -z $(git status --porcelain -- work/jobs) ]] || { log "ERROR: work/jobs has uncommitted changes"; exit 1; }
+for k in $(seq 1 "$pairs"); do
+  for side in A B; do
+    f="evidence/phase7_conf_${label}_${month}_${side}_p$k.log"
+    [[ ! -e $f ]] || { log "ERROR: $f exists; pick another label"; exit 1; }
+  done
+done
+if docker compose exec -T spark pgrep -f "spark-submit|SparkSubmit" >/dev/null 2>&1; then
+  log "ERROR: a Spark job is already running in the container; not starting"; exit 1
+fi
+
+conf_args() {  # conf_args <conf>: print one --conf key=value per line
+  [[ $1 == default ]] && return 0
+  tr ',' '\n' <<< "$1" | while IFS= read -r kv; do printf -- '--conf\n%s\n' "$kv"; done
+}
+
+run_side() {  # run_side <A|B> <pair number>
+  local side=$1 k=$2 conf logfile t0 t1 rc
+  local -a extra=()
+  if [[ $side == A ]]; then conf=$conf_a; else conf=$conf_b; fi
+  mapfile -t extra < <(conf_args "$conf")
+  logfile="evidence/phase7_conf_${label}_${month}_${side}_p$k.log"
+  log "START pair $k side $side ($conf) $dataset $month"
+  t0=$(date +%s)
+  rc=0
+  docker compose exec -T spark spark-submit "${extra[@]}" /home/jovyan/work/jobs/build_history.py \
+    --dataset "$dataset" "${scope[@]}" 2>&1 | tee "$logfile" || rc=${PIPESTATUS[0]}
+  t1=$(date +%s)
+  echo "HOST exit=$rc wall_seconds=$((t1 - t0)) start_utc=$(date -u -d @"$t0" +%FT%TZ) side=$side conf=$conf git=$sha cpus=4 mem_gb=6" \
+    | tee -a "$logfile"
+  log "END pair $k side $side exit=$rc wall=$((t1 - t0)) s"
+  return "$rc"
+}
+
+log "conf A/B $label $dataset $month at $sha: A=$conf_a B=$conf_b, $pairs pair(s)"
+for k in $(seq 1 "$pairs"); do
+  if (( k % 2 == 1 )); then order=(A B); else order=(B A); fi
+  for side in "${order[@]}"; do
+    run_side "$side" "$k"
+  done
+done
+log "DONE conf A/B $label"
+```
+
+*(end of `work/jobs/run_conf_ab.sh`, 81 lines)*
 
 ---
 
@@ -14235,7 +13881,6 @@ log "series done"
 # rebuilds of each redesign step, one run at a time.
 #
 # Usage (host, Git Bash, project root; spark service up; sleep off, lid open):
-#   export MSYS2_ARG_CONV_EXCL='*'; export MSYS_NO_PATHCONV=1
 #   bash work/jobs/run_probes.sh p1     # WRITES lake.scratch.write_probe, then drops it
 #   bash work/jobs/run_probes.sh p4     # WRITES month 2026-03 of lake.kk twice (same content each time)
 #   bash work/jobs/run_probes.sh gate N [RUNS] # WRITES lake.kk: RUNS full rebuilds (default 3: 1 cold + 2 warm)
@@ -14250,6 +13895,8 @@ log "series done"
 # start, limits). Edge cases: refuses if a Spark job runs, the limits differ, or a log exists (never
 # overwrites a measurement); stops at the first failure.
 set -euo pipefail
+# Git Bash rewrites /home/... arguments into C:/... paths unless told not to (no-op elsewhere).
+export MSYS2_ARG_CONV_EXCL='*' MSYS_NO_PATHCONV=1
 
 root=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$root"
@@ -14324,7 +13971,7 @@ esac
 log "done $1"
 ```
 
-*(end of `work/jobs/run_probes.sh`, 92 lines)*
+*(end of `work/jobs/run_probes.sh`, 93 lines)*
 
 ---
 
@@ -17351,6 +16998,129 @@ if __name__ == "__main__":
 ```
 
 *(end of `work/jobs/tools/replicate_history.py`, 189 lines)*
+
+---
+
+<a id="work-jobs-tools-rollback-rehearsal-py"></a>
+## FILE: `work/jobs/tools/rollback_rehearsal.py`
+
+```python
+"""Rehearse runbook section 6: roll back every table a run wrote, and prove each is back exactly (Phase 7, B3).
+
+    spark-submit /home/jovyan/work/jobs/tools/rollback_rehearsal.py --dataset dev capture    # read only
+    spark-submit /home/jovyan/work/jobs/tools/rollback_rehearsal.py --dataset dev rollback   # WRITES the lake
+
+capture: per table a build writes (tools/table_history.TABLES plus source_files), the current snapshot id, the current
+schema id and the current partition spec, written to work/reports/rollback_rehearsal_<dataset>.json.
+rollback: per table whose current snapshot differs from the captured one, CALL
+lake.system.rollback_to_snapshot(table, captured id), as the runbook says (every table the run wrote,
+not just one). Then, per table: PASS only if the current snapshot equals the captured one, and the
+schema id and partition spec equal the captured ones (section 8's [med] claim that a rollback keeps the
+current spec and schema). Exit 0 only if every table passes; a table missing in either state fails.
+Edge cases: a table the run did not write is left alone and still checked; a captured snapshot that is
+no longer an ancestor (expired, or a later unrelated commit) makes rollback_to_snapshot fail, which is
+reported per table and fails the run; nothing is rolled back unless a capture file exists.
+Content is checked separately with work/tests/check_golden.py (work/jobs/rehearse_rollback.sh).
+"""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import config  # noqa: E402
+from common.lake import current_snapshot  # noqa: E402
+from common.logs import get_logger  # noqa: E402
+from table_history import TABLES as SHOWN_TABLES  # noqa: E402
+
+log = get_logger("rollback_rehearsal")
+# every table a build writes: the ones table_history shows, plus source_files (written first by every run)
+TABLES = ("source_files",) + SHOWN_TABLES
+
+
+def partitioning(spark, table: str) -> list[str]:
+    """The table's current partition spec, as DESCRIBE TABLE EXTENDED lists it under '# Partitioning'."""
+    rows = spark.sql(f"DESCRIBE TABLE EXTENDED {table}").collect()
+    out, inside = [], False
+    for r in rows:
+        name = (r["col_name"] or "").strip()
+        if name == "# Partitioning":
+            inside = True
+        elif inside and name.startswith("Part "):
+            out.append(f"{name} {r['data_type']}")
+        elif inside:
+            break
+    return out
+
+
+def table_state(spark, table: str) -> dict:
+    """Current snapshot, current schema id (newest metadata log entry) and current partition spec."""
+    snap = current_snapshot(spark, table)
+    meta = spark.sql(f"SELECT latest_schema_id s FROM {table}.metadata_log_entries "
+                     f"ORDER BY timestamp DESC LIMIT 1").first()
+    return {"snapshot": snap, "schema_id": meta["s"] if meta else None,
+            "spec": partitioning(spark, table)}
+
+
+def capture(spark, ns: str, out: Path) -> int:
+    states = {name: table_state(spark, f"{ns}.{name}") for name in TABLES}
+    out.write_text(json.dumps({"namespace": ns, "tables": states}, indent=1))
+    for name, st in states.items():
+        log.info("captured %-20s snapshot %s schema %s spec %s", name, st["snapshot"], st["schema_id"], st["spec"])
+    return 0
+
+
+def rollback(spark, ns: str, out: Path) -> int:
+    if not out.is_file():
+        log.error("no capture file %s; run capture before the run to undo", out)
+        return 2
+    before = json.loads(out.read_text())["tables"]
+    failed = []
+    for name in TABLES:
+        table, want = f"{ns}.{name}", before.get(name, {})
+        now = current_snapshot(spark, table)
+        if want.get("snapshot") is None or now is None:
+            failed.append(name); log.error("FAIL %s: missing (captured %s, now %s)", name, want.get("snapshot"), now)
+            continue
+        if now != want["snapshot"]:
+            try:
+                spark.sql(f"CALL {config.CATALOG}.system.rollback_to_snapshot('{table.split('.', 1)[1]}', {want['snapshot']})")
+                log.info("rolled back %s: %s -> %s", name, now, want["snapshot"])
+            except Exception as err:  # noqa: BLE001 - any Iceberg error is a failed rehearsal, reported per table
+                failed.append(name); log.error("FAIL %s: rollback_to_snapshot raised %s", name, err)
+                continue
+        got = table_state(spark, table)
+        ok = got == want
+        log.info("%s %-20s snapshot %s schema %s spec %s (captured %s)", "PASS" if ok else "FAIL", name,
+                 got["snapshot"], got["schema_id"], got["spec"], want)
+        if not ok:
+            failed.append(name)
+    log.info("%s: %d of %d tables back to the captured state", "PASS" if not failed else "FAIL",
+             len(TABLES) - len(failed), len(TABLES))
+    return 1 if failed else 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--dataset", required=True, choices=sorted(config.NAMESPACES))
+    ap.add_argument("mode", choices=["capture", "rollback"])
+    args = ap.parse_args()
+    spark = config.spark_session(f"rollback_rehearsal_{args.mode}")
+    out = config.REPORT_DIR / f"rollback_rehearsal_{args.dataset}.json"
+    ns = config.namespace(args.dataset)
+    rc = capture(spark, ns, out) if args.mode == "capture" else rollback(spark, ns, out)
+    spark.stop()
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+*(end of `work/jobs/tools/rollback_rehearsal.py`, 113 lines)*
 
 ---
 
@@ -66783,6 +66553,449 @@ Fix every BLOCKER. Review every WARN. Then run build_bundle.py and do the cold-r
 
 ---
 
+<a id="evidence-phase7-compaction-test-after-txt"></a>
+## FILE: `evidence/phase7_compaction_test_after.txt`
+
+```
+== after the compaction fix (working tree)
+check_compaction_keeps_old_spec: OK   1 old months keep spec 0
+check_compaction_keeps_old_spec: OK   2 old months compacted to 1 file each
+check_compaction_keeps_old_spec: OK   3 new month in the day spec, 1 file per day
+check_compaction_keeps_old_spec: OK   4 same rows
+check_compaction_keeps_old_spec: OK   5 single-file old month not rewritten
+check_compaction_keeps_old_spec: OK   6 old-spec-only table stays in spec 0: [('2026-01', 0)]
+check_compaction_keeps_old_spec: PASS
+check_maintain_tables: OK   dry run: snapshots unchanged
+check_maintain_tables: OK   dry run: orphan_old still on disk
+check_maintain_tables: OK   dry run: orphan candidates ['orphan_old.parquet']
+check_maintain_tables: OK   unreferenced files counted 2 (both planted files, any age)
+check_maintain_tables: OK   data unchanged (28, '9384327721965046490')
+check_maintain_tables: OK   tag t1 readable and unchanged (4, '12753214831420581673')
+check_maintain_tables: OK   tagged and current snapshots kept
+check_maintain_tables: OK   snapshots left 6 = last 5 + tag
+check_maintain_tables: OK   current data files 14 -> 2
+check_maintain_tables: OK   orphan_old deleted
+check_maintain_tables: OK   orphan_new (younger than ORPHAN_AGE) kept
+check_maintain_tables: OK   effect recorded: snapshots 7 -> 6
+check_maintain_tables: PASS
+```
+
+*(end of `evidence/phase7_compaction_test_after.txt`, 21 lines)*
+
+---
+
+<a id="evidence-phase7-compaction-test-before-txt"></a>
+## FILE: `evidence/phase7_compaction_test_before.txt`
+
+```
+== before the compaction fix (HEAD ca878d2 maintain_tables.py)
+OK   1 old months keep spec 0
+OK   2 old months compacted to 1 file each
+OK   3 new month in the day spec, 1 file per day
+OK   4 same rows
+FAIL 5 single-file old month not rewritten
+FAIL 6 old-spec-only table stays in spec 0: [('2026-01', 1), ('2026-01', 1)]
+FAIL ['5 single-file old month not rewritten', '6 old-spec-only table stays in spec 0']
+```
+
+*(end of `evidence/phase7_compaction_test_before.txt`, 8 lines)*
+
+---
+
+<a id="evidence-phase7-conf-aqe-full-a-p1-log-txt"></a>
+## FILE: `evidence/phase7_conf_aqe_full_A_p1.log.txt`
+
+```
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/18 06:07:07 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-12-18 06:07:09,857 INFO build_history run 20261218T060709Z-11aa1a75 dataset=dev namespace=lake.kk_dev from_step=reference
+2026-12-18 06:07:09,859 INFO build_history START schema gate
+2026-12-18 06:07:13,740 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev.json
+2026-12-18 06:07:13,742 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-18 06:07:13,743 INFO build_history END schema gate ok in 3.9s files=9226 skipped_hidden=1 events_new=1451552 events_old=713521 corrections=35 order_lines=106023 products=1200 promotions=74
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/18 06:07:14 INFO SparkContext: Running Spark version 4.1.2
+26/12/18 06:07:14 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 06:07:14 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 06:07:14 INFO ResourceUtils: ==============================================================
+26/12/18 06:07:14 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/18 06:07:14 INFO ResourceUtils: ==============================================================
+26/12/18 06:07:14 INFO SparkContext: Submitted application: build_history_dev
+26/12/18 06:07:14 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 06:07:14 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 06:07:14 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 06:07:14 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 06:07:14 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 06:07:14 INFO Utils: Successfully started service 'sparkDriver' on port 35279.
+26/12/18 06:07:14 INFO SparkEnv: Registering MapOutputTracker
+26/12/18 06:07:14 INFO SparkEnv: Registering BlockManagerMaster
+26/12/18 06:07:14 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/18 06:07:14 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/18 06:07:14 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/18 06:07:14 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-763f188e-018f-4815-910c-34ccf18a08a0
+26/12/18 06:07:14 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/18 06:07:14 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/18 06:07:15 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/18 06:07:15 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:35279/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797574034187
+26/12/18 06:07:15 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/18 06:07:15 INFO ResourceProfile: Limiting resource is cpu
+26/12/18 06:07:15 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/18 06:07:15 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 06:07:15 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 06:07:15 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 06:07:15 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 06:07:15 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 06:07:15 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/18 06:07:15 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 06:07:15 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 06:07:15 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/18 06:07:15 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@5e2fe76 for default.
+26/12/18 06:07:15 INFO Executor: Fetching spark://65bd0999553a:35279/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797574034187
+26/12/18 06:07:15 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:35279 after 54 ms (0 ms spent in bootstraps)
+26/12/18 06:07:15 INFO Utils: Fetching spark://65bd0999553a:35279/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-e9ff11b5-a4a6-487c-ac00-c763d24330a7/userFiles-514fa974-88a7-4064-b2b1-fe813baccc87/fetchFileTemp7484079639523362324.tmp
+26/12/18 06:07:15 INFO Executor: Adding file:/tmp/spark-e9ff11b5-a4a6-487c-ac00-c763d24330a7/userFiles-514fa974-88a7-4064-b2b1-fe813baccc87/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/18 06:07:15 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 46629.
+26/12/18 06:07:15 INFO NettyBlockTransferService: Server created on 65bd0999553a:46629
+26/12/18 06:07:15 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/18 06:07:16 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 46629, None)
+26/12/18 06:07:16 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:46629 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 46629, None)
+26/12/18 06:07:16 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 46629, None)
+26/12/18 06:07:16 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 46629, None)
+26/12/18 06:07:16 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797574035195/events_1_local-1797574035195.zstd
+2026-12-18 06:07:20,750 INFO build_history START source files
+2026-12-18 06:07:27,839 INFO build_history END source files ok in 7.1s source_files.known=9226 source_files.added=0 rejects.migrated=False
+2026-12-18 06:07:27,843 INFO build_history START events
+26/12/18 06:09:31 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+2026-12-18 06:09:59,818 INFO build_history END events ok in 152.0s events_old.kept=713521 events_new.kept=1443264 events_new.DUPLICATE_EVENT=8242 events_new.OUT_OF_HISTORY=46
+2026-12-18 06:09:59,820 INFO build_history START reference
+2026-12-18 06:10:03,156 INFO build_history END reference ok in 3.3s products=1200 promotions=74
+2026-12-18 06:10:03,346 INFO build_history lineage {'from_step': 'reference', 'full_rebuild': True, 'reused_snapshots': {}, 'order_lines_from_events_snapshot': 8834160926065954995}
+2026-12-18 06:10:03,348 INFO build_history START order lines
+2026-12-18 06:10:39,936 INFO build_history END order lines ok in 36.6s order_lines.kept=101727 order_lines.REEXPORT_DUPLICATE=4296 rule.ORDER_TS_APP_PLUS_1H=25469 rule.PURCHASE_EVENT=76258 orders=57909 product_not_in_catalogue=0
+2026-12-18 06:10:39,938 INFO build_history START corrections
+2026-12-18 06:10:53,701 INFO build_history corrections verify {'rows_only_one_side': 0, 'other_columns_changed': 0, 'lines_changed': 28, 'discount_added': '2209.00', 'applied_rows': 28, 'applied_change_sum': '2209.00', 'changed_not_in_applied': 0, 'per_line_mismatches': 0, 'reason_mismatches': 0, 'duplicate_keys': 0, 'promo_lines_zero_discount_after': 0}
+2026-12-18 06:10:53,702 INFO build_history corrections before {'lines': 101727, 'discount_ghs': '2575744.09', 'net_ghs': '117984455.60'} after {'lines': 101727, 'discount_ghs': '2577953.09', 'net_ghs': '117982246.60'}
+2026-12-18 06:10:53,704 INFO build_history END corrections ok in 13.8s corrections.applied=28 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=5 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=2
+2026-12-18 06:10:53,706 INFO build_history START reconcile
+2026-12-18 06:11:31,436 INFO build_history balance events_new 2025-07 raw=45343 curated=45343 rejected=0 {} OK
+2026-12-18 06:11:31,437 INFO build_history balance events_new 2025-08 raw=83750 curated=83750 rejected=0 {} OK
+2026-12-18 06:11:31,439 INFO build_history balance events_new 2025-09 raw=83265 curated=83265 rejected=0 {} OK
+2026-12-18 06:11:31,440 INFO build_history balance events_new 2025-10 raw=90342 curated=90342 rejected=0 {} OK
+2026-12-18 06:11:31,441 INFO build_history balance events_new 2025-11 raw=93531 curated=93531 rejected=0 {} OK
+2026-12-18 06:11:31,443 INFO build_history balance events_new 2025-12 raw=136291 curated=136291 rejected=0 {} OK
+2026-12-18 06:11:31,444 INFO build_history balance events_new 2026-01 raw=90302 curated=90302 rejected=0 {} OK
+2026-12-18 06:11:31,445 INFO build_history balance events_new 2026-02 raw=96603 curated=88361 rejected=8242 {"DUPLICATE_EVENT": 8242} OK
+2026-12-18 06:11:31,447 INFO build_history balance events_new 2026-03 raw=99302 curated=99302 rejected=0 {} OK
+2026-12-18 06:11:31,448 INFO build_history balance events_new 2026-04 raw=100495 curated=100495 rejected=0 {} OK
+2026-12-18 06:11:31,450 INFO build_history balance events_new 2026-05 raw=104270 curated=104270 rejected=0 {} OK
+2026-12-18 06:11:31,451 INFO build_history balance events_new 2026-06 raw=102320 curated=102320 rejected=0 {} OK
+2026-12-18 06:11:31,452 INFO build_history balance events_new 2026-07 raw=107420 curated=107420 rejected=0 {} OK
+2026-12-18 06:11:31,453 INFO build_history balance events_new 2026-08 raw=111326 curated=111326 rejected=0 {} OK
+2026-12-18 06:11:31,454 INFO build_history balance events_new 2026-09 raw=106946 curated=106946 rejected=0 {} OK
+2026-12-18 06:11:31,455 INFO build_history balance events_new 2026-10 raw=46 curated=0 rejected=46 {"OUT_OF_HISTORY": 46} OK
+2026-12-18 06:11:31,456 INFO build_history balance events_old 2024-10 raw=65105 curated=65105 rejected=0 {} OK
+2026-12-18 06:11:31,457 INFO build_history balance events_old 2024-11 raw=69379 curated=69379 rejected=0 {} OK
+2026-12-18 06:11:31,458 INFO build_history balance events_old 2024-12 raw=99500 curated=99500 rejected=0 {} OK
+2026-12-18 06:11:31,459 INFO build_history balance events_old 2025-01 raw=66927 curated=66927 rejected=0 {} OK
+2026-12-18 06:11:31,460 INFO build_history balance events_old 2025-02 raw=67682 curated=67682 rejected=0 {} OK
+2026-12-18 06:11:31,461 INFO build_history balance events_old 2025-03 raw=75008 curated=75008 rejected=0 {} OK
+2026-12-18 06:11:31,463 INFO build_history balance events_old 2025-04 raw=76400 curated=76400 rejected=0 {} OK
+2026-12-18 06:11:31,464 INFO build_history balance events_old 2025-05 raw=80625 curated=80625 rejected=0 {} OK
+2026-12-18 06:11:31,465 INFO build_history balance events_old 2025-06 raw=78220 curated=78220 rejected=0 {} OK
+2026-12-18 06:11:31,468 INFO build_history balance events_old 2025-07 raw=34675 curated=34675 rejected=0 {} OK
+2026-12-18 06:11:31,470 INFO build_history balance products None raw=1200 curated=1200 rejected=0 {} OK
+2026-12-18 06:11:31,471 INFO build_history balance promotions None raw=74 curated=74 rejected=0 {} OK
+2026-12-18 06:11:31,472 INFO build_history balance order_lines export_date=2024-11-02 raw=2890 curated=2890 rejected=0 {} OK
+2026-12-18 06:11:31,474 INFO build_history balance order_lines export_date=2024-12-02 raw=3228 curated=3228 rejected=0 {} OK
+2026-12-18 06:11:31,475 INFO build_history balance order_lines export_date=2025-01-02 raw=4717 curated=4717 rejected=0 {} OK
+2026-12-18 06:11:31,476 INFO build_history balance order_lines export_date=2025-02-02 raw=3114 curated=3114 rejected=0 {} OK
+2026-12-18 06:11:31,477 INFO build_history balance order_lines export_date=2025-03-02 raw=3226 curated=3226 rejected=0 {} OK
+2026-12-18 06:11:31,479 INFO build_history balance order_lines export_date=2025-04-02 raw=3534 curated=3534 rejected=0 {} OK
+2026-12-18 06:11:31,480 INFO build_history balance order_lines export_date=2025-05-02 raw=3597 curated=3597 rejected=0 {} OK
+2026-12-18 06:11:31,482 INFO build_history balance order_lines export_date=2025-06-02 raw=3920 curated=3920 rejected=0 {} OK
+2026-12-18 06:11:31,483 INFO build_history balance order_lines export_date=2025-07-02 raw=3735 curated=3735 rejected=0 {} OK
+2026-12-18 06:11:31,485 INFO build_history balance order_lines export_date=2025-08-02 raw=3668 curated=3668 rejected=0 {} OK
+2026-12-18 06:11:31,486 INFO build_history balance order_lines export_date=2025-09-02 raw=3984 curated=3984 rejected=0 {} OK
+2026-12-18 06:11:31,487 INFO build_history balance order_lines export_date=2025-10-02 raw=3937 curated=3937 rejected=0 {} OK
+2026-12-18 06:11:31,488 INFO build_history balance order_lines export_date=2025-11-02 raw=4195 curated=4195 rejected=0 {} OK
+2026-12-18 06:11:31,490 INFO build_history balance order_lines export_date=2025-12-02 raw=4296 curated=0 rejected=4296 {"REEXPORT_DUPLICATE": 4296} OK
+2026-12-18 06:11:31,491 INFO build_history balance order_lines export_date=2026-01-02 raw=6523 curated=6523 rejected=0 {} OK
+2026-12-18 06:11:31,492 INFO build_history balance order_lines export_date=2026-01-05 raw=4296 curated=4296 rejected=0 {} OK
+2026-12-18 06:11:31,493 INFO build_history balance order_lines export_date=2026-02-02 raw=4198 curated=4198 rejected=0 {} OK
+2026-12-18 06:11:31,494 INFO build_history balance order_lines export_date=2026-03-02 raw=4287 curated=4287 rejected=0 {} OK
+2026-12-18 06:11:31,495 INFO build_history balance order_lines export_date=2026-04-02 raw=4520 curated=4520 rejected=0 {} OK
+2026-12-18 06:11:31,496 INFO build_history balance order_lines export_date=2026-05-02 raw=4809 curated=4809 rejected=0 {} OK
+2026-12-18 06:11:31,498 INFO build_history balance order_lines export_date=2026-06-02 raw=4931 curated=4931 rejected=0 {} OK
+2026-12-18 06:11:31,499 INFO build_history balance order_lines export_date=2026-07-02 raw=4829 curated=4829 rejected=0 {} OK
+2026-12-18 06:11:31,501 INFO build_history balance order_lines export_date=2026-08-02 raw=5073 curated=5073 rejected=0 {} OK
+2026-12-18 06:11:31,502 INFO build_history balance order_lines export_date=2026-09-02 raw=5283 curated=5283 rejected=0 {} OK
+2026-12-18 06:11:31,503 INFO build_history balance order_lines export_date=2026-10-02 raw=5233 curated=5233 rejected=0 {} OK
+2026-12-18 06:11:31,505 INFO build_history balance corrections None raw=35 curated=28 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-18 06:11:31,506 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0, 'files_unbalanced': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}
+2026-12-18 06:11:31,507 INFO build_history order lines per corrected month {'2024-10': 2890, '2024-11': 3228, '2024-12': 4717, '2025-01': 3114, '2025-02': 3226, '2025-03': 3534, '2025-04': 3597, '2025-05': 3920, '2025-06': 3735, '2025-07': 3668, '2025-08': 3984, '2025-09': 3937, '2025-10': 4195, '2025-11': 4296, '2025-12': 6523, '2026-01': 4198, '2026-02': 4287, '2026-03': 4520, '2026-04': 4809, '2026-05': 4931, '2026-06': 4829, '2026-07': 5073, '2026-08': 5283, '2026-09': 5233}; lines moved month 23
+2026-12-18 06:11:31,895 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-18 06:11:31,897 INFO build_history END reconcile ok in 38.2s 
+2026-12-18 06:11:31,899 INFO build_history START promo performance
+2026-12-18 06:11:48,231 INFO build_history END promo performance ok in 16.3s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=5655 coded_lines_outside_window=38 snapshots={'events': 8834160926065954995, 'order_lines': 6110655342916810964}
+HOST exit=0 wall_seconds=285 start_utc=2026-12-18T06:07:04Z side=A conf=default git=725e9eb cpus=4 mem_gb=6
+```
+
+*(end of `evidence/phase7_conf_aqe_full_A_p1.log.txt`, 132 lines)*
+
+---
+
+<a id="evidence-phase7-conf-shuffle64-full-a-p1-log-txt"></a>
+## FILE: `evidence/phase7_conf_shuffle64_full_A_p1.log.txt`
+
+```
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/18 05:41:54 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-12-18 05:41:55,726 INFO build_history run 20261218T054155Z-b02a3382 dataset=dev namespace=lake.kk_dev from_step=reference
+2026-12-18 05:41:55,727 INFO build_history START schema gate
+2026-12-18 05:41:58,124 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev.json
+2026-12-18 05:41:58,126 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-18 05:41:58,126 INFO build_history END schema gate ok in 2.4s files=9226 skipped_hidden=1 events_new=1451552 events_old=713521 corrections=35 order_lines=106023 products=1200 promotions=74
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/18 05:41:58 INFO SparkContext: Running Spark version 4.1.2
+26/12/18 05:41:58 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 05:41:58 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 05:41:58 INFO ResourceUtils: ==============================================================
+26/12/18 05:41:58 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/18 05:41:58 INFO ResourceUtils: ==============================================================
+26/12/18 05:41:58 INFO SparkContext: Submitted application: build_history_dev
+26/12/18 05:41:58 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 05:41:58 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 05:41:58 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 05:41:58 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 05:41:58 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 05:41:59 INFO Utils: Successfully started service 'sparkDriver' on port 44289.
+26/12/18 05:41:59 INFO SparkEnv: Registering MapOutputTracker
+26/12/18 05:41:59 INFO SparkEnv: Registering BlockManagerMaster
+26/12/18 05:41:59 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/18 05:41:59 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/18 05:41:59 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/18 05:41:59 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-f07d169b-fd0c-4d3e-94bf-7396f3208335
+26/12/18 05:41:59 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/18 05:41:59 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/18 05:41:59 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/18 05:41:59 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:44289/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797572518598
+26/12/18 05:41:59 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/18 05:41:59 INFO ResourceProfile: Limiting resource is cpu
+26/12/18 05:41:59 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/18 05:41:59 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 05:41:59 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 05:41:59 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 05:41:59 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 05:41:59 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 05:41:59 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/18 05:41:59 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 05:41:59 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 05:41:59 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/18 05:41:59 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@27d97b78 for default.
+26/12/18 05:41:59 INFO Executor: Fetching spark://65bd0999553a:44289/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797572518598
+26/12/18 05:41:59 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:44289 after 27 ms (0 ms spent in bootstraps)
+26/12/18 05:41:59 INFO Utils: Fetching spark://65bd0999553a:44289/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-de1e9ff1-bcf1-4932-802a-e968c38e9b13/userFiles-8fd7d646-4fc1-46f0-b327-4e505bf6a325/fetchFileTemp18315879313128449452.tmp
+26/12/18 05:42:00 INFO Executor: Adding file:/tmp/spark-de1e9ff1-bcf1-4932-802a-e968c38e9b13/userFiles-8fd7d646-4fc1-46f0-b327-4e505bf6a325/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/18 05:42:00 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 46133.
+26/12/18 05:42:00 INFO NettyBlockTransferService: Server created on 65bd0999553a:46133
+26/12/18 05:42:00 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/18 05:42:00 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 46133, None)
+26/12/18 05:42:00 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:46133 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 46133, None)
+26/12/18 05:42:00 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 46133, None)
+26/12/18 05:42:00 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 46133, None)
+26/12/18 05:42:00 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797572519567/events_1_local-1797572519567.zstd
+2026-12-18 05:42:02,527 INFO build_history START source files
+2026-12-18 05:42:07,153 INFO build_history END source files ok in 4.6s source_files.known=9226 source_files.added=0 rejects.migrated=False
+2026-12-18 05:42:07,156 INFO build_history START events
+26/12/18 05:43:53 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+2026-12-18 05:44:25,641 INFO build_history END events ok in 138.5s events_old.kept=713521 events_new.kept=1443264 events_new.DUPLICATE_EVENT=8242 events_new.OUT_OF_HISTORY=46
+2026-12-18 05:44:25,645 INFO build_history START reference
+2026-12-18 05:44:29,436 INFO build_history END reference ok in 3.8s products=1200 promotions=74
+2026-12-18 05:44:29,607 INFO build_history lineage {'from_step': 'reference', 'full_rebuild': True, 'reused_snapshots': {}, 'order_lines_from_events_snapshot': 8325064696868373922}
+2026-12-18 05:44:29,611 INFO build_history START order lines
+2026-12-18 05:45:03,768 INFO build_history END order lines ok in 34.2s order_lines.kept=101727 order_lines.REEXPORT_DUPLICATE=4296 rule.ORDER_TS_APP_PLUS_1H=25469 rule.PURCHASE_EVENT=76258 orders=57909 product_not_in_catalogue=0
+2026-12-18 05:45:03,770 INFO build_history START corrections
+2026-12-18 05:45:18,028 INFO build_history corrections verify {'rows_only_one_side': 0, 'other_columns_changed': 0, 'lines_changed': 28, 'discount_added': '2209.00', 'applied_rows': 28, 'applied_change_sum': '2209.00', 'changed_not_in_applied': 0, 'per_line_mismatches': 0, 'reason_mismatches': 0, 'duplicate_keys': 0, 'promo_lines_zero_discount_after': 0}
+2026-12-18 05:45:18,029 INFO build_history corrections before {'lines': 101727, 'discount_ghs': '2575744.09', 'net_ghs': '117984455.60'} after {'lines': 101727, 'discount_ghs': '2577953.09', 'net_ghs': '117982246.60'}
+2026-12-18 05:45:18,030 INFO build_history END corrections ok in 14.3s corrections.applied=28 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=5 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=2
+2026-12-18 05:45:18,031 INFO build_history START reconcile
+2026-12-18 05:45:49,371 INFO build_history balance events_new 2025-07 raw=45343 curated=45343 rejected=0 {} OK
+2026-12-18 05:45:49,373 INFO build_history balance events_new 2025-08 raw=83750 curated=83750 rejected=0 {} OK
+2026-12-18 05:45:49,374 INFO build_history balance events_new 2025-09 raw=83265 curated=83265 rejected=0 {} OK
+2026-12-18 05:45:49,375 INFO build_history balance events_new 2025-10 raw=90342 curated=90342 rejected=0 {} OK
+2026-12-18 05:45:49,377 INFO build_history balance events_new 2025-11 raw=93531 curated=93531 rejected=0 {} OK
+2026-12-18 05:45:49,378 INFO build_history balance events_new 2025-12 raw=136291 curated=136291 rejected=0 {} OK
+2026-12-18 05:45:49,379 INFO build_history balance events_new 2026-01 raw=90302 curated=90302 rejected=0 {} OK
+2026-12-18 05:45:49,381 INFO build_history balance events_new 2026-02 raw=96603 curated=88361 rejected=8242 {"DUPLICATE_EVENT": 8242} OK
+2026-12-18 05:45:49,382 INFO build_history balance events_new 2026-03 raw=99302 curated=99302 rejected=0 {} OK
+2026-12-18 05:45:49,383 INFO build_history balance events_new 2026-04 raw=100495 curated=100495 rejected=0 {} OK
+2026-12-18 05:45:49,384 INFO build_history balance events_new 2026-05 raw=104270 curated=104270 rejected=0 {} OK
+2026-12-18 05:45:49,385 INFO build_history balance events_new 2026-06 raw=102320 curated=102320 rejected=0 {} OK
+2026-12-18 05:45:49,386 INFO build_history balance events_new 2026-07 raw=107420 curated=107420 rejected=0 {} OK
+2026-12-18 05:45:49,387 INFO build_history balance events_new 2026-08 raw=111326 curated=111326 rejected=0 {} OK
+2026-12-18 05:45:49,388 INFO build_history balance events_new 2026-09 raw=106946 curated=106946 rejected=0 {} OK
+2026-12-18 05:45:49,389 INFO build_history balance events_new 2026-10 raw=46 curated=0 rejected=46 {"OUT_OF_HISTORY": 46} OK
+2026-12-18 05:45:49,391 INFO build_history balance events_old 2024-10 raw=65105 curated=65105 rejected=0 {} OK
+2026-12-18 05:45:49,394 INFO build_history balance events_old 2024-11 raw=69379 curated=69379 rejected=0 {} OK
+2026-12-18 05:45:49,397 INFO build_history balance events_old 2024-12 raw=99500 curated=99500 rejected=0 {} OK
+2026-12-18 05:45:49,399 INFO build_history balance events_old 2025-01 raw=66927 curated=66927 rejected=0 {} OK
+2026-12-18 05:45:49,400 INFO build_history balance events_old 2025-02 raw=67682 curated=67682 rejected=0 {} OK
+2026-12-18 05:45:49,402 INFO build_history balance events_old 2025-03 raw=75008 curated=75008 rejected=0 {} OK
+2026-12-18 05:45:49,403 INFO build_history balance events_old 2025-04 raw=76400 curated=76400 rejected=0 {} OK
+2026-12-18 05:45:49,404 INFO build_history balance events_old 2025-05 raw=80625 curated=80625 rejected=0 {} OK
+2026-12-18 05:45:49,405 INFO build_history balance events_old 2025-06 raw=78220 curated=78220 rejected=0 {} OK
+2026-12-18 05:45:49,408 INFO build_history balance events_old 2025-07 raw=34675 curated=34675 rejected=0 {} OK
+2026-12-18 05:45:49,410 INFO build_history balance products None raw=1200 curated=1200 rejected=0 {} OK
+2026-12-18 05:45:49,411 INFO build_history balance promotions None raw=74 curated=74 rejected=0 {} OK
+2026-12-18 05:45:49,412 INFO build_history balance order_lines export_date=2024-11-02 raw=2890 curated=2890 rejected=0 {} OK
+2026-12-18 05:45:49,414 INFO build_history balance order_lines export_date=2024-12-02 raw=3228 curated=3228 rejected=0 {} OK
+2026-12-18 05:45:49,415 INFO build_history balance order_lines export_date=2025-01-02 raw=4717 curated=4717 rejected=0 {} OK
+2026-12-18 05:45:49,416 INFO build_history balance order_lines export_date=2025-02-02 raw=3114 curated=3114 rejected=0 {} OK
+2026-12-18 05:45:49,417 INFO build_history balance order_lines export_date=2025-03-02 raw=3226 curated=3226 rejected=0 {} OK
+2026-12-18 05:45:49,418 INFO build_history balance order_lines export_date=2025-04-02 raw=3534 curated=3534 rejected=0 {} OK
+2026-12-18 05:45:49,420 INFO build_history balance order_lines export_date=2025-05-02 raw=3597 curated=3597 rejected=0 {} OK
+2026-12-18 05:45:49,422 INFO build_history balance order_lines export_date=2025-06-02 raw=3920 curated=3920 rejected=0 {} OK
+2026-12-18 05:45:49,424 INFO build_history balance order_lines export_date=2025-07-02 raw=3735 curated=3735 rejected=0 {} OK
+2026-12-18 05:45:49,425 INFO build_history balance order_lines export_date=2025-08-02 raw=3668 curated=3668 rejected=0 {} OK
+2026-12-18 05:45:49,426 INFO build_history balance order_lines export_date=2025-09-02 raw=3984 curated=3984 rejected=0 {} OK
+2026-12-18 05:45:49,428 INFO build_history balance order_lines export_date=2025-10-02 raw=3937 curated=3937 rejected=0 {} OK
+2026-12-18 05:45:49,431 INFO build_history balance order_lines export_date=2025-11-02 raw=4195 curated=4195 rejected=0 {} OK
+2026-12-18 05:45:49,432 INFO build_history balance order_lines export_date=2025-12-02 raw=4296 curated=0 rejected=4296 {"REEXPORT_DUPLICATE": 4296} OK
+2026-12-18 05:45:49,434 INFO build_history balance order_lines export_date=2026-01-02 raw=6523 curated=6523 rejected=0 {} OK
+2026-12-18 05:45:49,435 INFO build_history balance order_lines export_date=2026-01-05 raw=4296 curated=4296 rejected=0 {} OK
+2026-12-18 05:45:49,437 INFO build_history balance order_lines export_date=2026-02-02 raw=4198 curated=4198 rejected=0 {} OK
+2026-12-18 05:45:49,438 INFO build_history balance order_lines export_date=2026-03-02 raw=4287 curated=4287 rejected=0 {} OK
+2026-12-18 05:45:49,439 INFO build_history balance order_lines export_date=2026-04-02 raw=4520 curated=4520 rejected=0 {} OK
+2026-12-18 05:45:49,440 INFO build_history balance order_lines export_date=2026-05-02 raw=4809 curated=4809 rejected=0 {} OK
+2026-12-18 05:45:49,442 INFO build_history balance order_lines export_date=2026-06-02 raw=4931 curated=4931 rejected=0 {} OK
+2026-12-18 05:45:49,443 INFO build_history balance order_lines export_date=2026-07-02 raw=4829 curated=4829 rejected=0 {} OK
+2026-12-18 05:45:49,444 INFO build_history balance order_lines export_date=2026-08-02 raw=5073 curated=5073 rejected=0 {} OK
+2026-12-18 05:45:49,446 INFO build_history balance order_lines export_date=2026-09-02 raw=5283 curated=5283 rejected=0 {} OK
+2026-12-18 05:45:49,447 INFO build_history balance order_lines export_date=2026-10-02 raw=5233 curated=5233 rejected=0 {} OK
+2026-12-18 05:45:49,449 INFO build_history balance corrections None raw=35 curated=28 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-18 05:45:49,450 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0, 'files_unbalanced': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}
+2026-12-18 05:45:49,451 INFO build_history order lines per corrected month {'2024-10': 2890, '2024-11': 3228, '2024-12': 4717, '2025-01': 3114, '2025-02': 3226, '2025-03': 3534, '2025-04': 3597, '2025-05': 3920, '2025-06': 3735, '2025-07': 3668, '2025-08': 3984, '2025-09': 3937, '2025-10': 4195, '2025-11': 4296, '2025-12': 6523, '2026-01': 4198, '2026-02': 4287, '2026-03': 4520, '2026-04': 4809, '2026-05': 4931, '2026-06': 4829, '2026-07': 5073, '2026-08': 5283, '2026-09': 5233}; lines moved month 23
+2026-12-18 05:45:49,791 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-18 05:45:49,792 INFO build_history END reconcile ok in 31.8s 
+2026-12-18 05:45:49,793 INFO build_history START promo performance
+2026-12-18 05:46:05,198 INFO build_history END promo performance ok in 15.4s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=5655 coded_lines_outside_window=38 snapshots={'events': 8325064696868373922, 'order_lines': 559239755004029541}
+HOST exit=0 wall_seconds=255 start_utc=2026-12-18T05:41:51Z side=A conf=default git=725e9eb cpus=4 mem_gb=6
+```
+
+*(end of `evidence/phase7_conf_shuffle64_full_A_p1.log.txt`, 132 lines)*
+
+---
+
+<a id="evidence-phase7-followups-tests-after-txt"></a>
+## FILE: `evidence/phase7_followups_tests_after.txt`
+
+```
+== check_build_order on working tree (after)
+PASS
+exit 0
+== check_gate_report_on_failure on working tree (after)
+PASS
+exit 0
+```
+
+*(end of `evidence/phase7_followups_tests_after.txt`, 6 lines)*
+
+---
+
+<a id="evidence-phase7-followups-tests-before-txt"></a>
+## FILE: `evidence/phase7_followups_tests_before.txt`
+
+```
+== check_build_order on HEAD ca878d2 (before)
+2026-12-18 05:03:19,437 INFO build_history START reconcile
+2026-12-18 05:03:19,438 INFO build_history END reconcile ok in 0.0s 
+2026-12-18 05:03:19,439 INFO build_history START promo performance
+2026-12-18 05:03:19,440 INFO build_history END promo performance ok in 0.0s 
+FAIL o1 (--from-step reference): got ['products', 'promotions', 'events', 'order_lines', 'reconcile', 'promo'], want ['events', 'products', 'promotions', 'order_lines', 'reconcile', 'promo']
+FAIL o2 (--from-step events): got ['reuse:products', 'reuse:promotions', 'events', 'order_lines', 'reconcile', 'promo'], want ['events', 'reuse:products', 'reuse:promotions', 'order_lines', 'reconcile', 'promo']
+FAIL o3 (--from-step order_lines): got ['reuse:products', 'reuse:promotions', 'reuse:events', 'order_lines', 'reconcile', 'promo'], want ['reuse:events', 'reuse:products', 'reuse:promotions', 'order_lines', 'reconcile', 'promo']
+FAILED 3 case(s)
+exit 1
+== check_gate_report_on_failure on HEAD ca878d2 (before)
+  File "/home/jovyan/work/scratch/before_7p7/work/jobs/schema_gate.py", line 135, in run_gate
+    raise SchemaGateError(f"{len(problems)} raw file(s) failed the schema gate; nothing was "
+                          f"written. First {min(len(problems), 20)}:\n  {shown}")
+schema_gate.SchemaGateError: 1 raw file(s) failed the schema gate; nothing was written. First 1:
+  orders/export_date=2025-08-02/part-00000-937f68b8-e352-4c26-a14f-52d189ce060e-c000.snappy.parquet: does not match ORDERS_V2; missing ['discount_ghs:decimal128(12, 2)'], unexpected ['discount_amount_ghs:decimal128(12, 2)']
+FAIL g1: no failed report written
+FAIL g3: a failed month gate wrote no month report
+FAILED 2 check(s)
+exit 1
+```
+
+*(end of `evidence/phase7_followups_tests_before.txt`, 20 lines)*
+
+---
+
+<a id="evidence-phase7-layout-file-shape-txt"></a>
+## FILE: `evidence/phase7_layout_file_shape.txt`
+
+```
+26/12/18 04:55:26 INFO SparkContext: Running Spark version 4.1.2
+26/12/18 04:55:26 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 04:55:26 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 04:55:26 INFO ResourceUtils: ==============================================================
+26/12/18 04:55:26 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/18 04:55:26 INFO ResourceUtils: ==============================================================
+26/12/18 04:55:26 INFO SparkContext: Submitted application: layout_file_shape
+26/12/18 04:55:26 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 04:55:26 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 04:55:26 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 04:55:26 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 04:55:26 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 04:55:27 INFO Utils: Successfully started service 'sparkDriver' on port 36183.
+26/12/18 04:55:27 INFO SparkEnv: Registering MapOutputTracker
+26/12/18 04:55:27 INFO SparkEnv: Registering BlockManagerMaster
+26/12/18 04:55:27 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/18 04:55:27 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/18 04:55:27 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/18 04:55:27 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-54a63fdc-7bc3-4e27-96a1-fd5deb70b988
+26/12/18 04:55:27 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/18 04:55:28 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/18 04:55:28 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/18 04:55:28 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:36183/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797569726469
+26/12/18 04:55:28 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/18 04:55:28 INFO ResourceProfile: Limiting resource is cpu
+26/12/18 04:55:28 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/18 04:55:28 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 04:55:28 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 04:55:28 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 04:55:28 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 04:55:28 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 04:55:28 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/18 04:55:28 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 04:55:28 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 04:55:28 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/18 04:55:28 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@2ef85f76 for default.
+26/12/18 04:55:28 INFO Executor: Fetching spark://65bd0999553a:36183/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797569726469
+26/12/18 04:55:28 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:36183 after 34 ms (0 ms spent in bootstraps)
+26/12/18 04:55:28 INFO Utils: Fetching spark://65bd0999553a:36183/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-b4674a07-3d19-433c-8a89-50e63eaf9f72/userFiles-f69b65d0-a792-405b-a040-64b38430731e/fetchFileTemp8651766400614658266.tmp
+26/12/18 04:55:29 INFO Executor: Adding file:/tmp/spark-b4674a07-3d19-433c-8a89-50e63eaf9f72/userFiles-f69b65d0-a792-405b-a040-64b38430731e/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/18 04:55:29 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 34517.
+26/12/18 04:55:29 INFO NettyBlockTransferService: Server created on 65bd0999553a:34517
+26/12/18 04:55:29 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/18 04:55:29 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 34517, None)
+26/12/18 04:55:29 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:34517 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 34517, None)
+26/12/18 04:55:29 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 34517, None)
+26/12/18 04:55:29 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 34517, None)
+26/12/18 04:55:29 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797569728444/events_1_local-1797569728444.zstd
+submitted (lake.kk.events): 730 files, 1,797.5 MB on disk
+  2026-03-15: size 5.9 MB uncompressed, rows 132,938, row groups 1, event_ts sorted False, row groups overlapping the next 0 of 0
+  30 sampled files: row groups per file min 1 median 1 max 1; mean file 2.17 MB
+phase4_day_copy (lake.kk_layout.events_day): 730 files, 1,931.2 MB on disk
+  2026-03-15: size 5.3 MB uncompressed, rows 132,938, row groups 1, event_ts sorted False, row groups overlapping the next 0 of 0
+  30 sampled files: row groups per file min 1 median 1 max 1; mean file 2.82 MB
+```
+
+*(end of `evidence/phase7_layout_file_shape.txt`, 54 lines)*
+
+---
+
 <a id="evidence-phase7-layout-queries-final-history-run1-json"></a>
 ## FILE: `evidence/phase7_layout_queries_final_history_run1.json`
 
@@ -71919,6 +72132,29 @@ Fix every BLOCKER. Review every WARN. Then run build_bundle.py and do the cold-r
 
 ---
 
+<a id="evidence-phase7-merge-corrections-after-fix-txt"></a>
+## FILE: `evidence/phase7_merge_corrections_after_fix.txt`
+
+```
+PASS
+```
+
+*(end of `evidence/phase7_merge_corrections_after_fix.txt`, 1 lines)*
+
+---
+
+<a id="evidence-phase7-merge-corrections-on-head-txt"></a>
+## FILE: `evidence/phase7_merge_corrections_on_head.txt`
+
+```
+FAIL AnalysisException: [TABLE_OR_VIEW_NOT_FOUND] The table or view `lake`.`kk_test`.`source_files` cannot be found. Verify the spelling and correctness of the schema and catalog.
+1 FAILURES (tables kept in lake.kk_test for inspection)
+```
+
+*(end of `evidence/phase7_merge_corrections_on_head.txt`, 2 lines)*
+
+---
+
 <a id="evidence-phase7-net-effect-dry-run-history-txt"></a>
 ## FILE: `evidence/phase7_net_effect_dry_run_history.txt`
 
@@ -72403,6 +72639,1004 @@ WARN  [CD02] work/tests/golden_snapshot.py:12  5+ line block also in work/tests/
 
 ---
 
+<a id="evidence-phase7-rollback-rehearsal-dev-log-txt"></a>
+## FILE: `evidence/phase7_rollback_rehearsal_dev.log.txt`
+
+```
+2026-12-18T06:33:47Z START rollback rehearsal on dev, month 2026-02 (4 CPU / 6 GB), git 725e9eb
+2026-12-18T06:33:47Z STEP 1 golden check before
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/18 06:33:50 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/18 06:33:52 INFO SparkContext: Running Spark version 4.1.2
+26/12/18 06:33:52 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 06:33:52 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 06:33:52 INFO ResourceUtils: ==============================================================
+26/12/18 06:33:52 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/18 06:33:52 INFO ResourceUtils: ==============================================================
+26/12/18 06:33:52 INFO SparkContext: Submitted application: check_golden_dev
+26/12/18 06:33:52 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 06:33:52 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 06:33:52 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 06:33:52 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 06:33:52 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 06:33:52 INFO Utils: Successfully started service 'sparkDriver' on port 43795.
+26/12/18 06:33:52 INFO SparkEnv: Registering MapOutputTracker
+26/12/18 06:33:52 INFO SparkEnv: Registering BlockManagerMaster
+26/12/18 06:33:52 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/18 06:33:52 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/18 06:33:52 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/18 06:33:52 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-af15463f-fc47-4cee-adaf-38b533a5fe1d
+26/12/18 06:33:52 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/18 06:33:52 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/18 06:33:52 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/18 06:33:52 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:43795/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797575632200
+26/12/18 06:33:52 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/18 06:33:52 INFO ResourceProfile: Limiting resource is cpu
+26/12/18 06:33:52 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/18 06:33:52 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 06:33:52 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 06:33:52 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 06:33:52 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 06:33:52 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 06:33:53 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/18 06:33:53 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 06:33:53 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 06:33:53 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/18 06:33:53 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@27d97b78 for default.
+26/12/18 06:33:53 INFO Executor: Fetching spark://65bd0999553a:43795/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797575632200
+26/12/18 06:33:53 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:43795 after 23 ms (0 ms spent in bootstraps)
+26/12/18 06:33:53 INFO Utils: Fetching spark://65bd0999553a:43795/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-031243be-dc3d-4272-ac43-cb281acc712b/userFiles-ecdd3482-80c3-49ed-a59e-33ae087a1e34/fetchFileTemp1602954615731799240.tmp
+26/12/18 06:33:53 INFO Executor: Adding file:/tmp/spark-031243be-dc3d-4272-ac43-cb281acc712b/userFiles-ecdd3482-80c3-49ed-a59e-33ae087a1e34/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/18 06:33:53 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 34321.
+26/12/18 06:33:53 INFO NettyBlockTransferService: Server created on 65bd0999553a:34321
+26/12/18 06:33:53 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/18 06:33:53 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 34321, None)
+26/12/18 06:33:53 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:34321 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 34321, None)
+26/12/18 06:33:53 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 34321, None)
+26/12/18 06:33:53 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 34321, None)
+26/12/18 06:33:53 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797575632999/events_1_local-1797575632999.zstd
+PASS corrections_applied: 1 golden groups, 1 now
+PASS events: 24 golden groups, 24 now
+PASS order_lines: 24 golden groups, 24 now
+PASS orders: 24 golden groups, 24 now
+PASS products: 1 golden groups, 1 now
+PASS promo_windows: 1 golden groups, 1 now
+PASS promotions: 1 golden groups, 1 now
+PASS rejects: 5 golden groups, 5 now
+26/12/18 06:34:16 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+PASS promo_performance: 74 golden rows, 74 now; golden EXCEPT now = 0, now EXCEPT golden = 0
+PASS
+2026-12-18T06:34:17Z STEP 2 capture
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/18 06:34:20 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/18 06:34:22 INFO SparkContext: Running Spark version 4.1.2
+26/12/18 06:34:22 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 06:34:22 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 06:34:22 INFO ResourceUtils: ==============================================================
+26/12/18 06:34:22 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/18 06:34:22 INFO ResourceUtils: ==============================================================
+26/12/18 06:34:22 INFO SparkContext: Submitted application: rollback_rehearsal_capture
+26/12/18 06:34:22 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 06:34:22 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 06:34:22 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 06:34:22 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 06:34:22 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 06:34:22 INFO Utils: Successfully started service 'sparkDriver' on port 36107.
+26/12/18 06:34:22 INFO SparkEnv: Registering MapOutputTracker
+26/12/18 06:34:22 INFO SparkEnv: Registering BlockManagerMaster
+26/12/18 06:34:22 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/18 06:34:22 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/18 06:34:22 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/18 06:34:23 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-c388a241-046c-45f6-a70c-b3345a8c5bf8
+26/12/18 06:34:23 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/18 06:34:23 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/18 06:34:23 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/18 06:34:23 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:36107/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797575662539
+26/12/18 06:34:23 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/18 06:34:23 INFO ResourceProfile: Limiting resource is cpu
+26/12/18 06:34:23 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/18 06:34:23 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 06:34:23 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 06:34:23 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 06:34:23 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 06:34:23 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 06:34:23 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/18 06:34:23 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 06:34:23 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 06:34:23 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/18 06:34:23 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@5e2fe76 for default.
+26/12/18 06:34:23 INFO Executor: Fetching spark://65bd0999553a:36107/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797575662539
+26/12/18 06:34:23 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:36107 after 41 ms (0 ms spent in bootstraps)
+26/12/18 06:34:23 INFO Utils: Fetching spark://65bd0999553a:36107/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-0a4564b6-4b2f-4378-b5da-bdf14a91799d/userFiles-f2921e70-92f0-4ba7-b4f3-2e9aa0cd5a05/fetchFileTemp13512628671412535330.tmp
+26/12/18 06:34:24 INFO Executor: Adding file:/tmp/spark-0a4564b6-4b2f-4378-b5da-bdf14a91799d/userFiles-f2921e70-92f0-4ba7-b4f3-2e9aa0cd5a05/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/18 06:34:24 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 36183.
+26/12/18 06:34:24 INFO NettyBlockTransferService: Server created on 65bd0999553a:36183
+26/12/18 06:34:24 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/18 06:34:24 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 36183, None)
+26/12/18 06:34:24 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:36183 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 36183, None)
+26/12/18 06:34:24 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 36183, None)
+26/12/18 06:34:24 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 36183, None)
+26/12/18 06:34:24 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797575663674/events_1_local-1797575663674.zstd
+2026-12-18 06:34:34,819 INFO rollback_rehearsal captured source_files         snapshot 1223630462193698617 schema 0 spec []
+2026-12-18 06:34:34,820 INFO rollback_rehearsal captured products             snapshot 8314579304951236201 schema 0 spec []
+2026-12-18 06:34:34,821 INFO rollback_rehearsal captured promotions           snapshot 4882762084617704025 schema 0 spec []
+2026-12-18 06:34:34,822 INFO rollback_rehearsal captured events               snapshot 3553519577823212677 schema 6 spec ['Part 0 days(event_ts)']
+2026-12-18 06:34:34,826 INFO rollback_rehearsal captured rejects              snapshot 6006541373628371935 schema 4 spec []
+2026-12-18 06:34:34,827 INFO rollback_rehearsal captured order_lines          snapshot 8642555719871382029 schema 2 spec ['Part 0 months(order_ts)']
+2026-12-18 06:34:34,828 INFO rollback_rehearsal captured corrections_applied  snapshot 1479947747048278600 schema 0 spec []
+2026-12-18 06:34:34,829 INFO rollback_rehearsal captured reconciliation       snapshot 2235337085334452252 schema 2 spec []
+2026-12-18 06:34:34,830 INFO rollback_rehearsal captured promo_windows        snapshot 6604547298551325585 schema 0 spec []
+2026-12-18 06:34:34,831 INFO rollback_rehearsal captured promo_performance    snapshot 2050268173851404382 schema 5 spec []
+2026-12-18T06:34:35Z STEP 3 month run 2026-02
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/18 06:34:37 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-12-18 06:34:39,316 INFO build_history run 20261218T063439Z-7cd0cd2f dataset=dev namespace=lake.kk_dev month=2026-02
+2026-12-18 06:34:39,317 INFO build_history START schema gate
+2026-12-18 06:34:39,839 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev_2026-02.json
+2026-12-18 06:34:39,840 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-18 06:34:39,841 INFO build_history END schema gate ok in 0.5s files=64 skipped_hidden=1 events_new=117671 corrections=35 order_lines=106023 products=1200 promotions=74
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/18 06:34:40 INFO SparkContext: Running Spark version 4.1.2
+26/12/18 06:34:40 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 06:34:40 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 06:34:40 INFO ResourceUtils: ==============================================================
+26/12/18 06:34:40 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/18 06:34:40 INFO ResourceUtils: ==============================================================
+26/12/18 06:34:40 INFO SparkContext: Submitted application: build_history_dev
+26/12/18 06:34:40 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 06:34:40 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 06:34:40 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 06:34:40 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 06:34:40 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 06:34:40 INFO Utils: Successfully started service 'sparkDriver' on port 44877.
+26/12/18 06:34:40 INFO SparkEnv: Registering MapOutputTracker
+26/12/18 06:34:40 INFO SparkEnv: Registering BlockManagerMaster
+26/12/18 06:34:40 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/18 06:34:40 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/18 06:34:40 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/18 06:34:40 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-0b33552c-0c3c-4142-b3f5-66063612d804
+26/12/18 06:34:40 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/18 06:34:40 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/18 06:34:41 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/18 06:34:41 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:44877/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797575680265
+26/12/18 06:34:41 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/18 06:34:41 INFO ResourceProfile: Limiting resource is cpu
+26/12/18 06:34:41 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/18 06:34:41 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 06:34:41 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 06:34:41 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 06:34:41 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 06:34:41 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 06:34:41 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/18 06:34:41 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 06:34:41 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 06:34:41 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/18 06:34:41 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@27d97b78 for default.
+26/12/18 06:34:41 INFO Executor: Fetching spark://65bd0999553a:44877/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797575680265
+26/12/18 06:34:41 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:44877 after 39 ms (0 ms spent in bootstraps)
+26/12/18 06:34:41 INFO Utils: Fetching spark://65bd0999553a:44877/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-645d601f-8c56-44d3-8773-c4cf6a325f1a/userFiles-2a3d3176-f275-49bb-b16d-2731ec87e0b9/fetchFileTemp2531772325035077274.tmp
+26/12/18 06:34:41 INFO Executor: Adding file:/tmp/spark-645d601f-8c56-44d3-8773-c4cf6a325f1a/userFiles-2a3d3176-f275-49bb-b16d-2731ec87e0b9/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/18 06:34:41 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 41979.
+26/12/18 06:34:41 INFO NettyBlockTransferService: Server created on 65bd0999553a:41979
+26/12/18 06:34:41 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/18 06:34:41 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 41979, None)
+26/12/18 06:34:41 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:41979 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 41979, None)
+26/12/18 06:34:41 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 41979, None)
+26/12/18 06:34:41 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 41979, None)
+26/12/18 06:34:42 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797575681227/events_1_local-1797575681227.zstd
+2026-12-18 06:34:44,571 INFO build_history START source files
+2026-12-18 06:34:48,951 INFO build_history END source files ok in 4.4s source_files.known=9226 source_files.added=0 rejects.migrated=False
+2026-12-18 06:34:49,920 INFO build_history month 2026-02 allow_shrink=False scope {'bounds': ['2026-02-01 00:00:00', '2026-03-01 00:00:00'], 'raw_range': ['2026-01-31 23:58:00', '2026-03-01 01:02:00'], 'purchase_range': ['2026-01-31 22:51:00', '2026-03-01 01:09:00']}
+2026-12-18 06:34:49,921 INFO build_history START events 2026-02
+26/12/18 06:35:05 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+2026-12-18 06:35:08,163 INFO build_history END events 2026-02 ok in 18.2s events_new.kept=88361 events_new.DUPLICATE_EVENT=8242
+2026-12-18 06:35:08,250 INFO build_history lineage {'from_step': None, 'full_rebuild': False, 'reused_snapshots': {'products': 8314579304951236201, 'promotions': 4882762084617704025}, 'order_lines_from_events_snapshot': 4582106695783093447}
+2026-12-18 06:35:08,251 INFO build_history START order lines 2026-02
+2026-12-18 06:35:38,280 INFO build_history END order lines 2026-02 ok in 30.0s order_lines.kept=4287 rule.ORDER_TS_APP_PLUS_1H=1907 rule.PURCHASE_EVENT=2380 orders=2418 product_not_in_catalogue=0
+2026-12-18 06:35:38,281 INFO build_history START corrections 2026-02
+2026-12-18 06:35:42,359 INFO build_history corrections verify no correction for this month: no MERGE
+2026-12-18 06:35:42,361 INFO build_history END corrections 2026-02 ok in 4.1s corrections.applied=0 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=0 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=0 corrections_applied.removed_for_month=0
+2026-12-18 06:35:42,364 INFO build_history START reconcile 2026-02
+2026-12-18 06:36:04,950 INFO build_history balance events_new 2026-02 raw=96603 curated=88361 rejected=8242 {"DUPLICATE_EVENT": 8242} OK
+2026-12-18 06:36:04,951 INFO build_history balance corrections None raw=35 curated=28 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-18 06:36:04,953 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}; order-line rows read 4290
+2026-12-18 06:36:05,489 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-18 06:36:05,490 INFO build_history END reconcile 2026-02 ok in 23.1s 
+2026-12-18 06:36:05,492 INFO build_history START promo performance
+2026-12-18 06:36:21,456 INFO build_history END promo performance ok in 16.0s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=5655 coded_lines_outside_window=38 snapshots={'events': 4582106695783093447, 'order_lines': 6377026824343248654}
+2026-12-18T06:36:23Z STEP 4 rollback
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/18 06:36:25 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/18 06:36:27 INFO SparkContext: Running Spark version 4.1.2
+26/12/18 06:36:27 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 06:36:27 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 06:36:27 INFO ResourceUtils: ==============================================================
+26/12/18 06:36:27 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/18 06:36:27 INFO ResourceUtils: ==============================================================
+26/12/18 06:36:27 INFO SparkContext: Submitted application: rollback_rehearsal_rollback
+26/12/18 06:36:27 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 06:36:27 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 06:36:27 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 06:36:27 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 06:36:27 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 06:36:27 INFO Utils: Successfully started service 'sparkDriver' on port 46789.
+26/12/18 06:36:27 INFO SparkEnv: Registering MapOutputTracker
+26/12/18 06:36:27 INFO SparkEnv: Registering BlockManagerMaster
+26/12/18 06:36:27 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/18 06:36:27 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/18 06:36:27 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/18 06:36:27 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-ee891f44-f7d4-49f6-b265-853e28472eef
+26/12/18 06:36:28 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/18 06:36:28 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/18 06:36:28 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/18 06:36:28 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:46789/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797575787422
+26/12/18 06:36:28 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/18 06:36:28 INFO ResourceProfile: Limiting resource is cpu
+26/12/18 06:36:28 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/18 06:36:28 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 06:36:28 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 06:36:28 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 06:36:28 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 06:36:28 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 06:36:28 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/18 06:36:28 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 06:36:28 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 06:36:28 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/18 06:36:28 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@27d97b78 for default.
+26/12/18 06:36:28 INFO Executor: Fetching spark://65bd0999553a:46789/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797575787422
+26/12/18 06:36:28 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:46789 after 31 ms (0 ms spent in bootstraps)
+26/12/18 06:36:28 INFO Utils: Fetching spark://65bd0999553a:46789/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-f0f0e34a-b2c4-4ab2-9840-c797b5863a22/userFiles-a1fe4226-6a68-40ee-8e60-73f082e01ea4/fetchFileTemp15051176830166631053.tmp
+26/12/18 06:36:28 INFO Executor: Adding file:/tmp/spark-f0f0e34a-b2c4-4ab2-9840-c797b5863a22/userFiles-a1fe4226-6a68-40ee-8e60-73f082e01ea4/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/18 06:36:28 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 36217.
+26/12/18 06:36:28 INFO NettyBlockTransferService: Server created on 65bd0999553a:36217
+26/12/18 06:36:28 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/18 06:36:28 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 36217, None)
+26/12/18 06:36:29 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:36217 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 36217, None)
+26/12/18 06:36:29 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 36217, None)
+26/12/18 06:36:29 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 36217, None)
+26/12/18 06:36:29 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797575788442/events_1_local-1797575788442.zstd
+2026-12-18 06:36:36,492 INFO rollback_rehearsal PASS source_files         snapshot 1223630462193698617 schema 0 spec [] (captured {'snapshot': 1223630462193698617, 'schema_id': 0, 'spec': []})
+2026-12-18 06:36:37,048 INFO rollback_rehearsal PASS products             snapshot 8314579304951236201 schema 0 spec [] (captured {'snapshot': 8314579304951236201, 'schema_id': 0, 'spec': []})
+2026-12-18 06:36:37,630 INFO rollback_rehearsal PASS promotions           snapshot 4882762084617704025 schema 0 spec [] (captured {'snapshot': 4882762084617704025, 'schema_id': 0, 'spec': []})
+26/12/18 06:36:37 WARN Spark3Util: Failed to load catalog: kk_dev
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.connector.catalog.Catalogs$.load(Catalogs.scala:57)
+	at org.apache.spark.sql.connector.catalog.CatalogManager.$anonfun$catalog$1(CatalogManager.scala:56)
+	at scala.collection.mutable.HashMap.getOrElseUpdate(HashMap.scala:469)
+	at org.apache.spark.sql.connector.catalog.CatalogManager.catalog(CatalogManager.scala:56)
+	at org.apache.iceberg.spark.Spark3Util.lambda$catalogAndIdentifier$4(Spark3Util.java:836)
+	at org.apache.iceberg.spark.SparkUtil.catalogAndIdentifier(SparkUtil.java:122)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:832)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:787)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:799)
+	at org.apache.iceberg.spark.procedures.ProcedureInput.catalogAndIdent(ProcedureInput.java:243)
+	at org.apache.iceberg.spark.procedures.ProcedureInput.ident(ProcedureInput.java:215)
+	at org.apache.iceberg.spark.procedures.RollbackToSnapshotProcedure.call(RollbackToSnapshotProcedure.java:88)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.org$apache$spark$sql$catalyst$analysis$InvokeProcedures$$invoke(InvokeProcedures.scala:48)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures$$anonfun$apply$1.applyOrElse(InvokeProcedures.scala:40)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures$$anonfun$apply$1.applyOrElse(InvokeProcedures.scala:36)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsDownWithPruning$2(AnalysisHelper.scala:200)
+	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:107)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsDownWithPruning$1(AnalysisHelper.scala:200)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.allowInvokingTransformsInAnalyzer(AnalysisHelper.scala:416)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsDownWithPruning(AnalysisHelper.scala:198)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsDownWithPruning$(AnalysisHelper.scala:194)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsDownWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsWithPruning(AnalysisHelper.scala:100)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsWithPruning$(AnalysisHelper.scala:97)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperators(AnalysisHelper.scala:77)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperators$(AnalysisHelper.scala:76)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperators(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.apply(InvokeProcedures.scala:36)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.apply(InvokeProcedures.scala:34)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$2(RuleExecutor.scala:248)
+	at scala.collection.LinearSeqOps.foldLeft(LinearSeq.scala:183)
+	at scala.collection.LinearSeqOps.foldLeft$(LinearSeq.scala:179)
+	at scala.collection.immutable.List.foldLeft(List.scala:79)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1(RuleExecutor.scala:245)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1$adapted(RuleExecutor.scala:237)
+	at scala.collection.immutable.List.foreach(List.scala:323)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.execute(RuleExecutor.scala:237)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.org$apache$spark$sql$catalyst$analysis$Analyzer$$executeSameContext(Analyzer.scala:343)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$execute$1(Analyzer.scala:339)
+	at org.apache.spark.sql.catalyst.analysis.AnalysisContext$.withNewAnalysisContext(Analyzer.scala:224)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:339)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:289)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$executeAndTrack$1(RuleExecutor.scala:207)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker$.withTracker(QueryPlanningTracker.scala:89)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.executeAndTrack(RuleExecutor.scala:207)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.resolveInFixedPoint(HybridAnalyzer.scala:236)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.$anonfun$apply$1(HybridAnalyzer.scala:91)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.withTrackedAnalyzerBridgeState(HybridAnalyzer.scala:122)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.apply(HybridAnalyzer.scala:84)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$executeAndCheck$1(Analyzer.scala:322)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.markInAnalyzer(AnalysisHelper.scala:423)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.executeAndCheck(Analyzer.scala:322)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$2(QueryExecution.scala:139)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:148)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:330)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:330)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:329)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$1(QueryExecution.scala:139)
+	at scala.util.Try$.apply(Try.scala:217)
+	at org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1392)
+	at org.apache.spark.util.LazyTry.tryT$lzycompute(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.tryT(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.get(LazyTry.scala:58)
+	at org.apache.spark.sql.execution.QueryExecution.analyzed(QueryExecution.scala:150)
+	at org.apache.spark.sql.execution.QueryExecution.assertAnalyzed(QueryExecution.scala:90)
+	at org.apache.spark.sql.classic.Dataset$.$anonfun$ofRows$5(Dataset.scala:138)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.classic.Dataset$.ofRows(Dataset.scala:135)
+	at org.apache.spark.sql.classic.SparkSession.$anonfun$sql$1(SparkSession.scala:532)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:502)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:537)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:92)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:75)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:52)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:108)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-18 06:36:37,929 INFO rollback_rehearsal rolled back events: 4582106695783093447 -> 3553519577823212677
+2026-12-18 06:36:38,293 INFO rollback_rehearsal PASS events               snapshot 3553519577823212677 schema 6 spec ['Part 0 days(event_ts)'] (captured {'snapshot': 3553519577823212677, 'schema_id': 6, 'spec': ['Part 0 days(event_ts)']})
+26/12/18 06:36:38 WARN Spark3Util: Failed to load catalog: kk_dev
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.connector.catalog.Catalogs$.load(Catalogs.scala:57)
+	at org.apache.spark.sql.connector.catalog.CatalogManager.$anonfun$catalog$1(CatalogManager.scala:56)
+	at scala.collection.mutable.HashMap.getOrElseUpdate(HashMap.scala:469)
+	at org.apache.spark.sql.connector.catalog.CatalogManager.catalog(CatalogManager.scala:56)
+	at org.apache.iceberg.spark.Spark3Util.lambda$catalogAndIdentifier$4(Spark3Util.java:836)
+	at org.apache.iceberg.spark.SparkUtil.catalogAndIdentifier(SparkUtil.java:122)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:832)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:787)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:799)
+	at org.apache.iceberg.spark.procedures.ProcedureInput.catalogAndIdent(ProcedureInput.java:243)
+	at org.apache.iceberg.spark.procedures.ProcedureInput.ident(ProcedureInput.java:215)
+	at org.apache.iceberg.spark.procedures.RollbackToSnapshotProcedure.call(RollbackToSnapshotProcedure.java:88)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.org$apache$spark$sql$catalyst$analysis$InvokeProcedures$$invoke(InvokeProcedures.scala:48)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures$$anonfun$apply$1.applyOrElse(InvokeProcedures.scala:40)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures$$anonfun$apply$1.applyOrElse(InvokeProcedures.scala:36)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsDownWithPruning$2(AnalysisHelper.scala:200)
+	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:107)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsDownWithPruning$1(AnalysisHelper.scala:200)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.allowInvokingTransformsInAnalyzer(AnalysisHelper.scala:416)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsDownWithPruning(AnalysisHelper.scala:198)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsDownWithPruning$(AnalysisHelper.scala:194)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsDownWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsWithPruning(AnalysisHelper.scala:100)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsWithPruning$(AnalysisHelper.scala:97)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperators(AnalysisHelper.scala:77)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperators$(AnalysisHelper.scala:76)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperators(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.apply(InvokeProcedures.scala:36)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.apply(InvokeProcedures.scala:34)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$2(RuleExecutor.scala:248)
+	at scala.collection.LinearSeqOps.foldLeft(LinearSeq.scala:183)
+	at scala.collection.LinearSeqOps.foldLeft$(LinearSeq.scala:179)
+	at scala.collection.immutable.List.foldLeft(List.scala:79)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1(RuleExecutor.scala:245)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1$adapted(RuleExecutor.scala:237)
+	at scala.collection.immutable.List.foreach(List.scala:323)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.execute(RuleExecutor.scala:237)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.org$apache$spark$sql$catalyst$analysis$Analyzer$$executeSameContext(Analyzer.scala:343)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$execute$1(Analyzer.scala:339)
+	at org.apache.spark.sql.catalyst.analysis.AnalysisContext$.withNewAnalysisContext(Analyzer.scala:224)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:339)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:289)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$executeAndTrack$1(RuleExecutor.scala:207)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker$.withTracker(QueryPlanningTracker.scala:89)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.executeAndTrack(RuleExecutor.scala:207)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.resolveInFixedPoint(HybridAnalyzer.scala:236)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.$anonfun$apply$1(HybridAnalyzer.scala:91)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.withTrackedAnalyzerBridgeState(HybridAnalyzer.scala:122)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.apply(HybridAnalyzer.scala:84)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$executeAndCheck$1(Analyzer.scala:322)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.markInAnalyzer(AnalysisHelper.scala:423)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.executeAndCheck(Analyzer.scala:322)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$2(QueryExecution.scala:139)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:148)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:330)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:330)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:329)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$1(QueryExecution.scala:139)
+	at scala.util.Try$.apply(Try.scala:217)
+	at org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1392)
+	at org.apache.spark.util.LazyTry.tryT$lzycompute(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.tryT(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.get(LazyTry.scala:58)
+	at org.apache.spark.sql.execution.QueryExecution.analyzed(QueryExecution.scala:150)
+	at org.apache.spark.sql.execution.QueryExecution.assertAnalyzed(QueryExecution.scala:90)
+	at org.apache.spark.sql.classic.Dataset$.$anonfun$ofRows$5(Dataset.scala:138)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.classic.Dataset$.ofRows(Dataset.scala:135)
+	at org.apache.spark.sql.classic.SparkSession.$anonfun$sql$1(SparkSession.scala:532)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:502)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:537)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:92)
+	at jdk.internal.reflect.GeneratedMethodAccessor67.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:52)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:108)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-18 06:36:38,470 INFO rollback_rehearsal rolled back rejects: 7491116923788282896 -> 6006541373628371935
+2026-12-18 06:36:38,733 INFO rollback_rehearsal PASS rejects              snapshot 6006541373628371935 schema 4 spec [] (captured {'snapshot': 6006541373628371935, 'schema_id': 4, 'spec': []})
+26/12/18 06:36:38 WARN Spark3Util: Failed to load catalog: kk_dev
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.connector.catalog.Catalogs$.load(Catalogs.scala:57)
+	at org.apache.spark.sql.connector.catalog.CatalogManager.$anonfun$catalog$1(CatalogManager.scala:56)
+	at scala.collection.mutable.HashMap.getOrElseUpdate(HashMap.scala:469)
+	at org.apache.spark.sql.connector.catalog.CatalogManager.catalog(CatalogManager.scala:56)
+	at org.apache.iceberg.spark.Spark3Util.lambda$catalogAndIdentifier$4(Spark3Util.java:836)
+	at org.apache.iceberg.spark.SparkUtil.catalogAndIdentifier(SparkUtil.java:122)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:832)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:787)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:799)
+	at org.apache.iceberg.spark.procedures.ProcedureInput.catalogAndIdent(ProcedureInput.java:243)
+	at org.apache.iceberg.spark.procedures.ProcedureInput.ident(ProcedureInput.java:215)
+	at org.apache.iceberg.spark.procedures.RollbackToSnapshotProcedure.call(RollbackToSnapshotProcedure.java:88)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.org$apache$spark$sql$catalyst$analysis$InvokeProcedures$$invoke(InvokeProcedures.scala:48)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures$$anonfun$apply$1.applyOrElse(InvokeProcedures.scala:40)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures$$anonfun$apply$1.applyOrElse(InvokeProcedures.scala:36)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsDownWithPruning$2(AnalysisHelper.scala:200)
+	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:107)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsDownWithPruning$1(AnalysisHelper.scala:200)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.allowInvokingTransformsInAnalyzer(AnalysisHelper.scala:416)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsDownWithPruning(AnalysisHelper.scala:198)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsDownWithPruning$(AnalysisHelper.scala:194)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsDownWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsWithPruning(AnalysisHelper.scala:100)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsWithPruning$(AnalysisHelper.scala:97)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperators(AnalysisHelper.scala:77)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperators$(AnalysisHelper.scala:76)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperators(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.apply(InvokeProcedures.scala:36)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.apply(InvokeProcedures.scala:34)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$2(RuleExecutor.scala:248)
+	at scala.collection.LinearSeqOps.foldLeft(LinearSeq.scala:183)
+	at scala.collection.LinearSeqOps.foldLeft$(LinearSeq.scala:179)
+	at scala.collection.immutable.List.foldLeft(List.scala:79)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1(RuleExecutor.scala:245)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1$adapted(RuleExecutor.scala:237)
+	at scala.collection.immutable.List.foreach(List.scala:323)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.execute(RuleExecutor.scala:237)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.org$apache$spark$sql$catalyst$analysis$Analyzer$$executeSameContext(Analyzer.scala:343)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$execute$1(Analyzer.scala:339)
+	at org.apache.spark.sql.catalyst.analysis.AnalysisContext$.withNewAnalysisContext(Analyzer.scala:224)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:339)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:289)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$executeAndTrack$1(RuleExecutor.scala:207)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker$.withTracker(QueryPlanningTracker.scala:89)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.executeAndTrack(RuleExecutor.scala:207)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.resolveInFixedPoint(HybridAnalyzer.scala:236)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.$anonfun$apply$1(HybridAnalyzer.scala:91)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.withTrackedAnalyzerBridgeState(HybridAnalyzer.scala:122)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.apply(HybridAnalyzer.scala:84)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$executeAndCheck$1(Analyzer.scala:322)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.markInAnalyzer(AnalysisHelper.scala:423)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.executeAndCheck(Analyzer.scala:322)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$2(QueryExecution.scala:139)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:148)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:330)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:330)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:329)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$1(QueryExecution.scala:139)
+	at scala.util.Try$.apply(Try.scala:217)
+	at org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1392)
+	at org.apache.spark.util.LazyTry.tryT$lzycompute(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.tryT(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.get(LazyTry.scala:58)
+	at org.apache.spark.sql.execution.QueryExecution.analyzed(QueryExecution.scala:150)
+	at org.apache.spark.sql.execution.QueryExecution.assertAnalyzed(QueryExecution.scala:90)
+	at org.apache.spark.sql.classic.Dataset$.$anonfun$ofRows$5(Dataset.scala:138)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.classic.Dataset$.ofRows(Dataset.scala:135)
+	at org.apache.spark.sql.classic.SparkSession.$anonfun$sql$1(SparkSession.scala:532)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:502)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:537)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:92)
+	at jdk.internal.reflect.GeneratedMethodAccessor67.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:52)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:108)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-18 06:36:38,994 INFO rollback_rehearsal rolled back order_lines: 6377026824343248654 -> 8642555719871382029
+2026-12-18 06:36:39,296 INFO rollback_rehearsal PASS order_lines          snapshot 8642555719871382029 schema 2 spec ['Part 0 months(order_ts)'] (captured {'snapshot': 8642555719871382029, 'schema_id': 2, 'spec': ['Part 0 months(order_ts)']})
+2026-12-18 06:36:39,806 INFO rollback_rehearsal PASS corrections_applied  snapshot 1479947747048278600 schema 0 spec [] (captured {'snapshot': 1479947747048278600, 'schema_id': 0, 'spec': []})
+26/12/18 06:36:39 WARN Spark3Util: Failed to load catalog: kk_dev
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.connector.catalog.Catalogs$.load(Catalogs.scala:57)
+	at org.apache.spark.sql.connector.catalog.CatalogManager.$anonfun$catalog$1(CatalogManager.scala:56)
+	at scala.collection.mutable.HashMap.getOrElseUpdate(HashMap.scala:469)
+	at org.apache.spark.sql.connector.catalog.CatalogManager.catalog(CatalogManager.scala:56)
+	at org.apache.iceberg.spark.Spark3Util.lambda$catalogAndIdentifier$4(Spark3Util.java:836)
+	at org.apache.iceberg.spark.SparkUtil.catalogAndIdentifier(SparkUtil.java:122)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:832)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:787)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:799)
+	at org.apache.iceberg.spark.procedures.ProcedureInput.catalogAndIdent(ProcedureInput.java:243)
+	at org.apache.iceberg.spark.procedures.ProcedureInput.ident(ProcedureInput.java:215)
+	at org.apache.iceberg.spark.procedures.RollbackToSnapshotProcedure.call(RollbackToSnapshotProcedure.java:88)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.org$apache$spark$sql$catalyst$analysis$InvokeProcedures$$invoke(InvokeProcedures.scala:48)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures$$anonfun$apply$1.applyOrElse(InvokeProcedures.scala:40)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures$$anonfun$apply$1.applyOrElse(InvokeProcedures.scala:36)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsDownWithPruning$2(AnalysisHelper.scala:200)
+	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:107)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsDownWithPruning$1(AnalysisHelper.scala:200)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.allowInvokingTransformsInAnalyzer(AnalysisHelper.scala:416)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsDownWithPruning(AnalysisHelper.scala:198)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsDownWithPruning$(AnalysisHelper.scala:194)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsDownWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsWithPruning(AnalysisHelper.scala:100)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsWithPruning$(AnalysisHelper.scala:97)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperators(AnalysisHelper.scala:77)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperators$(AnalysisHelper.scala:76)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperators(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.apply(InvokeProcedures.scala:36)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.apply(InvokeProcedures.scala:34)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$2(RuleExecutor.scala:248)
+	at scala.collection.LinearSeqOps.foldLeft(LinearSeq.scala:183)
+	at scala.collection.LinearSeqOps.foldLeft$(LinearSeq.scala:179)
+	at scala.collection.immutable.List.foldLeft(List.scala:79)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1(RuleExecutor.scala:245)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1$adapted(RuleExecutor.scala:237)
+	at scala.collection.immutable.List.foreach(List.scala:323)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.execute(RuleExecutor.scala:237)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.org$apache$spark$sql$catalyst$analysis$Analyzer$$executeSameContext(Analyzer.scala:343)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$execute$1(Analyzer.scala:339)
+	at org.apache.spark.sql.catalyst.analysis.AnalysisContext$.withNewAnalysisContext(Analyzer.scala:224)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:339)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:289)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$executeAndTrack$1(RuleExecutor.scala:207)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker$.withTracker(QueryPlanningTracker.scala:89)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.executeAndTrack(RuleExecutor.scala:207)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.resolveInFixedPoint(HybridAnalyzer.scala:236)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.$anonfun$apply$1(HybridAnalyzer.scala:91)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.withTrackedAnalyzerBridgeState(HybridAnalyzer.scala:122)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.apply(HybridAnalyzer.scala:84)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$executeAndCheck$1(Analyzer.scala:322)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.markInAnalyzer(AnalysisHelper.scala:423)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.executeAndCheck(Analyzer.scala:322)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$2(QueryExecution.scala:139)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:148)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:330)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:330)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:329)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$1(QueryExecution.scala:139)
+	at scala.util.Try$.apply(Try.scala:217)
+	at org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1392)
+	at org.apache.spark.util.LazyTry.tryT$lzycompute(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.tryT(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.get(LazyTry.scala:58)
+	at org.apache.spark.sql.execution.QueryExecution.analyzed(QueryExecution.scala:150)
+	at org.apache.spark.sql.execution.QueryExecution.assertAnalyzed(QueryExecution.scala:90)
+	at org.apache.spark.sql.classic.Dataset$.$anonfun$ofRows$5(Dataset.scala:138)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.classic.Dataset$.ofRows(Dataset.scala:135)
+	at org.apache.spark.sql.classic.SparkSession.$anonfun$sql$1(SparkSession.scala:532)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:502)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:537)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:92)
+	at jdk.internal.reflect.GeneratedMethodAccessor67.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:52)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:108)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-18 06:36:40,007 INFO rollback_rehearsal rolled back reconciliation: 8109994473188823835 -> 2235337085334452252
+2026-12-18 06:36:40,285 INFO rollback_rehearsal PASS reconciliation       snapshot 2235337085334452252 schema 2 spec [] (captured {'snapshot': 2235337085334452252, 'schema_id': 2, 'spec': []})
+26/12/18 06:36:40 WARN Spark3Util: Failed to load catalog: kk_dev
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.connector.catalog.Catalogs$.load(Catalogs.scala:57)
+	at org.apache.spark.sql.connector.catalog.CatalogManager.$anonfun$catalog$1(CatalogManager.scala:56)
+	at scala.collection.mutable.HashMap.getOrElseUpdate(HashMap.scala:469)
+	at org.apache.spark.sql.connector.catalog.CatalogManager.catalog(CatalogManager.scala:56)
+	at org.apache.iceberg.spark.Spark3Util.lambda$catalogAndIdentifier$4(Spark3Util.java:836)
+	at org.apache.iceberg.spark.SparkUtil.catalogAndIdentifier(SparkUtil.java:122)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:832)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:787)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:799)
+	at org.apache.iceberg.spark.procedures.ProcedureInput.catalogAndIdent(ProcedureInput.java:243)
+	at org.apache.iceberg.spark.procedures.ProcedureInput.ident(ProcedureInput.java:215)
+	at org.apache.iceberg.spark.procedures.RollbackToSnapshotProcedure.call(RollbackToSnapshotProcedure.java:88)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.org$apache$spark$sql$catalyst$analysis$InvokeProcedures$$invoke(InvokeProcedures.scala:48)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures$$anonfun$apply$1.applyOrElse(InvokeProcedures.scala:40)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures$$anonfun$apply$1.applyOrElse(InvokeProcedures.scala:36)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsDownWithPruning$2(AnalysisHelper.scala:200)
+	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:107)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsDownWithPruning$1(AnalysisHelper.scala:200)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.allowInvokingTransformsInAnalyzer(AnalysisHelper.scala:416)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsDownWithPruning(AnalysisHelper.scala:198)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsDownWithPruning$(AnalysisHelper.scala:194)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsDownWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsWithPruning(AnalysisHelper.scala:100)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsWithPruning$(AnalysisHelper.scala:97)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperators(AnalysisHelper.scala:77)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperators$(AnalysisHelper.scala:76)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperators(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.apply(InvokeProcedures.scala:36)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.apply(InvokeProcedures.scala:34)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$2(RuleExecutor.scala:248)
+	at scala.collection.LinearSeqOps.foldLeft(LinearSeq.scala:183)
+	at scala.collection.LinearSeqOps.foldLeft$(LinearSeq.scala:179)
+	at scala.collection.immutable.List.foldLeft(List.scala:79)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1(RuleExecutor.scala:245)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1$adapted(RuleExecutor.scala:237)
+	at scala.collection.immutable.List.foreach(List.scala:323)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.execute(RuleExecutor.scala:237)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.org$apache$spark$sql$catalyst$analysis$Analyzer$$executeSameContext(Analyzer.scala:343)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$execute$1(Analyzer.scala:339)
+	at org.apache.spark.sql.catalyst.analysis.AnalysisContext$.withNewAnalysisContext(Analyzer.scala:224)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:339)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:289)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$executeAndTrack$1(RuleExecutor.scala:207)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker$.withTracker(QueryPlanningTracker.scala:89)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.executeAndTrack(RuleExecutor.scala:207)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.resolveInFixedPoint(HybridAnalyzer.scala:236)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.$anonfun$apply$1(HybridAnalyzer.scala:91)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.withTrackedAnalyzerBridgeState(HybridAnalyzer.scala:122)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.apply(HybridAnalyzer.scala:84)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$executeAndCheck$1(Analyzer.scala:322)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.markInAnalyzer(AnalysisHelper.scala:423)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.executeAndCheck(Analyzer.scala:322)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$2(QueryExecution.scala:139)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:148)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:330)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:330)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:329)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$1(QueryExecution.scala:139)
+	at scala.util.Try$.apply(Try.scala:217)
+	at org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1392)
+	at org.apache.spark.util.LazyTry.tryT$lzycompute(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.tryT(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.get(LazyTry.scala:58)
+	at org.apache.spark.sql.execution.QueryExecution.analyzed(QueryExecution.scala:150)
+	at org.apache.spark.sql.execution.QueryExecution.assertAnalyzed(QueryExecution.scala:90)
+	at org.apache.spark.sql.classic.Dataset$.$anonfun$ofRows$5(Dataset.scala:138)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.classic.Dataset$.ofRows(Dataset.scala:135)
+	at org.apache.spark.sql.classic.SparkSession.$anonfun$sql$1(SparkSession.scala:532)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:502)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:537)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:92)
+	at jdk.internal.reflect.GeneratedMethodAccessor67.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:52)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:108)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-18 06:36:40,412 INFO rollback_rehearsal rolled back promo_windows: 8577009505017657174 -> 6604547298551325585
+2026-12-18 06:36:40,732 INFO rollback_rehearsal PASS promo_windows        snapshot 6604547298551325585 schema 0 spec [] (captured {'snapshot': 6604547298551325585, 'schema_id': 0, 'spec': []})
+26/12/18 06:36:40 WARN Spark3Util: Failed to load catalog: kk_dev
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.connector.catalog.Catalogs$.load(Catalogs.scala:57)
+	at org.apache.spark.sql.connector.catalog.CatalogManager.$anonfun$catalog$1(CatalogManager.scala:56)
+	at scala.collection.mutable.HashMap.getOrElseUpdate(HashMap.scala:469)
+	at org.apache.spark.sql.connector.catalog.CatalogManager.catalog(CatalogManager.scala:56)
+	at org.apache.iceberg.spark.Spark3Util.lambda$catalogAndIdentifier$4(Spark3Util.java:836)
+	at org.apache.iceberg.spark.SparkUtil.catalogAndIdentifier(SparkUtil.java:122)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:832)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:787)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:799)
+	at org.apache.iceberg.spark.procedures.ProcedureInput.catalogAndIdent(ProcedureInput.java:243)
+	at org.apache.iceberg.spark.procedures.ProcedureInput.ident(ProcedureInput.java:215)
+	at org.apache.iceberg.spark.procedures.RollbackToSnapshotProcedure.call(RollbackToSnapshotProcedure.java:88)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.org$apache$spark$sql$catalyst$analysis$InvokeProcedures$$invoke(InvokeProcedures.scala:48)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures$$anonfun$apply$1.applyOrElse(InvokeProcedures.scala:40)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures$$anonfun$apply$1.applyOrElse(InvokeProcedures.scala:36)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsDownWithPruning$2(AnalysisHelper.scala:200)
+	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:107)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsDownWithPruning$1(AnalysisHelper.scala:200)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.allowInvokingTransformsInAnalyzer(AnalysisHelper.scala:416)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsDownWithPruning(AnalysisHelper.scala:198)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsDownWithPruning$(AnalysisHelper.scala:194)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsDownWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsWithPruning(AnalysisHelper.scala:100)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsWithPruning$(AnalysisHelper.scala:97)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperators(AnalysisHelper.scala:77)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperators$(AnalysisHelper.scala:76)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperators(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.apply(InvokeProcedures.scala:36)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.apply(InvokeProcedures.scala:34)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$2(RuleExecutor.scala:248)
+	at scala.collection.LinearSeqOps.foldLeft(LinearSeq.scala:183)
+	at scala.collection.LinearSeqOps.foldLeft$(LinearSeq.scala:179)
+	at scala.collection.immutable.List.foldLeft(List.scala:79)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1(RuleExecutor.scala:245)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1$adapted(RuleExecutor.scala:237)
+	at scala.collection.immutable.List.foreach(List.scala:323)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.execute(RuleExecutor.scala:237)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.org$apache$spark$sql$catalyst$analysis$Analyzer$$executeSameContext(Analyzer.scala:343)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$execute$1(Analyzer.scala:339)
+	at org.apache.spark.sql.catalyst.analysis.AnalysisContext$.withNewAnalysisContext(Analyzer.scala:224)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:339)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:289)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$executeAndTrack$1(RuleExecutor.scala:207)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker$.withTracker(QueryPlanningTracker.scala:89)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.executeAndTrack(RuleExecutor.scala:207)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.resolveInFixedPoint(HybridAnalyzer.scala:236)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.$anonfun$apply$1(HybridAnalyzer.scala:91)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.withTrackedAnalyzerBridgeState(HybridAnalyzer.scala:122)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.apply(HybridAnalyzer.scala:84)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$executeAndCheck$1(Analyzer.scala:322)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.markInAnalyzer(AnalysisHelper.scala:423)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.executeAndCheck(Analyzer.scala:322)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$2(QueryExecution.scala:139)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:148)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:330)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:330)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:329)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$1(QueryExecution.scala:139)
+	at scala.util.Try$.apply(Try.scala:217)
+	at org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1392)
+	at org.apache.spark.util.LazyTry.tryT$lzycompute(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.tryT(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.get(LazyTry.scala:58)
+	at org.apache.spark.sql.execution.QueryExecution.analyzed(QueryExecution.scala:150)
+	at org.apache.spark.sql.execution.QueryExecution.assertAnalyzed(QueryExecution.scala:90)
+	at org.apache.spark.sql.classic.Dataset$.$anonfun$ofRows$5(Dataset.scala:138)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.classic.Dataset$.ofRows(Dataset.scala:135)
+	at org.apache.spark.sql.classic.SparkSession.$anonfun$sql$1(SparkSession.scala:532)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:502)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:537)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:92)
+	at jdk.internal.reflect.GeneratedMethodAccessor67.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:52)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:108)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-18 06:36:40,877 INFO rollback_rehearsal rolled back promo_performance: 5077915214953390801 -> 2050268173851404382
+2026-12-18 06:36:41,094 INFO rollback_rehearsal PASS promo_performance    snapshot 2050268173851404382 schema 5 spec [] (captured {'snapshot': 2050268173851404382, 'schema_id': 5, 'spec': []})
+2026-12-18 06:36:41,095 INFO rollback_rehearsal PASS: 10 of 10 tables back to the captured state
+2026-12-18T06:36:41Z STEP 5 golden check after
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/18 06:36:44 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/18 06:36:46 INFO SparkContext: Running Spark version 4.1.2
+26/12/18 06:36:46 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 06:36:46 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 06:36:46 INFO ResourceUtils: ==============================================================
+26/12/18 06:36:46 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/18 06:36:46 INFO ResourceUtils: ==============================================================
+26/12/18 06:36:46 INFO SparkContext: Submitted application: check_golden_dev
+26/12/18 06:36:46 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 06:36:46 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 06:36:46 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 06:36:46 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 06:36:46 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 06:36:46 INFO Utils: Successfully started service 'sparkDriver' on port 36849.
+26/12/18 06:36:46 INFO SparkEnv: Registering MapOutputTracker
+26/12/18 06:36:46 INFO SparkEnv: Registering BlockManagerMaster
+26/12/18 06:36:46 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/18 06:36:46 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/18 06:36:46 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/18 06:36:46 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-b0ad5146-1b62-4dd4-a801-fc8ba958f731
+26/12/18 06:36:46 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/18 06:36:47 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/18 06:36:47 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/18 06:36:47 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:36849/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797575806399
+26/12/18 06:36:47 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/18 06:36:47 INFO ResourceProfile: Limiting resource is cpu
+26/12/18 06:36:47 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/18 06:36:47 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 06:36:47 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 06:36:47 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 06:36:47 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 06:36:47 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 06:36:47 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/18 06:36:47 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 06:36:47 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 06:36:47 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/18 06:36:47 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@2ef85f76 for default.
+26/12/18 06:36:47 INFO Executor: Fetching spark://65bd0999553a:36849/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797575806399
+26/12/18 06:36:47 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:36849 after 28 ms (0 ms spent in bootstraps)
+26/12/18 06:36:47 INFO Utils: Fetching spark://65bd0999553a:36849/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-0d13fc18-ba4a-4ef1-821f-f2ea46e24113/userFiles-4af4e68d-0e5c-44e1-9584-9112db31f88a/fetchFileTemp8039377232234784213.tmp
+26/12/18 06:36:47 INFO Executor: Adding file:/tmp/spark-0d13fc18-ba4a-4ef1-821f-f2ea46e24113/userFiles-4af4e68d-0e5c-44e1-9584-9112db31f88a/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/18 06:36:47 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 43221.
+26/12/18 06:36:47 INFO NettyBlockTransferService: Server created on 65bd0999553a:43221
+26/12/18 06:36:47 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/18 06:36:47 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 43221, None)
+26/12/18 06:36:47 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:43221 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 43221, None)
+26/12/18 06:36:47 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 43221, None)
+26/12/18 06:36:47 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 43221, None)
+26/12/18 06:36:48 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797575807409/events_1_local-1797575807409.zstd
+PASS corrections_applied: 1 golden groups, 1 now
+PASS events: 24 golden groups, 24 now
+PASS order_lines: 24 golden groups, 24 now
+PASS orders: 24 golden groups, 24 now
+PASS products: 1 golden groups, 1 now
+PASS promo_windows: 1 golden groups, 1 now
+PASS promotions: 1 golden groups, 1 now
+PASS rejects: 5 golden groups, 5 now
+26/12/18 06:37:14 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+PASS promo_performance: 74 golden rows, 74 now; golden EXCEPT now = 0, now EXCEPT golden = 0
+PASS
+2026-12-18T06:37:16Z STEP 6 table history
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/18 06:37:18 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/18 06:37:20 INFO SparkContext: Running Spark version 4.1.2
+26/12/18 06:37:20 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 06:37:20 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 06:37:20 INFO ResourceUtils: ==============================================================
+26/12/18 06:37:20 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/18 06:37:20 INFO ResourceUtils: ==============================================================
+26/12/18 06:37:20 INFO SparkContext: Submitted application: table_history
+26/12/18 06:37:20 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 06:37:20 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 06:37:20 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 06:37:20 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 06:37:20 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 06:37:20 INFO Utils: Successfully started service 'sparkDriver' on port 46769.
+26/12/18 06:37:20 INFO SparkEnv: Registering MapOutputTracker
+26/12/18 06:37:20 INFO SparkEnv: Registering BlockManagerMaster
+26/12/18 06:37:20 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/18 06:37:20 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/18 06:37:20 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/18 06:37:20 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-b4aa0349-a4ad-4d46-a409-9d5eace1ad91
+26/12/18 06:37:21 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/18 06:37:21 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/18 06:37:21 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/18 06:37:21 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:46769/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797575840382
+26/12/18 06:37:21 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/18 06:37:21 INFO ResourceProfile: Limiting resource is cpu
+26/12/18 06:37:21 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/18 06:37:21 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 06:37:21 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 06:37:21 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 06:37:21 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 06:37:21 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 06:37:21 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/18 06:37:21 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 06:37:21 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 06:37:21 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/18 06:37:21 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@27d97b78 for default.
+26/12/18 06:37:21 INFO Executor: Fetching spark://65bd0999553a:46769/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797575840382
+26/12/18 06:37:21 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:46769 after 30 ms (0 ms spent in bootstraps)
+26/12/18 06:37:21 INFO Utils: Fetching spark://65bd0999553a:46769/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-e9780ef9-97db-4bb3-9739-34516aac4443/userFiles-b4d2be7b-10f6-4b1f-a316-623312d4ee26/fetchFileTemp11070333917285164950.tmp
+26/12/18 06:37:21 INFO Executor: Adding file:/tmp/spark-e9780ef9-97db-4bb3-9739-34516aac4443/userFiles-b4d2be7b-10f6-4b1f-a316-623312d4ee26/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/18 06:37:22 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 44819.
+26/12/18 06:37:22 INFO NettyBlockTransferService: Server created on 65bd0999553a:44819
+26/12/18 06:37:22 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/18 06:37:22 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 44819, None)
+26/12/18 06:37:22 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:44819 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 44819, None)
+26/12/18 06:37:22 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 44819, None)
+26/12/18 06:37:22 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 44819, None)
+26/12/18 06:37:22 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797575841428/events_1_local-1797575841428.zstd
+2026-12-18 06:37:29,723 INFO table_history == lake.kk_dev.products: current 8314579304951236201
+2026-12-18 06:37:29,726 INFO table_history    2026-12-18 06:31:27.373000  8314579304951236201  overwrite +rec 1200 -rec 1200 +files 1 -files 1
+2026-12-18 06:37:29,727 INFO table_history    2026-12-18 06:27:20.569000  6826805854161006957  overwrite +rec 1200 -rec 1200 +files 1 -files 1
+2026-12-18 06:37:29,729 INFO table_history    2026-12-18 06:23:29.637000  4855376509690728209  overwrite +rec 1200 -rec 1200 +files 1 -files 1
+2026-12-18 06:37:29,730 INFO table_history    refs: main(BRANCH)=8314579304951236201
+2026-12-18 06:37:29,732 INFO table_history    unreferenced parquet files on disk: 0, 0 bytes
+2026-12-18 06:37:30,588 INFO table_history == lake.kk_dev.promotions: current 4882762084617704025
+2026-12-18 06:37:30,589 INFO table_history    2026-12-18 06:31:29.914000  4882762084617704025  overwrite +rec 74 -rec 74 +files 1 -files 1
+2026-12-18 06:37:30,591 INFO table_history    2026-12-18 06:27:22.061000  8918615461493686912  overwrite +rec 74 -rec 74 +files 1 -files 1
+2026-12-18 06:37:30,592 INFO table_history    2026-12-18 06:23:31.764000  5724034182950141762  overwrite +rec 74 -rec 74 +files 1 -files 1
+2026-12-18 06:37:30,593 INFO table_history    refs: main(BRANCH)=4882762084617704025
+2026-12-18 06:37:30,595 INFO table_history    unreferenced parquet files on disk: 0, 0 bytes
+2026-12-18 06:37:31,911 INFO table_history == lake.kk_dev.events: current 3553519577823212677
+2026-12-18 06:37:31,912 INFO table_history    2026-12-18 06:35:04.078000  4582106695783093447  overwrite +rec 88361 -rec 88361 +files 28 -files 28
+2026-12-18 06:37:31,913 INFO table_history    2026-12-18 06:30:47.557000  3553519577823212677  overwrite +rec 2156785 -rec 2156785 +files 728 -files 728
+2026-12-18 06:37:31,914 INFO table_history    2026-12-18 06:26:52.896000  2131017706165500784  overwrite +rec 2156785 -rec 2156785 +files 728 -files 728
+2026-12-18 06:37:31,915 INFO table_history    refs: main(BRANCH)=3553519577823212677
+2026-12-18 06:37:31,925 INFO table_history    unreferenced parquet files on disk: 312, 16,411,023 bytes
+2026-12-18 06:37:31,926 INFO table_history      /home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-01/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00163.parquet
+2026-12-18 06:37:31,927 INFO table_history      /home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-02/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00154.parquet
+2026-12-18 06:37:31,927 INFO table_history      /home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-03/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00159.parquet
+2026-12-18 06:37:31,928 INFO table_history      /home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-04/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00175.parquet
+2026-12-18 06:37:31,929 INFO table_history      /home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-05/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00160.parquet
+2026-12-18 06:37:33,296 INFO table_history == lake.kk_dev.rejects: current 6006541373628371935
+2026-12-18 06:37:33,298 INFO table_history    2026-12-18 06:35:30.729000  7491116923788282896  append    +rec None -rec None +files None -files None
+2026-12-18 06:37:33,300 INFO table_history    2026-12-18 06:35:28.636000  7172577341433559990  delete    +rec None -rec None +files None -files None
+2026-12-18 06:37:33,302 INFO table_history    2026-12-18 06:35:08.083000  1041274430446452995  append    +rec 8242 -rec None +files 1 -files None
+2026-12-18 06:37:33,303 INFO table_history    refs: main(BRANCH)=6006541373628371935
+2026-12-18 06:37:33,305 INFO table_history    unreferenced parquet files on disk: 0, 0 bytes
+2026-12-18 06:37:34,190 INFO table_history == lake.kk_dev.order_lines: current 8642555719871382029
+2026-12-18 06:37:34,191 INFO table_history    2026-12-18 06:35:28.439000  6377026824343248654  overwrite +rec 4287 -rec 4287 +files 1 -files 1
+2026-12-18 06:37:34,192 INFO table_history    2026-12-18 06:32:17.469000  8642555719871382029  overwrite +rec 4520 -rec 4520 +files 1 -files 1
+2026-12-18 06:37:34,193 INFO table_history    2026-12-18 06:31:57.127000  7148218430013946901  overwrite +rec 101727 -rec 101727 +files 24 -files 24
+2026-12-18 06:37:34,194 INFO table_history    refs: before_corrections(TAG)=7148218430013946901, main(BRANCH)=8642555719871382029
+2026-12-18 06:37:34,195 INFO table_history    unreferenced parquet files on disk: 0, 0 bytes
+2026-12-18 06:37:34,798 INFO table_history == lake.kk_dev.corrections_applied: current 1479947747048278600
+2026-12-18 06:37:34,799 INFO table_history    2026-12-18 06:32:17.778000  1479947747048278600  overwrite +rec 28 -rec None +files 4 -files None
+2026-12-18 06:37:34,800 INFO table_history    2026-12-18 06:32:12.232000  3594364792766309952  delete    +rec None -rec 28 +files None -files 4
+2026-12-18 06:37:34,802 INFO table_history    2026-12-18 06:28:00.487000  3804077112022072474  overwrite +rec 28 -rec None +files 4 -files None
+2026-12-18 06:37:34,803 INFO table_history    refs: main(BRANCH)=1479947747048278600
+2026-12-18 06:37:34,804 INFO table_history    unreferenced parquet files on disk: 0, 0 bytes
+2026-12-18 06:37:35,373 INFO table_history == lake.kk_dev.reconciliation: current 2235337085334452252
+2026-12-18 06:37:35,375 INFO table_history    2026-12-18 06:36:05.412000  8109994473188823835  append    +rec 2 -rec None +files 2 -files None
+2026-12-18 06:37:35,384 INFO table_history    2026-12-18 06:32:53.637000  2235337085334452252  append    +rec 54 -rec None +files 4 -files None
+2026-12-18 06:37:35,386 INFO table_history    2026-12-18 06:28:34.477000  1370115263389387503  append    +rec 54 -rec None +files 4 -files None
+2026-12-18 06:37:35,388 INFO table_history    refs: main(BRANCH)=2235337085334452252
+2026-12-18 06:37:35,390 INFO table_history    unreferenced parquet files on disk: 0, 0 bytes
+2026-12-18 06:37:36,193 INFO table_history == lake.kk_dev.promo_windows: current 6604547298551325585
+2026-12-18 06:37:36,194 INFO table_history    2026-12-18 06:36:21.091000  8577009505017657174  overwrite +rec 666 -rec 666 +files 1 -files 190
+2026-12-18 06:37:36,195 INFO table_history    2026-12-18 06:33:08.877000  6604547298551325585  overwrite +rec 666 -rec 666 +files 190 -files 1
+2026-12-18 06:37:36,196 INFO table_history    2026-12-18 06:28:46.809000  7128250026555430932  overwrite +rec 666 -rec 666 +files 1 -files 1
+2026-12-18 06:37:36,197 INFO table_history    refs: main(BRANCH)=6604547298551325585
+2026-12-18 06:37:36,198 INFO table_history    unreferenced parquet files on disk: 0, 0 bytes
+2026-12-18 06:37:36,723 INFO table_history == lake.kk_dev.promo_performance: current 2050268173851404382
+2026-12-18 06:37:36,724 INFO table_history    2026-12-18 06:36:21.436000  5077915214953390801  overwrite +rec 74 -rec 74 +files 4 -files 4
+2026-12-18 06:37:36,725 INFO table_history    2026-12-18 06:33:09.162000  2050268173851404382  overwrite +rec 74 -rec 74 +files 4 -files 4
+2026-12-18 06:37:36,726 INFO table_history    2026-12-18 06:28:47.160000  3899928247426952129  overwrite +rec 74 -rec 74 +files 4 -files 4
+2026-12-18 06:37:36,727 INFO table_history    refs: main(BRANCH)=2050268173851404382
+2026-12-18 06:37:36,729 INFO table_history    unreferenced parquet files on disk: 0, 0 bytes
+2026-12-18T06:37:37Z DONE rollback rehearsal: every step exited 0
+```
+
+*(end of `evidence/phase7_rollback_rehearsal_dev.log.txt`, 988 lines)*
+
+---
+
 <a id="evidence-phase7-rule-checks-txt"></a>
 ## FILE: `evidence/phase7_rule_checks.txt`
 
@@ -72445,6 +73679,46 @@ work/jobs/ddl/source_files.sql:1
 ```
 
 *(end of `evidence/phase7_rule_checks.txt`, 35 lines)*
+
+---
+
+<a id="evidence-phase7-tests-all-after-7p7-txt"></a>
+## FILE: `evidence/phase7_tests_all_after_7p7.txt`
+
+```
+2026-12-18T05:36:01Z PASS 13 of 13
+rc=0
+```
+
+*(end of `evidence/phase7_tests_all_after_7p7.txt`, 2 lines)*
+
+---
+
+<a id="evidence-phase7-two-spec-compaction-probe-txt"></a>
+## FILE: `evidence/phase7_two_spec_compaction_probe.txt`
+
+```
+T1 one spec, compact(): months rewritten ['2026-02']; files per month after {'2025-11': 1, '2025-12': 1, '2026-01': 1, '2026-02': 1}; specs after [0]; procedure result [{'rewritten_data_files_count': 2, 'added_data_files_count': 1, 'rewritten_bytes_count': 1600, 'failed_data_files_count': 0, 'removed_delete_files_count': 0}]
+T2 two specs, compact(): months rewritten ['2025-11', '2025-12', '2026-01', '2026-02']; files per month after {'2025-11': 1, '2025-12': 1, '2026-01': 1, '2026-02': 1}; specs after [1]; procedure result [{'rewritten_data_files_count': 5, 'added_data_files_count': 4, 'rewritten_bytes_count': 4000, 'failed_data_files_count': 0, 'removed_delete_files_count': 0}]
+T3 two specs, one call per month: months rewritten ['2026-02']; files per month after {'2025-11': 1, '2025-12': 1, '2026-01': 1, '2026-02': 1}; specs after [0]; procedure result [{'rewritten_data_files_count': 0, 'added_data_files_count': 0, 'rewritten_bytes_count': 0, 'failed_data_files_count': 0, 'removed_delete_files_count': 0}, {'rewritten_data_files_count': 0, 'added_data_files_count': 0, 'rewritten_bytes_count': 0, 'failed_data_files_count': 0, 'removed_delete_files_count': 0}, {'rewritten_data_files_count': 0, 'added_data_files_count': 0, 'rewritten_bytes_count': 0, 'failed_data_files_count': 0, 'removed_delete_files_count': 0}, {'rewritten_data_files_count': 2, 'added_data_files_count': 1, 'rewritten_bytes_count': 1600, 'failed_data_files_count': 0, 'removed_delete_files_count': 0}]
+T4 both specs hold files, compact(): months rewritten ['2025-11', '2025-12', '2026-01', '2026-02', '2026-03']; files per month after {'2025-11': 1, '2025-12': 1, '2026-01': 1, '2026-02': 1, '2026-03': 1}; specs after [0, 1]; procedure result [{'rewritten_data_files_count': 5, 'added_data_files_count': 4, 'rewritten_bytes_count': 4000, 'failed_data_files_count': 0, 'removed_delete_files_count': 0}, {'rewritten_data_files_count': 2, 'added_data_files_count': 1, 'rewritten_bytes_count': 1600, 'failed_data_files_count': 0, 'removed_delete_files_count': 0}]
+```
+
+*(end of `evidence/phase7_two_spec_compaction_probe.txt`, 4 lines)*
+
+---
+
+<a id="evidence-phase7-two-spec-compaction-probe-after-fix-txt"></a>
+## FILE: `evidence/phase7_two_spec_compaction_probe_after_fix.txt`
+
+```
+T1 one spec, compact(): months rewritten ['2026-02']; files per month after {'2025-11': 1, '2025-12': 1, '2026-01': 1, '2026-02': 1}; specs after [0]; procedure result [{'rewritten_data_files_count': 
+T2 two specs, compact(): months rewritten ['2026-02']; files per month after {'2025-11': 1, '2025-12': 1, '2026-01': 1, '2026-02': 1}; specs after [0]; procedure result [{'rewritten_data_files_count':
+T3 two specs, one call per month: months rewritten ['2026-02']; files per month after {'2025-11': 1, '2025-12': 1, '2026-01': 1, '2026-02': 1}; specs after [0]; procedure result [{'rewritten_data_file
+T4 both specs hold files, compact(): months rewritten ['2026-02', '2026-03']; files per month after {'2025-11': 1, '2025-12': 1, '2026-01': 1, '2026-02': 1, '2026-03': 1}; specs after [0, 1]; procedur
+```
+
+*(end of `evidence/phase7_two_spec_compaction_probe_after_fix.txt`, 4 lines)*
 
 ---
 
@@ -73349,6 +74623,94 @@ log "PASS ${#CHECKS[@]} of ${#CHECKS[@]}"
 ```
 
 *(end of `work/run/tests.sh`, 22 lines)*
+
+---
+
+<a id="work-tests-check-build-order-py"></a>
+## FILE: `work/tests/check_build_order.py`
+
+```python
+"""A full build writes events before products and promotions (drill 1 follow-up). No lake access, no Spark job.
+
+    spark-submit /home/jovyan/work/tests/check_build_order.py     (exit 0 = pass)
+
+Why: drill 1 killed a full rebuild during the events write. Events were never half-written, but
+products and promotions had already been committed by the killed run (same content, new run id), so a
+kill left two tables changed (postmortems/2026-12-18-drill1-killed-events-write.md, actions). Events
+read neither table, so loading them first means a kill in the longest step leaves those two untouched.
+Order lines still need promotions (unknown promotion codes stop the run), so reference stays before them.
+
+Every load, reconcile and lift call in build_history is replaced by a recorder; full_build is called as
+a full rebuild and as --from-step events / order_lines. Expected (written before the change):
+  o1  full rebuild: events, products, promotions, order_lines, reconcile, promo -> before: FAIL
+      (products and promotions came first)
+  o2  --from-step events: products and promotions reused (not loaded), events then order_lines
+  o3  --from-step order_lines: events, products and promotions all reused; order_lines loaded
+"""
+
+import sys
+from collections import Counter
+from pathlib import Path
+from types import SimpleNamespace
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
+
+import build_history as bh  # noqa: E402
+
+calls: list[str] = []
+
+
+def recorder(name, result=None):
+    def fn(*_args, **_kwargs):
+        calls.append(name)
+        return result
+    return fn
+
+
+def patch() -> None:
+    bh.load_products = recorder("products", {"source": "products", "curated": 1})
+    bh.load_promotions = recorder("promotions", {"source": "promotions", "curated": 1})
+    bh.load_events.load_events = recorder("events", {})
+    bh.load_events.files_by_platform = lambda checked: {}
+    bh.orders_and_corrections = recorder("order_lines", {})
+    bh.reconcile_all = recorder("reconcile")
+    bh.promo_performance.build = recorder("promo", {})
+    bh.current_snapshot = lambda spark, table: 1
+    bh.reuse = lambda spark, ns, table, from_step: calls.append(f"reuse:{table}") or 1
+    bh.reused_reference = lambda spark, ns, raw: []
+
+
+def run(from_step: str) -> list[str]:
+    calls.clear()
+    args = SimpleNamespace(from_step=from_step, dataset="dev", deep_reconcile=False)
+    bh.full_build(None, Path("/nowhere"), "lake.t", args, "run-1", [], Counter())
+    return list(calls)
+
+
+def main() -> int:
+    patch()
+    cases = {
+        "o1": ("reference", ["events", "products", "promotions", "order_lines", "reconcile", "promo"]),
+        "o2": ("events", ["events", "reuse:products", "reuse:promotions", "order_lines", "reconcile", "promo"]),
+        "o3": ("order_lines", ["reuse:events", "reuse:products", "reuse:promotions", "order_lines", "reconcile",
+                               "promo"]),
+    }
+    failures = []
+    for name, (from_step, want) in cases.items():
+        got = run(from_step)
+        if got != want:
+            failures.append(f"{name} (--from-step {from_step}): got {got}, want {want}")
+    for f in failures:
+        print("FAIL", f)
+    print("PASS" if not failures else f"FAILED {len(failures)} case(s)")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+*(end of `work/tests/check_build_order.py`, 78 lines)*
 
 ---
 
@@ -74598,6 +75960,116 @@ if __name__ == "__main__":
 ```
 
 *(end of `work/tests/check_file_numbers.py`, 95 lines)*
+
+---
+
+<a id="work-tests-check-gate-report-on-failure-py"></a>
+## FILE: `work/tests/check_gate_report_on_failure.py`
+
+```python
+"""A failed schema gate leaves a report file naming every problem (drill 2 follow-up). No lake access.
+
+    spark-submit /home/jovyan/work/tests/check_gate_report_on_failure.py     (exit 0 = pass)
+
+Why: in drill 2 the gate stopped the run correctly, but wrote no report, so the runbook's first step
+had only the console and the log to read (postmortems/2026-12-18-drill2-changed-column.md, actions).
+Everything is written under a temporary folder: crafted exports, and the report folder
+(config.REPORT_DIR is pointed there), so the real work/reports files are never touched.
+
+Cases (expected outcome written before running):
+  g1  one order export with discount_ghs renamed discount_amount_ghs -> SchemaGateError; the file
+      schema_gate_t_failed.json exists with status FAILED, the run id, one problem naming the file,
+      discount_ghs as missing and discount_amount_ghs as unexpected; schema_gate_t.json is NOT written
+      (the last good report stays). Before the fix: no failed report -> FAIL.
+  g2  the same folder with the file fixed -> gate passes; schema_gate_t.json written with 1 checked file.
+  g3  a month run that fails writes schema_gate_t_2025-08_failed.json, not the full run's name.
+"""
+
+import json
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
+
+import build_history  # noqa: E402
+import config  # noqa: E402
+import schemas  # noqa: E402
+from schema_gate import SchemaGateError  # noqa: E402
+
+EXPORT = "orders/export_date=2025-08-02"
+RENAMED = ("discount_ghs", "discount_amount_ghs")
+
+
+def write_export(spark, root: Path, rename: bool) -> None:
+    """One empty order export with the V2 schema, the discount column renamed if asked (Spark writes the footer)."""
+    folder = root / EXPORT
+    shutil.rmtree(folder, ignore_errors=True)
+    frame = spark.createDataFrame([], schemas.ORDERS_V2)
+    if rename:
+        frame = frame.withColumnRenamed(*RENAMED)
+    frame.coalesce(1).write.parquet(str(folder))   # _SUCCESS and .crc files are hidden: the gate skips them
+
+
+def run_gate(root: Path, month: str | None = None) -> Exception | None:
+    """Run the build's gate step; return the error it raised, or None."""
+    try:
+        build_history.gate(root, "t", "test-run-1", month)
+    except SchemaGateError as err:
+        return err
+    return None
+
+
+def main() -> int:
+    spark = config.spark_session("check_gate_report_on_failure")
+    failures = []
+    with tempfile.TemporaryDirectory() as tmp:
+        root, reports = Path(tmp) / "data", Path(tmp) / "reports"
+        config.REPORT_DIR = reports
+
+        write_export(spark, root, rename=True)
+        err = run_gate(root)
+        failed = reports / "schema_gate_t_failed.json"
+        if err is None:
+            failures.append("g1: the gate passed a renamed column")
+        elif not failed.is_file():
+            failures.append("g1: no failed report written")
+        else:
+            rep = json.loads(failed.read_text())
+            problems = rep.get("problems", [])
+            if rep.get("status") != "FAILED" or rep.get("run_id") != "test-run-1":
+                failures.append(f"g1: status/run_id wrong: {rep.get('status')}, {rep.get('run_id')}")
+            if len(problems) != 1 or EXPORT not in problems[0] or "discount_ghs" not in problems[0] \
+                    or "discount_amount_ghs" not in problems[0]:
+                failures.append(f"g1: problems do not name the file and both columns: {problems}")
+        if (reports / "schema_gate_t.json").exists():
+            failures.append("g1: the passing report name was written by a failed gate")
+
+        write_export(spark, root, rename=False)
+        if run_gate(root) is not None:
+            failures.append("g2: the gate failed a correct file")
+        else:
+            ok = json.loads((reports / "schema_gate_t.json").read_text())
+            if len(ok.get("checked", [])) != 1:
+                failures.append(f"g2: checked files {len(ok.get('checked', []))}, expected 1")
+
+        write_export(spark, root, rename=True)
+        run_gate(root, month="2025-08")
+        if not (reports / "schema_gate_t_2025-08_failed.json").is_file():
+            failures.append("g3: a failed month gate wrote no month report")
+    spark.stop()
+    for f in failures:
+        print("FAIL", f)
+    print("PASS" if not failures else f"FAILED {len(failures)} check(s)")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+*(end of `work/tests/check_gate_report_on_failure.py`, 100 lines)*
 
 ---
 
@@ -76603,6 +78075,123 @@ if __name__ == "__main__":
 ```
 
 *(end of `work/tests/probe_row_identity.py`, 88 lines)*
+
+---
+
+<a id="work-tests-probe-two-spec-compaction-py"></a>
+## FILE: `work/tests/probe_two_spec_compaction.py`
+
+```python
+"""Probe: why does maintenance rewrite single-file old months once a table has two partition specs? (Phase 7, A4)
+
+Writes only to a throwaway Iceberg catalog under work/scratch/phase7/probecat (never the lake); each table
+is dropped with PURGE. Usage (prints its findings; exit 0 = the probe ran):
+
+    spark-submit /home/jovyan/work/tests/probe_two_spec_compaction.py
+
+Known (runtime_report.md, "Mid-lab change: maintenance with two partition specs"): on the history, the
+month-spec compaction rewrote all 32 old files into 27, months that already had one file included; in
+Phase 3 (one spec) single-file months were left alone. Cause was a [guess].
+
+Hypothesis H (written before running): with output-spec-id set to the old spec while the table's default
+spec is the new one, Iceberg plans the file groups by the partition of the table's default spec, not of
+each file's own spec. Old files then have no day value, fall into one group together, that group has
+>= min-input-files files, and every old file is rewritten.
+
+Same data in two tables: months 2025-11, 2025-12, 2026-01 with one file each, 2026-02 with two files.
+  T1 one spec (months) -> maintain_tables.compact()
+  T2 months, then REPLACE PARTITION FIELD months -> days, then maintain_tables.compact()
+  T3 as T2, but rewrite_data_files called once per old month (where = that month), output-spec-id 0
+  T4 as T2, plus two day-spec files on 2026-03-10 (both specs hold files: compact()'s two-spec path)
+Per table: the old months whose files changed (rewritten), and the files per month after.
+H predicts: T1 rewrites only 2026-02; T2 rewrites all four months; T3 rewrites only 2026-02; T4 rewrites
+all four old months (and 2026-03).
+Run 1 (2026-12-18) found more than H: in T2, with only old-spec files, compact() took its one-spec path
+and wrote every old month into the day spec (specs after [1]). T4 was added for the two-spec path.
+"""
+
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
+
+from pyspark.sql import functions as F  # noqa: E402
+
+import config  # noqa: E402
+import lake_files  # noqa: E402
+import maintain_tables  # noqa: E402
+
+CATALOG, WAREHOUSE = "p7probe", "/home/jovyan/work/scratch/phase7/probecat"
+FILES = (("2025-11-10", 1), ("2025-12-10", 1), ("2026-01-10", 1), ("2026-02-10", 2))
+
+
+def build(spark, table: str, evolve: bool, new_files: int = 0) -> None:
+    spark.sql(f"CREATE TABLE {table} (id BIGINT, ts TIMESTAMP) USING iceberg PARTITIONED BY (months(ts)) "
+              f"TBLPROPERTIES ('format-version' = '2')")
+    for day, n_files in FILES:
+        for _ in range(n_files):
+            (spark.range(50).withColumn("ts", F.to_timestamp(F.lit(f"{day} 12:00:00")))
+             .coalesce(1).writeTo(table).append())
+    if evolve:
+        spark.sql(f"ALTER TABLE {table} REPLACE PARTITION FIELD months(ts) WITH days(ts)")
+    for _ in range(new_files):
+        (spark.range(50).withColumn("ts", F.to_timestamp(F.lit("2026-03-10 12:00:00")))
+         .coalesce(1).writeTo(table).append())
+
+
+def per_month_rewrite(spark, table: str) -> list[dict]:
+    """T3: one rewrite_data_files call per old month, into the old spec."""
+    out = []
+    for day, _ in FILES:
+        month = day[:7]
+        where = f"ts >= TIMESTAMP '{month}-01 00:00:00' AND ts <= TIMESTAMP '{month}-28 23:59:59'"   # data is on day 10
+        out += maintain_tables._rewrite(spark, table, where, 0)
+    return out
+
+
+def observe(spark, table: str, label: str, compact) -> None:
+    before = {f["file_path"]: f["month"] for f in lake_files.files(spark, table)}
+    result = compact(spark, table)
+    after = lake_files.files(spark, table)
+    kept = {f["file_path"] for f in after} & set(before)
+    rewritten = sorted({m for p, m in before.items() if p not in kept})
+    per_month = {}
+    for f in after:
+        per_month[f["month"]] = per_month.get(f["month"], 0) + 1
+    print(f"{label}: months rewritten {rewritten}; files per month after {dict(sorted(per_month.items()))}; "
+          f"specs after {sorted({f['spec_id'] for f in after})}; procedure result {result}")
+
+
+def main() -> int:
+    spark = config.spark_session("probe_two_spec_compaction")
+    spark.conf.set(f"spark.sql.catalog.{CATALOG}", "org.apache.iceberg.spark.SparkCatalog")
+    spark.conf.set(f"spark.sql.catalog.{CATALOG}.type", "hadoop")
+    spark.conf.set(f"spark.sql.catalog.{CATALOG}.warehouse", WAREHOUSE)
+    spark.sql(f"CREATE NAMESPACE IF NOT EXISTS {CATALOG}.db")
+    stamp = int(time.time())
+    tables = [f"{CATALOG}.db.t{i}_{stamp}" for i in (1, 2, 3, 4)]
+    try:
+        build(spark, tables[0], evolve=False)
+        observe(spark, tables[0], "T1 one spec, compact()", maintain_tables.compact)
+        build(spark, tables[1], evolve=True)
+        observe(spark, tables[1], "T2 two specs, compact()", maintain_tables.compact)
+        build(spark, tables[2], evolve=True)
+        observe(spark, tables[2], "T3 two specs, one call per month", per_month_rewrite)
+        build(spark, tables[3], evolve=True, new_files=2)
+        observe(spark, tables[3], "T4 both specs hold files, compact()", maintain_tables.compact)
+    finally:
+        for t in tables:
+            spark.sql(f"DROP TABLE IF EXISTS {t} PURGE")
+        spark.stop()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+*(end of `work/tests/probe_two_spec_compaction.py`, 107 lines)*
 
 ---
 
@@ -107488,6 +109077,75 @@ A rerun after a later build can therefore print different numbers from the evide
 ```
 
 *(end of `work/reports/promo_net_effect_history.json`, 2246 lines)*
+
+---
+
+<a id="work-reports-rollback-rehearsal-dev-json"></a>
+## FILE: `work/reports/rollback_rehearsal_dev.json`
+
+```json
+{
+ "namespace": "lake.kk_dev",
+ "tables": {
+  "source_files": {
+   "snapshot": 1223630462193698617,
+   "schema_id": 0,
+   "spec": []
+  },
+  "products": {
+   "snapshot": 8314579304951236201,
+   "schema_id": 0,
+   "spec": []
+  },
+  "promotions": {
+   "snapshot": 4882762084617704025,
+   "schema_id": 0,
+   "spec": []
+  },
+  "events": {
+   "snapshot": 3553519577823212677,
+   "schema_id": 6,
+   "spec": [
+    "Part 0 days(event_ts)"
+   ]
+  },
+  "rejects": {
+   "snapshot": 6006541373628371935,
+   "schema_id": 4,
+   "spec": []
+  },
+  "order_lines": {
+   "snapshot": 8642555719871382029,
+   "schema_id": 2,
+   "spec": [
+    "Part 0 months(order_ts)"
+   ]
+  },
+  "corrections_applied": {
+   "snapshot": 1479947747048278600,
+   "schema_id": 0,
+   "spec": []
+  },
+  "reconciliation": {
+   "snapshot": 2235337085334452252,
+   "schema_id": 2,
+   "spec": []
+  },
+  "promo_windows": {
+   "snapshot": 6604547298551325585,
+   "schema_id": 0,
+   "spec": []
+  },
+  "promo_performance": {
+   "snapshot": 2050268173851404382,
+   "schema_id": 5,
+   "spec": []
+  }
+ }
+}
+```
+
+*(end of `work/reports/rollback_rehearsal_dev.json`, 59 lines)*
 
 ---
 

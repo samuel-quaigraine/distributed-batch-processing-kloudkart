@@ -1,0 +1,27 @@
+2026-12-18 06:34:34,819 INFO rollback_rehearsal captured source_files         snapshot 1223630462193698617 schema 0 spec []
+2026-12-18 06:34:34,820 INFO rollback_rehearsal captured products             snapshot 8314579304951236201 schema 0 spec []
+2026-12-18 06:34:34,821 INFO rollback_rehearsal captured promotions           snapshot 4882762084617704025 schema 0 spec []
+2026-12-18 06:34:34,822 INFO rollback_rehearsal captured events               snapshot 3553519577823212677 schema 6 spec ['Part 0 days(event_ts)']
+2026-12-18 06:34:34,826 INFO rollback_rehearsal captured rejects              snapshot 6006541373628371935 schema 4 spec []
+2026-12-18 06:34:34,827 INFO rollback_rehearsal captured order_lines          snapshot 8642555719871382029 schema 2 spec ['Part 0 months(order_ts)']
+2026-12-18 06:34:34,828 INFO rollback_rehearsal captured corrections_applied  snapshot 1479947747048278600 schema 0 spec []
+2026-12-18 06:34:34,829 INFO rollback_rehearsal captured reconciliation       snapshot 2235337085334452252 schema 2 spec []
+2026-12-18 06:34:34,830 INFO rollback_rehearsal captured promo_windows        snapshot 6604547298551325585 schema 0 spec []
+2026-12-18 06:34:34,831 INFO rollback_rehearsal captured promo_performance    snapshot 2050268173851404382 schema 5 spec []
+2026-12-18 06:36:36,492 INFO rollback_rehearsal PASS source_files         snapshot 1223630462193698617 schema 0 spec [] (captured {'snapshot': 1223630462193698617, 'schema_id': 0, 'spec': []})
+2026-12-18 06:36:37,048 INFO rollback_rehearsal PASS products             snapshot 8314579304951236201 schema 0 spec [] (captured {'snapshot': 8314579304951236201, 'schema_id': 0, 'spec': []})
+2026-12-18 06:36:37,630 INFO rollback_rehearsal PASS promotions           snapshot 4882762084617704025 schema 0 spec [] (captured {'snapshot': 4882762084617704025, 'schema_id': 0, 'spec': []})
+2026-12-18 06:36:37,929 INFO rollback_rehearsal rolled back events: 4582106695783093447 -> 3553519577823212677
+2026-12-18 06:36:38,293 INFO rollback_rehearsal PASS events               snapshot 3553519577823212677 schema 6 spec ['Part 0 days(event_ts)'] (captured {'snapshot': 3553519577823212677, 'schema_id': 6, 'spec': ['Part 0 days(event_ts)']})
+2026-12-18 06:36:38,470 INFO rollback_rehearsal rolled back rejects: 7491116923788282896 -> 6006541373628371935
+2026-12-18 06:36:38,733 INFO rollback_rehearsal PASS rejects              snapshot 6006541373628371935 schema 4 spec [] (captured {'snapshot': 6006541373628371935, 'schema_id': 4, 'spec': []})
+2026-12-18 06:36:38,994 INFO rollback_rehearsal rolled back order_lines: 6377026824343248654 -> 8642555719871382029
+2026-12-18 06:36:39,296 INFO rollback_rehearsal PASS order_lines          snapshot 8642555719871382029 schema 2 spec ['Part 0 months(order_ts)'] (captured {'snapshot': 8642555719871382029, 'schema_id': 2, 'spec': ['Part 0 months(order_ts)']})
+2026-12-18 06:36:39,806 INFO rollback_rehearsal PASS corrections_applied  snapshot 1479947747048278600 schema 0 spec [] (captured {'snapshot': 1479947747048278600, 'schema_id': 0, 'spec': []})
+2026-12-18 06:36:40,007 INFO rollback_rehearsal rolled back reconciliation: 8109994473188823835 -> 2235337085334452252
+2026-12-18 06:36:40,285 INFO rollback_rehearsal PASS reconciliation       snapshot 2235337085334452252 schema 2 spec [] (captured {'snapshot': 2235337085334452252, 'schema_id': 2, 'spec': []})
+2026-12-18 06:36:40,412 INFO rollback_rehearsal rolled back promo_windows: 8577009505017657174 -> 6604547298551325585
+2026-12-18 06:36:40,732 INFO rollback_rehearsal PASS promo_windows        snapshot 6604547298551325585 schema 0 spec [] (captured {'snapshot': 6604547298551325585, 'schema_id': 0, 'spec': []})
+2026-12-18 06:36:40,877 INFO rollback_rehearsal rolled back promo_performance: 5077915214953390801 -> 2050268173851404382
+2026-12-18 06:36:41,094 INFO rollback_rehearsal PASS promo_performance    snapshot 2050268173851404382 schema 5 spec [] (captured {'snapshot': 2050268173851404382, 'schema_id': 5, 'spec': []})
+2026-12-18 06:36:41,095 INFO rollback_rehearsal PASS: 10 of 10 tables back to the captured state

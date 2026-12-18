@@ -1,0 +1,988 @@
+2026-12-18T06:33:47Z START rollback rehearsal on dev, month 2026-02 (4 CPU / 6 GB), git 725e9eb
+2026-12-18T06:33:47Z STEP 1 golden check before
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/18 06:33:50 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/18 06:33:52 INFO SparkContext: Running Spark version 4.1.2
+26/12/18 06:33:52 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 06:33:52 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 06:33:52 INFO ResourceUtils: ==============================================================
+26/12/18 06:33:52 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/18 06:33:52 INFO ResourceUtils: ==============================================================
+26/12/18 06:33:52 INFO SparkContext: Submitted application: check_golden_dev
+26/12/18 06:33:52 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 06:33:52 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 06:33:52 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 06:33:52 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 06:33:52 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 06:33:52 INFO Utils: Successfully started service 'sparkDriver' on port 43795.
+26/12/18 06:33:52 INFO SparkEnv: Registering MapOutputTracker
+26/12/18 06:33:52 INFO SparkEnv: Registering BlockManagerMaster
+26/12/18 06:33:52 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/18 06:33:52 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/18 06:33:52 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/18 06:33:52 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-af15463f-fc47-4cee-adaf-38b533a5fe1d
+26/12/18 06:33:52 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/18 06:33:52 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/18 06:33:52 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/18 06:33:52 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:43795/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797575632200
+26/12/18 06:33:52 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/18 06:33:52 INFO ResourceProfile: Limiting resource is cpu
+26/12/18 06:33:52 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/18 06:33:52 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 06:33:52 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 06:33:52 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 06:33:52 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 06:33:52 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 06:33:53 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/18 06:33:53 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 06:33:53 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 06:33:53 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/18 06:33:53 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@27d97b78 for default.
+26/12/18 06:33:53 INFO Executor: Fetching spark://65bd0999553a:43795/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797575632200
+26/12/18 06:33:53 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:43795 after 23 ms (0 ms spent in bootstraps)
+26/12/18 06:33:53 INFO Utils: Fetching spark://65bd0999553a:43795/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-031243be-dc3d-4272-ac43-cb281acc712b/userFiles-ecdd3482-80c3-49ed-a59e-33ae087a1e34/fetchFileTemp1602954615731799240.tmp
+26/12/18 06:33:53 INFO Executor: Adding file:/tmp/spark-031243be-dc3d-4272-ac43-cb281acc712b/userFiles-ecdd3482-80c3-49ed-a59e-33ae087a1e34/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/18 06:33:53 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 34321.
+26/12/18 06:33:53 INFO NettyBlockTransferService: Server created on 65bd0999553a:34321
+26/12/18 06:33:53 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/18 06:33:53 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 34321, None)
+26/12/18 06:33:53 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:34321 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 34321, None)
+26/12/18 06:33:53 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 34321, None)
+26/12/18 06:33:53 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 34321, None)
+26/12/18 06:33:53 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797575632999/events_1_local-1797575632999.zstd
+PASS corrections_applied: 1 golden groups, 1 now
+PASS events: 24 golden groups, 24 now
+PASS order_lines: 24 golden groups, 24 now
+PASS orders: 24 golden groups, 24 now
+PASS products: 1 golden groups, 1 now
+PASS promo_windows: 1 golden groups, 1 now
+PASS promotions: 1 golden groups, 1 now
+PASS rejects: 5 golden groups, 5 now
+26/12/18 06:34:16 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+PASS promo_performance: 74 golden rows, 74 now; golden EXCEPT now = 0, now EXCEPT golden = 0
+PASS
+2026-12-18T06:34:17Z STEP 2 capture
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/18 06:34:20 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/18 06:34:22 INFO SparkContext: Running Spark version 4.1.2
+26/12/18 06:34:22 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 06:34:22 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 06:34:22 INFO ResourceUtils: ==============================================================
+26/12/18 06:34:22 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/18 06:34:22 INFO ResourceUtils: ==============================================================
+26/12/18 06:34:22 INFO SparkContext: Submitted application: rollback_rehearsal_capture
+26/12/18 06:34:22 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 06:34:22 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 06:34:22 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 06:34:22 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 06:34:22 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 06:34:22 INFO Utils: Successfully started service 'sparkDriver' on port 36107.
+26/12/18 06:34:22 INFO SparkEnv: Registering MapOutputTracker
+26/12/18 06:34:22 INFO SparkEnv: Registering BlockManagerMaster
+26/12/18 06:34:22 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/18 06:34:22 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/18 06:34:22 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/18 06:34:23 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-c388a241-046c-45f6-a70c-b3345a8c5bf8
+26/12/18 06:34:23 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/18 06:34:23 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/18 06:34:23 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/18 06:34:23 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:36107/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797575662539
+26/12/18 06:34:23 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/18 06:34:23 INFO ResourceProfile: Limiting resource is cpu
+26/12/18 06:34:23 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/18 06:34:23 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 06:34:23 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 06:34:23 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 06:34:23 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 06:34:23 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 06:34:23 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/18 06:34:23 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 06:34:23 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 06:34:23 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/18 06:34:23 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@5e2fe76 for default.
+26/12/18 06:34:23 INFO Executor: Fetching spark://65bd0999553a:36107/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797575662539
+26/12/18 06:34:23 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:36107 after 41 ms (0 ms spent in bootstraps)
+26/12/18 06:34:23 INFO Utils: Fetching spark://65bd0999553a:36107/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-0a4564b6-4b2f-4378-b5da-bdf14a91799d/userFiles-f2921e70-92f0-4ba7-b4f3-2e9aa0cd5a05/fetchFileTemp13512628671412535330.tmp
+26/12/18 06:34:24 INFO Executor: Adding file:/tmp/spark-0a4564b6-4b2f-4378-b5da-bdf14a91799d/userFiles-f2921e70-92f0-4ba7-b4f3-2e9aa0cd5a05/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/18 06:34:24 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 36183.
+26/12/18 06:34:24 INFO NettyBlockTransferService: Server created on 65bd0999553a:36183
+26/12/18 06:34:24 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/18 06:34:24 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 36183, None)
+26/12/18 06:34:24 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:36183 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 36183, None)
+26/12/18 06:34:24 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 36183, None)
+26/12/18 06:34:24 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 36183, None)
+26/12/18 06:34:24 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797575663674/events_1_local-1797575663674.zstd
+2026-12-18 06:34:34,819 INFO rollback_rehearsal captured source_files         snapshot 1223630462193698617 schema 0 spec []
+2026-12-18 06:34:34,820 INFO rollback_rehearsal captured products             snapshot 8314579304951236201 schema 0 spec []
+2026-12-18 06:34:34,821 INFO rollback_rehearsal captured promotions           snapshot 4882762084617704025 schema 0 spec []
+2026-12-18 06:34:34,822 INFO rollback_rehearsal captured events               snapshot 3553519577823212677 schema 6 spec ['Part 0 days(event_ts)']
+2026-12-18 06:34:34,826 INFO rollback_rehearsal captured rejects              snapshot 6006541373628371935 schema 4 spec []
+2026-12-18 06:34:34,827 INFO rollback_rehearsal captured order_lines          snapshot 8642555719871382029 schema 2 spec ['Part 0 months(order_ts)']
+2026-12-18 06:34:34,828 INFO rollback_rehearsal captured corrections_applied  snapshot 1479947747048278600 schema 0 spec []
+2026-12-18 06:34:34,829 INFO rollback_rehearsal captured reconciliation       snapshot 2235337085334452252 schema 2 spec []
+2026-12-18 06:34:34,830 INFO rollback_rehearsal captured promo_windows        snapshot 6604547298551325585 schema 0 spec []
+2026-12-18 06:34:34,831 INFO rollback_rehearsal captured promo_performance    snapshot 2050268173851404382 schema 5 spec []
+2026-12-18T06:34:35Z STEP 3 month run 2026-02
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/18 06:34:37 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-12-18 06:34:39,316 INFO build_history run 20261218T063439Z-7cd0cd2f dataset=dev namespace=lake.kk_dev month=2026-02
+2026-12-18 06:34:39,317 INFO build_history START schema gate
+2026-12-18 06:34:39,839 INFO build_history gate report /home/jovyan/work/reports/schema_gate_dev_2026-02.json
+2026-12-18 06:34:39,840 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-18 06:34:39,841 INFO build_history END schema gate ok in 0.5s files=64 skipped_hidden=1 events_new=117671 corrections=35 order_lines=106023 products=1200 promotions=74
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/18 06:34:40 INFO SparkContext: Running Spark version 4.1.2
+26/12/18 06:34:40 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 06:34:40 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 06:34:40 INFO ResourceUtils: ==============================================================
+26/12/18 06:34:40 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/18 06:34:40 INFO ResourceUtils: ==============================================================
+26/12/18 06:34:40 INFO SparkContext: Submitted application: build_history_dev
+26/12/18 06:34:40 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 06:34:40 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 06:34:40 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 06:34:40 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 06:34:40 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 06:34:40 INFO Utils: Successfully started service 'sparkDriver' on port 44877.
+26/12/18 06:34:40 INFO SparkEnv: Registering MapOutputTracker
+26/12/18 06:34:40 INFO SparkEnv: Registering BlockManagerMaster
+26/12/18 06:34:40 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/18 06:34:40 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/18 06:34:40 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/18 06:34:40 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-0b33552c-0c3c-4142-b3f5-66063612d804
+26/12/18 06:34:40 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/18 06:34:40 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/18 06:34:41 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/18 06:34:41 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:44877/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797575680265
+26/12/18 06:34:41 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/18 06:34:41 INFO ResourceProfile: Limiting resource is cpu
+26/12/18 06:34:41 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/18 06:34:41 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 06:34:41 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 06:34:41 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 06:34:41 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 06:34:41 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 06:34:41 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/18 06:34:41 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 06:34:41 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 06:34:41 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/18 06:34:41 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@27d97b78 for default.
+26/12/18 06:34:41 INFO Executor: Fetching spark://65bd0999553a:44877/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797575680265
+26/12/18 06:34:41 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:44877 after 39 ms (0 ms spent in bootstraps)
+26/12/18 06:34:41 INFO Utils: Fetching spark://65bd0999553a:44877/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-645d601f-8c56-44d3-8773-c4cf6a325f1a/userFiles-2a3d3176-f275-49bb-b16d-2731ec87e0b9/fetchFileTemp2531772325035077274.tmp
+26/12/18 06:34:41 INFO Executor: Adding file:/tmp/spark-645d601f-8c56-44d3-8773-c4cf6a325f1a/userFiles-2a3d3176-f275-49bb-b16d-2731ec87e0b9/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/18 06:34:41 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 41979.
+26/12/18 06:34:41 INFO NettyBlockTransferService: Server created on 65bd0999553a:41979
+26/12/18 06:34:41 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/18 06:34:41 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 41979, None)
+26/12/18 06:34:41 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:41979 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 41979, None)
+26/12/18 06:34:41 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 41979, None)
+26/12/18 06:34:41 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 41979, None)
+26/12/18 06:34:42 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797575681227/events_1_local-1797575681227.zstd
+2026-12-18 06:34:44,571 INFO build_history START source files
+2026-12-18 06:34:48,951 INFO build_history END source files ok in 4.4s source_files.known=9226 source_files.added=0 rejects.migrated=False
+2026-12-18 06:34:49,920 INFO build_history month 2026-02 allow_shrink=False scope {'bounds': ['2026-02-01 00:00:00', '2026-03-01 00:00:00'], 'raw_range': ['2026-01-31 23:58:00', '2026-03-01 01:02:00'], 'purchase_range': ['2026-01-31 22:51:00', '2026-03-01 01:09:00']}
+2026-12-18 06:34:49,921 INFO build_history START events 2026-02
+26/12/18 06:35:05 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+2026-12-18 06:35:08,163 INFO build_history END events 2026-02 ok in 18.2s events_new.kept=88361 events_new.DUPLICATE_EVENT=8242
+2026-12-18 06:35:08,250 INFO build_history lineage {'from_step': None, 'full_rebuild': False, 'reused_snapshots': {'products': 8314579304951236201, 'promotions': 4882762084617704025}, 'order_lines_from_events_snapshot': 4582106695783093447}
+2026-12-18 06:35:08,251 INFO build_history START order lines 2026-02
+2026-12-18 06:35:38,280 INFO build_history END order lines 2026-02 ok in 30.0s order_lines.kept=4287 rule.ORDER_TS_APP_PLUS_1H=1907 rule.PURCHASE_EVENT=2380 orders=2418 product_not_in_catalogue=0
+2026-12-18 06:35:38,281 INFO build_history START corrections 2026-02
+2026-12-18 06:35:42,359 INFO build_history corrections verify no correction for this month: no MERGE
+2026-12-18 06:35:42,361 INFO build_history END corrections 2026-02 ok in 4.1s corrections.applied=0 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=0 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=0 corrections_applied.removed_for_month=0
+2026-12-18 06:35:42,364 INFO build_history START reconcile 2026-02
+2026-12-18 06:36:04,950 INFO build_history balance events_new 2026-02 raw=96603 curated=88361 rejected=8242 {"DUPLICATE_EVENT": 8242} OK
+2026-12-18 06:36:04,951 INFO build_history balance corrections None raw=35 curated=28 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-18 06:36:04,953 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}; order-line rows read 4290
+2026-12-18 06:36:05,489 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_dev.json
+2026-12-18 06:36:05,490 INFO build_history END reconcile 2026-02 ok in 23.1s 
+2026-12-18 06:36:05,492 INFO build_history START promo performance
+2026-12-18 06:36:21,456 INFO build_history END promo performance ok in 16.0s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=5655 coded_lines_outside_window=38 snapshots={'events': 4582106695783093447, 'order_lines': 6377026824343248654}
+2026-12-18T06:36:23Z STEP 4 rollback
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/18 06:36:25 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/18 06:36:27 INFO SparkContext: Running Spark version 4.1.2
+26/12/18 06:36:27 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 06:36:27 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 06:36:27 INFO ResourceUtils: ==============================================================
+26/12/18 06:36:27 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/18 06:36:27 INFO ResourceUtils: ==============================================================
+26/12/18 06:36:27 INFO SparkContext: Submitted application: rollback_rehearsal_rollback
+26/12/18 06:36:27 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 06:36:27 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 06:36:27 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 06:36:27 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 06:36:27 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 06:36:27 INFO Utils: Successfully started service 'sparkDriver' on port 46789.
+26/12/18 06:36:27 INFO SparkEnv: Registering MapOutputTracker
+26/12/18 06:36:27 INFO SparkEnv: Registering BlockManagerMaster
+26/12/18 06:36:27 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/18 06:36:27 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/18 06:36:27 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/18 06:36:27 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-ee891f44-f7d4-49f6-b265-853e28472eef
+26/12/18 06:36:28 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/18 06:36:28 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/18 06:36:28 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/18 06:36:28 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:46789/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797575787422
+26/12/18 06:36:28 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/18 06:36:28 INFO ResourceProfile: Limiting resource is cpu
+26/12/18 06:36:28 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/18 06:36:28 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 06:36:28 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 06:36:28 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 06:36:28 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 06:36:28 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 06:36:28 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/18 06:36:28 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 06:36:28 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 06:36:28 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/18 06:36:28 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@27d97b78 for default.
+26/12/18 06:36:28 INFO Executor: Fetching spark://65bd0999553a:46789/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797575787422
+26/12/18 06:36:28 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:46789 after 31 ms (0 ms spent in bootstraps)
+26/12/18 06:36:28 INFO Utils: Fetching spark://65bd0999553a:46789/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-f0f0e34a-b2c4-4ab2-9840-c797b5863a22/userFiles-a1fe4226-6a68-40ee-8e60-73f082e01ea4/fetchFileTemp15051176830166631053.tmp
+26/12/18 06:36:28 INFO Executor: Adding file:/tmp/spark-f0f0e34a-b2c4-4ab2-9840-c797b5863a22/userFiles-a1fe4226-6a68-40ee-8e60-73f082e01ea4/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/18 06:36:28 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 36217.
+26/12/18 06:36:28 INFO NettyBlockTransferService: Server created on 65bd0999553a:36217
+26/12/18 06:36:28 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/18 06:36:28 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 36217, None)
+26/12/18 06:36:29 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:36217 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 36217, None)
+26/12/18 06:36:29 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 36217, None)
+26/12/18 06:36:29 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 36217, None)
+26/12/18 06:36:29 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797575788442/events_1_local-1797575788442.zstd
+2026-12-18 06:36:36,492 INFO rollback_rehearsal PASS source_files         snapshot 1223630462193698617 schema 0 spec [] (captured {'snapshot': 1223630462193698617, 'schema_id': 0, 'spec': []})
+2026-12-18 06:36:37,048 INFO rollback_rehearsal PASS products             snapshot 8314579304951236201 schema 0 spec [] (captured {'snapshot': 8314579304951236201, 'schema_id': 0, 'spec': []})
+2026-12-18 06:36:37,630 INFO rollback_rehearsal PASS promotions           snapshot 4882762084617704025 schema 0 spec [] (captured {'snapshot': 4882762084617704025, 'schema_id': 0, 'spec': []})
+26/12/18 06:36:37 WARN Spark3Util: Failed to load catalog: kk_dev
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.connector.catalog.Catalogs$.load(Catalogs.scala:57)
+	at org.apache.spark.sql.connector.catalog.CatalogManager.$anonfun$catalog$1(CatalogManager.scala:56)
+	at scala.collection.mutable.HashMap.getOrElseUpdate(HashMap.scala:469)
+	at org.apache.spark.sql.connector.catalog.CatalogManager.catalog(CatalogManager.scala:56)
+	at org.apache.iceberg.spark.Spark3Util.lambda$catalogAndIdentifier$4(Spark3Util.java:836)
+	at org.apache.iceberg.spark.SparkUtil.catalogAndIdentifier(SparkUtil.java:122)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:832)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:787)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:799)
+	at org.apache.iceberg.spark.procedures.ProcedureInput.catalogAndIdent(ProcedureInput.java:243)
+	at org.apache.iceberg.spark.procedures.ProcedureInput.ident(ProcedureInput.java:215)
+	at org.apache.iceberg.spark.procedures.RollbackToSnapshotProcedure.call(RollbackToSnapshotProcedure.java:88)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.org$apache$spark$sql$catalyst$analysis$InvokeProcedures$$invoke(InvokeProcedures.scala:48)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures$$anonfun$apply$1.applyOrElse(InvokeProcedures.scala:40)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures$$anonfun$apply$1.applyOrElse(InvokeProcedures.scala:36)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsDownWithPruning$2(AnalysisHelper.scala:200)
+	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:107)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsDownWithPruning$1(AnalysisHelper.scala:200)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.allowInvokingTransformsInAnalyzer(AnalysisHelper.scala:416)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsDownWithPruning(AnalysisHelper.scala:198)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsDownWithPruning$(AnalysisHelper.scala:194)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsDownWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsWithPruning(AnalysisHelper.scala:100)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsWithPruning$(AnalysisHelper.scala:97)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperators(AnalysisHelper.scala:77)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperators$(AnalysisHelper.scala:76)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperators(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.apply(InvokeProcedures.scala:36)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.apply(InvokeProcedures.scala:34)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$2(RuleExecutor.scala:248)
+	at scala.collection.LinearSeqOps.foldLeft(LinearSeq.scala:183)
+	at scala.collection.LinearSeqOps.foldLeft$(LinearSeq.scala:179)
+	at scala.collection.immutable.List.foldLeft(List.scala:79)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1(RuleExecutor.scala:245)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1$adapted(RuleExecutor.scala:237)
+	at scala.collection.immutable.List.foreach(List.scala:323)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.execute(RuleExecutor.scala:237)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.org$apache$spark$sql$catalyst$analysis$Analyzer$$executeSameContext(Analyzer.scala:343)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$execute$1(Analyzer.scala:339)
+	at org.apache.spark.sql.catalyst.analysis.AnalysisContext$.withNewAnalysisContext(Analyzer.scala:224)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:339)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:289)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$executeAndTrack$1(RuleExecutor.scala:207)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker$.withTracker(QueryPlanningTracker.scala:89)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.executeAndTrack(RuleExecutor.scala:207)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.resolveInFixedPoint(HybridAnalyzer.scala:236)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.$anonfun$apply$1(HybridAnalyzer.scala:91)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.withTrackedAnalyzerBridgeState(HybridAnalyzer.scala:122)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.apply(HybridAnalyzer.scala:84)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$executeAndCheck$1(Analyzer.scala:322)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.markInAnalyzer(AnalysisHelper.scala:423)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.executeAndCheck(Analyzer.scala:322)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$2(QueryExecution.scala:139)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:148)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:330)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:330)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:329)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$1(QueryExecution.scala:139)
+	at scala.util.Try$.apply(Try.scala:217)
+	at org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1392)
+	at org.apache.spark.util.LazyTry.tryT$lzycompute(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.tryT(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.get(LazyTry.scala:58)
+	at org.apache.spark.sql.execution.QueryExecution.analyzed(QueryExecution.scala:150)
+	at org.apache.spark.sql.execution.QueryExecution.assertAnalyzed(QueryExecution.scala:90)
+	at org.apache.spark.sql.classic.Dataset$.$anonfun$ofRows$5(Dataset.scala:138)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.classic.Dataset$.ofRows(Dataset.scala:135)
+	at org.apache.spark.sql.classic.SparkSession.$anonfun$sql$1(SparkSession.scala:532)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:502)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:537)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:92)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:75)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:52)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:108)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-18 06:36:37,929 INFO rollback_rehearsal rolled back events: 4582106695783093447 -> 3553519577823212677
+2026-12-18 06:36:38,293 INFO rollback_rehearsal PASS events               snapshot 3553519577823212677 schema 6 spec ['Part 0 days(event_ts)'] (captured {'snapshot': 3553519577823212677, 'schema_id': 6, 'spec': ['Part 0 days(event_ts)']})
+26/12/18 06:36:38 WARN Spark3Util: Failed to load catalog: kk_dev
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.connector.catalog.Catalogs$.load(Catalogs.scala:57)
+	at org.apache.spark.sql.connector.catalog.CatalogManager.$anonfun$catalog$1(CatalogManager.scala:56)
+	at scala.collection.mutable.HashMap.getOrElseUpdate(HashMap.scala:469)
+	at org.apache.spark.sql.connector.catalog.CatalogManager.catalog(CatalogManager.scala:56)
+	at org.apache.iceberg.spark.Spark3Util.lambda$catalogAndIdentifier$4(Spark3Util.java:836)
+	at org.apache.iceberg.spark.SparkUtil.catalogAndIdentifier(SparkUtil.java:122)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:832)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:787)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:799)
+	at org.apache.iceberg.spark.procedures.ProcedureInput.catalogAndIdent(ProcedureInput.java:243)
+	at org.apache.iceberg.spark.procedures.ProcedureInput.ident(ProcedureInput.java:215)
+	at org.apache.iceberg.spark.procedures.RollbackToSnapshotProcedure.call(RollbackToSnapshotProcedure.java:88)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.org$apache$spark$sql$catalyst$analysis$InvokeProcedures$$invoke(InvokeProcedures.scala:48)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures$$anonfun$apply$1.applyOrElse(InvokeProcedures.scala:40)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures$$anonfun$apply$1.applyOrElse(InvokeProcedures.scala:36)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsDownWithPruning$2(AnalysisHelper.scala:200)
+	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:107)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsDownWithPruning$1(AnalysisHelper.scala:200)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.allowInvokingTransformsInAnalyzer(AnalysisHelper.scala:416)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsDownWithPruning(AnalysisHelper.scala:198)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsDownWithPruning$(AnalysisHelper.scala:194)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsDownWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsWithPruning(AnalysisHelper.scala:100)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsWithPruning$(AnalysisHelper.scala:97)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperators(AnalysisHelper.scala:77)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperators$(AnalysisHelper.scala:76)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperators(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.apply(InvokeProcedures.scala:36)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.apply(InvokeProcedures.scala:34)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$2(RuleExecutor.scala:248)
+	at scala.collection.LinearSeqOps.foldLeft(LinearSeq.scala:183)
+	at scala.collection.LinearSeqOps.foldLeft$(LinearSeq.scala:179)
+	at scala.collection.immutable.List.foldLeft(List.scala:79)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1(RuleExecutor.scala:245)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1$adapted(RuleExecutor.scala:237)
+	at scala.collection.immutable.List.foreach(List.scala:323)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.execute(RuleExecutor.scala:237)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.org$apache$spark$sql$catalyst$analysis$Analyzer$$executeSameContext(Analyzer.scala:343)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$execute$1(Analyzer.scala:339)
+	at org.apache.spark.sql.catalyst.analysis.AnalysisContext$.withNewAnalysisContext(Analyzer.scala:224)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:339)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:289)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$executeAndTrack$1(RuleExecutor.scala:207)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker$.withTracker(QueryPlanningTracker.scala:89)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.executeAndTrack(RuleExecutor.scala:207)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.resolveInFixedPoint(HybridAnalyzer.scala:236)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.$anonfun$apply$1(HybridAnalyzer.scala:91)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.withTrackedAnalyzerBridgeState(HybridAnalyzer.scala:122)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.apply(HybridAnalyzer.scala:84)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$executeAndCheck$1(Analyzer.scala:322)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.markInAnalyzer(AnalysisHelper.scala:423)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.executeAndCheck(Analyzer.scala:322)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$2(QueryExecution.scala:139)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:148)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:330)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:330)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:329)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$1(QueryExecution.scala:139)
+	at scala.util.Try$.apply(Try.scala:217)
+	at org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1392)
+	at org.apache.spark.util.LazyTry.tryT$lzycompute(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.tryT(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.get(LazyTry.scala:58)
+	at org.apache.spark.sql.execution.QueryExecution.analyzed(QueryExecution.scala:150)
+	at org.apache.spark.sql.execution.QueryExecution.assertAnalyzed(QueryExecution.scala:90)
+	at org.apache.spark.sql.classic.Dataset$.$anonfun$ofRows$5(Dataset.scala:138)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.classic.Dataset$.ofRows(Dataset.scala:135)
+	at org.apache.spark.sql.classic.SparkSession.$anonfun$sql$1(SparkSession.scala:532)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:502)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:537)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:92)
+	at jdk.internal.reflect.GeneratedMethodAccessor67.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:52)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:108)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-18 06:36:38,470 INFO rollback_rehearsal rolled back rejects: 7491116923788282896 -> 6006541373628371935
+2026-12-18 06:36:38,733 INFO rollback_rehearsal PASS rejects              snapshot 6006541373628371935 schema 4 spec [] (captured {'snapshot': 6006541373628371935, 'schema_id': 4, 'spec': []})
+26/12/18 06:36:38 WARN Spark3Util: Failed to load catalog: kk_dev
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.connector.catalog.Catalogs$.load(Catalogs.scala:57)
+	at org.apache.spark.sql.connector.catalog.CatalogManager.$anonfun$catalog$1(CatalogManager.scala:56)
+	at scala.collection.mutable.HashMap.getOrElseUpdate(HashMap.scala:469)
+	at org.apache.spark.sql.connector.catalog.CatalogManager.catalog(CatalogManager.scala:56)
+	at org.apache.iceberg.spark.Spark3Util.lambda$catalogAndIdentifier$4(Spark3Util.java:836)
+	at org.apache.iceberg.spark.SparkUtil.catalogAndIdentifier(SparkUtil.java:122)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:832)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:787)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:799)
+	at org.apache.iceberg.spark.procedures.ProcedureInput.catalogAndIdent(ProcedureInput.java:243)
+	at org.apache.iceberg.spark.procedures.ProcedureInput.ident(ProcedureInput.java:215)
+	at org.apache.iceberg.spark.procedures.RollbackToSnapshotProcedure.call(RollbackToSnapshotProcedure.java:88)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.org$apache$spark$sql$catalyst$analysis$InvokeProcedures$$invoke(InvokeProcedures.scala:48)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures$$anonfun$apply$1.applyOrElse(InvokeProcedures.scala:40)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures$$anonfun$apply$1.applyOrElse(InvokeProcedures.scala:36)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsDownWithPruning$2(AnalysisHelper.scala:200)
+	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:107)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsDownWithPruning$1(AnalysisHelper.scala:200)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.allowInvokingTransformsInAnalyzer(AnalysisHelper.scala:416)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsDownWithPruning(AnalysisHelper.scala:198)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsDownWithPruning$(AnalysisHelper.scala:194)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsDownWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsWithPruning(AnalysisHelper.scala:100)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsWithPruning$(AnalysisHelper.scala:97)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperators(AnalysisHelper.scala:77)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperators$(AnalysisHelper.scala:76)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperators(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.apply(InvokeProcedures.scala:36)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.apply(InvokeProcedures.scala:34)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$2(RuleExecutor.scala:248)
+	at scala.collection.LinearSeqOps.foldLeft(LinearSeq.scala:183)
+	at scala.collection.LinearSeqOps.foldLeft$(LinearSeq.scala:179)
+	at scala.collection.immutable.List.foldLeft(List.scala:79)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1(RuleExecutor.scala:245)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1$adapted(RuleExecutor.scala:237)
+	at scala.collection.immutable.List.foreach(List.scala:323)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.execute(RuleExecutor.scala:237)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.org$apache$spark$sql$catalyst$analysis$Analyzer$$executeSameContext(Analyzer.scala:343)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$execute$1(Analyzer.scala:339)
+	at org.apache.spark.sql.catalyst.analysis.AnalysisContext$.withNewAnalysisContext(Analyzer.scala:224)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:339)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:289)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$executeAndTrack$1(RuleExecutor.scala:207)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker$.withTracker(QueryPlanningTracker.scala:89)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.executeAndTrack(RuleExecutor.scala:207)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.resolveInFixedPoint(HybridAnalyzer.scala:236)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.$anonfun$apply$1(HybridAnalyzer.scala:91)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.withTrackedAnalyzerBridgeState(HybridAnalyzer.scala:122)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.apply(HybridAnalyzer.scala:84)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$executeAndCheck$1(Analyzer.scala:322)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.markInAnalyzer(AnalysisHelper.scala:423)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.executeAndCheck(Analyzer.scala:322)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$2(QueryExecution.scala:139)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:148)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:330)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:330)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:329)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$1(QueryExecution.scala:139)
+	at scala.util.Try$.apply(Try.scala:217)
+	at org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1392)
+	at org.apache.spark.util.LazyTry.tryT$lzycompute(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.tryT(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.get(LazyTry.scala:58)
+	at org.apache.spark.sql.execution.QueryExecution.analyzed(QueryExecution.scala:150)
+	at org.apache.spark.sql.execution.QueryExecution.assertAnalyzed(QueryExecution.scala:90)
+	at org.apache.spark.sql.classic.Dataset$.$anonfun$ofRows$5(Dataset.scala:138)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.classic.Dataset$.ofRows(Dataset.scala:135)
+	at org.apache.spark.sql.classic.SparkSession.$anonfun$sql$1(SparkSession.scala:532)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:502)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:537)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:92)
+	at jdk.internal.reflect.GeneratedMethodAccessor67.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:52)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:108)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-18 06:36:38,994 INFO rollback_rehearsal rolled back order_lines: 6377026824343248654 -> 8642555719871382029
+2026-12-18 06:36:39,296 INFO rollback_rehearsal PASS order_lines          snapshot 8642555719871382029 schema 2 spec ['Part 0 months(order_ts)'] (captured {'snapshot': 8642555719871382029, 'schema_id': 2, 'spec': ['Part 0 months(order_ts)']})
+2026-12-18 06:36:39,806 INFO rollback_rehearsal PASS corrections_applied  snapshot 1479947747048278600 schema 0 spec [] (captured {'snapshot': 1479947747048278600, 'schema_id': 0, 'spec': []})
+26/12/18 06:36:39 WARN Spark3Util: Failed to load catalog: kk_dev
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.connector.catalog.Catalogs$.load(Catalogs.scala:57)
+	at org.apache.spark.sql.connector.catalog.CatalogManager.$anonfun$catalog$1(CatalogManager.scala:56)
+	at scala.collection.mutable.HashMap.getOrElseUpdate(HashMap.scala:469)
+	at org.apache.spark.sql.connector.catalog.CatalogManager.catalog(CatalogManager.scala:56)
+	at org.apache.iceberg.spark.Spark3Util.lambda$catalogAndIdentifier$4(Spark3Util.java:836)
+	at org.apache.iceberg.spark.SparkUtil.catalogAndIdentifier(SparkUtil.java:122)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:832)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:787)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:799)
+	at org.apache.iceberg.spark.procedures.ProcedureInput.catalogAndIdent(ProcedureInput.java:243)
+	at org.apache.iceberg.spark.procedures.ProcedureInput.ident(ProcedureInput.java:215)
+	at org.apache.iceberg.spark.procedures.RollbackToSnapshotProcedure.call(RollbackToSnapshotProcedure.java:88)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.org$apache$spark$sql$catalyst$analysis$InvokeProcedures$$invoke(InvokeProcedures.scala:48)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures$$anonfun$apply$1.applyOrElse(InvokeProcedures.scala:40)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures$$anonfun$apply$1.applyOrElse(InvokeProcedures.scala:36)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsDownWithPruning$2(AnalysisHelper.scala:200)
+	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:107)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsDownWithPruning$1(AnalysisHelper.scala:200)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.allowInvokingTransformsInAnalyzer(AnalysisHelper.scala:416)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsDownWithPruning(AnalysisHelper.scala:198)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsDownWithPruning$(AnalysisHelper.scala:194)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsDownWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsWithPruning(AnalysisHelper.scala:100)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsWithPruning$(AnalysisHelper.scala:97)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperators(AnalysisHelper.scala:77)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperators$(AnalysisHelper.scala:76)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperators(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.apply(InvokeProcedures.scala:36)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.apply(InvokeProcedures.scala:34)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$2(RuleExecutor.scala:248)
+	at scala.collection.LinearSeqOps.foldLeft(LinearSeq.scala:183)
+	at scala.collection.LinearSeqOps.foldLeft$(LinearSeq.scala:179)
+	at scala.collection.immutable.List.foldLeft(List.scala:79)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1(RuleExecutor.scala:245)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1$adapted(RuleExecutor.scala:237)
+	at scala.collection.immutable.List.foreach(List.scala:323)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.execute(RuleExecutor.scala:237)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.org$apache$spark$sql$catalyst$analysis$Analyzer$$executeSameContext(Analyzer.scala:343)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$execute$1(Analyzer.scala:339)
+	at org.apache.spark.sql.catalyst.analysis.AnalysisContext$.withNewAnalysisContext(Analyzer.scala:224)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:339)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:289)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$executeAndTrack$1(RuleExecutor.scala:207)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker$.withTracker(QueryPlanningTracker.scala:89)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.executeAndTrack(RuleExecutor.scala:207)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.resolveInFixedPoint(HybridAnalyzer.scala:236)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.$anonfun$apply$1(HybridAnalyzer.scala:91)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.withTrackedAnalyzerBridgeState(HybridAnalyzer.scala:122)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.apply(HybridAnalyzer.scala:84)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$executeAndCheck$1(Analyzer.scala:322)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.markInAnalyzer(AnalysisHelper.scala:423)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.executeAndCheck(Analyzer.scala:322)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$2(QueryExecution.scala:139)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:148)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:330)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:330)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:329)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$1(QueryExecution.scala:139)
+	at scala.util.Try$.apply(Try.scala:217)
+	at org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1392)
+	at org.apache.spark.util.LazyTry.tryT$lzycompute(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.tryT(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.get(LazyTry.scala:58)
+	at org.apache.spark.sql.execution.QueryExecution.analyzed(QueryExecution.scala:150)
+	at org.apache.spark.sql.execution.QueryExecution.assertAnalyzed(QueryExecution.scala:90)
+	at org.apache.spark.sql.classic.Dataset$.$anonfun$ofRows$5(Dataset.scala:138)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.classic.Dataset$.ofRows(Dataset.scala:135)
+	at org.apache.spark.sql.classic.SparkSession.$anonfun$sql$1(SparkSession.scala:532)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:502)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:537)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:92)
+	at jdk.internal.reflect.GeneratedMethodAccessor67.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:52)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:108)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-18 06:36:40,007 INFO rollback_rehearsal rolled back reconciliation: 8109994473188823835 -> 2235337085334452252
+2026-12-18 06:36:40,285 INFO rollback_rehearsal PASS reconciliation       snapshot 2235337085334452252 schema 2 spec [] (captured {'snapshot': 2235337085334452252, 'schema_id': 2, 'spec': []})
+26/12/18 06:36:40 WARN Spark3Util: Failed to load catalog: kk_dev
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.connector.catalog.Catalogs$.load(Catalogs.scala:57)
+	at org.apache.spark.sql.connector.catalog.CatalogManager.$anonfun$catalog$1(CatalogManager.scala:56)
+	at scala.collection.mutable.HashMap.getOrElseUpdate(HashMap.scala:469)
+	at org.apache.spark.sql.connector.catalog.CatalogManager.catalog(CatalogManager.scala:56)
+	at org.apache.iceberg.spark.Spark3Util.lambda$catalogAndIdentifier$4(Spark3Util.java:836)
+	at org.apache.iceberg.spark.SparkUtil.catalogAndIdentifier(SparkUtil.java:122)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:832)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:787)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:799)
+	at org.apache.iceberg.spark.procedures.ProcedureInput.catalogAndIdent(ProcedureInput.java:243)
+	at org.apache.iceberg.spark.procedures.ProcedureInput.ident(ProcedureInput.java:215)
+	at org.apache.iceberg.spark.procedures.RollbackToSnapshotProcedure.call(RollbackToSnapshotProcedure.java:88)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.org$apache$spark$sql$catalyst$analysis$InvokeProcedures$$invoke(InvokeProcedures.scala:48)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures$$anonfun$apply$1.applyOrElse(InvokeProcedures.scala:40)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures$$anonfun$apply$1.applyOrElse(InvokeProcedures.scala:36)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsDownWithPruning$2(AnalysisHelper.scala:200)
+	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:107)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsDownWithPruning$1(AnalysisHelper.scala:200)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.allowInvokingTransformsInAnalyzer(AnalysisHelper.scala:416)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsDownWithPruning(AnalysisHelper.scala:198)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsDownWithPruning$(AnalysisHelper.scala:194)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsDownWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsWithPruning(AnalysisHelper.scala:100)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsWithPruning$(AnalysisHelper.scala:97)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperators(AnalysisHelper.scala:77)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperators$(AnalysisHelper.scala:76)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperators(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.apply(InvokeProcedures.scala:36)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.apply(InvokeProcedures.scala:34)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$2(RuleExecutor.scala:248)
+	at scala.collection.LinearSeqOps.foldLeft(LinearSeq.scala:183)
+	at scala.collection.LinearSeqOps.foldLeft$(LinearSeq.scala:179)
+	at scala.collection.immutable.List.foldLeft(List.scala:79)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1(RuleExecutor.scala:245)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1$adapted(RuleExecutor.scala:237)
+	at scala.collection.immutable.List.foreach(List.scala:323)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.execute(RuleExecutor.scala:237)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.org$apache$spark$sql$catalyst$analysis$Analyzer$$executeSameContext(Analyzer.scala:343)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$execute$1(Analyzer.scala:339)
+	at org.apache.spark.sql.catalyst.analysis.AnalysisContext$.withNewAnalysisContext(Analyzer.scala:224)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:339)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:289)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$executeAndTrack$1(RuleExecutor.scala:207)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker$.withTracker(QueryPlanningTracker.scala:89)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.executeAndTrack(RuleExecutor.scala:207)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.resolveInFixedPoint(HybridAnalyzer.scala:236)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.$anonfun$apply$1(HybridAnalyzer.scala:91)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.withTrackedAnalyzerBridgeState(HybridAnalyzer.scala:122)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.apply(HybridAnalyzer.scala:84)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$executeAndCheck$1(Analyzer.scala:322)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.markInAnalyzer(AnalysisHelper.scala:423)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.executeAndCheck(Analyzer.scala:322)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$2(QueryExecution.scala:139)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:148)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:330)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:330)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:329)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$1(QueryExecution.scala:139)
+	at scala.util.Try$.apply(Try.scala:217)
+	at org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1392)
+	at org.apache.spark.util.LazyTry.tryT$lzycompute(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.tryT(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.get(LazyTry.scala:58)
+	at org.apache.spark.sql.execution.QueryExecution.analyzed(QueryExecution.scala:150)
+	at org.apache.spark.sql.execution.QueryExecution.assertAnalyzed(QueryExecution.scala:90)
+	at org.apache.spark.sql.classic.Dataset$.$anonfun$ofRows$5(Dataset.scala:138)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.classic.Dataset$.ofRows(Dataset.scala:135)
+	at org.apache.spark.sql.classic.SparkSession.$anonfun$sql$1(SparkSession.scala:532)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:502)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:537)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:92)
+	at jdk.internal.reflect.GeneratedMethodAccessor67.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:52)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:108)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-18 06:36:40,412 INFO rollback_rehearsal rolled back promo_windows: 8577009505017657174 -> 6604547298551325585
+2026-12-18 06:36:40,732 INFO rollback_rehearsal PASS promo_windows        snapshot 6604547298551325585 schema 0 spec [] (captured {'snapshot': 6604547298551325585, 'schema_id': 0, 'spec': []})
+26/12/18 06:36:40 WARN Spark3Util: Failed to load catalog: kk_dev
+org.apache.spark.sql.connector.catalog.CatalogNotFoundException: [CATALOG_NOT_FOUND] The catalog `kk_dev` not found. Consider to set the SQL config "spark.sql.catalog.kk_dev" to a catalog plugin. SQLSTATE: 42P08
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.catalogNotFoundError(QueryExecutionErrors.scala:1866)
+	at org.apache.spark.sql.connector.catalog.Catalogs$.load(Catalogs.scala:57)
+	at org.apache.spark.sql.connector.catalog.CatalogManager.$anonfun$catalog$1(CatalogManager.scala:56)
+	at scala.collection.mutable.HashMap.getOrElseUpdate(HashMap.scala:469)
+	at org.apache.spark.sql.connector.catalog.CatalogManager.catalog(CatalogManager.scala:56)
+	at org.apache.iceberg.spark.Spark3Util.lambda$catalogAndIdentifier$4(Spark3Util.java:836)
+	at org.apache.iceberg.spark.SparkUtil.catalogAndIdentifier(SparkUtil.java:122)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:832)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:787)
+	at org.apache.iceberg.spark.Spark3Util.catalogAndIdentifier(Spark3Util.java:799)
+	at org.apache.iceberg.spark.procedures.ProcedureInput.catalogAndIdent(ProcedureInput.java:243)
+	at org.apache.iceberg.spark.procedures.ProcedureInput.ident(ProcedureInput.java:215)
+	at org.apache.iceberg.spark.procedures.RollbackToSnapshotProcedure.call(RollbackToSnapshotProcedure.java:88)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.org$apache$spark$sql$catalyst$analysis$InvokeProcedures$$invoke(InvokeProcedures.scala:48)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures$$anonfun$apply$1.applyOrElse(InvokeProcedures.scala:40)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures$$anonfun$apply$1.applyOrElse(InvokeProcedures.scala:36)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsDownWithPruning$2(AnalysisHelper.scala:200)
+	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:107)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.$anonfun$resolveOperatorsDownWithPruning$1(AnalysisHelper.scala:200)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.allowInvokingTransformsInAnalyzer(AnalysisHelper.scala:416)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsDownWithPruning(AnalysisHelper.scala:198)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsDownWithPruning$(AnalysisHelper.scala:194)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsDownWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsWithPruning(AnalysisHelper.scala:100)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperatorsWithPruning$(AnalysisHelper.scala:97)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperatorsWithPruning(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperators(AnalysisHelper.scala:77)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.resolveOperators$(AnalysisHelper.scala:76)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.resolveOperators(LogicalPlan.scala:37)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.apply(InvokeProcedures.scala:36)
+	at org.apache.spark.sql.catalyst.analysis.InvokeProcedures.apply(InvokeProcedures.scala:34)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$2(RuleExecutor.scala:248)
+	at scala.collection.LinearSeqOps.foldLeft(LinearSeq.scala:183)
+	at scala.collection.LinearSeqOps.foldLeft$(LinearSeq.scala:179)
+	at scala.collection.immutable.List.foldLeft(List.scala:79)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1(RuleExecutor.scala:245)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$execute$1$adapted(RuleExecutor.scala:237)
+	at scala.collection.immutable.List.foreach(List.scala:323)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.execute(RuleExecutor.scala:237)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.org$apache$spark$sql$catalyst$analysis$Analyzer$$executeSameContext(Analyzer.scala:343)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$execute$1(Analyzer.scala:339)
+	at org.apache.spark.sql.catalyst.analysis.AnalysisContext$.withNewAnalysisContext(Analyzer.scala:224)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:339)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.execute(Analyzer.scala:289)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.$anonfun$executeAndTrack$1(RuleExecutor.scala:207)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker$.withTracker(QueryPlanningTracker.scala:89)
+	at org.apache.spark.sql.catalyst.rules.RuleExecutor.executeAndTrack(RuleExecutor.scala:207)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.resolveInFixedPoint(HybridAnalyzer.scala:236)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.$anonfun$apply$1(HybridAnalyzer.scala:91)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.withTrackedAnalyzerBridgeState(HybridAnalyzer.scala:122)
+	at org.apache.spark.sql.catalyst.analysis.resolver.HybridAnalyzer.apply(HybridAnalyzer.scala:84)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.$anonfun$executeAndCheck$1(Analyzer.scala:322)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper$.markInAnalyzer(AnalysisHelper.scala:423)
+	at org.apache.spark.sql.catalyst.analysis.Analyzer.executeAndCheck(Analyzer.scala:322)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$2(QueryExecution.scala:139)
+	at org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:148)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:330)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:717)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:330)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:329)
+	at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$1(QueryExecution.scala:139)
+	at scala.util.Try$.apply(Try.scala:217)
+	at org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1392)
+	at org.apache.spark.util.LazyTry.tryT$lzycompute(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.tryT(LazyTry.scala:46)
+	at org.apache.spark.util.LazyTry.get(LazyTry.scala:58)
+	at org.apache.spark.sql.execution.QueryExecution.analyzed(QueryExecution.scala:150)
+	at org.apache.spark.sql.execution.QueryExecution.assertAnalyzed(QueryExecution.scala:90)
+	at org.apache.spark.sql.classic.Dataset$.$anonfun$ofRows$5(Dataset.scala:138)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.classic.Dataset$.ofRows(Dataset.scala:135)
+	at org.apache.spark.sql.classic.SparkSession.$anonfun$sql$1(SparkSession.scala:532)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:804)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:502)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:537)
+	at org.apache.spark.sql.classic.SparkSession.sql(SparkSession.scala:92)
+	at jdk.internal.reflect.GeneratedMethodAccessor67.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:52)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:108)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-12-18 06:36:40,877 INFO rollback_rehearsal rolled back promo_performance: 5077915214953390801 -> 2050268173851404382
+2026-12-18 06:36:41,094 INFO rollback_rehearsal PASS promo_performance    snapshot 2050268173851404382 schema 5 spec [] (captured {'snapshot': 2050268173851404382, 'schema_id': 5, 'spec': []})
+2026-12-18 06:36:41,095 INFO rollback_rehearsal PASS: 10 of 10 tables back to the captured state
+2026-12-18T06:36:41Z STEP 5 golden check after
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/18 06:36:44 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/18 06:36:46 INFO SparkContext: Running Spark version 4.1.2
+26/12/18 06:36:46 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 06:36:46 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 06:36:46 INFO ResourceUtils: ==============================================================
+26/12/18 06:36:46 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/18 06:36:46 INFO ResourceUtils: ==============================================================
+26/12/18 06:36:46 INFO SparkContext: Submitted application: check_golden_dev
+26/12/18 06:36:46 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 06:36:46 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 06:36:46 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 06:36:46 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 06:36:46 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 06:36:46 INFO Utils: Successfully started service 'sparkDriver' on port 36849.
+26/12/18 06:36:46 INFO SparkEnv: Registering MapOutputTracker
+26/12/18 06:36:46 INFO SparkEnv: Registering BlockManagerMaster
+26/12/18 06:36:46 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/18 06:36:46 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/18 06:36:46 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/18 06:36:46 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-b0ad5146-1b62-4dd4-a801-fc8ba958f731
+26/12/18 06:36:46 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/18 06:36:47 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/18 06:36:47 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/18 06:36:47 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:36849/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797575806399
+26/12/18 06:36:47 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/18 06:36:47 INFO ResourceProfile: Limiting resource is cpu
+26/12/18 06:36:47 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/18 06:36:47 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 06:36:47 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 06:36:47 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 06:36:47 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 06:36:47 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 06:36:47 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/18 06:36:47 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 06:36:47 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 06:36:47 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/18 06:36:47 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@2ef85f76 for default.
+26/12/18 06:36:47 INFO Executor: Fetching spark://65bd0999553a:36849/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797575806399
+26/12/18 06:36:47 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:36849 after 28 ms (0 ms spent in bootstraps)
+26/12/18 06:36:47 INFO Utils: Fetching spark://65bd0999553a:36849/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-0d13fc18-ba4a-4ef1-821f-f2ea46e24113/userFiles-4af4e68d-0e5c-44e1-9584-9112db31f88a/fetchFileTemp8039377232234784213.tmp
+26/12/18 06:36:47 INFO Executor: Adding file:/tmp/spark-0d13fc18-ba4a-4ef1-821f-f2ea46e24113/userFiles-4af4e68d-0e5c-44e1-9584-9112db31f88a/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/18 06:36:47 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 43221.
+26/12/18 06:36:47 INFO NettyBlockTransferService: Server created on 65bd0999553a:43221
+26/12/18 06:36:47 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/18 06:36:47 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 43221, None)
+26/12/18 06:36:47 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:43221 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 43221, None)
+26/12/18 06:36:47 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 43221, None)
+26/12/18 06:36:47 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 43221, None)
+26/12/18 06:36:48 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797575807409/events_1_local-1797575807409.zstd
+PASS corrections_applied: 1 golden groups, 1 now
+PASS events: 24 golden groups, 24 now
+PASS order_lines: 24 golden groups, 24 now
+PASS orders: 24 golden groups, 24 now
+PASS products: 1 golden groups, 1 now
+PASS promo_windows: 1 golden groups, 1 now
+PASS promotions: 1 golden groups, 1 now
+PASS rejects: 5 golden groups, 5 now
+26/12/18 06:37:14 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+PASS promo_performance: 74 golden rows, 74 now; golden EXCEPT now = 0, now EXCEPT golden = 0
+PASS
+2026-12-18T06:37:16Z STEP 6 table history
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/18 06:37:18 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/18 06:37:20 INFO SparkContext: Running Spark version 4.1.2
+26/12/18 06:37:20 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 06:37:20 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 06:37:20 INFO ResourceUtils: ==============================================================
+26/12/18 06:37:20 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/18 06:37:20 INFO ResourceUtils: ==============================================================
+26/12/18 06:37:20 INFO SparkContext: Submitted application: table_history
+26/12/18 06:37:20 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 06:37:20 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 06:37:20 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 06:37:20 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 06:37:20 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 06:37:20 INFO Utils: Successfully started service 'sparkDriver' on port 46769.
+26/12/18 06:37:20 INFO SparkEnv: Registering MapOutputTracker
+26/12/18 06:37:20 INFO SparkEnv: Registering BlockManagerMaster
+26/12/18 06:37:20 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/18 06:37:20 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/18 06:37:20 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/18 06:37:20 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-b4aa0349-a4ad-4d46-a409-9d5eace1ad91
+26/12/18 06:37:21 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/18 06:37:21 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/18 06:37:21 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/18 06:37:21 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:46769/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797575840382
+26/12/18 06:37:21 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/18 06:37:21 INFO ResourceProfile: Limiting resource is cpu
+26/12/18 06:37:21 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/18 06:37:21 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 06:37:21 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 06:37:21 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 06:37:21 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 06:37:21 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 06:37:21 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/18 06:37:21 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 06:37:21 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 06:37:21 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/18 06:37:21 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@27d97b78 for default.
+26/12/18 06:37:21 INFO Executor: Fetching spark://65bd0999553a:46769/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797575840382
+26/12/18 06:37:21 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:46769 after 30 ms (0 ms spent in bootstraps)
+26/12/18 06:37:21 INFO Utils: Fetching spark://65bd0999553a:46769/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-e9780ef9-97db-4bb3-9739-34516aac4443/userFiles-b4d2be7b-10f6-4b1f-a316-623312d4ee26/fetchFileTemp11070333917285164950.tmp
+26/12/18 06:37:21 INFO Executor: Adding file:/tmp/spark-e9780ef9-97db-4bb3-9739-34516aac4443/userFiles-b4d2be7b-10f6-4b1f-a316-623312d4ee26/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/18 06:37:22 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 44819.
+26/12/18 06:37:22 INFO NettyBlockTransferService: Server created on 65bd0999553a:44819
+26/12/18 06:37:22 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/18 06:37:22 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 44819, None)
+26/12/18 06:37:22 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:44819 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 44819, None)
+26/12/18 06:37:22 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 44819, None)
+26/12/18 06:37:22 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 44819, None)
+26/12/18 06:37:22 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797575841428/events_1_local-1797575841428.zstd
+2026-12-18 06:37:29,723 INFO table_history == lake.kk_dev.products: current 8314579304951236201
+2026-12-18 06:37:29,726 INFO table_history    2026-12-18 06:31:27.373000  8314579304951236201  overwrite +rec 1200 -rec 1200 +files 1 -files 1
+2026-12-18 06:37:29,727 INFO table_history    2026-12-18 06:27:20.569000  6826805854161006957  overwrite +rec 1200 -rec 1200 +files 1 -files 1
+2026-12-18 06:37:29,729 INFO table_history    2026-12-18 06:23:29.637000  4855376509690728209  overwrite +rec 1200 -rec 1200 +files 1 -files 1
+2026-12-18 06:37:29,730 INFO table_history    refs: main(BRANCH)=8314579304951236201
+2026-12-18 06:37:29,732 INFO table_history    unreferenced parquet files on disk: 0, 0 bytes
+2026-12-18 06:37:30,588 INFO table_history == lake.kk_dev.promotions: current 4882762084617704025
+2026-12-18 06:37:30,589 INFO table_history    2026-12-18 06:31:29.914000  4882762084617704025  overwrite +rec 74 -rec 74 +files 1 -files 1
+2026-12-18 06:37:30,591 INFO table_history    2026-12-18 06:27:22.061000  8918615461493686912  overwrite +rec 74 -rec 74 +files 1 -files 1
+2026-12-18 06:37:30,592 INFO table_history    2026-12-18 06:23:31.764000  5724034182950141762  overwrite +rec 74 -rec 74 +files 1 -files 1
+2026-12-18 06:37:30,593 INFO table_history    refs: main(BRANCH)=4882762084617704025
+2026-12-18 06:37:30,595 INFO table_history    unreferenced parquet files on disk: 0, 0 bytes
+2026-12-18 06:37:31,911 INFO table_history == lake.kk_dev.events: current 3553519577823212677
+2026-12-18 06:37:31,912 INFO table_history    2026-12-18 06:35:04.078000  4582106695783093447  overwrite +rec 88361 -rec 88361 +files 28 -files 28
+2026-12-18 06:37:31,913 INFO table_history    2026-12-18 06:30:47.557000  3553519577823212677  overwrite +rec 2156785 -rec 2156785 +files 728 -files 728
+2026-12-18 06:37:31,914 INFO table_history    2026-12-18 06:26:52.896000  2131017706165500784  overwrite +rec 2156785 -rec 2156785 +files 728 -files 728
+2026-12-18 06:37:31,915 INFO table_history    refs: main(BRANCH)=3553519577823212677
+2026-12-18 06:37:31,925 INFO table_history    unreferenced parquet files on disk: 312, 16,411,023 bytes
+2026-12-18 06:37:31,926 INFO table_history      /home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-01/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00163.parquet
+2026-12-18 06:37:31,927 INFO table_history      /home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-02/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00154.parquet
+2026-12-18 06:37:31,927 INFO table_history      /home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-03/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00159.parquet
+2026-12-18 06:37:31,928 INFO table_history      /home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-04/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00175.parquet
+2026-12-18 06:37:31,929 INFO table_history      /home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-05/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00160.parquet
+2026-12-18 06:37:33,296 INFO table_history == lake.kk_dev.rejects: current 6006541373628371935
+2026-12-18 06:37:33,298 INFO table_history    2026-12-18 06:35:30.729000  7491116923788282896  append    +rec None -rec None +files None -files None
+2026-12-18 06:37:33,300 INFO table_history    2026-12-18 06:35:28.636000  7172577341433559990  delete    +rec None -rec None +files None -files None
+2026-12-18 06:37:33,302 INFO table_history    2026-12-18 06:35:08.083000  1041274430446452995  append    +rec 8242 -rec None +files 1 -files None
+2026-12-18 06:37:33,303 INFO table_history    refs: main(BRANCH)=6006541373628371935
+2026-12-18 06:37:33,305 INFO table_history    unreferenced parquet files on disk: 0, 0 bytes
+2026-12-18 06:37:34,190 INFO table_history == lake.kk_dev.order_lines: current 8642555719871382029
+2026-12-18 06:37:34,191 INFO table_history    2026-12-18 06:35:28.439000  6377026824343248654  overwrite +rec 4287 -rec 4287 +files 1 -files 1
+2026-12-18 06:37:34,192 INFO table_history    2026-12-18 06:32:17.469000  8642555719871382029  overwrite +rec 4520 -rec 4520 +files 1 -files 1
+2026-12-18 06:37:34,193 INFO table_history    2026-12-18 06:31:57.127000  7148218430013946901  overwrite +rec 101727 -rec 101727 +files 24 -files 24
+2026-12-18 06:37:34,194 INFO table_history    refs: before_corrections(TAG)=7148218430013946901, main(BRANCH)=8642555719871382029
+2026-12-18 06:37:34,195 INFO table_history    unreferenced parquet files on disk: 0, 0 bytes
+2026-12-18 06:37:34,798 INFO table_history == lake.kk_dev.corrections_applied: current 1479947747048278600
+2026-12-18 06:37:34,799 INFO table_history    2026-12-18 06:32:17.778000  1479947747048278600  overwrite +rec 28 -rec None +files 4 -files None
+2026-12-18 06:37:34,800 INFO table_history    2026-12-18 06:32:12.232000  3594364792766309952  delete    +rec None -rec 28 +files None -files 4
+2026-12-18 06:37:34,802 INFO table_history    2026-12-18 06:28:00.487000  3804077112022072474  overwrite +rec 28 -rec None +files 4 -files None
+2026-12-18 06:37:34,803 INFO table_history    refs: main(BRANCH)=1479947747048278600
+2026-12-18 06:37:34,804 INFO table_history    unreferenced parquet files on disk: 0, 0 bytes
+2026-12-18 06:37:35,373 INFO table_history == lake.kk_dev.reconciliation: current 2235337085334452252
+2026-12-18 06:37:35,375 INFO table_history    2026-12-18 06:36:05.412000  8109994473188823835  append    +rec 2 -rec None +files 2 -files None
+2026-12-18 06:37:35,384 INFO table_history    2026-12-18 06:32:53.637000  2235337085334452252  append    +rec 54 -rec None +files 4 -files None
+2026-12-18 06:37:35,386 INFO table_history    2026-12-18 06:28:34.477000  1370115263389387503  append    +rec 54 -rec None +files 4 -files None
+2026-12-18 06:37:35,388 INFO table_history    refs: main(BRANCH)=2235337085334452252
+2026-12-18 06:37:35,390 INFO table_history    unreferenced parquet files on disk: 0, 0 bytes
+2026-12-18 06:37:36,193 INFO table_history == lake.kk_dev.promo_windows: current 6604547298551325585
+2026-12-18 06:37:36,194 INFO table_history    2026-12-18 06:36:21.091000  8577009505017657174  overwrite +rec 666 -rec 666 +files 1 -files 190
+2026-12-18 06:37:36,195 INFO table_history    2026-12-18 06:33:08.877000  6604547298551325585  overwrite +rec 666 -rec 666 +files 190 -files 1
+2026-12-18 06:37:36,196 INFO table_history    2026-12-18 06:28:46.809000  7128250026555430932  overwrite +rec 666 -rec 666 +files 1 -files 1
+2026-12-18 06:37:36,197 INFO table_history    refs: main(BRANCH)=6604547298551325585
+2026-12-18 06:37:36,198 INFO table_history    unreferenced parquet files on disk: 0, 0 bytes
+2026-12-18 06:37:36,723 INFO table_history == lake.kk_dev.promo_performance: current 2050268173851404382
+2026-12-18 06:37:36,724 INFO table_history    2026-12-18 06:36:21.436000  5077915214953390801  overwrite +rec 74 -rec 74 +files 4 -files 4
+2026-12-18 06:37:36,725 INFO table_history    2026-12-18 06:33:09.162000  2050268173851404382  overwrite +rec 74 -rec 74 +files 4 -files 4
+2026-12-18 06:37:36,726 INFO table_history    2026-12-18 06:28:47.160000  3899928247426952129  overwrite +rec 74 -rec 74 +files 4 -files 4
+2026-12-18 06:37:36,727 INFO table_history    refs: main(BRANCH)=2050268173851404382
+2026-12-18 06:37:36,729 INFO table_history    unreferenced parquet files on disk: 0, 0 bytes
+2026-12-18T06:37:37Z DONE rollback rehearsal: every step exited 0

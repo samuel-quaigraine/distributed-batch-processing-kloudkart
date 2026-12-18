@@ -1,0 +1,59 @@
+{
+ "namespace": "lake.kk_dev",
+ "tables": {
+  "source_files": {
+   "snapshot": 1223630462193698617,
+   "schema_id": 0,
+   "spec": []
+  },
+  "products": {
+   "snapshot": 8314579304951236201,
+   "schema_id": 0,
+   "spec": []
+  },
+  "promotions": {
+   "snapshot": 4882762084617704025,
+   "schema_id": 0,
+   "spec": []
+  },
+  "events": {
+   "snapshot": 3553519577823212677,
+   "schema_id": 6,
+   "spec": [
+    "Part 0 days(event_ts)"
+   ]
+  },
+  "rejects": {
+   "snapshot": 6006541373628371935,
+   "schema_id": 4,
+   "spec": []
+  },
+  "order_lines": {
+   "snapshot": 8642555719871382029,
+   "schema_id": 2,
+   "spec": [
+    "Part 0 months(order_ts)"
+   ]
+  },
+  "corrections_applied": {
+   "snapshot": 1479947747048278600,
+   "schema_id": 0,
+   "spec": []
+  },
+  "reconciliation": {
+   "snapshot": 2235337085334452252,
+   "schema_id": 2,
+   "spec": []
+  },
+  "promo_windows": {
+   "snapshot": 6604547298551325585,
+   "schema_id": 0,
+   "spec": []
+  },
+  "promo_performance": {
+   "snapshot": 2050268173851404382,
+   "schema_id": 5,
+   "spec": []
+  }
+ }
+}
