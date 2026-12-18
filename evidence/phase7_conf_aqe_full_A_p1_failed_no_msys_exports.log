@@ -1,0 +1,23 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/18 05:40:01 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Exception in thread "main" org.apache.hadoop.fs.UnsupportedFileSystemException: No FileSystem for scheme "C"
+	at org.apache.hadoop.fs.FileSystem.getFileSystemClass(FileSystem.java:3581)
+	at org.apache.hadoop.fs.FileSystem.createFileSystem(FileSystem.java:3612)
+	at org.apache.hadoop.fs.FileSystem.access$300(FileSystem.java:172)
+	at org.apache.hadoop.fs.FileSystem$Cache.getInternal(FileSystem.java:3716)
+	at org.apache.hadoop.fs.FileSystem$Cache.get(FileSystem.java:3667)
+	at org.apache.hadoop.fs.FileSystem.get(FileSystem.java:557)
+	at org.apache.spark.util.Utils$.getHadoopFileSystem(Utils.scala:1864)
+	at org.apache.spark.util.Utils$.doFetchFile(Utils.scala:671)
+	at org.apache.spark.util.DependencyUtils$.downloadFile(DependencyUtils.scala:201)
+	at org.apache.spark.deploy.SparkSubmit.$anonfun$prepareSubmitEnvironment$8(SparkSubmit.scala:408)
+	at scala.Option.map(Option.scala:242)
+	at org.apache.spark.deploy.SparkSubmit.prepareSubmitEnvironment(SparkSubmit.scala:408)
+	at org.apache.spark.deploy.SparkSubmit.org$apache$spark$deploy$SparkSubmit$$runMain(SparkSubmit.scala:962)
+	at org.apache.spark.deploy.SparkSubmit.doRunMain$1(SparkSubmit.scala:203)
+	at org.apache.spark.deploy.SparkSubmit.submit(SparkSubmit.scala:226)
+	at org.apache.spark.deploy.SparkSubmit.doSubmit(SparkSubmit.scala:95)
+	at org.apache.spark.deploy.SparkSubmit$$anon$2.doSubmit(SparkSubmit.scala:1168)
+	at org.apache.spark.deploy.SparkSubmit$.main(SparkSubmit.scala:1177)
+	at org.apache.spark.deploy.SparkSubmit.main(SparkSubmit.scala)
+HOST exit=1 wall_seconds=3 start_utc=2026-12-18T05:39:59Z side=A conf=default git=bd2cd87 cpus=4 mem_gb=6

@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # rehearse_rollback.sh: rehearse runbook section 6 on dev, end to end (Phase 7, B3). WRITES lake.kk_dev.
 #
-#   export MSYS2_ARG_CONV_EXCL='*'; export MSYS_NO_PATHCONV=1
 #   bash work/jobs/rehearse_rollback.sh [month]      # default month 2026-02; dev only
 #
 # Steps, each stopping the rehearsal if it fails:
@@ -14,6 +13,8 @@
 #   6 table history: snapshots after the rollback (tools/table_history.py --last 3)
 # Writes evidence/phase7_rollback_rehearsal_dev.log (refuses to overwrite it). Refuses if a Spark job runs.
 set -euo pipefail
+# Git Bash rewrites /home/... arguments into C:/... paths unless told not to (no-op elsewhere).
+export MSYS2_ARG_CONV_EXCL='*' MSYS_NO_PATHCONV=1
 
 month=${1:-2026-02}
 [[ $month =~ ^20[0-9]{2}-(0[1-9]|1[0-2])$ ]] || { echo "month must be YYYY-MM" >&2; exit 2; }

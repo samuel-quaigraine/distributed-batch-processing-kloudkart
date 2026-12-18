@@ -2,7 +2,6 @@
 # run_conf_ab.sh: back-to-back timed A/B pairs of the SAME code under two Spark settings (Phase 7, item B1).
 #
 # Usage (host, Git Bash, project root; spark service up; quiet laptop, sleep off):
-#   export MSYS2_ARG_CONV_EXCL='*'; export MSYS_NO_PATHCONV=1
 #   bash work/jobs/run_conf_ab.sh <label> <dataset> <month YYYY-MM | full> <pairs> <conf A> <conf B>
 #   conf: "default" (spark-defaults.conf and the job's own settings only) or key=value[,key=value...]
 #   e.g. bash work/jobs/run_conf_ab.sh sp64  dev full 3 default spark.sql.shuffle.partitions=64
@@ -21,6 +20,8 @@
 # Edge cases: refuses if a Spark job is running, if any of its logs exist (never overwrites a
 # measurement), if work/jobs has uncommitted changes, or if a conf is not key=value pairs.
 set -euo pipefail
+# Git Bash rewrites /home/... arguments into C:/... paths unless told not to (no-op elsewhere).
+export MSYS2_ARG_CONV_EXCL='*' MSYS_NO_PATHCONV=1
 
 [[ $# -eq 6 && $3 =~ ^([0-9]{4}-[0-9]{2}|full)$ && $4 =~ ^[1-9]$ ]] || { sed -n '5,9p' "$0" >&2; exit 2; }
 label=$1 dataset=$2 month=$3 pairs=$4 conf_a=$5 conf_b=$6

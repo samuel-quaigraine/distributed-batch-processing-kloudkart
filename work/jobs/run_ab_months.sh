@@ -3,7 +3,6 @@
 # (a git ref, before a fix) against new code (HEAD), for the Phase 4 one-fix-at-a-time method (INC-002).
 #
 # Usage (host, Git Bash, project root; spark service up; quiet laptop, sleep off, standalone window):
-#   export MSYS2_ARG_CONV_EXCL='*'; export MSYS_NO_PATHCONV=1
 #   bash work/jobs/run_ab_months.sh <label> <old git ref> <month YYYY-MM | full> <pairs> [dataset]
 #   e.g. bash work/jobs/run_ab_months.sh fix1 57016ac 2026-03 3            (history month)
 #        bash work/jobs/run_ab_months.sh fix2a 6ee5130 full 1 dev          (dev full rebuild, 4.d1)
@@ -20,6 +19,8 @@
 # measurement), or if work/jobs has uncommitted changes (the new side must be a commit). Stops at the
 # first failed run, with that run's exit code.
 set -euo pipefail
+# Git Bash rewrites /home/... arguments into C:/... paths unless told not to (no-op elsewhere).
+export MSYS2_ARG_CONV_EXCL='*' MSYS_NO_PATHCONV=1
 
 [[ ($# -eq 4 || $# -eq 5) && $3 =~ ^([0-9]{4}-[0-9]{2}|full)$ && $4 =~ ^[1-9]$ ]] || { sed -n '5,8p' "$0" >&2; exit 2; }
 label=$1 old_ref=$2 month=$3 pairs=$4 dataset=${5:-history}

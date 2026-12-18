@@ -3,7 +3,6 @@
 # rebuilds of each redesign step, one run at a time.
 #
 # Usage (host, Git Bash, project root; spark service up; sleep off, lid open):
-#   export MSYS2_ARG_CONV_EXCL='*'; export MSYS_NO_PATHCONV=1
 #   bash work/jobs/run_probes.sh p1     # WRITES lake.scratch.write_probe, then drops it
 #   bash work/jobs/run_probes.sh p4     # WRITES month 2026-03 of lake.kk twice (same content each time)
 #   bash work/jobs/run_probes.sh gate N [RUNS] # WRITES lake.kk: RUNS full rebuilds (default 3: 1 cold + 2 warm)
@@ -18,6 +17,8 @@
 # start, limits). Edge cases: refuses if a Spark job runs, the limits differ, or a log exists (never
 # overwrites a measurement); stops at the first failure.
 set -euo pipefail
+# Git Bash rewrites /home/... arguments into C:/... paths unless told not to (no-op elsewhere).
+export MSYS2_ARG_CONV_EXCL='*' MSYS_NO_PATHCONV=1
 
 root=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$root"
