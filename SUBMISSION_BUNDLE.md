@@ -11,7 +11,7 @@ so any truncation is visible.
 - [README.md](#readme-md): 285 lines
 - [client_memo.md](#client-memo-md): 42 lines
 - [ASSUMPTIONS.md](#assumptions-md): 18 lines
-- [CLAIMS.md](#claims-md): 96 lines
+- [CLAIMS.md](#claims-md): 97 lines
 - [REQUIREMENTS.md](#requirements-md): 54 lines
 - [RISK_REGISTER.md](#risk-register-md): 31 lines
 - [data_findings.md](#data-findings-md): 157 lines
@@ -29,7 +29,7 @@ so any truncation is visible.
 - [work/jobs/steps/reconcile_events.py](#work-jobs-steps-reconcile-events-py): 78 lines
 - [work/jobs/steps/reconcile_month.py](#work-jobs-steps-reconcile-month-py): 102 lines
 - [work/reports/reconcile_dev.json](#work-reports-reconcile-dev-json): 64 lines
-- [work/reports/reconcile_history.json](#work-reports-reconcile-history-json): 693 lines
+- [work/reports/reconcile_history.json](#work-reports-reconcile-history-json): 86 lines
 - [work/reports/reconcile_scale_3.0x.json](#work-reports-reconcile-scale-3-0x-json): 1241 lines
 - [work/run/05_reconcile_report.sh](#work-run-05-reconcile-report-sh): 22 lines
 - [work/tests/check_month_reconcile_prunes.py](#work-tests-check-month-reconcile-prunes-py): 87 lines
@@ -38,7 +38,7 @@ so any truncation is visible.
 - [decisions/ADR-002-promotion-baseline.md](#decisions-adr-002-promotion-baseline-md): 100 lines
 - [decisions/ADR-003-duplicates-and-corrections.md](#decisions-adr-003-duplicates-and-corrections-md): 169 lines
 - [decisions/ADR-004-table-layout.md](#decisions-adr-004-table-layout-md): 135 lines
-- [decisions/ADR-005-is-distributed-justified.md](#decisions-adr-005-is-distributed-justified-md): 84 lines
+- [decisions/ADR-005-is-distributed-justified.md](#decisions-adr-005-is-distributed-justified-md): 85 lines
 - [decisions/ADR-006-uneven-work-across-tasks.md](#decisions-adr-006-uneven-work-across-tasks-md): 110 lines
 - [improvement.md](#improvement-md): 103 lines
 - [analyst_promo_report.py](#analyst-promo-report-py): 83 lines
@@ -182,6 +182,9 @@ so any truncation is visible.
 - [evidence/final2_rebuild_history_run2_stages.txt](#evidence-final2-rebuild-history-run2-stages-txt): 73 lines
 - [evidence/final2_rebuild_history_run3.log.txt](#evidence-final2-rebuild-history-run3-log-txt): 134 lines
 - [evidence/final2_rebuild_history_run3_stages.txt](#evidence-final2-rebuild-history-run3-stages-txt): 72 lines
+- [evidence/final3_month_check.log.txt](#evidence-final3-month-check-log-txt): 24 lines
+- [evidence/final3_month_history_2026-03_run1.log.txt](#evidence-final3-month-history-2026-03-run1-log-txt): 79 lines
+- [evidence/final3_rebuild_history_run1.log.txt](#evidence-final3-rebuild-history-run1-log-txt): 134 lines
 - [evidence/final_eventlog_steps_final_month_history_2026-03_run2.txt](#evidence-final-eventlog-steps-final-month-history-2026-03-run2-txt): 6 lines
 - [evidence/final_eventlog_steps_final_rebuild_history_run2.txt](#evidence-final-eventlog-steps-final-rebuild-history-run2-txt): 7 lines
 - [evidence/final_month_check.log.txt](#evidence-final-month-check-log-txt): 24 lines
@@ -492,6 +495,7 @@ so any truncation is visible.
 - [evidence/phase7_quality_check.log.txt](#evidence-phase7-quality-check-log-txt): 183 lines
 - [evidence/phase7_rollback_rehearsal_dev.log.txt](#evidence-phase7-rollback-rehearsal-dev-log-txt): 988 lines
 - [evidence/phase7_rule_checks.txt](#evidence-phase7-rule-checks-txt): 35 lines
+- [evidence/phase7_tests_all_after_7p10.txt](#evidence-phase7-tests-all-after-7p10-txt): 2 lines
 - [evidence/phase7_tests_all_after_7p7.txt](#evidence-phase7-tests-all-after-7p7-txt): 2 lines
 - [evidence/phase7_two_spec_compaction_probe.txt](#evidence-phase7-two-spec-compaction-probe-txt): 4 lines
 - [evidence/phase7_two_spec_compaction_probe_after_fix.txt](#evidence-phase7-two-spec-compaction-probe-after-fix-txt): 4 lines
@@ -552,7 +556,7 @@ so any truncation is visible.
 - [work/tests/probe_row_identity.py](#work-tests-probe-row-identity-py): 88 lines
 - [work/tests/probe_two_spec_compaction.py](#work-tests-probe-two-spec-compaction-py): 107 lines
 - [work/tests/probe_write_floor.py](#work-tests-probe-write-floor-py): 67 lines
-- [PHASES.md](#phases-md): 581 lines
+- [PHASES.md](#phases-md): 582 lines
 - [PIPELINE.md](#pipeline-md): 293 lines
 - [docker-compose.yml](#docker-compose-yml): 116 lines
 - [knowledge/data_hypotheses.md](#knowledge-data-hypotheses-md): 46 lines
@@ -560,7 +564,7 @@ so any truncation is visible.
 - [postmortems/2026-12-18-drill1-killed-events-write.md](#postmortems-2026-12-18-drill1-killed-events-write-md): 93 lines
 - [postmortems/2026-12-18-drill2-changed-column.md](#postmortems-2026-12-18-drill2-changed-column-md): 88 lines
 - [runbooks/recovery.md](#runbooks-recovery-md): 225 lines
-- [runtime_report.md](#runtime-report-md): 527 lines
+- [runtime_report.md](#runtime-report-md): 539 lines
 - [work/jobs/adhoc/README.md](#work-jobs-adhoc-readme-md): 20 lines
 - [work/reports/layout_queries_dev.json](#work-reports-layout-queries-dev-json): 2558 lines
 - [work/reports/maintenance_dev.json](#work-reports-maintenance-dev-json): 672 lines
@@ -594,6 +598,7 @@ so any truncation is visible.
 - `evidence\phase4_full_rebuild_history_run2.log` (64,730 bytes)
 - `evidence\phase4_layout_queries_history.log` (8,511 bytes)
 - `evidence\phase4_layout_variants_history.log` (1,768 bytes)
+- `evidence\phase7_audit_after_7p10.log` (18,972 bytes)
 - `evidence\phase7_audit_after_7p8.log` (18,847 bytes)
 - `evidence\phase7_audit_after_7p9.log` (18,945 bytes)
 - `evidence\phase7_conf_aqe_full_A_p1_failed_no_msys_exports.log` (1,819 bytes)
@@ -659,8 +664,8 @@ In `SUBMISSION_BUNDLE.md`, each cited log file is inlined with `.txt` added to i
 | What margin must a sale clear? | Break-even margin, median 19.95% over the same 67 promotions. It assumes cost is a fixed share of list price ([ASSUMPTIONS.md](ASSUMPTIONS.md) A12). | `evidence/phase7_net_effect_dry_run_history.txt` |
 | Is a cluster needed? | No. DuckDB on 2 CPU / 2 GB builds the same 74-row promotion table as Spark in 221.6 s at today's volume and 818.3 s at triple (medians of 3 repeats). All 74 rows equal Spark's at 1× and on the first 3× run. | [ADR-005](decisions/ADR-005-is-distributed-justified.md), `evidence/measurements.csv` |
 | Does the analyst's script cope? | No. On 2 CPU / 2 GB it was killed out of memory (exit 137) in 3 of 3 runs on the full history. | `evidence/phase2_analyst_history_r1.log` |
-| Full rebuild under 20 min? | Missed by 17 s: median 1,217 s of 3 runs against 1,200 s, at 4 CPU / 6 GB. | `evidence/final2_rebuild_history_run1.log` |
-| One month under 3 min? | Missed: month 2026-03, median 278 s of 3 runs against 180 s, at 4 CPU / 6 GB. It rewrites no other month. | `evidence/final2_month_check.log` |
+| Full rebuild under 20 min? | Missed by 40.5 s: median 1,240.5 s of 4 runs against 1,200 s, at 4 CPU / 6 GB (the submitted code, series final3; one run of four at 1,198 s). | `evidence/final3_rebuild_history_run1.log` |
+| One month under 3 min? | Missed: month 2026-03, median 259 s of 4 runs against 180 s, at 4 CPU / 6 GB (series final3). It rewrites no other month. | `evidence/final3_month_check.log` |
 | Is every raw row accounted for? | Yes. Every raw row is in a curated table or in `rejects` with a reason, checked after every build. | `work/reports/reconcile_history.json`; [data_findings.md](data_findings.md), "Reconciliation"; page [reports/reconcile_report.html](reports/reconcile_report.html) |
 | Finance's corrections | GHS 347,582.51 of discount added on 1,884 order lines, each with its reason. | `evidence/phase3_step4_state_history.txt`, `evidence/phase5_history_run.log` |
 | Drill 1: a write killed midway | No half-written table was visible. One rerun recovered it. | [post-mortem](postmortems/2026-12-18-drill1-killed-events-write.md) |
@@ -966,7 +971,7 @@ No personal data and no secrets were shared with the assistant beyond the reposi
 - **Year-end sales** are compared with the December peak, which may understate them.
 - **Shoppers who wait more than three days** are not measured.
 - **Five refunds on Finance's list** match no order; Finance must say which orders they mean.
-- **Speed:** a full rebuild takes about 20 minutes, just over the goal; one month about 4.6 minutes, over the 3-minute goal. The answers are unaffected; corrections reach Adwoa a little later.
+- **Speed:** a full rebuild takes about 20 minutes, just over the goal; one month about 4.3 minutes, over the 3-minute goal. The answers are unaffected; corrections reach Adwoa a little later.
 
 *(end of `client_memo.md`, 42 lines)*
 
@@ -1072,6 +1077,7 @@ Rows in a shorter shape (Phases 4 and 5): the value is part of the claim, and th
 | Rollback rehearsed on dev: after a 2026-02 month run, `rollback_to_snapshot` on the 6 changed tables brought 10 of 10 tables back to the captured snapshot, schema id and spec; golden PASS before and after; 3 min 50 s | `bash work/jobs/rehearse_rollback.sh`, `work/jobs/tools/rollback_rehearsal.py`, 4 CPU / 6 GB | `evidence/phase7_rollback_rehearsal_dev.log`, `work/reports/rollback_rehearsal_dev.json` | `[high]` on dev; not run on the history |
 | 64 shuffle partitions on the history month 2026-03: 255.5 s median against 281.5 s (−26 s, faster in 2 of 2 pairs); order-lines step about 24 s against about 39 s | `work/jobs/run_conf_ab.sh shuffle64m history 2026-03 2`, same commit, `--conf` only, 4 CPU / 6 GB; all 4 runs reconciled | `evidence/phase7_conf_shuffle64m_2026-03_A_p1.log` … `_B_p2.log` | `[high]`; adopted in the code 2026-12-18 (7.p10); a full rebuild at 64 not measured, reported series are at 200 |
 | `--deep-reconcile` on the history: reconcile 468.3 s against 121–129 s in the final redesign series; rebuild about 24.5 min (07:10:36 to 07:35:01 UTC); every reconcile count 0 | `bash work/run/04_build_history.sh history --deep-reconcile`, 4 CPU / 6 GB; times from the job's END lines (terminal closed early, no HOST line) | `evidence/phase7_deep_reconcile_history.log`, `evidence/final2_rebuild_history_run1.log` … `run3.log` | `[high]` |
+| Series final3 (submitted code, 64 shuffle partitions): rebuild 1,198, 1,202, 1,279, 1,307 s, median 1,240.5 s (missed by 40.5 s); month 2026-03 243, 256, 262, 269 s, median 259 s (missed by 79 s); memo: "about 20 minutes", "about 4.3 minutes" | `SERIES=final3 REBUILDS=4 MONTH_RUNS=4 bash work/jobs/run_final_series.sh` at 1f28656, 4 CPU / 6 GB; HOST wall lines; month check and golden PASS | `evidence/final3_rebuild_history_run1.log` … `run4.log`, `evidence/final3_month_history_2026-03_run1.log` … `run4.log`, `evidence/final3_month_check.log`, `evidence/final3_golden_history.txt` | `[high]` for the times; cause of the growing events step `[guess]` |
 | Final timed series, targets missed: full rebuild median 1,862.5 s of 4 runs (1,867 first; 1,871, 1,858, 1,840 repeats) against 1,200 s; month 2026-03 median 294 s of 4 (297 first; 290, 309, 291) against 180 s; every run reconciled; the month equals the rebuild in every group, other 23 months untouched (files 31 -> 31); against the untuned run, rebuild −9% (2,044.6 s), month −10% (326 s); rebuild step medians: events 1,303.7, order lines 109.7, corrections 70.5, reconcile 305.0, promotion lift 45.5 s | `work/jobs/run_final_series.sh`, tuned code after the Phase 5 change, history, 4 CPU / 6 GB, sleep off, 0 power events 00:19–02:47 UTC 2026-12-17; host wall from the HOST lines, steps from the job's END lines | `evidence/final_rebuild_history_run1.log`, `evidence/final_rebuild_history_run2.log`, `evidence/final_rebuild_history_run3.log`, `evidence/final_rebuild_history_run4.log`, `evidence/final_month_history_2026-03_run1.log`, `evidence/final_month_history_2026-03_run2.log`, `evidence/final_month_history_2026-03_run3.log`, `evidence/final_month_history_2026-03_run4.log`, `evidence/final_month_check.log`, `evidence/final_series_console.log` | `[high]` |
 | Why the tuned rebuild is still slow: events step executor time 5,116 s (untuned 5,328 s); its shuffle write 11,125 MB (untuned 20,807 MB, −47%); spill to disk 4,546 MB (untuned 0); cache build stage 33: 566.8 s, 503 tasks, median 0.9 s, longest 107.0 s, GC 125.3 s; day write stages 37 + 40: 425.4 s, 28 write tasks 39.8 / 49.0 s; 255–261 cache blocks persisted to disk per rebuild; month write 5 tasks of 12.7 s (untuned 1 task of 19.7 s); longest raw-read task 18.7 s (untuned 37.2 s) | event logs of rebuild run 2 and month run 2 parsed by `work/jobs/tools/eventlog_stages.py`; warnings counted with grep | `evidence/final_rebuild_history_run2_stages.txt`, `evidence/final_month_history_2026-03_run2_stages.txt`, `evidence/final_eventlog_steps_final_month_history_2026-03_run2.txt`, `evidence/final_eventlog_steps_final_rebuild_history_run2.txt`, `evidence/phase4_why_slow_rebuild_523e3555_stages.txt` | `[high]` for the figures; cause of the large cache partitions `[guess]` |
 | DuckDB 3× repeats: 818.3, 736.7, 958.5 s, median 818.3 s (first run 648.6 s); peak 1,768–1,791 MiB, 0 kills; tuned Spark steps up to the same table 1,530.0 s median at 1× (6.9× DuckDB's 221.6 s); flip point about 4.3× today's volume (about 17,100 orders a day) on a straight line through 221.6 and 818.3 s | `measure_laptop_run.sh` 2 CPU / 2 GB; line fit (1,200 + 76.75) / 298.35 | `evidence/measurements.csv` lines 36–39, `evidence/phase4_duckdb_scale_3.0x_r2.log`, `evidence/phase4_duckdb_scale_3.0x_r3.log`, `evidence/phase4_duckdb_scale_3.0x_r4.log`, `evidence/phase4_duckdb_scale_3.0x_r5.log`, `evidence/final_rebuild_history_run1.log`, `evidence/final_rebuild_history_run2.log`, `evidence/final_rebuild_history_run3.log`, `evidence/final_rebuild_history_run4.log` | `[high]` for the runs; flip point `[med]` (projection) |
@@ -1098,7 +1104,7 @@ Rows in the full shape again (Phases 6 and 7):
 | Memo, added after the cold read: 8 of the 67 OK sales kept under half their window gain; Black Friday 2025 read 2.8 times Black Friday 2024 instead of 1.4 times (30,064 / 10,792 and 15,032 / 10,792); Black Friday 2024 had 72% of its window revenue pending (71.8%) and turns negative counted delivered-only | 8 of 67; 2.8; 1.4; 72% | `kept_under_50_pct` in the net-effect summary; ratios of the F-01 line counts; F-10 and ADR-001 | 67 OK promotions; line counts; Black Friday 2024 window | evidence/phase7_net_effect_history_run.log; data_findings.md; decisions/ADR-001-net-revenue-definition.md | client_memo.md |
 | Events at scales 0.03 and 0.04 (generator count) | 3,223,678 and 4,301,410 (dev by the same count 2,156,831, raw 2,165,073) | the generator's last "events so far" line | count before the injected repeated events, so 0.4% under raw rows on dev; not a raw-row count | evidence/phase2_generate_scale_0.03.txt; evidence/phase2_generate_scale_0.04.txt; evidence/phase0_generate_dev.txt | runtime_report.md |
 
-*(end of `CLAIMS.md`, 96 lines)*
+*(end of `CLAIMS.md`, 97 lines)*
 
 ---
 
@@ -1124,7 +1130,7 @@ Tick a row only when the evidence column points to a file:line that a grader can
 | R5 | "A curated, queryable history of every shopper event and order line ... that Adwoa can query with SQL" | deliverable | C2, C3 | work/jobs/ddl/*.sql (11 Iceberg tables, COMMENT on every column); data_findings.md:15 | evidence/phase7_rule_checks.txt (R15); reports/reconcile_report.html | [x] |
 | R6 | "Finance's correction list applied, with the ability to show the numbers before and after the correction" | deliverable | C3 | decisions/ADR-003-duplicates-and-corrections.md:24, :55 (tag before_corrections, VERSION AS OF); data_findings.md:61 (F-03 before/after) | evidence/phase3_step4_state_history.txt; lake.kk.corrections_applied | [x] |
 | R7 | "A full rebuild of the curated history in under 20 minutes on the lab machine ... measured, not estimated" | constraint | C2 | runtime_report.md:9 (target row: missed, median 1,217 s against 1,200 s); runtime_report.md:325 | evidence/final2_rebuild_history_run1.log, evidence/final2_rebuild_history_run2.log, evidence/final2_rebuild_history_run3.log; CLAIMS.md (final2 row) | [x] answered: target missed by 17 s at the median, reported |
-| R8 | "one month reprocessed in under 3 minutes without touching the others" | constraint | C2 | runtime_report.md:10 (target row: missed, median 278 s against 180 s; other months untouched, proved by work/tests/check_month_equals_rebuild.py) | evidence/final2_month_history_2026-03_run1.log, evidence/final2_month_history_2026-03_run2.log, evidence/final2_month_history_2026-03_run3.log; CLAIMS.md (final2 row) | [x] answered: target missed, reported |
+| R8 | "one month reprocessed in under 3 minutes without touching the others" | constraint | C2 | runtime_report.md:10 (target row, final3 included: missed, median 278 s against 180 s; other months untouched, proved by work/tests/check_month_equals_rebuild.py) | evidence/final2_month_history_2026-03_run1.log, evidence/final2_month_history_2026-03_run2.log, evidence/final2_month_history_2026-03_run3.log; CLAIMS.md (final2 row) | [x] answered: target missed, reported |
 | R9 | "most of her questions now look at the last 90 days, by day and by category" (without rebuilding) | deliverable | C3, C4 | PHASES.md:521 (Phase 5 status); runtime_report.md:434; decisions/ADR-004-table-layout.md (amendment) | evidence/phase5_history_run.log (R1-R4, M1-M2); work/jobs/change_request.py | [x] |
 | R10 | "Finance will want every corrected line to say why it was corrected" (without rebuilding) | deliverable | C3 | PHASES.md:521 (correction_reason by ADD COLUMNS, no backfill: 1,884 reasons, 0 mismatches) | evidence/phase5_history_run.log (A1-A6); work/jobs/ddl/order_lines_add_correction_reason.sql | [x] |
 | R11 | "4 CPUs and 6 GB for Spark, 2 GB and 2 CPUs for the Pandas baseline. Numbers taken with the limits raised don't count." | constraint | all | runtime_report.md:18 (pinned limits beside every figure); docker-compose.yml (cpus, mem_limit) | evidence/measurements.csv | [x] |
@@ -2379,15 +2385,14 @@ def run(spark: SparkSession, ns: str, dataset: str, run_id: str, month: str, inp
 
 ```json
 {
- "run_id": "20261218T071040Z-0784839e",
+ "run_id": "20261218T103159Z-c412c2ef",
  "dataset": "history",
  "gate_mismatches": {},
  "row_ids": {
   "events": {
    "missing": 0,
    "written_twice": 0,
-   "no_raw_ancestor": 0,
-   "files_unbalanced": 0
+   "no_raw_ancestor": 0
   },
   "order_lines": {
    "missing": 0,
@@ -2402,95 +2407,7 @@ def run(spark: SparkSession, ns: str, dataset: str, run_id: str, month: str, inp
  },
  "balance": [
   {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "events_new",
-   "data_month": "2025-07",
-   "source_file": null,
-   "raw_rows": 2253511,
-   "curated_rows": 2253511,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "events_new",
-   "data_month": "2025-08",
-   "source_file": null,
-   "raw_rows": 4302035,
-   "curated_rows": 4302035,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "events_new",
-   "data_month": "2025-09",
-   "source_file": null,
-   "raw_rows": 4199033,
-   "curated_rows": 4199033,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "events_new",
-   "data_month": "2025-10",
-   "source_file": null,
-   "raw_rows": 4473788,
-   "curated_rows": 4473788,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "events_new",
-   "data_month": "2025-11",
-   "source_file": null,
-   "raw_rows": 4670547,
-   "curated_rows": 4670547,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "events_new",
-   "data_month": "2025-12",
-   "source_file": null,
-   "raw_rows": 6785351,
-   "curated_rows": 6785351,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "events_new",
-   "data_month": "2026-01",
-   "source_file": null,
-   "raw_rows": 4500584,
-   "curated_rows": 4500584,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "events_new",
-   "data_month": "2026-02",
-   "source_file": null,
-   "raw_rows": 4849196,
-   "curated_rows": 4419701,
-   "rejected_rows": 429495,
-   "rejected_by_reason": "{\"DUPLICATE_EVENT\": 429495}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
+   "run_id": "20261218T103159Z-c412c2ef",
    "source": "events_new",
    "data_month": "2026-03",
    "source_file": null,
@@ -2501,502 +2418,7 @@ def run(spark: SparkSession, ns: str, dataset: str, run_id: str, month: str, inp
    "balance_ok": true
   },
   {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "events_new",
-   "data_month": "2026-04",
-   "source_file": null,
-   "raw_rows": 4948750,
-   "curated_rows": 4948750,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "events_new",
-   "data_month": "2026-05",
-   "source_file": null,
-   "raw_rows": 5216165,
-   "curated_rows": 5216165,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "events_new",
-   "data_month": "2026-06",
-   "source_file": null,
-   "raw_rows": 5082715,
-   "curated_rows": 5082715,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "events_new",
-   "data_month": "2026-07",
-   "source_file": null,
-   "raw_rows": 5404456,
-   "curated_rows": 5404456,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "events_new",
-   "data_month": "2026-08",
-   "source_file": null,
-   "raw_rows": 5517841,
-   "curated_rows": 5517841,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "events_new",
-   "data_month": "2026-09",
-   "source_file": null,
-   "raw_rows": 5429284,
-   "curated_rows": 5429284,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "events_new",
-   "data_month": "2026-10",
-   "source_file": null,
-   "raw_rows": 470,
-   "curated_rows": 0,
-   "rejected_rows": 470,
-   "rejected_by_reason": "{\"OUT_OF_HISTORY\": 470}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "events_old",
-   "data_month": "2024-09",
-   "source_file": null,
-   "raw_rows": 113,
-   "curated_rows": 0,
-   "rejected_rows": 113,
-   "rejected_by_reason": "{\"OUT_OF_HISTORY\": 113}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "events_old",
-   "data_month": "2024-10",
-   "source_file": null,
-   "raw_rows": 3224330,
-   "curated_rows": 3224330,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "events_old",
-   "data_month": "2024-11",
-   "source_file": null,
-   "raw_rows": 3439383,
-   "curated_rows": 3439383,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "events_old",
-   "data_month": "2024-12",
-   "source_file": null,
-   "raw_rows": 5007523,
-   "curated_rows": 5007523,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "events_old",
-   "data_month": "2025-01",
-   "source_file": null,
-   "raw_rows": 3331274,
-   "curated_rows": 3331274,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "events_old",
-   "data_month": "2025-02",
-   "source_file": null,
-   "raw_rows": 3313561,
-   "curated_rows": 3313561,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "events_old",
-   "data_month": "2025-03",
-   "source_file": null,
-   "raw_rows": 3747659,
-   "curated_rows": 3747659,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "events_old",
-   "data_month": "2025-04",
-   "source_file": null,
-   "raw_rows": 3737189,
-   "curated_rows": 3737189,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "events_old",
-   "data_month": "2025-05",
-   "source_file": null,
-   "raw_rows": 3976915,
-   "curated_rows": 3976915,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "events_old",
-   "data_month": "2025-06",
-   "source_file": null,
-   "raw_rows": 3905278,
-   "curated_rows": 3905278,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "events_old",
-   "data_month": "2025-07",
-   "source_file": null,
-   "raw_rows": 1655019,
-   "curated_rows": 1655019,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "products",
-   "data_month": null,
-   "source_file": null,
-   "raw_rows": 1200,
-   "curated_rows": 1200,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "promotions",
-   "data_month": null,
-   "source_file": null,
-   "raw_rows": 74,
-   "curated_rows": 74,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/history/orders/export_date=2024-11-02/part-00000.parquet",
-   "raw_rows": 152021,
-   "curated_rows": 152021,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/history/orders/export_date=2024-12-02/part-00000.parquet",
-   "raw_rows": 162997,
-   "curated_rows": 162997,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/history/orders/export_date=2025-01-02/part-00000.parquet",
-   "raw_rows": 237261,
-   "curated_rows": 237261,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/history/orders/export_date=2025-02-02/part-00000.parquet",
-   "raw_rows": 156542,
-   "curated_rows": 156542,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/history/orders/export_date=2025-03-02/part-00000.parquet",
-   "raw_rows": 156374,
-   "curated_rows": 156374,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/history/orders/export_date=2025-04-02/part-00000.parquet",
-   "raw_rows": 178108,
-   "curated_rows": 178108,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/history/orders/export_date=2025-05-02/part-00000.parquet",
-   "raw_rows": 177483,
-   "curated_rows": 177483,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/history/orders/export_date=2025-06-02/part-00000.parquet",
-   "raw_rows": 188637,
-   "curated_rows": 188637,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/history/orders/export_date=2025-07-02/part-00000.parquet",
-   "raw_rows": 185349,
-   "curated_rows": 185349,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/history/orders/export_date=2025-08-02/part-00000.parquet",
-   "raw_rows": 184916,
-   "curated_rows": 184916,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/history/orders/export_date=2025-09-02/part-00000.parquet",
-   "raw_rows": 203609,
-   "curated_rows": 203609,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/history/orders/export_date=2025-10-02/part-00000.parquet",
-   "raw_rows": 198930,
-   "curated_rows": 198930,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/history/orders/export_date=2025-11-02/part-00000.parquet",
-   "raw_rows": 211854,
-   "curated_rows": 211854,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/history/orders/export_date=2025-12-02/part-00000.parquet",
-   "raw_rows": 220811,
-   "curated_rows": 0,
-   "rejected_rows": 220811,
-   "rejected_by_reason": "{\"REEXPORT_DUPLICATE\": 220811}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/history/orders/export_date=2026-01-02/part-00000.parquet",
-   "raw_rows": 321352,
-   "curated_rows": 321352,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/history/orders/export_date=2026-01-05/part-00000.parquet",
-   "raw_rows": 220811,
-   "curated_rows": 220811,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/history/orders/export_date=2026-02-02/part-00000.parquet",
-   "raw_rows": 212315,
-   "curated_rows": 212315,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/history/orders/export_date=2026-03-02/part-00000.parquet",
-   "raw_rows": 209168,
-   "curated_rows": 209168,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/history/orders/export_date=2026-04-02/part-00000.parquet",
-   "raw_rows": 233853,
-   "curated_rows": 233853,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/history/orders/export_date=2026-05-02/part-00000.parquet",
-   "raw_rows": 234760,
-   "curated_rows": 234760,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/history/orders/export_date=2026-06-02/part-00000.parquet",
-   "raw_rows": 247538,
-   "curated_rows": 247538,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/history/orders/export_date=2026-07-02/part-00000.parquet",
-   "raw_rows": 240917,
-   "curated_rows": 240917,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/history/orders/export_date=2026-08-02/part-00000.parquet",
-   "raw_rows": 256796,
-   "curated_rows": 256796,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/history/orders/export_date=2026-09-02/part-00000.parquet",
-   "raw_rows": 261216,
-   "curated_rows": 261216,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
-   "source": "order_lines",
-   "data_month": null,
-   "source_file": "file:/home/jovyan/data/history/orders/export_date=2026-10-02/part-00000.parquet",
-   "raw_rows": 256672,
-   "curated_rows": 256672,
-   "rejected_rows": 0,
-   "rejected_by_reason": "{}",
-   "balance_ok": true
-  },
-  {
-   "run_id": "20261218T071040Z-0784839e",
+   "run_id": "20261218T103159Z-c412c2ef",
    "source": "corrections",
    "data_month": null,
    "source_file": null,
@@ -3007,41 +2429,15 @@ def run(spark: SparkSession, ns: str, dataset: str, run_id: str, month: str, inp
    "balance_ok": true
   }
  ],
- "order_lines_months": {
-  "curated_per_month": {
-   "2024-10": 152022,
-   "2024-11": 162996,
-   "2024-12": 237264,
-   "2025-01": 156543,
-   "2025-02": 156370,
-   "2025-03": 178108,
-   "2025-04": 177483,
-   "2025-05": 188637,
-   "2025-06": 185349,
-   "2025-07": 184920,
-   "2025-08": 203607,
-   "2025-09": 198931,
-   "2025-10": 211853,
-   "2025-11": 220809,
-   "2025-12": 321352,
-   "2026-01": 212318,
-   "2026-02": 209167,
-   "2026-03": 233851,
-   "2026-04": 234763,
-   "2026-05": 247535,
-   "2026-06": 240917,
-   "2026-07": 256796,
-   "2026-08": 261216,
-   "2026-09": 256672
-  },
-  "lines_moved_month": 1127
- },
+ "month": "2026-03",
+ "order_lines_rows_read": 234013,
  "corrections": {
   "corrections.applied": 1884,
   "corrections.INVALID_VALUE": 0,
-  "corrections.NO_MATCHING_LINE": 5,
+  "corrections.NO_MATCHING_LINE": 0,
   "corrections.NO_CHANGE": 0,
   "corrections.REPEATED_CORRECTION": 2,
+  "corrections_applied.removed_for_month": 1884,
   "verify": {
    "rows_only_one_side": 0,
    "other_columns_changed": 0,
@@ -3066,14 +2462,17 @@ def run(spark: SparkSession, ns: str, dataset: str, run_id: str, month: str, inp
    "net_ghs": "6358891762.17"
   }
  },
- "from_step": "reference",
- "full_rebuild": true,
- "reused_snapshots": {},
- "order_lines_from_events_snapshot": 601159909357296926
+ "from_step": null,
+ "full_rebuild": false,
+ "reused_snapshots": {
+  "products": 3753601111597070308,
+  "promotions": 1111717039448050778
+ },
+ "order_lines_from_events_snapshot": 1753316728024907087
 }
 ```
 
-*(end of `work/reports/reconcile_history.json`, 693 lines)*
+*(end of `work/reports/reconcile_history.json`, 86 lines)*
 
 ---
 
@@ -5116,6 +4515,7 @@ Three facts frame the measurements:
 | Spark, whole rebuild, tuned (final series) | 4 CPU / 6 GB | 1,862.5 s median of 4 | not run | reference |
 | Spark, steps up to the same table, after the redesign (final redesign series) | 4 CPU / 6 GB | 1,053.2 s median of 3 | not run | reference |
 | Spark, whole rebuild, after the redesign (final redesign series) | 4 CPU / 6 GB | 1,217 s median of 3 | not run | reference |
+| Spark, whole rebuild, submitted code with 64 shuffle partitions (series final3) | 4 CPU / 6 GB | 1,240.5 s median of 4 | not run | same verdict |
 
 Sources: `runtime_report.md` (Results; DuckDB section), `evidence/measurements.csv`, `evidence/phase4_duckdb_v2_laptop_history_equals_spark.txt`, `evidence/phase4_duckdb_v2_laptop_scale_3.0x_equals_spark.txt`, `CLAIMS.md`. The Spark step sums are the step lines of `evidence/phase3_full_rebuild_history_run1.log` and `evidence/phase4_full_rebuild_3x_run1.log`: events + order lines + corrections + promotion lift. The tuned rows come from `evidence/final_rebuild_history_run1.log`, `evidence/final_rebuild_history_run2.log`, `evidence/final_rebuild_history_run3.log`, `evidence/final_rebuild_history_run4.log`: the same four steps sum to 1,530.9, 1,536.3, 1,529.0 and 1,507.3 s, median 1,530.0 s (`runtime_report.md`, "Final timed series"). The redesign rows come from `evidence/final2_rebuild_history_run1.log`, `evidence/final2_rebuild_history_run2.log`, `evidence/final2_rebuild_history_run3.log`: the same four steps sum to 1,053.2, 995.6 and 1,086.7 s, median 1,053.2 s (`runtime_report.md`, "Redesign of the events step"). The DuckDB 3× repeats are 818.3, 736.7 and 958.5 s (`evidence/phase4_duckdb_scale_3.0x_r3.log`, `evidence/phase4_duckdb_scale_3.0x_r4.log`, `evidence/phase4_duckdb_scale_3.0x_r5.log`).
 
@@ -5166,7 +4566,7 @@ DuckDB version 1, which checked repeats across the whole history at once, ran ou
 - **A failed run:** DuckDB writes its table only at the end, so a failure leaves no partial answer. Spark's failure handling is in `runbooks/recovery.md`.
 - **Not tested:** a real cluster. The claim that more machines would not help is reasoned from the shuffle evidence, not measured `[med]`.
 
-*(end of `decisions/ADR-005-is-distributed-justified.md`, 84 lines)*
+*(end of `decisions/ADR-005-is-distributed-justified.md`, 85 lines)*
 
 ---
 
@@ -5705,14 +5105,14 @@ Recovery after a failed run is in [runbooks/recovery.md](runbooks/recovery.md).
 
 # Runtime report
 
-**Status:** 2026-12-17. Covers the single-machine baseline (Phase 2), the untuned Spark build (Phase 3) with the reasons it is slow, the tuning fixes (Phase 4), the first final timed series, and the redesign of the events step that followed it (STEPs 0–4) with its own final series. **Both time targets are still missed** on the final redesign series (section "Redesign of the events step, and the final redesign series"): the full rebuild by 17 s at the median (1,217 s against 1,200 s), one month by 98 s (278 s against 180 s). The misses are recorded with their causes; the month speed-up (STEP 5) was not built (student, 2026-12-17).
+**Status:** 2026-12-17. Covers the single-machine baseline (Phase 2), the untuned Spark build (Phase 3) with the reasons it is slow, the tuning fixes (Phase 4), the first final timed series, and the redesign of the events step that followed it (STEPs 0–4) with its own final series. **Both time targets are still missed** on the final redesign series (section "Redesign of the events step, and the final redesign series"): the full rebuild by 17 s at the median (1,217 s against 1,200 s), one month by 98 s (278 s against 180 s). The misses are recorded with their causes; the month speed-up (STEP 5) was not built (student, 2026-12-17). **Updated 2026-12-18, series final3 with 64 shuffle partitions, the submitted code:** rebuild median 1,240.5 s of 4 runs (missed by 40.5 s; one run of four under 1,200 s), month median 259 s of 4 runs (missed by 79 s); section "Series final3".
 
 ## Target
 
 | Target | Source | Status before tuning | First final series, tuned (4 CPU / 6 GB) | Final redesign series (4 CPU / 6 GB) |
 |---|---|---|---|---|
-| Full rebuild of the curated history in **< 20 min** (1,200 s), with margin for 3× growth | the lab brief, line 26 | **missed:** 34 min 4.6 s (2,044.6 s) | **missed:** median 1,862.5 s (31 min 2.5 s) of 4 runs, 1.55× the target | **missed by 17 s:** median 1,217 s (20 min 17 s) of 3 runs, 1.01× the target; one run of three under it (1,145 s); no margin for 3× |
-| One month reprocessed alone in **< 3 min** (180 s), other months untouched, with margin for 3× | same line | **missed:** 292–326 s | **missed** on time: median 294 s of 4 runs, 1.6× the target; **met** on "other months untouched" (23 of 23 months' files unchanged) | **missed** on time: median 278 s (4 min 38 s) of 3 runs, 1.54× the target; **met** on "other months untouched" |
+| Full rebuild of the curated history in **< 20 min** (1,200 s), with margin for 3× growth | the lab brief, line 26 | **missed:** 34 min 4.6 s (2,044.6 s) | **missed:** median 1,862.5 s (31 min 2.5 s) of 4 runs, 1.55× the target | **missed by 17 s:** median 1,217 s (20 min 17 s) of 3 runs, 1.01× the target; one run of three under it (1,145 s); no margin for 3×. **Series final3, 64 shuffle partitions (submitted code), 2026-12-18: missed by 40.5 s,** median 1,240.5 s of 4 runs; run 1 at 1,198 s under it |
+| One month reprocessed alone in **< 3 min** (180 s), other months untouched, with margin for 3× | same line | **missed:** 292–326 s | **missed** on time: median 294 s of 4 runs, 1.6× the target; **met** on "other months untouched" (23 of 23 months' files unchanged) | **missed** on time: median 278 s (4 min 38 s) of 3 runs, 1.54× the target; **met** on "other months untouched". **Series final3, 64 partitions: missed,** median 259 s of 4 runs, 1.44× the target; other months untouched (PASS) |
 | Where and why Adwoa's Pandas script fails: peak memory and the largest scale it survives | brief line 83; rubric criterion 1 | **done** | unchanged | unchanged |
 | The same question answered by a single-machine alternative that was actually run | brief line 81; rubric criterion 5 | **done** at 1× and 2× (the analyst's logic); like-for-like (DuckDB, corrected) **done at 1× and 3×**: 221.6 s and 648.6 s on 2 CPU / 2 GB | unchanged; DuckDB 3× repeats added: median 818.3 s | unchanged |
 | The pipeline at 3× today's volume | brief line 28 | **Spark measured:** 96 min 36 s untuned, correct (lift identical to 1×) | tuned 3× not run (time); projected about 5,300 s `[guess]` | not run (time); projected about 3,440 s `[guess]` (1,217 × the untuned ratio 2.83) |
@@ -5990,7 +5390,7 @@ All rows: Spark 4.1.2 local mode, 4 CPU / 6 GB, sleep off.
 - **AQE stays on** `[high]` on dev. Turning it off cost 34 s at the median, mostly in the corrections step (median 11.1 s on, 20.4 s off) and the events step. Without AQE's merging, the small `promo_windows` table (666 rows) was written as 190 files instead of 1 (`evidence/phase7_rollback_rehearsal_dev.log`, table history). The output was otherwise unchanged: the golden check passed on the last AQE-off rebuild (same log, step 1).
 - **64 shuffle partitions are faster on dev, but the setting is not adopted yet.** Dev is 2% of the history (2,156,785 of 107,493,310 events). On the history the events write shuffle is 8,917 MB (redesign section), so 64 partitions would mean about 140 MB per task against about 45 MB with 200 `[med]`, with a risk of spill under 6 GB `[guess]`. The two defaults differ in the same direction across all 3 pairs, but a dev gain does not prove a history gain.
 - **Checked on the history month 2026-03** (same script, 2 alternating pairs, 4 CPU / 6 GB, all 4 runs reconciled with no mismatch; `evidence/phase7_conf_shuffle64m_2026-03_{A,B}_p{1,2}.log`): default 283 and 280 s (median 281.5 s), 64 partitions 252 and 259 s (median 255.5 s). **−26 s (−9%)**, faster in both pairs. The gain is mostly the order-lines step (39.7 and 38.0 s against 23.6 and 25.4 s), then corrections and reconcile; the events step is unchanged (about 66 s). No spill showed in the step times.
-- **Adopted in the code on 2026-12-18** (`SHUFFLE_PARTITIONS = "64"` in `work/jobs/config.py`, PHASES 7.p10). **Every other timing in this report was measured at 200**, including the final redesign series and both target verdicts; they are not re-stated at 64 until a new series is run (`SERIES=final3 REBUILDS=4 MONTH_RUNS=4 bash work/jobs/run_final_series.sh`). The measured gains suggest the rebuild median would fall from 1,217 s to under the 1,200 s target `[guess]`; the month would still miss its 180 s target (about 255 s, measured).
+- **Adopted in the code on 2026-12-18** (`SHUFFLE_PARTITIONS = "64"` in `work/jobs/config.py`, PHASES 7.p10), then re-timed as series final3 (section "Series final3"): month median 259 s against 278 s at 200; rebuild median 1,240.5 s against 1,217 s, no gain, with the events step growing run by run. Both targets are still missed.
 - **The default side differs between the two series** (255 against 238 s median) with the same code and setting: the run-to-run spread on dev is about 7%, which is why only within-pair differences are compared.
 - **Output equality:** every run reconciled; the golden fingerprints were checked only after the AQE-off series, not on the 64-partition output `[med]` that it is equal.
 - **The 64-partition dev concern was not borne out on the history month** (above); a full history rebuild at 64 was not run.
@@ -6083,6 +5483,18 @@ STEPs 1 and 2 are failed experiments, kept here with their numbers. Neither made
 |---|---|---|---|---|---|---|
 | Full rebuild, host wall | 1,217 s | 1,145 s | 1,240 s | **1,217 s** | 1,240 s | 1,200 s: **missed by 17 s** |
 | Month 2026-03, host wall | 277 s | 282 s | 278 s | **278 s** | 282 s | 180 s: **missed by 98 s** |
+
+**Series final3: the submitted code, with 64 shuffle partitions** (`SERIES=final3 REBUILDS=4 MONTH_RUNS=4 bash work/jobs/run_final_series.sh` at commit `1f28656`, 2026-12-18 08:53–10:36 UTC; 4 CPU / 6 GB; 1 first run + 3 repeats each). Every run exited 0 and reconciled with no mismatch; the month equals the rebuild and the other months are untouched (`evidence/final3_month_check.log`, PASS); golden check PASS afterwards, 74 of 74 promotion rows equal (`evidence/final3_golden_history.txt`).
+
+| Run, 4 CPU / 6 GB | Run 1 (first) | Run 2 | Run 3 | Run 4 | Median of 4 | Target |
+|---|---|---|---|---|---|---|
+| Full rebuild, host wall | 1,198 s | 1,202 s | 1,279 s | 1,307 s | **1,240.5 s** | 1,200 s: **missed by 40.5 s** |
+| Events step (of the rebuild) | 879.7 s | 865.3 s | 928.5 s | 983.0 s | 904.1 s | |
+| Month 2026-03, host wall | 243 s | 256 s | 262 s | 269 s | **259 s** | 180 s: **missed by 79 s** |
+
+- **64 partitions did not speed up the rebuild** in this series: 1,240.5 s against 1,217 s at 200, within the spread of either series (1,145–1,240 s and 1,198–1,307 s). The steps after events were not slower (reconcile 110.5–120.5 s against 121–129 s at 200), but the events step grew run by run, from 865.3 s to 983.0 s. Cause not found `[guess: the laptop slowing under 100 minutes of sustained load]`.
+- **The month got 19 s faster** (259 against 278 s), in line with the month A/B (−26 s). It still misses 180 s; the remaining cost is mostly the corrections and promotion steps that redo the whole history (65.3–68.4 s and 42.2–48.3 s per run), which STEP 5 would scope to the month.
+- Logs: `evidence/final3_rebuild_history_run{1,2,3,4}.log`, `evidence/final3_month_history_2026-03_run{1,2,3,4}.log`.
 
 - **Correctness:** every run exited 0 and reconciled, with 0 unbalanced files. Month 2026-03 run alone equals the third rebuild in every group of every table; the other 23 months are unchanged (files for 2026-03: 31 → 31; `evidence/final2_month_check.log`). The `before_corrections` tag is unchanged. Golden check PASS, 10 of 10 tables (`evidence/final2_golden_history.txt`).
 - **Logs:** `evidence/final2_rebuild_history_run1.log`, `evidence/final2_rebuild_history_run2.log`, `evidence/final2_rebuild_history_run3.log`, `evidence/final2_month_history_2026-03_run1.log`, `evidence/final2_month_history_2026-03_run2.log`, `evidence/final2_month_history_2026-03_run3.log`; stages of all six runs in `evidence/final2_month_history_2026-03_run1_stages.txt`, `evidence/final2_month_history_2026-03_run2_stages.txt`, `evidence/final2_month_history_2026-03_run3_stages.txt`, `evidence/final2_rebuild_history_run1_stages.txt`, `evidence/final2_rebuild_history_run2_stages.txt`, `evidence/final2_rebuild_history_run3_stages.txt`.
@@ -6231,7 +5643,7 @@ What the guess did not foresee: the job's time went into checking and correcting
 - **Spill figures:** the "spill to disk" column is bytes actually written to disk. Spark also reports the in-memory size of the spilled data, which is larger (11.3 GB across the reconcile step).
 - **The Pandas comparison is not like for like** (see the single-machine alternative section). It answers "can one machine run the analyst's report", not "can one machine build the curated history".
 
-*(end of `runtime_report.md`, 527 lines)*
+*(end of `runtime_report.md`, 539 lines)*
 
 ---
 
@@ -7406,12 +6818,13 @@ Circle back further if: a fix breaks correctness (revert, keep the row); targets
 - **7.p9 Student runs on the history (2026-12-18):**
   - **64 shuffle partitions, month 2026-03:** 255.5 s against 281.5 s median, faster in both pairs, all reconciled. Not adopted in the code: every reported timing is at 200, and adopting needs a re-timed final series (about 1 h 15 min of runs). Alternative: adopt now and re-time (student to decide).
 - **7.p10 Grading 91.9 and its small fixes (2026-12-18, student: "do items 1 to 4", and 8):** independent grading (fresh agent, bundle and rubric only) 91.9 of 100. Fixed without runs: stale status lines (PHASES Phase 6 rollback, drill 1 post-mortem deep-reconcile); memo answers the brief's "which, if either" (neither a cluster nor a bigger laptop) and names its attachments; ADR-003 amendment "A changed export stops the whole run" with two alternatives (set the file aside; read it anyway, measured GHS 39,191.45 hidden) and its cost if wrong, instead of a seventh ADR (the brief allows 4-6); a "Current state" line on ADR-003 to ADR-006; the Pandas scale table rejoined. **64 shuffle partitions adopted** in `config.spark_session` on the dev and history-month A/B results; every reported timing stays labelled as measured at 200 until a new series runs. Not done: STEP 5 (the month speed-up), judged too large for the time left; the dev orphan removal (student unavailable after 2026-12-19 02:24 UTC), so INC-003 and R26 stay open. Tests after the change: `work/run/tests.sh` PASS 13 of 13 (`evidence/phase7_tests_all_after_7p10.txt`).
+- **7.p11 Series final3, the submitted code (2026-12-18, run by the student):** rebuild median 1,240.5 s of 4 (missed by 40.5 s; run 1 at 1,198 s), month 259 s of 4 (missed by 79 s); month check and golden PASS. 64 partitions kept: it made the month 19 s faster; the rebuild did not improve because the events step grew run by run (865.3 to 983.0 s, cause unknown). Decision (student): keep this series and make no further changes; the counter-based reconcile and STEP 5 stay as next steps for the targets.
   - **`--deep-reconcile` on the history:** reconcile 468.3 s against 121–129 s, rebuild about 24.5 min, every count 0. Runbook section 7 and the drill 1 post-mortem updated. The history tables now come from this rebuild (725e9eb); golden check PASS, 74 of 74 promotion rows equal (`evidence/phase7_golden_history_after_deep_reconcile.txt`).
 
 **Done when:** every deliverable is present and checked.
 **Status:** in progress (2026-12-18). Read-only business summary `evidence/phase7_promo_answer_history.txt` (`work/jobs/tools/promo_answer.py`). Improvement built and tested; dry run on the history `evidence/phase7_net_effect_dry_run_history.txt` (74 promotions: 67 OK, 5 another promotion near, 2 no comparison). Table written by the student (run 20261218T031654Z-85c21882, 28.5 s, 4 CPU / 6 GB, `evidence/phase7_net_effect_history_run.log`): equal to the dry run, 74 rows, 27 columns all with a COMMENT, one snapshot. `improvement.md`, `client_memo.md`, REQUIREMENTS 31 of 31 ticked; audit 62 blockers to 20, all false positives (`evidence/phase7_audit_before.log`, `evidence/phase7_audit_after.log`); bundle built from the deliverables only (context, raw run outputs and logs left out), documents first. Cold read (fresh agent, bundle and rubric only): bands full for layout and reasoning, most for the rest. Fixed after it: the bundle (anchors one section off and the END marker mid-file, both from my reordering; cited logs and report JSON now inlined; built by `work/jobs/tools/submission_bundle.py`); the memo ("new, not borrowed" softened to "mostly new", 8 of 67 kept under half; the Black Friday 2024 pending caveat; the six weak sales named by date and category; plain wording for every reference); stale RISK_REGISTER rows (D-1, F-03, F-05, F-06 now measured); data_findings (eleven decoys; 2.8 instead of 1.4 times); ADR-004 consequences (day files); runbook status and known gaps; CLAIMS ratio and 14% bases; `evidence/spark_ui/README.md` maps the rubric's Spark UI folder to the event-log stage files. The 20 audit blockers left are false positives: file names with a dot inside (`scale_3.0x`, `scale_0.03`) cut by the audit's pattern, `spark.sql` read as a file, and references inside the lab's own material, raw stack traces and git-ignored scratch (`evidence/phase7_audit_after.log`). Not done: the history-server screenshots (the event-log text stands in) and a `rollback_to_snapshot` rehearsal. Phase 7 done apart from the INC-003 orphan removal (Phase 6).
 
-*(end of `PHASES.md`, 581 lines)*
+*(end of `PHASES.md`, 582 lines)*
 
 ---
 
@@ -20397,6 +19810,273 @@ promo performance | 63 | 151 | 124 | 11 | 11 | 0 | 0 | 0
 ```
 
 *(end of `evidence/final2_rebuild_history_run3_stages.txt`, 72 lines)*
+
+---
+
+<a id="evidence-final3-month-check-log-txt"></a>
+## FILE: `evidence/final3_month_check.log.txt`
+
+```
+2026-12-18T10:16:58Z CHECK capture-baseline
+BASELINE saved from full rebuild 20261218T095515Z-35027ca4: events 24 keys, order_lines 24 keys, rejects 6 keys, corrections_applied 1 keys, promo_performance 1 keys, promo_windows 1 keys
+PASS
+2026-12-18T10:18:52Z CHECK capture-pre
+PRE saved: main {'events': 8860308766502133955, 'order_lines': 5218784540121471840, 'rejects': 23279777602862876, 'corrections_applied': 5754995304133834589}, tag 4355528550963333833, events 730 files, order_lines 24 files
+PASS
+2026-12-18T10:36:23Z CHECK compare --month 2026-03
+COMPARE history month 2026-03 against full rebuild 20261218T095515Z-35027ca4
+GROUPS events: 24 of 24 equal to the full rebuild
+OK   [1 month M equals rebuild] events 2026-03: rebuild [4951418, '10118974472596859252848'] now [4951418, '10118974472596859252848']
+GROUPS order_lines: 24 of 24 equal to the full rebuild
+OK   [1 month M equals rebuild] order_lines 2026-03: rebuild [233851, '-234915107308384991490'] now [233851, '-234915107308384991490']
+GROUPS rejects: 6 of 6 equal to the full rebuild
+GROUPS corrections_applied: 1 of 1 equal to the full rebuild
+OK   [1 month M equals rebuild] corrections_applied 2026-03: rebuild [1884, '50869293637513261350'] now [1884, '50869293637513261350']
+GROUPS promo_performance: 1 of 1 equal to the full rebuild
+GROUPS promo_windows: 1 of 1 equal to the full rebuild
+FILES events: 24 months compared, M 2026-03 31 -> 31 files
+FILES order_lines: 24 months compared, M 2026-03 1 -> 1 files
+MAIN events: 8860308766502133955 -> 1753316728024907087
+MAIN order_lines: 5218784540121471840 -> 3997475425505138617
+TAG before_corrections: 4355528550963333833 -> 4355528550963333833
+RECONCILE 20261218T103159Z-c412c2ef: rows 2, unbalanced 0, events rows for 2026-03 1
+PASS
+```
+
+*(end of `evidence/final3_month_check.log.txt`, 24 lines)*
+
+---
+
+<a id="evidence-final3-month-history-2026-03-run1-log-txt"></a>
+## FILE: `evidence/final3_month_history_2026-03_run1.log.txt`
+
+```
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/18 10:19:11 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-12-18 10:19:13,191 INFO build_history run 20261218T101913Z-fdc817ff dataset=history namespace=lake.kk month=2026-03
+2026-12-18 10:19:13,192 INFO build_history START schema gate
+2026-12-18 10:19:13,570 INFO build_history gate report /home/jovyan/work/reports/schema_gate_history_2026-03.json
+2026-12-18 10:19:13,571 WARNING build_history skipped hidden path (not an export): corrections/.ipynb_checkpoints/finance_corrections-checkpoint.csv
+2026-12-18 10:19:13,571 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-18 10:19:13,572 INFO build_history END schema gate ok in 0.4s files=66 skipped_hidden=2 events_new=6020527 corrections=1891 order_lines=5310290 products=1200 promotions=74
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/18 10:19:14 INFO SparkContext: Running Spark version 4.1.2
+26/12/18 10:19:14 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 10:19:14 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 10:19:14 INFO ResourceUtils: ==============================================================
+26/12/18 10:19:14 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/18 10:19:14 INFO ResourceUtils: ==============================================================
+26/12/18 10:19:14 INFO SparkContext: Submitted application: build_history_history
+26/12/18 10:19:14 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 10:19:14 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 10:19:14 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 10:19:14 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 10:19:14 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 10:19:14 INFO Utils: Successfully started service 'sparkDriver' on port 39155.
+26/12/18 10:19:14 INFO SparkEnv: Registering MapOutputTracker
+26/12/18 10:19:14 INFO SparkEnv: Registering BlockManagerMaster
+26/12/18 10:19:14 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/18 10:19:14 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/18 10:19:14 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/18 10:19:14 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-e3253657-b3eb-4617-ba6d-4f5941f96d18
+26/12/18 10:19:14 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/18 10:19:14 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/18 10:19:14 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/18 10:19:14 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:39155/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797589153968
+26/12/18 10:19:14 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/18 10:19:14 INFO ResourceProfile: Limiting resource is cpu
+26/12/18 10:19:14 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/18 10:19:14 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 10:19:14 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 10:19:14 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 10:19:14 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 10:19:14 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 10:19:15 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/18 10:19:15 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 10:19:15 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 10:19:15 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/18 10:19:15 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@2ef85f76 for default.
+26/12/18 10:19:15 INFO Executor: Fetching spark://65bd0999553a:39155/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797589153968
+26/12/18 10:19:15 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:39155 after 53 ms (0 ms spent in bootstraps)
+26/12/18 10:19:15 INFO Utils: Fetching spark://65bd0999553a:39155/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-5fbb99f4-bb5f-4f29-90b2-e5819bdd68c5/userFiles-0df10000-ceaa-48d5-b5e4-54635e9197f3/fetchFileTemp3759432485542280980.tmp
+26/12/18 10:19:15 INFO Executor: Adding file:/tmp/spark-5fbb99f4-bb5f-4f29-90b2-e5819bdd68c5/userFiles-0df10000-ceaa-48d5-b5e4-54635e9197f3/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/18 10:19:15 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 39601.
+26/12/18 10:19:15 INFO NettyBlockTransferService: Server created on 65bd0999553a:39601
+26/12/18 10:19:15 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/18 10:19:15 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 39601, None)
+26/12/18 10:19:15 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:39601 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 39601, None)
+26/12/18 10:19:15 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 39601, None)
+26/12/18 10:19:15 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 39601, None)
+26/12/18 10:19:15 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797589155032/events_1_local-1797589155032.zstd
+2026-12-18 10:19:18,731 INFO build_history START source files
+2026-12-18 10:19:23,498 INFO build_history END source files ok in 4.8s source_files.known=9257 source_files.added=0 rejects.migrated=False
+2026-12-18 10:19:24,235 INFO build_history month 2026-03 allow_shrink=False scope {'bounds': ['2026-03-01 00:00:00', '2026-04-01 00:00:00'], 'raw_range': ['2026-02-28 23:58:00', '2026-04-01 01:02:00'], 'purchase_range': ['2026-02-28 22:51:00', '2026-04-01 01:09:00']}
+2026-12-18 10:19:24,236 INFO build_history START events 2026-03
+26/12/18 10:20:25 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+2026-12-18 10:20:27,422 INFO build_history END events 2026-03 ok in 63.2s events_new.kept=4951418
+2026-12-18 10:20:27,521 INFO build_history lineage {'from_step': None, 'full_rebuild': False, 'reused_snapshots': {'products': 3753601111597070308, 'promotions': 1111717039448050778}, 'order_lines_from_events_snapshot': 1402700165287671871}
+2026-12-18 10:20:27,522 INFO build_history START order lines 2026-03
+2026-12-18 10:20:48,190 INFO build_history END order lines 2026-03 ok in 20.7s order_lines.kept=233851 rule.ORDER_TS_APP_PLUS_1H=100932 rule.PURCHASE_EVENT=132919 orders=133064 product_not_in_catalogue=0
+2026-12-18 10:20:48,191 INFO build_history START corrections 2026-03
+2026-12-18 10:21:53,533 INFO build_history corrections verify {'rows_only_one_side': 0, 'other_columns_changed': 0, 'lines_changed': 1884, 'discount_added': '347582.51', 'applied_rows': 1884, 'applied_change_sum': '347582.51', 'changed_not_in_applied': 0, 'per_line_mismatches': 0, 'reason_mismatches': 0, 'duplicate_keys': 0, 'promo_lines_zero_discount_after': 0}
+2026-12-18 10:21:53,535 INFO build_history corrections before {'lines': 5089479, 'discount_ghs': '113329123.69', 'net_ghs': '6359239344.68'} after {'lines': 5089479, 'discount_ghs': '113676706.20', 'net_ghs': '6358891762.17'}
+2026-12-18 10:21:53,536 INFO build_history END corrections 2026-03 ok in 65.3s corrections.applied=1884 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=0 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=2 corrections_applied.removed_for_month=1884
+2026-12-18 10:21:53,537 INFO build_history START reconcile 2026-03
+2026-12-18 10:22:27,020 INFO build_history balance events_new 2026-03 raw=4951418 curated=4951418 rejected=0 {} OK
+2026-12-18 10:22:27,021 INFO build_history balance corrections None raw=1891 curated=1884 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-18 10:22:27,022 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}; order-line rows read 234013
+2026-12-18 10:22:27,428 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_history.json
+2026-12-18 10:22:27,429 INFO build_history END reconcile 2026-03 ok in 33.9s 
+2026-12-18 10:22:27,430 INFO build_history START promo performance
+2026-12-18 10:23:09,600 INFO build_history END promo performance ok in 42.2s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=288257 coded_lines_outside_window=1502 snapshots={'events': 1402700165287671871, 'order_lines': 4220173750371558078}
+HOST exit=0 wall_seconds=243 start_utc=2026-12-18T10:19:08Z cpus=4 mem_gb=6
+```
+
+*(end of `evidence/final3_month_history_2026-03_run1.log.txt`, 79 lines)*
+
+---
+
+<a id="evidence-final3-rebuild-history-run1-log-txt"></a>
+## FILE: `evidence/final3_rebuild_history_run1.log.txt`
+
+```
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/18 08:53:50 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+2026-12-18 08:53:52,652 INFO build_history run 20261218T085352Z-91025ab6 dataset=history namespace=lake.kk from_step=reference
+2026-12-18 08:53:52,653 INFO build_history START schema gate
+2026-12-18 08:53:59,545 INFO build_history gate report /home/jovyan/work/reports/schema_gate_history.json
+2026-12-18 08:53:59,547 WARNING build_history skipped hidden path (not an export): corrections/.ipynb_checkpoints/finance_corrections-checkpoint.csv
+2026-12-18 08:53:59,548 WARNING build_history skipped hidden path (not an export): reference/.ipynb_checkpoints/promotions-checkpoint.csv
+2026-12-18 08:53:59,549 INFO build_history END schema gate ok in 6.9s files=9257 skipped_hidden=2 events_new=72585144 events_old=35338244 corrections=1891 order_lines=5310290 products=1200 promotions=74
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/18 08:54:00 INFO SparkContext: Running Spark version 4.1.2
+26/12/18 08:54:00 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 08:54:00 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 08:54:00 INFO ResourceUtils: ==============================================================
+26/12/18 08:54:00 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/18 08:54:00 INFO ResourceUtils: ==============================================================
+26/12/18 08:54:00 INFO SparkContext: Submitted application: build_history_history
+26/12/18 08:54:00 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 08:54:00 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 08:54:00 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 08:54:00 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 08:54:00 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 08:54:00 INFO Utils: Successfully started service 'sparkDriver' on port 33731.
+26/12/18 08:54:00 INFO SparkEnv: Registering MapOutputTracker
+26/12/18 08:54:00 INFO SparkEnv: Registering BlockManagerMaster
+26/12/18 08:54:00 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/18 08:54:00 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/18 08:54:00 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/18 08:54:00 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-d87cdbed-5642-44ed-9cb1-52fd8bce5966
+26/12/18 08:54:00 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/18 08:54:00 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/18 08:54:00 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/18 08:54:00 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:33731/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797584040108
+26/12/18 08:54:00 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/18 08:54:00 INFO ResourceProfile: Limiting resource is cpu
+26/12/18 08:54:00 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/18 08:54:00 INFO SecurityManager: Changing view acls to: jovyan
+26/12/18 08:54:00 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/18 08:54:00 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/18 08:54:00 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/18 08:54:00 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/18 08:54:01 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/18 08:54:01 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/18 08:54:01 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/18 08:54:01 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/18 08:54:01 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@27d97b78 for default.
+26/12/18 08:54:01 INFO Executor: Fetching spark://65bd0999553a:33731/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797584040108
+26/12/18 08:54:01 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:33731 after 32 ms (0 ms spent in bootstraps)
+26/12/18 08:54:01 INFO Utils: Fetching spark://65bd0999553a:33731/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-c3b3c0ab-c3aa-4464-98f8-e6f547e76c36/userFiles-2d278aae-7c1e-4aa9-9c47-2370907e9378/fetchFileTemp14789281702919003567.tmp
+26/12/18 08:54:01 INFO Executor: Adding file:/tmp/spark-c3b3c0ab-c3aa-4464-98f8-e6f547e76c36/userFiles-2d278aae-7c1e-4aa9-9c47-2370907e9378/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/18 08:54:01 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 36925.
+26/12/18 08:54:01 INFO NettyBlockTransferService: Server created on 65bd0999553a:36925
+26/12/18 08:54:01 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/18 08:54:01 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 36925, None)
+26/12/18 08:54:01 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:36925 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 36925, None)
+26/12/18 08:54:01 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 36925, None)
+26/12/18 08:54:01 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 36925, None)
+26/12/18 08:54:02 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797584041045/events_1_local-1797584041045.zstd
+2026-12-18 08:54:05,134 INFO build_history START source files
+2026-12-18 08:54:09,883 INFO build_history END source files ok in 4.7s source_files.known=9257 source_files.added=0 rejects.migrated=False
+2026-12-18 08:54:09,906 INFO build_history START events
+26/12/18 09:06:46 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+2026-12-18 09:08:49,518 INFO build_history END events ok in 879.7s events_old.kept=35338131 events_new.kept=72155179 events_old.OUT_OF_HISTORY=113 events_new.DUPLICATE_EVENT=429495 events_new.OUT_OF_HISTORY=470
+2026-12-18 09:08:49,519 INFO build_history START reference
+2026-12-18 09:08:52,260 INFO build_history END reference ok in 2.7s products=1200 promotions=74
+2026-12-18 09:08:52,428 INFO build_history lineage {'from_step': 'reference', 'full_rebuild': True, 'reused_snapshots': {}, 'order_lines_from_events_snapshot': 4304648984089981299}
+2026-12-18 09:08:52,432 INFO build_history START order lines
+2026-12-18 09:10:14,771 INFO build_history END order lines ok in 82.3s order_lines.REEXPORT_DUPLICATE=220811 order_lines.kept=5089479 rule.ORDER_TS_APP_PLUS_1H=1274179 rule.PURCHASE_EVENT=3815300 orders=2894210 product_not_in_catalogue=0
+2026-12-18 09:10:14,773 INFO build_history START corrections
+2026-12-18 09:11:15,207 INFO build_history corrections verify {'rows_only_one_side': 0, 'other_columns_changed': 0, 'lines_changed': 1884, 'discount_added': '347582.51', 'applied_rows': 1884, 'applied_change_sum': '347582.51', 'changed_not_in_applied': 0, 'per_line_mismatches': 0, 'reason_mismatches': 0, 'duplicate_keys': 0, 'promo_lines_zero_discount_after': 0}
+2026-12-18 09:11:15,209 INFO build_history corrections before {'lines': 5089479, 'discount_ghs': '113329123.69', 'net_ghs': '6359239344.68'} after {'lines': 5089479, 'discount_ghs': '113676706.20', 'net_ghs': '6358891762.17'}
+2026-12-18 09:11:15,210 INFO build_history END corrections ok in 60.4s corrections.applied=1884 corrections.INVALID_VALUE=0 corrections.NO_MATCHING_LINE=5 corrections.NO_CHANGE=0 corrections.REPEATED_CORRECTION=2
+2026-12-18 09:11:15,211 INFO build_history START reconcile
+2026-12-18 09:13:05,085 INFO build_history balance events_new 2025-07 raw=2253511 curated=2253511 rejected=0 {} OK
+2026-12-18 09:13:05,086 INFO build_history balance events_new 2025-08 raw=4302035 curated=4302035 rejected=0 {} OK
+2026-12-18 09:13:05,087 INFO build_history balance events_new 2025-09 raw=4199033 curated=4199033 rejected=0 {} OK
+2026-12-18 09:13:05,088 INFO build_history balance events_new 2025-10 raw=4473788 curated=4473788 rejected=0 {} OK
+2026-12-18 09:13:05,089 INFO build_history balance events_new 2025-11 raw=4670547 curated=4670547 rejected=0 {} OK
+2026-12-18 09:13:05,090 INFO build_history balance events_new 2025-12 raw=6785351 curated=6785351 rejected=0 {} OK
+2026-12-18 09:13:05,091 INFO build_history balance events_new 2026-01 raw=4500584 curated=4500584 rejected=0 {} OK
+2026-12-18 09:13:05,092 INFO build_history balance events_new 2026-02 raw=4849196 curated=4419701 rejected=429495 {"DUPLICATE_EVENT": 429495} OK
+2026-12-18 09:13:05,093 INFO build_history balance events_new 2026-03 raw=4951418 curated=4951418 rejected=0 {} OK
+2026-12-18 09:13:05,094 INFO build_history balance events_new 2026-04 raw=4948750 curated=4948750 rejected=0 {} OK
+2026-12-18 09:13:05,095 INFO build_history balance events_new 2026-05 raw=5216165 curated=5216165 rejected=0 {} OK
+2026-12-18 09:13:05,096 INFO build_history balance events_new 2026-06 raw=5082715 curated=5082715 rejected=0 {} OK
+2026-12-18 09:13:05,097 INFO build_history balance events_new 2026-07 raw=5404456 curated=5404456 rejected=0 {} OK
+2026-12-18 09:13:05,098 INFO build_history balance events_new 2026-08 raw=5517841 curated=5517841 rejected=0 {} OK
+2026-12-18 09:13:05,099 INFO build_history balance events_new 2026-09 raw=5429284 curated=5429284 rejected=0 {} OK
+2026-12-18 09:13:05,100 INFO build_history balance events_new 2026-10 raw=470 curated=0 rejected=470 {"OUT_OF_HISTORY": 470} OK
+2026-12-18 09:13:05,101 INFO build_history balance events_old 2024-09 raw=113 curated=0 rejected=113 {"OUT_OF_HISTORY": 113} OK
+2026-12-18 09:13:05,101 INFO build_history balance events_old 2024-10 raw=3224330 curated=3224330 rejected=0 {} OK
+2026-12-18 09:13:05,102 INFO build_history balance events_old 2024-11 raw=3439383 curated=3439383 rejected=0 {} OK
+2026-12-18 09:13:05,103 INFO build_history balance events_old 2024-12 raw=5007523 curated=5007523 rejected=0 {} OK
+2026-12-18 09:13:05,104 INFO build_history balance events_old 2025-01 raw=3331274 curated=3331274 rejected=0 {} OK
+2026-12-18 09:13:05,105 INFO build_history balance events_old 2025-02 raw=3313561 curated=3313561 rejected=0 {} OK
+2026-12-18 09:13:05,106 INFO build_history balance events_old 2025-03 raw=3747659 curated=3747659 rejected=0 {} OK
+2026-12-18 09:13:05,107 INFO build_history balance events_old 2025-04 raw=3737189 curated=3737189 rejected=0 {} OK
+2026-12-18 09:13:05,108 INFO build_history balance events_old 2025-05 raw=3976915 curated=3976915 rejected=0 {} OK
+2026-12-18 09:13:05,109 INFO build_history balance events_old 2025-06 raw=3905278 curated=3905278 rejected=0 {} OK
+2026-12-18 09:13:05,110 INFO build_history balance events_old 2025-07 raw=1655019 curated=1655019 rejected=0 {} OK
+2026-12-18 09:13:05,111 INFO build_history balance products None raw=1200 curated=1200 rejected=0 {} OK
+2026-12-18 09:13:05,112 INFO build_history balance promotions None raw=74 curated=74 rejected=0 {} OK
+2026-12-18 09:13:05,113 INFO build_history balance order_lines export_date=2024-11-02 raw=152021 curated=152021 rejected=0 {} OK
+2026-12-18 09:13:05,114 INFO build_history balance order_lines export_date=2024-12-02 raw=162997 curated=162997 rejected=0 {} OK
+2026-12-18 09:13:05,115 INFO build_history balance order_lines export_date=2025-01-02 raw=237261 curated=237261 rejected=0 {} OK
+2026-12-18 09:13:05,116 INFO build_history balance order_lines export_date=2025-02-02 raw=156542 curated=156542 rejected=0 {} OK
+2026-12-18 09:13:05,117 INFO build_history balance order_lines export_date=2025-03-02 raw=156374 curated=156374 rejected=0 {} OK
+2026-12-18 09:13:05,118 INFO build_history balance order_lines export_date=2025-04-02 raw=178108 curated=178108 rejected=0 {} OK
+2026-12-18 09:13:05,119 INFO build_history balance order_lines export_date=2025-05-02 raw=177483 curated=177483 rejected=0 {} OK
+2026-12-18 09:13:05,120 INFO build_history balance order_lines export_date=2025-06-02 raw=188637 curated=188637 rejected=0 {} OK
+2026-12-18 09:13:05,121 INFO build_history balance order_lines export_date=2025-07-02 raw=185349 curated=185349 rejected=0 {} OK
+2026-12-18 09:13:05,123 INFO build_history balance order_lines export_date=2025-08-02 raw=184916 curated=184916 rejected=0 {} OK
+2026-12-18 09:13:05,124 INFO build_history balance order_lines export_date=2025-09-02 raw=203609 curated=203609 rejected=0 {} OK
+2026-12-18 09:13:05,125 INFO build_history balance order_lines export_date=2025-10-02 raw=198930 curated=198930 rejected=0 {} OK
+2026-12-18 09:13:05,127 INFO build_history balance order_lines export_date=2025-11-02 raw=211854 curated=211854 rejected=0 {} OK
+2026-12-18 09:13:05,128 INFO build_history balance order_lines export_date=2025-12-02 raw=220811 curated=0 rejected=220811 {"REEXPORT_DUPLICATE": 220811} OK
+2026-12-18 09:13:05,129 INFO build_history balance order_lines export_date=2026-01-02 raw=321352 curated=321352 rejected=0 {} OK
+2026-12-18 09:13:05,130 INFO build_history balance order_lines export_date=2026-01-05 raw=220811 curated=220811 rejected=0 {} OK
+2026-12-18 09:13:05,132 INFO build_history balance order_lines export_date=2026-02-02 raw=212315 curated=212315 rejected=0 {} OK
+2026-12-18 09:13:05,133 INFO build_history balance order_lines export_date=2026-03-02 raw=209168 curated=209168 rejected=0 {} OK
+2026-12-18 09:13:05,134 INFO build_history balance order_lines export_date=2026-04-02 raw=233853 curated=233853 rejected=0 {} OK
+2026-12-18 09:13:05,135 INFO build_history balance order_lines export_date=2026-05-02 raw=234760 curated=234760 rejected=0 {} OK
+2026-12-18 09:13:05,137 INFO build_history balance order_lines export_date=2026-06-02 raw=247538 curated=247538 rejected=0 {} OK
+2026-12-18 09:13:05,138 INFO build_history balance order_lines export_date=2026-07-02 raw=240917 curated=240917 rejected=0 {} OK
+2026-12-18 09:13:05,140 INFO build_history balance order_lines export_date=2026-08-02 raw=256796 curated=256796 rejected=0 {} OK
+2026-12-18 09:13:05,141 INFO build_history balance order_lines export_date=2026-09-02 raw=261216 curated=261216 rejected=0 {} OK
+2026-12-18 09:13:05,142 INFO build_history balance order_lines export_date=2026-10-02 raw=256672 curated=256672 rejected=0 {} OK
+2026-12-18 09:13:05,143 INFO build_history balance corrections None raw=1891 curated=1884 rejected=7 {"NO_MATCHING_LINE": 5, "REPEATED_CORRECTION": 2} OK
+2026-12-18 09:13:05,144 INFO build_history gate mismatches none; row ids {'events': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0, 'files_unbalanced': 0}, 'order_lines': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}, 'corrections': {'missing': 0, 'written_twice': 0, 'no_raw_ancestor': 0}}
+2026-12-18 09:13:05,146 INFO build_history order lines per corrected month {'2024-10': 152022, '2024-11': 162996, '2024-12': 237264, '2025-01': 156543, '2025-02': 156370, '2025-03': 178108, '2025-04': 177483, '2025-05': 188637, '2025-06': 185349, '2025-07': 184920, '2025-08': 203607, '2025-09': 198931, '2025-10': 211853, '2025-11': 220809, '2025-12': 321352, '2026-01': 212318, '2026-02': 209167, '2026-03': 233851, '2026-04': 234763, '2026-05': 247535, '2026-06': 240917, '2026-07': 256796, '2026-08': 261216, '2026-09': 256672}; lines moved month 1127
+2026-12-18 09:13:05,696 INFO build_history reconcile report /home/jovyan/work/reports/reconcile_history.json
+2026-12-18 09:13:05,697 INFO build_history END reconcile ok in 110.5s 
+2026-12-18 09:13:05,698 INFO build_history START promo performance
+2026-12-18 09:13:44,235 INFO build_history END promo performance ok in 38.5s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=288257 coded_lines_outside_window=1502 snapshots={'events': 4304648984089981299, 'order_lines': 2408029824893509126}
+HOST exit=0 wall_seconds=1198 start_utc=2026-12-18T08:53:48Z cpus=4 mem_gb=6
+```
+
+*(end of `evidence/final3_rebuild_history_run1.log.txt`, 134 lines)*
 
 ---
 
@@ -74541,6 +74221,18 @@ work/jobs/ddl/source_files.sql:1
 
 ---
 
+<a id="evidence-phase7-tests-all-after-7p10-txt"></a>
+## FILE: `evidence/phase7_tests_all_after_7p10.txt`
+
+```
+2026-12-18T08:45:30Z PASS 13 of 13
+rc=0
+```
+
+*(end of `evidence/phase7_tests_all_after_7p10.txt`, 2 lines)*
+
+---
+
 <a id="evidence-phase7-tests-all-after-7p7-txt"></a>
 ## FILE: `evidence/phase7_tests_all_after_7p7.txt`
 
@@ -125424,7 +125116,7 @@ A rerun after a later build can therefore print different numbers from the evide
 
 ```json
 {
- "run_id": "20261218T065745Z-973cadd5",
+ "run_id": "20261218T103159Z-c412c2ef",
  "dataset": "history",
  "checked": [
   {

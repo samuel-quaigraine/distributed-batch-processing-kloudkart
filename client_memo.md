@@ -39,4 +39,4 @@
 - **Year-end sales** are compared with the December peak, which may understate them.
 - **Shoppers who wait more than three days** are not measured.
 - **Five refunds on Finance's list** match no order; Finance must say which orders they mean.
-- **Speed:** a full rebuild takes about 20 minutes, just over the goal; one month about 4.6 minutes, over the 3-minute goal. The answers are unaffected; corrections reach Adwoa a little later.
+- **Speed:** a full rebuild takes about 20 minutes, just over the goal; one month about 4.3 minutes, over the 3-minute goal. The answers are unaffected; corrections reach Adwoa a little later.
