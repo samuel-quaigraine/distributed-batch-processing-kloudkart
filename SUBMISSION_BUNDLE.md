@@ -11,7 +11,7 @@ so any truncation is visible.
 - [README.md](#readme-md): 285 lines
 - [client_memo.md](#client-memo-md): 42 lines
 - [ASSUMPTIONS.md](#assumptions-md): 18 lines
-- [CLAIMS.md](#claims-md): 98 lines
+- [CLAIMS.md](#claims-md): 99 lines
 - [REQUIREMENTS.md](#requirements-md): 54 lines
 - [RISK_REGISTER.md](#risk-register-md): 31 lines
 - [data_findings.md](#data-findings-md): 157 lines
@@ -91,7 +91,7 @@ so any truncation is visible.
 - [work/jobs/duckdb_events.py](#work-jobs-duckdb-events-py): 66 lines
 - [work/jobs/layout_queries.py](#work-jobs-layout-queries-py): 157 lines
 - [work/jobs/layout_variants.py](#work-jobs-layout-variants-py): 109 lines
-- [work/jobs/maintain_tables.py](#work-jobs-maintain-tables-py): 232 lines
+- [work/jobs/maintain_tables.py](#work-jobs-maintain-tables-py): 235 lines
 - [work/jobs/measure_laptop_run.sh](#work-jobs-measure-laptop-run-sh): 117 lines
 - [work/jobs/month_reprocess.py](#work-jobs-month-reprocess-py): 67 lines
 - [work/jobs/peak_rss_launcher.py](#work-jobs-peak-rss-launcher-py): 41 lines
@@ -186,6 +186,7 @@ so any truncation is visible.
 - [evidence/final3_month_check.log.txt](#evidence-final3-month-check-log-txt): 24 lines
 - [evidence/final3_month_history_2026-03_run1.log.txt](#evidence-final3-month-history-2026-03-run1-log-txt): 79 lines
 - [evidence/final3_rebuild_history_run1.log.txt](#evidence-final3-rebuild-history-run1-log-txt): 134 lines
+- [evidence/final3_rebuild_history_run2_stages.txt](#evidence-final3-rebuild-history-run2-stages-txt): 70 lines
 - [evidence/final_eventlog_steps_final_month_history_2026-03_run2.txt](#evidence-final-eventlog-steps-final-month-history-2026-03-run2-txt): 6 lines
 - [evidence/final_eventlog_steps_final_rebuild_history_run2.txt](#evidence-final-eventlog-steps-final-rebuild-history-run2-txt): 7 lines
 - [evidence/final_month_check.log.txt](#evidence-final-month-check-log-txt): 24 lines
@@ -234,6 +235,9 @@ so any truncation is visible.
 - [evidence/inc001_repro_dev.txt](#evidence-inc001-repro-dev-txt): 10 lines
 - [evidence/inc001_state_dev.txt](#evidence-inc001-state-dev-txt): 20 lines
 - [evidence/inc002_cpu_run1_vs_run2.txt](#evidence-inc002-cpu-run1-vs-run2-txt): 17 lines
+- [evidence/inc003_orphan_removal_dev.txt](#evidence-inc003-orphan-removal-dev-txt): 60 lines
+- [evidence/inc006_compaction_test_after.txt](#evidence-inc006-compaction-test-after-txt): 21 lines
+- [evidence/inc006_compaction_test_before.txt](#evidence-inc006-compaction-test-before-txt): 8 lines
 - [evidence/measurements.csv](#evidence-measurements-csv): 52 lines
 - [evidence/phase0_check_environment.txt](#evidence-phase0-check-environment-txt): 11 lines
 - [evidence/phase0_generate_dev.txt](#evidence-phase0-generate-dev-txt): 27 lines
@@ -530,7 +534,7 @@ so any truncation is visible.
 - [work/tests/check_classify_equals_reference.py](#work-tests-check-classify-equals-reference-py): 176 lines
 - [work/tests/check_classify_events.py](#work-tests-check-classify-events-py): 137 lines
 - [work/tests/check_classify_order_lines.py](#work-tests-check-classify-order-lines-py): 147 lines
-- [work/tests/check_compaction_keeps_old_spec.py](#work-tests-check-compaction-keeps-old-spec-py): 120 lines
+- [work/tests/check_compaction_keeps_old_spec.py](#work-tests-check-compaction-keeps-old-spec-py): 140 lines
 - [work/tests/check_duckdb_equals_spark.py](#work-tests-check-duckdb-equals-spark-py): 88 lines
 - [work/tests/check_file_fingerprints.py](#work-tests-check-file-fingerprints-py): 84 lines
 - [work/tests/check_file_numbers.py](#work-tests-check-file-numbers-py): 95 lines
@@ -554,18 +558,18 @@ so any truncation is visible.
 - [work/tests/probe_row_identity.py](#work-tests-probe-row-identity-py): 88 lines
 - [work/tests/probe_two_spec_compaction.py](#work-tests-probe-two-spec-compaction-py): 107 lines
 - [work/tests/probe_write_floor.py](#work-tests-probe-write-floor-py): 67 lines
-- [PHASES.md](#phases-md): 583 lines
+- [PHASES.md](#phases-md): 584 lines
 - [PIPELINE.md](#pipeline-md): 293 lines
 - [docker-compose.yml](#docker-compose-yml): 116 lines
 - [knowledge/data_hypotheses.md](#knowledge-data-hypotheses-md): 46 lines
-- [knowledge/incidents.yaml](#knowledge-incidents-yaml): 151 lines
+- [knowledge/incidents.yaml](#knowledge-incidents-yaml): 170 lines
 - [postmortems/2026-12-18-drill1-killed-events-write.md](#postmortems-2026-12-18-drill1-killed-events-write-md): 93 lines
 - [postmortems/2026-12-18-drill2-changed-column.md](#postmortems-2026-12-18-drill2-changed-column-md): 88 lines
-- [runbooks/recovery.md](#runbooks-recovery-md): 225 lines
+- [runbooks/recovery.md](#runbooks-recovery-md): 226 lines
 - [runtime_report.md](#runtime-report-md): 549 lines
 - [work/jobs/adhoc/README.md](#work-jobs-adhoc-readme-md): 20 lines
 - [work/reports/layout_queries_dev.json](#work-reports-layout-queries-dev-json): 2558 lines
-- [work/reports/maintenance_dev.json](#work-reports-maintenance-dev-json): 672 lines
+- [work/reports/maintenance_dev.json](#work-reports-maintenance-dev-json): 1164 lines
 - [work/reports/order_ts_shift_history.json](#work-reports-order-ts-shift-history-json): 3807 lines
 - [work/reports/phase5_dev_before.json](#work-reports-phase5-dev-before-json): 491 lines
 - [work/reports/phase5_history_before.json](#work-reports-phase5-history-before-json): 536 lines
@@ -757,7 +761,7 @@ Code layout:
 
 - **Both time targets are missed.** On the submitted code (series final3, 64 shuffle partitions) the full rebuild misses 20 min by 40.5 s at the median (1,240.5 s); one month 2026-03 misses 3 min by 79 s (259 s). Series final2 at 200 partitions: 1,217 s and 278 s. The gap and the fixes not built: [runtime_report.md, "Gap to the targets, and what would close it"](runtime_report.md#gap-to-the-targets-and-what-would-close-it).
 - **No cost data.** The history holds no cost of goods, so the break-even margin rests on assumption A12.
-- **Drill 1 clean-up still open.** The 312 files the killed write left can be removed only on or after 2026-12-19 02:24 UTC, after Iceberg's 24-hour guard. INC-003 stays open until then.
+- **Drill 1 clean-up done (2026-12-19).** The 312 files (16,411,023 bytes) the killed write left were removed on dev after Iceberg's 24-hour guard, data unchanged; INC-003 closed (`evidence/inc003_orphan_removal_dev.txt`).
 - **Rollback rehearsed on dev only.** `rollback_to_snapshot` brought all 10 dev tables back after a month run (runbook section 6, `evidence/phase7_rollback_rehearsal_dev.log`); it has not been run on the history.
 - **No history-server screenshots.** Spark UI evidence is stage and task metrics read from the event logs as text ([evidence/spark_ui/README.md](evidence/spark_ui/README.md)).
 
@@ -1105,8 +1109,9 @@ Rows in the full shape again (Phases 6 and 7):
 | Memo rounded figures: 4 and 14 minutes (DuckDB 221.6 s and 818.3 s medians); 14% (FS2603A window lift up to GHS 307,125.81 higher without the corrections: 14.1% of its lift of 2,175,218.03); GHS 347,583 (347,582.51 of discount added by Finance's corrections); 10% (9.8% fewer flash-sale orders, F-02); 18 December 2026 is the memo date | 4; 14; 14%; 347,583; 10% | rounding of the figures in their own CLAIMS rows | as in those rows | data_findings.md; decisions/ADR-005-is-distributed-justified.md; evidence/measurements.csv | client_memo.md |
 | Memo, added after the cold read: 8 of the 67 OK sales kept under half their window gain; Black Friday 2025 read 2.8 times Black Friday 2024 instead of 1.4 times (30,064 / 10,792 and 15,032 / 10,792); Black Friday 2024 had 72% of its window revenue pending (71.8%) and turns negative counted delivered-only | 8 of 67; 2.8; 1.4; 72% | `kept_under_50_pct` in the net-effect summary; ratios of the F-01 line counts; F-10 and ADR-001 | 67 OK promotions; line counts; Black Friday 2024 window | evidence/phase7_net_effect_history_run.log; data_findings.md; decisions/ADR-001-net-revenue-definition.md | client_memo.md |
 | Events at scales 0.03 and 0.04 (generator count) | 3,223,678 and 4,301,410 (dev by the same count 2,156,831, raw 2,165,073) | the generator's last "events so far" line | count before the injected repeated events, so 0.4% under raw rows on dev; not a raw-row count | evidence/phase2_generate_scale_0.03.txt; evidence/phase2_generate_scale_0.04.txt; evidence/phase0_generate_dev.txt | runtime_report.md |
+| Drill 1 clean-up: 312 orphan files removed from dev events, 16,411,023 bytes | 312; 16,411,023 | `bash work/run/08_maintain.sh dev` on 2026-12-19 (log work/logs/run_maintain_dev_20261219T151433Z.log); count from `orphans` in work/reports/maintenance_dev.json; bytes measured on the same 312 files before removal (evidence/drill1_dev_state_after.txt) | dev only; all 312 from write 62673094; also removed 31 order_lines and 103 rejects old metadata files, not counted here | evidence/inc003_orphan_removal_dev.txt | postmortems/2026-12-18-drill1-killed-events-write.md; REQUIREMENTS.md; knowledge/incidents.yaml |
 
-*(end of `CLAIMS.md`, 98 lines)*
+*(end of `CLAIMS.md`, 99 lines)*
 
 ---
 
@@ -1150,7 +1155,7 @@ Tick a row only when the evidence column points to a file:line that a grader can
 | R23 | Memo: "one-page ... business language, no tool names: what the promotions actually did, whether she needs to pay for a cluster, what the corrections changed, and what you couldn't verify" | deliverable | C6 | client_memo.md (one page, no tool names): :11 promotions, :26 cluster, :14 corrections, :34 could not verify | CLAIMS.md (Phase 7 rows); evidence/phase7_promo_answer_history.txt | [x] |
 | R24 | "One improvement beyond the brief, built and justified by what it's worth to Nana, Adwoa or the Module 5B pipeline" | deliverable | C6 | improvement.md; work/jobs/build_promo_net_effect.py; work/jobs/steps/promo_net_effect.py | evidence/phase7_net_effect_tests_before.txt; evidence/phase7_net_effect_tests_after.txt; evidence/phase7_net_effect_history_run.log | [x] |
 | R25 | "write runbooks/recovery.md: how to tell whether a run finished, ... recover ..., re-run one month safely, ... roll a table back" | deliverable | C7 | runbooks/recovery.md:41 (did it finish), :85 (recover), :109 (one month), :134 (roll back) | postmortems/ (both drills followed it) | [x] |
-| R26 | Drill 1: "Show, from the table's own history, what state it was left in and whether Adwoa could have seen a half-written result; recover ...; clean up" | deliverable | C7 | postmortems/2026-12-18-drill1-killed-events-write.md | evidence/drill1_dev_*; knowledge/incidents.yaml INC-003 | [ ] partly: drill, recovery and post-mortem done; the clean-up (orphan removal) is due on or after 2026-12-19 02:24 UTC, INC-003 open |
+| R26 | Drill 1: "Show, from the table's own history, what state it was left in and whether Adwoa could have seen a half-written result; recover ...; clean up" | deliverable | C7 | postmortems/2026-12-18-drill1-killed-events-write.md | evidence/drill1_dev_*; knowledge/incidents.yaml INC-003 | [x] drill, recovery and post-mortem done; clean-up done 2026-12-19: 312 orphan files (16,411,023 bytes) removed, data unchanged, INC-003 closed (`evidence/inc003_orphan_removal_dev.txt`) |
 | R27 | Drill 2: "either handle the change correctly or stop loudly with a clear message" | deliverable | C7 | postmortems/2026-12-18-drill2-changed-column.md | evidence/drill2_dev_*; knowledge/incidents.yaml INC-004 | [x] |
 | R28 | Post-mortems: "within a day: timeline, impact on Nana's numbers, how it was detected, what the runbook got right and wrong, contributing factors, and the follow-up actions you took. Update the runbook" | deliverable | C7 | postmortems/ (both, written 2026-12-18, same day); runbooks/recovery.md:209 (changelog) | knowledge/incidents.yaml | [x] |
 | R29 | Implied: Module 5B "will read what you build"; Nana "doesn't want a curated history that has to be rebuilt the first time something changes" | implied | C3, C4 | PHASES.md:521 (Phase 5 change without a rebuild); runtime_report.md:434 | evidence/phase5_history_run.log | [x] |
@@ -4553,7 +4558,7 @@ DuckDB version 1, which checked repeats across the whole history at once, ran ou
 ## Consequences
 
 - **What this buys:** an honest answer for Nana. The promotion question does not need a distributed system, so the budget decision does not depend on one. Kloud Kart keeps one corrected, auditable history for Adwoa and Module 5B.
-- **What this costs:** Spark is the slower engine for this volume. Untuned, it missed the 20-minute rebuild target (34 min 4.6 s) and the 3-minute month target (292–326 s). Tuned, it still missed both: a median 1,862.5 s rebuild and a median 294 s month, at 4 CPU / 6 GB (`runtime_report.md`, "Final timed series"). After the redesign it misses both by less: a median 1,217 s rebuild, 17 s over the 1,200 s target, and a median 278 s month, at 4 CPU / 6 GB (`runtime_report.md`, "Redesign of the events step"). The submitted code with 64 shuffle partitions (series final3): 1,240.5 s and 259 s. The gap and what would close it: [runtime_report.md, "Gap to the targets, and what would close it"](runtime_report.md#gap-to-the-targets-and-what-would-close-it); this ADR's verdict does not depend on it. That is effort spent on a tool chosen for the asset, not for the volume.
+- **What this costs:** Spark is the slower engine for this volume. Untuned, it missed the 20-minute rebuild target (34 min 4.6 s) and the 3-minute month target (292–326 s). Tuned, it still missed both: a median 1,862.5 s rebuild and a median 294 s month, at 4 CPU / 6 GB (`runtime_report.md`, "Final timed series"). After the redesign it misses both by less: a median 1,217 s rebuild, 17 s over the 1,200 s target, and a median 278 s month, at 4 CPU / 6 GB (`runtime_report.md`, "Redesign of the events step"). The submitted code with 64 shuffle partitions (series final3): 1,240.5 s and 259 s. The gap and what would close it: [runtime_report.md, "Gap to the targets, and what would close it"](../runtime_report.md#gap-to-the-targets-and-what-would-close-it); this ADR's verdict does not depend on it. That is effort spent on a tool chosen for the asset, not for the volume.
 - **What it costs the client if I am wrong:**
   - If volume grows far faster than triple, the single-machine answer stops fitting. On a straight line through its two repeat medians (221.6 s today, 818.3 s at triple, so about 298 s per extra 1× of volume), it would pass 20 minutes at about 4.3 times today's volume, about 17,100 orders a day `[med: a straight-line projection from two points]`. Memory may give out first `[med]`: the 3× runs peaked at 1,765–1,791 of 2,048 MiB. Before the repeats, this ADR said about 5.4× (1,200 / 221.6 s, assuming time grows in proportion to volume); the repeats show it grows faster than that. The PySpark jobs already exist, so moving that answer to Spark costs no rewrite.
   - If Spark could not be made fast enough after tuning, the curated history would miss its targets. Then the recommendation becomes: compute Nana's answer on the single machine, and rebuild the curated history less often.
@@ -5833,7 +5838,7 @@ Use this only when a run **finished** but its numbers are wrong and a rerun cann
    ```bash
    docker compose exec -T spark spark-submit $J/maintain_tables.py --dataset $DS --dry-run   # lists candidates, changes nothing
    ```
-   and run it without `--dry-run` at least 24 hours after the failed run, while no other job is writing. Why wait: Iceberg's `remove_orphan_files` refuses an age under 24 hours, because a shorter age could delete files a write still running needs. **Drill 1 on dev:** on or after 2026-12-19 02:24 UTC, `bash work/run/08_maintain.sh dev`; record the orphans removed and the bytes freed in a new evidence file, CLAIMS.md, the drill 1 post-mortem (close its action), REQUIREMENTS R26 and INC-003. It fails the run if any table's data or tag would change.
+   and run it without `--dry-run` at least 24 hours after the failed run, while no other job is writing. Why wait: Iceberg's `remove_orphan_files` refuses an age under 24 hours, because a shorter age could delete files a write still running needs. **Drill 1 on dev (done 2026-12-19: 312 orphans, 16,411,023 bytes, removed; `evidence/inc003_orphan_removal_dev.txt`):** on or after 2026-12-19 02:24 UTC, `bash work/run/08_maintain.sh dev`; record the orphans removed and the bytes freed in a new evidence file, CLAIMS.md, the drill 1 post-mortem (close its action), REQUIREMENTS R26 and INC-003. It fails the run if any table's data or tag would change.
 3. **Log it.** Append the incident to `knowledge/incidents.yaml` (schema at the top of that file) and, within a day, write a blameless post-mortem in `postmortems/`. Add here anything this runbook got wrong.
 
 ## 8. The Phase 5 change: what it changes for recovery
@@ -5879,6 +5884,7 @@ sql "SELECT count(*) FROM lake.$NS.order_lines WHERE correction_reason IS NOT NU
 
 | Date | Change | Why |
 |---|---|---|
+| 2026-12-19 | Section 7: drill 1 dev clean-up marked done | Student ran `bash work/run/08_maintain.sh dev`: 312 orphans removed, data unchanged (`evidence/inc003_orphan_removal_dev.txt`). |
 | 2026-12-18 | Section 7: `--deep-reconcile` time on the history (468.3 s reconcile, about 24.5 min rebuild); known gap closed | Student run B5 (`evidence/phase7_deep_reconcile_history.log`). |
 | 2026-12-18 | Section 6: rollback rehearsed on dev, 10 of 10 tables back to the captured state; known gap closed | Rehearsal B3 (`evidence/phase7_rollback_rehearsal_dev.log`). |
 | 2026-12-18 | Section 8: maintenance with two specs now compacts per spec and month (fix tested first) | The cause of the slow two-spec maintenance was confirmed in a throwaway catalog and fixed. |
@@ -5890,7 +5896,7 @@ sql "SELECT count(*) FROM lake.$NS.order_lines WHERE correction_reason IS NOT NU
 | 2026-12-16 | `spark-sql` checked; added the `refs` query (where `before_corrections` points) | The draft marked `spark-sql` untested; it works, `evidence/phase6_runbook_sparksql_check.txt`. |
 | 2026-12-16 | First draft | Phase 3 closed; drills can start any time. Includes the INC-001 lesson: a corrections failure leaves `order_lines` uncorrected but tagged; rerun from `order_lines`. |
 
-*(end of `runbooks/recovery.md`, 225 lines)*
+*(end of `runbooks/recovery.md`, 226 lines)*
 
 ---
 
@@ -5986,7 +5992,7 @@ From the snapshot history of every table, before and after (`evidence/drill1_dev
 
 | Action | Owner | Status |
 |---|---|---|
-| Run `maintain_tables.py --dataset dev` on or after 2026-12-19 02:24 UTC, with no other job writing; expect `orphans=312` removed and the data check unchanged | student | not done |
+| Run `maintain_tables.py --dataset dev` on or after 2026-12-19 02:24 UTC, with no other job writing; expect `orphans=312` removed and the data check unchanged | student | done 2026-12-19: 312 removed (16,411,023 bytes), data unchanged on 10 of 10 tables (`evidence/inc003_orphan_removal_dev.txt`) |
 | Runbook: row for "stopped after reference", the state command, `--deep-reconcile` time on dev, `.inprogress` event logs | data engineer | done (runbook changelog 2026-12-18) |
 | Measure `--deep-reconcile` on the history once, so the runbook can give its cost there | data engineer | done 2026-12-18: reconcile 468.3 s against 121–129 s, rebuild about 24.5 min, every count 0 (`evidence/phase7_deep_reconcile_history.log`) |
 | Write products and promotions after events, so a kill in the events step leaves no table changed | data engineer | done in code 2026-12-18 (PHASES 7.p7): `work/tests/check_build_order.py` FAILED before the change and PASSES after (`evidence/phase7_followups_tests_before.txt`, `evidence/phase7_followups_tests_after.txt`); confirmed on dev 2026-12-18: all 12 full rebuilds of the shuffle and AQE series ran events before reference (`evidence/phase7_conf_*_full_*_p*.log`, START lines) and reconciled with no mismatch |
@@ -6194,10 +6200,10 @@ incidents:
     cleanup: "312 unreferenced events data files, 16,411,023 bytes, all from write 62673094-d01f-453d-9356-0bc7ecb5bca7; 0 deletable under the 24-hour guard (evidence/drill1_dev_orphans_dry_run.txt). Removal by maintain_tables.py --dataset dev on or after 2026-12-19 02:24 UTC: not done yet."
     reconciled: true
     reconciled_detail: "every balance OK; events, order_lines, corrections 0 missing / 0 written twice / 0 no raw ancestor; files_unbalanced 0, every file also checked row by row; golden check PASS 10 of 10 (evidence/drill1_dev_golden_after_recovery.txt)."
-    status: "recovered 2026-12-18; open until the orphan removal runs"
+    status: "closed 2026-12-19: recovered 2026-12-18; 312 orphan files (16,411,023 bytes) removed on dev 2026-12-19 15:17 UTC by work/run/08_maintain.sh dev, data unchanged on 10 of 10 tables (evidence/inc003_orphan_removal_dev.txt)"
     runbook_gaps: "No row for a stop after the reference step; no single command for snapshots and unreferenced files; no --deep-reconcile cost; .inprogress event log not mentioned. All added 2026-12-18."
     follow_ups:
-      - "On or after 2026-12-19 02:24 UTC run `bash work/run/08_maintain.sh dev` (student); expect orphans=312 and 16,411,023 bytes freed. Record both in a new evidence file, CLAIMS.md, the drill 1 post-mortem, REQUIREMENTS R26, and here (status closed). Why wait: remove_orphan_files refuses an age under 24 hours, because a shorter age could delete files a running write still needs (runbook section 7)."
+      - "Done 2026-12-19 (evidence/inc003_orphan_removal_dev.txt): orphans=312 removed, 16,411,023 bytes. Was: on or after 2026-12-19 02:24 UTC run `bash work/run/08_maintain.sh dev` (student); expect orphans=312 and 16,411,023 bytes freed. Record both in a new evidence file, CLAIMS.md, the drill 1 post-mortem, REQUIREMENTS R26, and here (status closed). Why wait: remove_orphan_files refuses an age under 24 hours, because a shorter age could delete files a running write still needs (runbook section 7)."
       - "Measure --deep-reconcile once on the history (done 2026-12-18: reconcile 468.3 s; evidence/phase7_deep_reconcile_history.log)."
     postmortem: postmortems/2026-12-18-drill1-killed-events-write.md
 
@@ -6246,9 +6252,28 @@ incidents:
     status: "closed 2026-12-18"
     follow_ups:
       - "Run work/run/tests.sh after every change to shared code, not only the step's own checks (PIPELINE.md, Tests)."
+
+  - id: INC-006
+    date: 2026-12-19
+    type: code_bug
+    drill: false
+    job: work/run/08_maintain.sh dev (maintain_tables.py)
+    table: lake.kk_dev.corrections_applied (first unpartitioned table in the run)
+    month: none
+    symptom: "Maintenance failed after 15.4 s: PySparkKeyError KEY_NOT_EXISTS `partition` in compact() (work/logs/run_maintain_dev_20261219T150415Z.log)."
+    root_cause: "[high] The 7.p7 rewrite of compact() read the partition column of {table}.files before checking it exists; an unpartitioned table has none. No test covered an unpartitioned table."
+    half_written_visible: false
+    half_written_detail: "compact() raised before any rewrite call; no table was changed."
+    recovery: "Guard added (unpartitioned -> one plain rewrite). Check 7 in work/tests/check_compaction_keeps_old_spec.py FAIL before, PASS after (evidence/inc006_compaction_test_before.txt, evidence/inc006_compaction_test_after.txt); check_maintain_tables PASS."
+    cleanup: "None."
+    reconciled: true
+    reconciled_detail: "No write."
+    status: "closed 2026-12-19; maintenance rerun done 2026-12-19 (work/logs/run_maintain_dev_20261219T151433Z.log, every table ok; evidence/inc003_orphan_removal_dev.txt)"
+    follow_ups:
+      - "Rerun bash work/run/08_maintain.sh dev (closes INC-003). Done 2026-12-19 (evidence/inc003_orphan_removal_dev.txt)."
 ```
 
-*(end of `knowledge/incidents.yaml`, 151 lines)*
+*(end of `knowledge/incidents.yaml`, 170 lines)*
 
 ---
 
@@ -6793,7 +6818,7 @@ Circle back further if: a fix breaks correctness (revert, keep the row); targets
 3. When the real drills happen: `/incident-drill`, then a blameless post-mortem in `postmortems/` within a day, and update the runbook. Follow-up actions must be **done**, not only listed.
 
 **Done when:** the runbook has been followed successfully in a rehearsal of both drills.
-**Status:** done (2026-12-18), except the clean-up of drill 1's 312 orphan files on dev (INC-003, R26), which Iceberg's 24-hour guard holds until 2026-12-19 02:24 UTC (`bash work/run/08_maintain.sh dev`). **Drill 1 done on dev:** a full rebuild killed with SIGKILL during the events write (`work/jobs/drill_kill_midwrite.sh`); events never half-written (no snapshot from the killed run); products and promotions committed by the killed run with equal content (run id only); 312 unreferenced files (16.4 MB) left; recovered by one rerun with `--deep-reconcile` per runbook section 3, every row reconciled, golden PASS 10 of 10. Post-mortem `postmortems/2026-12-18-drill1-killed-events-write.md`, INC-003; runbook fixed (4 gaps). Open: orphan removal on or after 2026-12-19 02:24 UTC (24-hour guard). INC-002 closed. **Drill 2 done on dev:** a new order export with `discount_ghs` renamed `discount_amount_ghs` (`work/jobs/drill2_make_export.py`, dev exports linked, never copied); the schema gate stopped the run 2.7 s after start, exit 1, naming the file, the contract and the missing and unexpected columns; nothing written (9 of 9 dev snapshots unchanged). Counterfactual without the gate: 5,233 of 5,233 discounts NULL, GHS 39,191.45 hidden on 305 promotion lines (`evidence/drill2_dev_silent_read.txt`). Found: runbook section 5 pointed at a report a failed gate never writes (fixed); the drill tool added an `export_date` column to the file (fixed, `partitioning=None`; the rename alone fails the gate). Post-mortem `postmortems/2026-12-18-drill2-changed-column.md`, INC-004 closed. Decision 6.d2 (2026-12-18): a failed gate stops the whole run; alternative, quarantine the file and load the rest with a `SCHEMA_MISMATCH` reason, not adopted, because a month could then be half-loaded without anyone deciding it. Both drills done, both post-mortems written the same day. Open only: the INC-003 orphan removal, which Iceberg's 24-hour guard allows on or after 2026-12-19 02:24 UTC (student runs `maintain_tables.py --dataset dev`; expect `orphans=312`). Not rehearsed at the time: `rollback_to_snapshot` (rehearsed on dev later, 7.p8: 10 of 10 tables back to the captured state).
+**Status:** done (2026-12-18; drill 1's 312 orphan files removed on dev 2026-12-19, INC-003 closed, R26 ticked, `evidence/inc003_orphan_removal_dev.txt`). **Drill 1 done on dev:** a full rebuild killed with SIGKILL during the events write (`work/jobs/drill_kill_midwrite.sh`); events never half-written (no snapshot from the killed run); products and promotions committed by the killed run with equal content (run id only); 312 unreferenced files (16.4 MB) left; recovered by one rerun with `--deep-reconcile` per runbook section 3, every row reconciled, golden PASS 10 of 10. Post-mortem `postmortems/2026-12-18-drill1-killed-events-write.md`, INC-003; runbook fixed (4 gaps). Orphan removal done 2026-12-19 (`evidence/inc003_orphan_removal_dev.txt`). INC-002 closed. **Drill 2 done on dev:** a new order export with `discount_ghs` renamed `discount_amount_ghs` (`work/jobs/drill2_make_export.py`, dev exports linked, never copied); the schema gate stopped the run 2.7 s after start, exit 1, naming the file, the contract and the missing and unexpected columns; nothing written (9 of 9 dev snapshots unchanged). Counterfactual without the gate: 5,233 of 5,233 discounts NULL, GHS 39,191.45 hidden on 305 promotion lines (`evidence/drill2_dev_silent_read.txt`). Found: runbook section 5 pointed at a report a failed gate never writes (fixed); the drill tool added an `export_date` column to the file (fixed, `partitioning=None`; the rename alone fails the gate). Post-mortem `postmortems/2026-12-18-drill2-changed-column.md`, INC-004 closed. Decision 6.d2 (2026-12-18): a failed gate stops the whole run; alternative, quarantine the file and load the rest with a `SCHEMA_MISMATCH` reason, not adopted, because a month could then be half-loaded without anyone deciding it. Both drills done, both post-mortems written the same day. The INC-003 orphan removal ran 2026-12-19 after Iceberg's 24-hour guard: `orphans=312` removed (`evidence/inc003_orphan_removal_dev.txt`). Not rehearsed at the time: `rollback_to_snapshot` (rehearsed on dev later, 7.p8: 10 of 10 tables back to the captured state).
 
 ## Phase 7: Write-up
 **Graded under:** 5 Reasoning; 6 What reaches the client; and the final check covers all seven.
@@ -6812,9 +6837,9 @@ Circle back further if: a fix breaks correctness (revert, keep the row); targets
 - **7.p1 The lab's own material leaves the repository and its history (student, 2026-12-18):** `context/` (brief, rubric, conventions, textbook chapters and papers, 21 MB) and `templates_unused/` are git-ignored and removed from every commit and tag with `git filter-branch --index-filter 'git rm -r --cached --ignore-unmatch context templates_unused'`; both stay on disk. Every commit hash changed; the old-to-new map is `evidence/git_history_rewrite_map.txt`, and the hashes quoted in CLAIMS.md, PHASES.md, runtime_report.md, runbooks/recovery.md, evidence/final_root_causes.md and `work/jobs/run_ab_months.sh` were rewritten to the new ones (evidence logs keep the old ones, as recorded). Backup before the rewrite: `../kloudkart-backup-2026-12-18.bundle` (all 13 refs, verified). The remote still holds the old history until the student force-pushes. Alternative: `git rm --cached` from now on only; rejected because the material, including third-party textbook text, would stay in the published history.
 - **7.p2 One run script per stage in `work/run/` (student request, 2026-12-18):** `00_start.sh` to `10_answer.sh`, `tests.sh` and `pipeline.sh`, sharing `_lib.sh` (strict mode, dataset check, the running-job guard, logs in `work/logs/`); thin wrappers over the existing jobs, documented in `PIPELINE.md`. Checked: `bash -n` on all, bad arguments exit 2 before any container call; not run against the lake by me (the student runs lake writes). Alternative: a root-level `run/` folder; rejected because the conventions keep code under `work/`.
 - **7.p3 `SUBMISSION_BUNDLE.md` is committed:** it is the grader's single entry point and the cold read is done on it; rebuilt by `work/jobs/tools/submission_bundle.py` after every document change. Alternative: git-ignore it and build on demand; rejected because a grader cloning the repo would not have it.
-- **7.p4 Second cold read (2026-12-18, fresh agent, bundle and rubric only):** bands full for reasoning, full or most for the memo, most for the rest. Fixed: README and PIPELINE wording (no "links" claim; 3× equality shown on the first 3× run only; cited logs inlined with `.txt` added to the name; F-01 to F-10; fingerprint described; `events` now day files only after the final rebuilds; which scripts check for a running job; `scale_3.0x` accepted and how the 3× copy is made); 03 and 09 now refuse to start beside a Spark job; CLAIMS (5.4× row marked superseded by 4.3×, "ADR-005 (to write)" cells, the 18 short rows given their own header, `work/scratch` scripts labelled ad hoc (then copied to `work/jobs/adhoc/`, 7.p5), `eventlog_stages.py` pointed at `work/jobs/tools/`); runtime_report (the layout verdict now states the cost of decision 5.5; the 2,108 MiB peak above the 2,048 MiB limit explained as `[guess]`); README Known limits names the open INC-003; REQUIREMENTS R26 unticked (30 of 31) until the orphan removal runs. Not fixed: the orphan removal itself (24-hour guard, student runs it on or after 2026-12-19 02:24 UTC); the four layout queries were not rerun on the final day-partitioned table.
+- **7.p4 Second cold read (2026-12-18, fresh agent, bundle and rubric only):** bands full for reasoning, full or most for the memo, most for the rest. Fixed: README and PIPELINE wording (no "links" claim; 3× equality shown on the first 3× run only; cited logs inlined with `.txt` added to the name; F-01 to F-10; fingerprint described; `events` now day files only after the final rebuilds; which scripts check for a running job; `scale_3.0x` accepted and how the 3× copy is made); 03 and 09 now refuse to start beside a Spark job; CLAIMS (5.4× row marked superseded by 4.3×, "ADR-005 (to write)" cells, the 18 short rows given their own header, `work/scratch` scripts labelled ad hoc (then copied to `work/jobs/adhoc/`, 7.p5), `eventlog_stages.py` pointed at `work/jobs/tools/`); runtime_report (the layout verdict now states the cost of decision 5.5; the 2,108 MiB peak above the 2,048 MiB limit explained as `[guess]`); README Known limits names the open INC-003; REQUIREMENTS R26 unticked (30 of 31) until the orphan removal runs [done 2026-12-19, 7.p13]. Not fixed: the orphan removal itself (24-hour guard, student runs it on or after 2026-12-19 02:24 UTC); the four layout queries were not rerun on the final day-partitioned table.
 - **7.p5 No document points at a file that is not in the repository (student, 2026-12-18):** every reference in a tracked Markdown or YAML file to the lab's material (`context/`, the course templates, the project instructions, the measure-run skill) now names it in words, keeping the quoted text and line numbers (README has a note). The 16 read-only scratch scripts that produced cited evidence are copied unchanged (one docstring added) to `work/jobs/adhoc/` with a README, and every reference points there; the event-log parser references point at `work/jobs/tools/eventlog_stages.py`. Our own hypotheses file (H1-H8 and their results) is copied to `knowledge/data_hypotheses.md`. Fixed on the way: `decisions/decisions/` in three CLAIMS cells (from 7.p4) and two `work/tools/` paths. A sweep of every full path in the docs against git finds only patterns, prefixes and files created at run time (`.env`, `work/baseline_report.csv`, `work/.alt-libs`, `work/logs/run_*`). Alternative: keep the paths and add one note; rejected because a reader on GitHub would still meet dead paths.
-- **7.p6 Final gate (2026-12-18):** quality check over every tracked file (`evidence/phase7_quality_check.log`): 157 errors, all in the ad hoc checks (`print()`, accepted: their printed output is the evidence, `work/jobs/adhoc/README.md`) or in the lab's own files (`generate_history.py`, `analyst_promo_report.py`; `docker-compose.yml` DP01 is a false positive, the YAML anchor resolves to the pinned `pyspark-notebook:2026-07-13`); 0 errors in our pipeline, tests, run scripts and documents; 23 warnings (mostly repeated session and argument boilerplate), not fixed. `work/jobs/tools/eventlog_tasks.py` now writes its report through `emit()`; rerun read-only on the final rebuild run 2 event log, its output equals `evidence/final_rebuild_history_run2_tasks.txt` apart from a stray `0` line in the old file. Audit 22 blockers, all known (`evidence/phase7_audit_after_pipeline.log`). Independent weighted grading (fresh agent, bundle only): 87.4 of 100 (Analyze 13.3/14.26, pipeline 11.5, table format 12.5, layout 11.5, reasoning 13.0, client 13.3, operate 12.3). Its largest gaps: no measured shuffle-partition or AQE before/after; orphan clean-up not yet run; layout queries not rerun on the final day-partitioned table; rollback not rehearsed; no ADR of its own for decision 5.5.
+- **7.p6 Final gate (2026-12-18):** quality check over every tracked file (`evidence/phase7_quality_check.log`): 157 errors, all in the ad hoc checks (`print()`, accepted: their printed output is the evidence, `work/jobs/adhoc/README.md`) or in the lab's own files (`generate_history.py`, `analyst_promo_report.py`; `docker-compose.yml` DP01 is a false positive, the YAML anchor resolves to the pinned `pyspark-notebook:2026-07-13`); 0 errors in our pipeline, tests, run scripts and documents; 23 warnings (mostly repeated session and argument boilerplate), not fixed. `work/jobs/tools/eventlog_tasks.py` now writes its report through `emit()`; rerun read-only on the final rebuild run 2 event log, its output equals `evidence/final_rebuild_history_run2_tasks.txt` apart from a stray `0` line in the old file. Audit 22 blockers, all known (`evidence/phase7_audit_after_pipeline.log`). Independent weighted grading (fresh agent, bundle only): 87.4 of 100 (Analyze 13.3/14.26, pipeline 11.5, table format 12.5, layout 11.5, reasoning 13.0, client 13.3, operate 12.3). Its largest gaps: no measured shuffle-partition or AQE before/after; orphan clean-up not yet run [done 2026-12-19, 7.p13]; layout queries not rerun on the final day-partitioned table; rollback not rehearsed; no ADR of its own for decision 5.5.
 - **7.p7 Follow-ups toward the rubric gaps (2026-12-18, student: "yes do that"):** each change tested first, before and after kept.
   - **Drill 1 follow-up, run order:** a full build now loads events before products and promotions, so a kill in the events write leaves no table changed (`work/jobs/build_history.py`). `work/tests/check_build_order.py` FAILED 3 cases before and PASSES after (`evidence/phase7_followups_tests_before.txt`, `evidence/phase7_followups_tests_after.txt`). Alternative rejected: keep the order and document it (the post-mortem's first view, "low value"); the change is small and removes a recovery case. Not yet confirmed by a dev rebuild (the student runs it).
   - **Drill 2 follow-up, a failed gate writes a report:** `schema_gate_<dataset>[_<month>]_failed.json` with every problem, checked and skipped file; `work/tests/check_gate_report_on_failure.py` FAILED 2 checks before and PASSES after. Alternative rejected: leave the message in the log only (the runbook's step 1 then had no file to read).
@@ -6831,15 +6856,16 @@ Circle back further if: a fix breaks correctness (revert, keep the row); targets
   - Side effect: dev's current `promo_windows` (from the last AQE-off rebuild) has 190 files for 666 rows; content equal (golden PASS). The next dev rebuild or maintenance run brings it back to 1 file.
 - **7.p9 Student runs on the history (2026-12-18):**
   - **64 shuffle partitions, month 2026-03:** 255.5 s against 281.5 s median, faster in both pairs, all reconciled. Not adopted in the code: every reported timing is at 200, and adopting needs a re-timed final series (about 1 h 15 min of runs). Alternative: adopt now and re-time (student to decide).
-- **7.p10 Grading 91.9 and its small fixes (2026-12-18, student: "do items 1 to 4", and 8):** independent grading (fresh agent, bundle and rubric only) 91.9 of 100. Fixed without runs: stale status lines (PHASES Phase 6 rollback, drill 1 post-mortem deep-reconcile); memo answers the brief's "which, if either" (neither a cluster nor a bigger laptop) and names its attachments; ADR-003 amendment "A changed export stops the whole run" with two alternatives (set the file aside; read it anyway, measured GHS 39,191.45 hidden) and its cost if wrong, instead of a seventh ADR (the brief allows 4-6); a "Current state" line on ADR-003 to ADR-006; the Pandas scale table rejoined. **64 shuffle partitions adopted** in `config.spark_session` on the dev and history-month A/B results; every reported timing stays labelled as measured at 200 until a new series runs. Not done: STEP 5 (the month speed-up), judged too large for the time left; the dev orphan removal (student unavailable after 2026-12-19 02:24 UTC), so INC-003 and R26 stay open. Tests after the change: `work/run/tests.sh` PASS 13 of 13 (`evidence/phase7_tests_all_after_7p10.txt`).
+- **7.p10 Grading 91.9 and its small fixes (2026-12-18, student: "do items 1 to 4", and 8):** independent grading (fresh agent, bundle and rubric only) 91.9 of 100. Fixed without runs: stale status lines (PHASES Phase 6 rollback, drill 1 post-mortem deep-reconcile); memo answers the brief's "which, if either" (neither a cluster nor a bigger laptop) and names its attachments; ADR-003 amendment "A changed export stops the whole run" with two alternatives (set the file aside; read it anyway, measured GHS 39,191.45 hidden) and its cost if wrong, instead of a seventh ADR (the brief allows 4-6); a "Current state" line on ADR-003 to ADR-006; the Pandas scale table rejoined. **64 shuffle partitions adopted** in `config.spark_session` on the dev and history-month A/B results; every reported timing stays labelled as measured at 200 until a new series runs. Not done: STEP 5 (the month speed-up), judged too large for the time left; the dev orphan removal (student unavailable after 2026-12-19 02:24 UTC), so INC-003 and R26 stay open [done 2026-12-19, 7.p13]. Tests after the change: `work/run/tests.sh` PASS 13 of 13 (`evidence/phase7_tests_all_after_7p10.txt`).
 - **7.p11 Series final3, the submitted code (2026-12-18, run by the student):** rebuild median 1,240.5 s of 4 (missed by 40.5 s; run 1 at 1,198 s), month 259 s of 4 (missed by 79 s); month check and golden PASS. 64 partitions kept: it made the month 19 s faster; the rebuild did not improve because the events step grew run by run (865.3 to 983.0 s, cause unknown). Decision (student): keep this series and make no further changes; the counter-based reconcile and STEP 5 stay as next steps for the targets. Whole-repo quality check rerun (`evidence/phase7_quality_check_final.log`): 185 errors; 161 in the known places (ad hoc `print()`, the lab's own files) and 24 in the bundle, which inlined the audit logs' quotes of to-do comments from git-ignored third-party code. The bundle now leaves the audit logs out (they stay in `evidence/`); bundle and bundle script 0 errors after the fix.
-- **7.p12 Docs-only pass (2026-12-18, student's instructions; no Spark runs):** contradictions fixed (README Known limits and REQUIREMENTS R7/R8 now quote final3, final2 labelled; final2 correctness bullets moved under the final2 table and a final3 correctness bullet added; the CLAIMS `work/scratch` reference now names the committed probe script). The 64-partition decision is defended in `runtime_report.md` ("Series final3") and in an ADR-006 amendment, with a new read-only stage table: at 64 the events write spilled 5,650 MB to disk and took 428.0 s, against no spill and 377.9 s at 200 (`evidence/final3_rebuild_history_run2_stages.txt`); kept as submitted, cost if wrong about 24–66 s per rebuild. One gap paragraph, [runtime_report.md, "Gap to the targets, and what would close it"](runtime_report.md#gap-to-the-targets-and-what-would-close-it), linked from README and ADR-005. Tomorrow's orphan removal prepared in runbook section 7 and INC-003.
+- **7.p12 Docs-only pass (2026-12-18, student's instructions; no Spark runs):** contradictions fixed (README Known limits and REQUIREMENTS R7/R8 now quote final3, final2 labelled; final2 correctness bullets moved under the final2 table and a final3 correctness bullet added; the CLAIMS `work/scratch` reference now names the committed probe script). The 64-partition decision is defended in `runtime_report.md` ("Series final3") and in an ADR-006 amendment, with a new read-only stage table: at 64 the events write spilled 5,650 MB to disk and took 428.0 s, against no spill and 377.9 s at 200 (`evidence/final3_rebuild_history_run2_stages.txt`); kept as submitted, cost if wrong about 24–66 s per rebuild. One gap paragraph, [runtime_report.md, "Gap to the targets, and what would close it"](runtime_report.md#gap-to-the-targets-and-what-would-close-it), linked from README and ADR-005. Tomorrow's orphan removal prepared in runbook section 7 and INC-003 [done 2026-12-19, 7.p13].
   - **`--deep-reconcile` on the history:** reconcile 468.3 s against 121–129 s, rebuild about 24.5 min, every count 0. Runbook section 7 and the drill 1 post-mortem updated. The history tables now come from this rebuild (725e9eb); golden check PASS, 74 of 74 promotion rows equal (`evidence/phase7_golden_history_after_deep_reconcile.txt`).
+- **7.p13 Drill 1 clean-up (2026-12-19, student run):** `bash work/run/08_maintain.sh dev` after Iceberg's 24-hour guard (first attempt 15:04 UTC stopped on INC-006, fixed in e224daf; rerun 15:14 UTC every table ok). 312 orphan events files from the killed write removed (16,411,023 bytes, measured before removal), plus 31 order_lines and 103 rejects old metadata files; data unchanged on 10 of 10 tables. INC-003 and INC-006 closed, R26 ticked (`evidence/inc003_orphan_removal_dev.txt`).
 
 **Done when:** every deliverable is present and checked.
-**Status:** done (2026-12-18; final state in decisions 7.p7 to 7.p11): both time targets measured and missed (series final3, rebuild 1,240.5 s, month 259 s), independent grading 91.9 of 100 before the last fixes; open only INC-003 / R26 (Phase 6). Read-only business summary `evidence/phase7_promo_answer_history.txt` (`work/jobs/tools/promo_answer.py`). Improvement built and tested; dry run on the history `evidence/phase7_net_effect_dry_run_history.txt` (74 promotions: 67 OK, 5 another promotion near, 2 no comparison). Table written by the student (run 20261218T031654Z-85c21882, 28.5 s, 4 CPU / 6 GB, `evidence/phase7_net_effect_history_run.log`): equal to the dry run, 74 rows, 27 columns all with a COMMENT, one snapshot. `improvement.md`, `client_memo.md`, REQUIREMENTS 31 of 31 ticked; audit 62 blockers to 20, all false positives (`evidence/phase7_audit_before.log`, `evidence/phase7_audit_after.log`); bundle built from the deliverables only (context, raw run outputs and logs left out), documents first. Cold read (fresh agent, bundle and rubric only): bands full for layout and reasoning, most for the rest. Fixed after it: the bundle (anchors one section off and the END marker mid-file, both from my reordering; cited logs and report JSON now inlined; built by `work/jobs/tools/submission_bundle.py`); the memo ("new, not borrowed" softened to "mostly new", 8 of 67 kept under half; the Black Friday 2024 pending caveat; the six weak sales named by date and category; plain wording for every reference); stale RISK_REGISTER rows (D-1, F-03, F-05, F-06 now measured); data_findings (eleven decoys; 2.8 instead of 1.4 times); ADR-004 consequences (day files); runbook status and known gaps; CLAIMS ratio and 14% bases; `evidence/spark_ui/README.md` maps the rubric's Spark UI folder to the event-log stage files. The 20 audit blockers left are false positives: file names with a dot inside (`scale_3.0x`, `scale_0.03`) cut by the audit's pattern, `spark.sql` read as a file, and references inside the lab's own material, raw stack traces and git-ignored scratch (`evidence/phase7_audit_after.log`). Not done: the history-server screenshots (the event-log text stands in) and a `rollback_to_snapshot` rehearsal. Phase 7 done apart from the INC-003 orphan removal (Phase 6).
+**Status:** done (2026-12-18; final state in decisions 7.p7 to 7.p11): both time targets measured and missed (series final3, rebuild 1,240.5 s, month 259 s), independent grading 91.9 of 100 before the last fixes; INC-003 / R26 closed 2026-12-19 (7.p13). Read-only business summary `evidence/phase7_promo_answer_history.txt` (`work/jobs/tools/promo_answer.py`). Improvement built and tested; dry run on the history `evidence/phase7_net_effect_dry_run_history.txt` (74 promotions: 67 OK, 5 another promotion near, 2 no comparison). Table written by the student (run 20261218T031654Z-85c21882, 28.5 s, 4 CPU / 6 GB, `evidence/phase7_net_effect_history_run.log`): equal to the dry run, 74 rows, 27 columns all with a COMMENT, one snapshot. `improvement.md`, `client_memo.md`, REQUIREMENTS 31 of 31 ticked; audit 62 blockers to 20, all false positives (`evidence/phase7_audit_before.log`, `evidence/phase7_audit_after.log`); bundle built from the deliverables only (context, raw run outputs and logs left out), documents first. Cold read (fresh agent, bundle and rubric only): bands full for layout and reasoning, most for the rest. Fixed after it: the bundle (anchors one section off and the END marker mid-file, both from my reordering; cited logs and report JSON now inlined; built by `work/jobs/tools/submission_bundle.py`); the memo ("new, not borrowed" softened to "mostly new", 8 of 67 kept under half; the Black Friday 2024 pending caveat; the six weak sales named by date and category; plain wording for every reference); stale RISK_REGISTER rows (D-1, F-03, F-05, F-06 now measured); data_findings (eleven decoys; 2.8 instead of 1.4 times); ADR-004 consequences (day files); runbook status and known gaps; CLAIMS ratio and 14% bases; `evidence/spark_ui/README.md` maps the rubric's Spark UI folder to the event-log stage files. The 20 audit blockers left are false positives: file names with a dot inside (`scale_3.0x`, `scale_0.03`) cut by the audit's pattern, `spark.sql` read as a file, and references inside the lab's own material, raw stack traces and git-ignored scratch (`evidence/phase7_audit_after.log`). Not done: the history-server screenshots (the event-log text stands in) and a `rollback_to_snapshot` rehearsal. Phase 7 done; the INC-003 orphan removal done 2026-12-19 (7.p13).
 
-*(end of `PHASES.md`, 583 lines)*
+*(end of `PHASES.md`, 584 lines)*
 
 ---
 
@@ -11329,7 +11355,10 @@ def compact(spark, table: str) -> list[dict]:
     evidence/phase7_two_spec_compaction_probe.txt, T3 against T4). A month is wholly in one spec,
     because a month reprocess replaces the whole month.
     """
-    fields = spark.table(f"{table}.files").schema["partition"].dataType.fieldNames()
+    schema = spark.table(f"{table}.files").schema
+    if "partition" not in schema.fieldNames():     # unpartitioned: no partition column (INC-006, check 7)
+        return _rewrite(spark, table)
+    fields = schema["partition"].dataType.fieldNames()
     time_fields = [f for f in fields for s in PARTITION_SUFFIXES if f.endswith(s)]
     specs = [r.spec_id for r in spark.sql(f"SELECT DISTINCT spec_id FROM {table}.files ORDER BY 1").collect()]
     if len(time_fields) <= 1 and len(specs) <= 1:
@@ -11422,7 +11451,7 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-*(end of `work/jobs/maintain_tables.py`, 232 lines)*
+*(end of `work/jobs/maintain_tables.py`, 235 lines)*
 
 ---
 
@@ -20115,6 +20144,86 @@ HOST exit=0 wall_seconds=1198 start_utc=2026-12-18T08:53:48Z cpus=4 mem_gb=6
 ```
 
 *(end of `evidence/final3_rebuild_history_run1.log.txt`, 134 lines)*
+
+---
+
+<a id="evidence-final3-rebuild-history-run2-stages-txt"></a>
+## FILE: `evidence/final3_rebuild_history_run2_stages.txt`
+
+```
+stage | step | start UTC | wall s | tasks | task s median / max | in MB | in rows M | shuffle write MB | shuffle read MB | spill mem MB | spill disk MB | out MB | gc s | name
+0 | source files | 09:14:08 | 1.8 | 1 | 1.7 / 1.7 | 0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.0 | collect at /home/jovyan/work/jobs/steps/source_files.py:77 | job: collect at /home/jovyan/work/jobs/steps/source_files.py:77
+3 | events | 09:14:20 | 86.1 | 689 | 0.1 / 6.7 | 24 | 107.9 | 1,232 | 0 | 0 | 0 | 0 | 6.9 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+5 | events | 09:15:47 | 49.6 | 22 | 9.1 / 10.7 | 0 | 0.0 | 0 | 1,232 | 9,395 | 1,807 | 0 | 3.5 | localCheckpoint at NativeMethodAccessorImpl.java:0 | job: 
+7 | events | 09:16:38 | 171.0 | 689 | 0.2 / 8.5 | 314 | 107.9 | 8,917 | 0 | 0 | 0 | 0 | 34.6 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+9 | events | 09:19:29 | 428.0 | 64 | 22.4 / 54.0 | 0 | 0.0 | 0 | 8,917 | 20,971 | 5,650 | 1,955 | 62.1 | overwrite at NativeMethodAccessorImpl.java:0 | job: 
+14 | events | 09:26:40 | 81.2 | 689 | 0.1 / 6.4 | 24 | 107.9 | 80 | 0 | 0 | 0 | 0 | 13.8 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+16 | events | 09:28:02 | 31.7 | 694 | 0.1 / 8.5 | 24 | 107.9 | 47 | 80 | 0 | 0 | 0 | 4.5 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+19 | events | 09:28:34 | 1.7 | 1 | 1.7 / 1.7 | 0 | 0.0 | 0 | 47 | 0 | 0 | 19 | 0.0 | append at NativeMethodAccessorImpl.java:0 | job: 
+49 | order lines | 09:28:40 | 9.5 | 106 | 0.3 / 1.2 | 57 | 107.5 | 62 | 0 | 0 | 0 | 0 | 1.1 | collect at /home/jovyan/work/jobs/steps/load_order_lines.py:157 | job: collect at /home/jovyan/work/jobs/steps/load_order_lines.py:
+50 | order lines | 09:28:40 | 16.3 | 11 | 2.2 / 3.7 | 0 | 5.3 | 228 | 0 | 0 | 0 | 0 | 1.1 | collect at /home/jovyan/work/jobs/steps/load_order_lines.py:157 | job: collect at /home/jovyan/work/jobs/steps/load_order_lines.py:
+53 | order lines | 09:28:57 | 44.3 | 64 | 2.4 / 7.5 | 0 | 0.0 | 0 | 290 | 0 | 0 | 0 | 7.3 | collect at /home/jovyan/work/jobs/steps/load_order_lines.py:157 | job: collect at /home/jovyan/work/jobs/steps/load_order_lines.py:
+83 | order lines | 09:29:44 | 5.5 | 64 | 0.3 / 1.1 | 482 | 0.0 | 276 | 0 | 0 | 0 | 0 | 0.7 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+87 | order lines | 09:29:49 | 18.0 | 5 | 15.4 / 15.8 | 0 | 0.0 | 0 | 276 | 0 | 0 | 113 | 4.3 | overwrite at NativeMethodAccessorImpl.java:0 | job: 
+91 | order lines | 09:30:08 | 1.3 | 64 | 0.1 / 0.1 | 482 | 0.0 | 17 | 0 | 0 | 0 | 0 | 0.0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+105 | order lines | 09:30:11 | 1.5 | 64 | 0.1 / 0.2 | 482 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.2 | collect at /home/jovyan/work/jobs/steps/load_order_lines.py:186 | job: collect at /home/jovyan/work/jobs/steps/load_order_lines.py:
+112 | order lines | 09:30:13 | 2.2 | 64 | 0.1 / 0.3 | 482 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.1 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+120 | order lines | 09:30:15 | 1.3 | 64 | 0.1 / 0.2 | 482 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+127 | corrections | 09:30:17 | 4.0 | 8 | 1.8 / 2.5 | 0 | 5.1 | 96 | 0 | 0 | 0 | 0 | 0.5 | collect at /home/jovyan/work/jobs/steps/apply_corrections.py:137 | job: collect at /home/jovyan/work/jobs/steps/apply_corrections.py
+128 | corrections | 09:30:17 | 3.4 | 1 | 0.3 / 0.3 | 0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.0 | collect at /home/jovyan/work/jobs/steps/apply_corrections.py:137 | job: collect at /home/jovyan/work/jobs/steps/apply_corrections.py
+131 | corrections | 09:30:21 | 1.6 | 1 | 1.5 / 1.5 | 0 | 0.0 | 0 | 24 | 0 | 0 | 0 | 0.0 | collect at /home/jovyan/work/jobs/steps/apply_corrections.py:137 | job: collect at /home/jovyan/work/jobs/steps/apply_corrections.py
+134 | corrections | 09:30:23 | 2.1 | 4 | 2.1 / 2.1 | 0 | 0.0 | 0 | 72 | 0 | 0 | 0 | 0.0 | collect at /home/jovyan/work/jobs/steps/apply_corrections.py:137 | job: collect at /home/jovyan/work/jobs/steps/apply_corrections.py
+135 | corrections | 09:30:25 | 1.0 | 4 | 1.0 / 1.0 | 0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.0 | collect at /home/jovyan/work/jobs/steps/apply_corrections.py:181 | job: collect at /home/jovyan/work/jobs/steps/apply_corrections.py
+145 | corrections | 09:30:27 | 2.4 | 8 | 1.1 / 1.7 | 0 | 5.1 | 56 | 0 | 0 | 0 | 0 | 0.8 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+146 | corrections | 09:30:27 | 2.2 | 4 | 0.0 / 0.1 | 0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+148 | corrections | 09:30:27 | 2.1 | 1 | 0.0 / 0.0 | 0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+161 | corrections | 09:30:32 | 1.4 | 1 | 1.4 / 1.4 | 0 | 0.0 | 0 | 20 | 0 | 0 | 6 | 0.0 | sql at <unknown>:0 | job: 
+171 | corrections | 09:30:34 | 2.1 | 8 | 0.9 / 1.3 | 0 | 5.1 | 46 | 0 | 0 | 0 | 0 | 0.0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+173 | corrections | 09:30:37 | 1.7 | 5 | 1.6 / 1.7 | 0 | 0.0 | 0 | 46 | 0 | 0 | 0 | 0.2 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+180 | corrections | 09:30:38 | 1.8 | 8 | 0.8 / 1.1 | 0 | 5.1 | 46 | 0 | 0 | 0 | 0 | 0.0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+182 | corrections | 09:30:40 | 1.1 | 5 | 1.0 / 1.1 | 0 | 0.0 | 0 | 46 | 0 | 0 | 0 | 0.0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+189 | corrections | 09:30:42 | 4.5 | 8 | 2.0 / 2.8 | 0 | 5.1 | 107 | 0 | 0 | 0 | 0 | 0.7 | first at /home/jovyan/work/jobs/steps/apply_corrections.py:228 | job: first at /home/jovyan/work/jobs/steps/apply_corrections.py:2
+190 | corrections | 09:30:42 | 7.6 | 8 | 1.5 / 2.0 | 0 | 5.1 | 107 | 0 | 0 | 0 | 0 | 0.2 | first at /home/jovyan/work/jobs/steps/apply_corrections.py:228 | job: first at /home/jovyan/work/jobs/steps/apply_corrections.py:2
+193 | corrections | 09:30:50 | 6.0 | 5 | 5.5 / 5.7 | 0 | 0.0 | 0 | 214 | 0 | 0 | 0 | 0.2 | first at /home/jovyan/work/jobs/steps/apply_corrections.py:228 | job: first at /home/jovyan/work/jobs/steps/apply_corrections.py:2
+204 | corrections | 09:30:56 | 1.2 | 8 | 0.5 / 0.7 | 0 | 5.1 | 52 | 0 | 0 | 0 | 0 | 0.0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+205 | corrections | 09:30:56 | 1.0 | 1 | 0.0 / 0.0 | 0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+206 | corrections | 09:30:57 | 1.8 | 8 | 0.8 / 1.0 | 0 | 5.1 | 52 | 0 | 0 | 0 | 0 | 0.2 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+209 | corrections | 09:30:59 | 4.5 | 5 | 4.1 / 4.4 | 0 | 0.0 | 0 | 103 | 0 | 0 | 0 | 0.2 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+214 | corrections | 09:31:03 | 1.3 | 8 | 0.6 / 0.8 | 0 | 5.1 | 52 | 0 | 0 | 0 | 0 | 0.0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+215 | corrections | 09:31:03 | 1.1 | 1 | 0.1 / 0.1 | 0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+216 | corrections | 09:31:04 | 2.4 | 8 | 0.5 / 0.7 | 0 | 5.1 | 52 | 0 | 0 | 0 | 0 | 0.3 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+220 | corrections | 09:31:06 | 3.4 | 5 | 3.2 / 3.4 | 0 | 0.0 | 0 | 103 | 0 | 0 | 0 | 0.0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+226 | corrections | 09:31:09 | 1.2 | 8 | 0.6 / 0.7 | 0 | 5.1 | 49 | 0 | 0 | 0 | 0 | 0.4 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+227 | corrections | 09:31:09 | 1.0 | 1 | 0.0 / 0.0 | 0 | 0.0 | 0 | 0 | 0 | 0 | 0 | 0.0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+228 | corrections | 09:31:11 | 1.5 | 8 | 0.7 / 0.8 | 0 | 5.1 | 49 | 0 | 0 | 0 | 0 | 0.0 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+231 | corrections | 09:31:12 | 4.5 | 5 | 4.2 / 4.4 | 0 | 0.0 | 0 | 97 | 0 | 0 | 0 | 0.1 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+236 | corrections | 09:31:17 | 1.6 | 8 | 0.8 / 1.0 | 0 | 5.1 | 0 | 0 | 0 | 0 | 0 | 0.4 | first at /home/jovyan/work/jobs/steps/apply_corrections.py:217 | job: first at /home/jovyan/work/jobs/steps/apply_corrections.py:2
+242 | reconcile | 09:31:22 | 38.1 | 689 | 0.1 / 1.9 | 24 | 107.9 | 0 | 0 | 0 | 0 | 0 | 4.1 | collect at /home/jovyan/work/jobs/steps/reconcile.py:49 | job: collect at /home/jovyan/work/jobs/steps/reconcile.py:49
+246 | reconcile | 09:32:00 | 47.5 | 106 | 1.7 / 2.9 | 6 | 107.5 | 1 | 0 | 0 | 0 | 0 | 5.7 | collect at /home/jovyan/work/jobs/steps/file_fingerprints.py:41 | job: collect at /home/jovyan/work/jobs/steps/file_fingerprints.py
+255 | reconcile | 09:32:49 | 1.1 | 11 | 0.4 / 0.6 | 0 | 5.3 | 0 | 0 | 0 | 0 | 0 | 0.0 | collect at /home/jovyan/work/jobs/steps/reconcile.py:49 | job: collect at /home/jovyan/work/jobs/steps/reconcile.py:49
+279 | reconcile | 09:32:53 | 2.0 | 11 | 0.5 / 0.9 | 0 | 5.3 | 32 | 0 | 0 | 0 | 0 | 0.0 | first at /home/jovyan/work/jobs/steps/reconcile.py:125 | job: first at /home/jovyan/work/jobs/steps/reconcile.py:125
+280 | reconcile | 09:32:53 | 3.5 | 9 | 0.8 / 1.5 | 0 | 5.3 | 40 | 0 | 0 | 0 | 0 | 0.0 | first at /home/jovyan/work/jobs/steps/reconcile.py:125 | job: first at /home/jovyan/work/jobs/steps/reconcile.py:125
+283 | reconcile | 09:32:57 | 6.6 | 5 | 5.8 / 6.6 | 0 | 0.0 | 0 | 72 | 0 | 0 | 0 | 0.3 | first at /home/jovyan/work/jobs/steps/reconcile.py:125 | job: first at /home/jovyan/work/jobs/steps/reconcile.py:125
+327 | reconcile | 09:33:07 | 1.0 | 8 | 0.5 / 0.6 | 0 | 5.1 | 0 | 0 | 0 | 0 | 0 | 0.1 | collect at /home/jovyan/work/jobs/steps/load_order_lines.py:253 | job: collect at /home/jovyan/work/jobs/steps/load_order_lines.py:
+330 | reconcile | 09:33:08 | 1.2 | 8 | 0.6 / 0.9 | 0 | 5.1 | 0 | 0 | 0 | 0 | 0 | 0.4 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+337 | promo performance | 09:33:10 | 6.4 | 106 | 0.2 / 0.5 | 57 | 107.5 | 0 | 0 | 0 | 0 | 0 | 0.2 | $anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768 | job: 
+344 | promo performance | 09:33:17 | 7.2 | 106 | 0.3 / 0.6 | 6 | 107.5 | 0 | 0 | 0 | 0 | 0 | 1.2 | collect at /home/jovyan/work/jobs/steps/promo_performance.py:195 | job: collect at /home/jovyan/work/jobs/steps/promo_performance.py
+353 | promo performance | 09:33:26 | 3.2 | 8 | 1.5 / 1.9 | 0 | 5.1 | 10 | 0 | 0 | 0 | 0 | 0.5 | collect at /home/jovyan/work/jobs/steps/promo_performance.py:157 | job: collect at /home/jovyan/work/jobs/steps/promo_performance.py
+354 | promo performance | 09:33:26 | 16.7 | 106 | 0.5 / 1.7 | 57 | 107.5 | 0 | 0 | 0 | 0 | 0 | 0.9 | collect at /home/jovyan/work/jobs/steps/promo_performance.py:157 | job: collect at /home/jovyan/work/jobs/steps/promo_performance.py
+356 | promo performance | 09:33:29 | 13.9 | 4 | 0.6 / 0.7 | 0 | 0.0 | 0 | 10 | 0 | 0 | 0 | 0.0 | collect at /home/jovyan/work/jobs/steps/promo_performance.py:157 | job: collect at /home/jovyan/work/jobs/steps/promo_performance.py
+373 | promo performance | 09:33:44 | 1.2 | 8 | 0.6 / 0.9 | 2 | 5.1 | 0 | 0 | 0 | 0 | 0 | 0.1 | collect at /home/jovyan/work/jobs/steps/promo_performance.py:157 | job: collect at /home/jovyan/work/jobs/steps/promo_performance.py
+
+per step: sum of stage wall s (stages can overlap) | executor run s | input MB | shuffle write MB | shuffle read MB | spill mem MB | spill disk MB | output MB
+source files | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0
+events | 851 | 3,328 | 451 | 10,276 | 10,276 | 30,366 | 7,457 | 1,974
+reference | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0
+order lines | 103 | 350 | 4,392 | 584 | 584 | 0 | 0 | 120
+corrections | 76 | 210 | 5 | 802 | 802 | 0 | 0 | 6
+reconcile | 107 | 397 | 32 | 73 | 73 | 0 | 0 | 0
+promo performance | 52 | 129 | 124 | 10 | 10 | 0 | 0 | 0
+```
+
+*(end of `evidence/final3_rebuild_history_run2_stages.txt`, 70 lines)*
 
 ---
 
@@ -48111,6 +48220,125 @@ promo performance | 192 | 250 | 193 | 0.77 | 8 | 0
 
 ---
 
+<a id="evidence-inc003-orphan-removal-dev-txt"></a>
+## FILE: `evidence/inc003_orphan_removal_dev.txt`
+
+```
+# INC-003 / R26: drill 1 orphan removal on dev (2026-12-19)
+# Command: bash work/run/08_maintain.sh dev (student), container 4 CPU / 6 GB, no other job writing.
+# Source log: work/logs/run_maintain_dev_20261219T151433Z.log (Spark WARN 'Failed to load catalog: kk_dev' stack traces left out; they are warnings, every table ends ok).
+# Report: work/reports/maintenance_dev.json (dry_run false, orphan_age 1 day).
+# Earlier attempt work/logs/run_maintain_dev_20261219T150415Z.log failed on corrections_applied (INC-006, fixed in e224daf) before any orphan removal.
+
+2026-12-19 15:15:01,267 INFO maintain_tables dataset=dev namespace=lake.kk_dev dry_run=False tables=['corrections_applied', 'events', 'order_lines', 'products', 'promo_performance', 'promo_windows', 'promotions', 'reconciliation', 'rejects', 'source_files'] keep=5 orphan_age=1 day, 0:00:00
+2026-12-19 15:15:01,272 INFO maintain_tables START maintain corrections_applied
+2026-12-19 15:15:42,530 INFO maintain_tables corrections_applied snapshots=29->5 current_data_files=4->1 all_data_files=57->9 manifests=1->1 disk_files=194->101 disk_bytes=2335663->1824836 unreferenced_files=0->0 orphans=0
+2026-12-19 15:15:42,532 INFO maintain_tables END maintain corrections_applied ok in 41.3s orphans=0
+2026-12-19 15:15:42,535 INFO maintain_tables START maintain events
+2026-12-19 15:17:14,996 INFO maintain_tables events snapshots=18->5 current_data_files=728->728 all_data_files=10976->2912 manifests=2->1 disk_files=11409->2994 disk_bytes=635742801->165879749 unreferenced_files=312->0 orphans=312
+2026-12-19 15:17:14,997 INFO maintain_tables END maintain events ok in 92.5s orphans=312
+2026-12-19 15:17:14,999 INFO maintain_tables START maintain order_lines
+2026-12-19 15:17:33,031 INFO maintain_tables order_lines snapshots=30->5 current_data_files=24->24 all_data_files=351->50 manifests=2->1 disk_files=584->168 disk_bytes=41943420->9560538 unreferenced_files=29->0 orphans=31
+2026-12-19 15:17:33,034 INFO maintain_tables END maintain order_lines ok in 18.0s orphans=31
+2026-12-19 15:17:33,036 INFO maintain_tables START maintain products
+2026-12-19 15:17:46,421 INFO maintain_tables products snapshots=17->5 current_data_files=1->1 all_data_files=16->4 manifests=2->1 disk_files=105->59 disk_bytes=1185351->713539 unreferenced_files=0->0 orphans=0
+2026-12-19 15:17:46,425 INFO maintain_tables END maintain products ok in 13.4s orphans=0
+2026-12-19 15:17:46,432 INFO maintain_tables START maintain promo_performance
+2026-12-19 15:17:58,475 INFO maintain_tables promo_performance snapshots=18->5 current_data_files=4->1 all_data_files=65->13 manifests=2->1 disk_files=184->96 disk_bytes=5313706->4274668 unreferenced_files=0->0 orphans=0
+2026-12-19 15:17:58,477 INFO maintain_tables END maintain promo_performance ok in 12.0s orphans=0
+2026-12-19 15:17:58,479 INFO maintain_tables START maintain promo_windows
+2026-12-19 15:18:14,091 INFO maintain_tables promo_windows snapshots=18->5 current_data_files=190->1 all_data_files=584->193 manifests=2->1 disk_files=695->268 disk_bytes=5650915->2642479 unreferenced_files=0->0 orphans=0
+2026-12-19 15:18:14,094 INFO maintain_tables END maintain promo_windows ok in 15.6s orphans=0
+2026-12-19 15:18:14,096 INFO maintain_tables START maintain promotions
+2026-12-19 15:18:24,592 INFO maintain_tables promotions snapshots=17->5 current_data_files=1->1 all_data_files=16->4 manifests=2->1 disk_files=105->59 disk_bytes=956605->663444 unreferenced_files=0->0 orphans=0
+2026-12-19 15:18:24,595 INFO maintain_tables END maintain promotions ok in 10.5s orphans=0
+2026-12-19 15:18:24,598 INFO maintain_tables START maintain reconciliation
+2026-12-19 15:18:36,969 INFO maintain_tables reconciliation snapshots=18->5 current_data_files=49->1 all_data_files=90->50 manifests=13->1 disk_files=219->156 disk_bytes=2166922->1935587 unreferenced_files=0->0 orphans=0
+2026-12-19 15:18:36,971 INFO maintain_tables END maintain reconciliation ok in 12.4s orphans=0
+2026-12-19 15:18:36,973 INFO maintain_tables START maintain rejects
+2026-12-19 15:18:53,034 INFO maintain_tables rejects snapshots=105->5 current_data_files=3->3 all_data_files=42->4 manifests=3->1 disk_files=431->117 disk_bytes=21392037->8018257 unreferenced_files=101->0 orphans=103
+2026-12-19 15:18:53,035 INFO maintain_tables END maintain rejects ok in 16.1s orphans=103
+2026-12-19 15:18:53,037 INFO maintain_tables START maintain source_files
+2026-12-19 15:19:00,799 INFO maintain_tables source_files snapshots=3->3 current_data_files=1->1 all_data_files=5->5 manifests=1->1 disk_files=17->17 disk_bytes=143164->143164 unreferenced_files=0->0 orphans=0
+2026-12-19 15:19:00,802 INFO maintain_tables END maintain source_files ok in 7.8s orphans=0
+2026-12-19 15:19:01,593 INFO maintain_tables report /home/jovyan/work/reports/maintenance_dev.json
+
+# From work/reports/maintenance_dev.json (python check, 2026-12-19):
+lake.kk_dev.corrections_applied: error=False data_unchanged=True orphans_removed=0
+lake.kk_dev.events: error=False data_unchanged=True orphans_removed=312
+lake.kk_dev.order_lines: error=False data_unchanged=True orphans_removed=31
+lake.kk_dev.products: error=False data_unchanged=True orphans_removed=0
+lake.kk_dev.promo_performance: error=False data_unchanged=True orphans_removed=0
+lake.kk_dev.promo_windows: error=False data_unchanged=True orphans_removed=0
+lake.kk_dev.promotions: error=False data_unchanged=True orphans_removed=0
+lake.kk_dev.reconciliation: error=False data_unchanged=True orphans_removed=0
+lake.kk_dev.rejects: error=False data_unchanged=True orphans_removed=103
+lake.kk_dev.source_files: error=False data_unchanged=True orphans_removed=0
+events orphans from write 62673094-d01f-453d-9356-0bc7ecb5bca7: 312 of 312, all .parquet: True
+
+# On disk after the run (docker exec, find events/data -name '*62673094-d01f-453d-9356-0bc7ecb5bca7*' | wc -l):
+0
+
+# Bytes: the 312 files were measured before removal at 16,411,023 bytes (evidence/drill1_dev_state_after.txt line 21,
+# evidence/drill1_dev_orphans_dry_run.txt). The maintenance report lists paths, not sizes; the same 312 paths were removed.
+# Also removed: 31 old metadata files of order_lines and 103 of rejects (old metadata versions in each table's metadata folder, older than 1 day).
+# Exit code: job reached 'report' with every table 'ok'; maintain_tables.py re-raises on any error, so exit 0 [high].
+# The wrapper's 'END maintain exit=' line goes to the student's console, not to this log.
+```
+
+*(end of `evidence/inc003_orphan_removal_dev.txt`, 60 lines)*
+
+---
+
+<a id="evidence-inc006-compaction-test-after-txt"></a>
+## FILE: `evidence/inc006_compaction_test_after.txt`
+
+```
+check_compaction_keeps_old_spec: OK   1 old months keep spec 0
+check_compaction_keeps_old_spec: OK   2 old months compacted to 1 file each
+check_compaction_keeps_old_spec: OK   3 new month in the day spec, 1 file per day
+check_compaction_keeps_old_spec: OK   4 same rows
+check_compaction_keeps_old_spec: OK   5 single-file old month not rewritten
+check_compaction_keeps_old_spec: OK   6 old-spec-only table stays in spec 0: [('2026-01', 0)]
+check_compaction_keeps_old_spec: OK   7 unpartitioned table compacts: 1 file(s), rows unchanged True
+check_compaction_keeps_old_spec: PASS
+check_maintain_tables: OK   dry run: snapshots unchanged
+check_maintain_tables: OK   dry run: orphan_old still on disk
+check_maintain_tables: OK   dry run: orphan candidates ['orphan_old.parquet']
+check_maintain_tables: OK   unreferenced files counted 2 (both planted files, any age)
+check_maintain_tables: OK   data unchanged (28, '9384327721965046490')
+check_maintain_tables: OK   tag t1 readable and unchanged (4, '12753214831420581673')
+check_maintain_tables: OK   tagged and current snapshots kept
+check_maintain_tables: OK   snapshots left 6 = last 5 + tag
+check_maintain_tables: OK   current data files 14 -> 2
+check_maintain_tables: OK   orphan_old deleted
+check_maintain_tables: OK   orphan_new (younger than ORPHAN_AGE) kept
+check_maintain_tables: OK   effect recorded: snapshots 7 -> 6
+check_maintain_tables: PASS
+```
+
+*(end of `evidence/inc006_compaction_test_after.txt`, 21 lines)*
+
+---
+
+<a id="evidence-inc006-compaction-test-before-txt"></a>
+## FILE: `evidence/inc006_compaction_test_before.txt`
+
+```
+OK   1 old months keep spec 0
+OK   2 old months compacted to 1 file each
+OK   3 new month in the day spec, 1 file per day
+OK   4 same rows
+OK   5 single-file old month not rewritten
+OK   6 old-spec-only table stays in spec 0: [('2026-01', 0)]
+FAIL 7 unpartitioned table compacts: PySparkKeyError: [KEY_NOT_EXISTS] Key `partition` is not exists.
+FAIL ['7 unpartitioned table compacts']
+```
+
+*(end of `evidence/inc006_compaction_test_before.txt`, 8 lines)*
+
+---
+
 <a id="evidence-measurements-csv"></a>
 ## FILE: `evidence/measurements.csv`
 
@@ -75647,6 +75875,24 @@ def run(spark, table: str) -> list[str]:
     return [n for n, ok in checks.items() if not ok]
 
 
+def run_unpartitioned(spark, table: str) -> list[str]:
+    """Check 7 (added 2026-12-19, INC-006): an unpartitioned table has no `partition` column in its
+    files table; compact() must still bin-pack it (it failed with KEY_NOT_EXISTS before the fix)."""
+    spark.sql(f"CREATE TABLE {table} (id BIGINT, ts TIMESTAMP) USING iceberg TBLPROPERTIES ('format-version' = '2')")
+    for day in ("2026-01-10", "2026-01-20"):
+        write(spark, table, day, 50)
+    before = fingerprint(spark, table)
+    try:
+        maintain_tables.compact(spark, table)
+    except Exception as exc:                       # any failure here is the bug under test
+        print(f"FAIL 7 unpartitioned table compacts: {type(exc).__name__}: {str(exc)[:120]}")
+        return ["7 unpartitioned table compacts"]
+    n = spark.table(f"{table}.files").count()
+    ok = n == 1 and fingerprint(spark, table) == before
+    print(f"{'OK  ' if ok else 'FAIL'} 7 unpartitioned table compacts: {n} file(s), rows unchanged {fingerprint(spark, table) == before}")
+    return [] if ok else ["7 unpartitioned table compacts"]
+
+
 def run_old_only(spark, table: str) -> list[str]:
     """Check 6: evolved, but every file still in the old spec (maintenance right after the ALTER)."""
     spark.sql(f"CREATE TABLE {table} (id BIGINT, ts TIMESTAMP) USING iceberg PARTITIONED BY (months(ts)) "
@@ -75669,15 +75915,17 @@ def main() -> int:
     spark.conf.set(f"spark.sql.catalog.{CATALOG}.warehouse", WAREHOUSE)
     table = f"{CATALOG}.db.t_{int(time.time())}"
     table_old = f"{table}_old_only"
+    table_flat = f"{table}_flat"
     try:
         spark.sql(f"CREATE NAMESPACE IF NOT EXISTS {CATALOG}.db")
         try:
-            fails = run(spark, table) + run_old_only(spark, table_old)
+            fails = run(spark, table) + run_old_only(spark, table_old) + run_unpartitioned(spark, table_flat)
         except AttributeError as e:                 # before the fix: no compact() to call
             fails = [f"maintain_tables has no compact(): {e}"]
     finally:
         spark.sql(f"DROP TABLE IF EXISTS {table} PURGE")
         spark.sql(f"DROP TABLE IF EXISTS {table_old} PURGE")
+        spark.sql(f"DROP TABLE IF EXISTS {table_flat} PURGE")
         spark.stop()
     print("PASS" if not fails else f"FAIL {fails}")
     return 1 if fails else 0
@@ -75687,7 +75935,7 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-*(end of `work/tests/check_compaction_keeps_old_spec.py`, 120 lines)*
+*(end of `work/tests/check_compaction_keeps_old_spec.py`, 140 lines)*
 
 ---
 
@@ -81086,241 +81334,21 @@ A rerun after a later build can therefore print different numbers from the evide
   {
    "table": "lake.kk_dev.corrections_applied",
    "before": {
-    "snapshots": 19,
+    "snapshots": 29,
     "current_data_files": 4,
-    "current_data_bytes": 23797,
-    "all_data_files": 37,
-    "all_data_bytes": 220398,
+    "current_data_bytes": 23655,
+    "all_data_files": 57,
+    "all_data_bytes": 338952,
     "manifests": 1,
-    "disk_files": 127,
-    "disk_bytes": 1337676,
+    "disk_files": 194,
+    "disk_bytes": 2335663,
     "unreferenced_files": 0
    },
    "operations": {
     "rewrite_data_files": {
      "rewritten_data_files_count": 4,
      "added_data_files_count": 1,
-     "rewritten_bytes_count": 23797,
-     "failed_data_files_count": 0,
-     "removed_delete_files_count": 0
-    },
-    "rewrite_manifests": {
-     "rewritten_manifests_count": 2,
-     "added_manifests_count": 1
-    },
-    "expire_snapshots": {
-     "deleted_data_files_count": 29,
-     "deleted_position_delete_files_count": 0,
-     "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 17,
-     "deleted_manifest_lists_count": 16,
-     "deleted_statistics_files_count": 0
-    }
-   },
-   "orphans": [],
-   "after": {
-    "snapshots": 5,
-    "current_data_files": 1,
-    "current_data_bytes": 6196,
-    "all_data_files": 9,
-    "all_data_bytes": 53794,
-    "manifests": 1,
-    "disk_files": 74,
-    "disk_bytes": 1052335,
-    "unreferenced_files": 0
-   },
-   "data_unchanged": true,
-   "fingerprints": {
-    "main": [
-     28,
-     "-17500801688590568697"
-    ]
-   }
-  },
-  {
-   "table": "lake.kk_dev.events",
-   "before": {
-    "snapshots": 17,
-    "current_data_files": 728,
-    "current_data_bytes": 40571630,
-    "all_data_files": 6697,
-    "all_data_bytes": 404498175,
-    "manifests": 3,
-    "disk_files": 7116,
-    "disk_bytes": 425841081,
-    "unreferenced_files": 312
-   },
-   "operations": {
-    "rewrite_data_files": {
-     "rewritten_data_files_count": 0,
-     "added_data_files_count": 0,
-     "rewritten_bytes_count": 0,
-     "failed_data_files_count": 0,
-     "removed_delete_files_count": 0
-    },
-    "rewrite_manifests": {
-     "rewritten_manifests_count": 3,
-     "added_manifests_count": 1
-    },
-    "expire_snapshots": {
-     "deleted_data_files_count": 4485,
-     "deleted_position_delete_files_count": 0,
-     "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 30,
-     "deleted_manifest_lists_count": 13,
-     "deleted_statistics_files_count": 0
-    }
-   },
-   "orphans": [],
-   "after": {
-    "snapshots": 5,
-    "current_data_files": 728,
-    "current_data_bytes": 40571630,
-    "all_data_files": 2212,
-    "all_data_bytes": 123405944,
-    "manifests": 1,
-    "disk_files": 2592,
-    "disk_bytes": 142357458,
-    "unreferenced_files": 312
-   },
-   "data_unchanged": true,
-   "fingerprints": {
-    "main": [
-     2156785,
-     "4778649499913493592855"
-    ]
-   }
-  },
-  {
-   "table": "lake.kk_dev.order_lines",
-   "before": {
-    "snapshots": 24,
-    "current_data_files": 24,
-    "current_data_bytes": 2458298,
-    "all_data_files": 230,
-    "all_data_bytes": 23623319,
-    "manifests": 2,
-    "disk_files": 406,
-    "disk_bytes": 27412076,
-    "unreferenced_files": 0
-   },
-   "operations": {
-    "rewrite_data_files": {
-     "rewritten_data_files_count": 0,
-     "added_data_files_count": 0,
-     "rewritten_bytes_count": 0,
-     "failed_data_files_count": 0,
-     "removed_delete_files_count": 0
-    },
-    "rewrite_manifests": {
-     "rewritten_manifests_count": 2,
-     "added_manifests_count": 1
-    },
-    "expire_snapshots": {
-     "deleted_data_files_count": 180,
-     "deleted_position_delete_files_count": 0,
-     "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 51,
-     "deleted_manifest_lists_count": 20,
-     "deleted_statistics_files_count": 0
-    }
-   },
-   "orphans": [],
-   "after": {
-    "snapshots": 5,
-    "current_data_files": 24,
-    "current_data_bytes": 2458298,
-    "all_data_files": 50,
-    "all_data_bytes": 5130862,
-    "manifests": 1,
-    "disk_files": 159,
-    "disk_bytes": 8191395,
-    "unreferenced_files": 0
-   },
-   "data_unchanged": true,
-   "fingerprints": {
-    "main": [
-     101727,
-     "-1493113848766039740048"
-    ],
-    "before_corrections": [
-     101727,
-     "-1495900762080887218235"
-    ]
-   }
-  },
-  {
-   "table": "lake.kk_dev.products",
-   "before": {
-    "snapshots": 13,
-    "current_data_files": 1,
-    "current_data_bytes": 21073,
-    "all_data_files": 12,
-    "all_data_bytes": 252875,
-    "manifests": 2,
-    "disk_files": 75,
-    "disk_bytes": 775980,
-    "unreferenced_files": 0
-   },
-   "operations": {
-    "rewrite_data_files": {
-     "rewritten_data_files_count": 0,
-     "added_data_files_count": 0,
-     "rewritten_bytes_count": 0,
-     "failed_data_files_count": 0,
-     "removed_delete_files_count": 0
-    },
-    "rewrite_manifests": {
-     "rewritten_manifests_count": 2,
-     "added_manifests_count": 1
-    },
-    "expire_snapshots": {
-     "deleted_data_files_count": 8,
-     "deleted_position_delete_files_count": 0,
-     "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 17,
-     "deleted_manifest_lists_count": 9,
-     "deleted_statistics_files_count": 0
-    }
-   },
-   "orphans": [],
-   "after": {
-    "snapshots": 5,
-    "current_data_files": 1,
-    "current_data_bytes": 21073,
-    "all_data_files": 4,
-    "all_data_bytes": 84291,
-    "manifests": 1,
-    "disk_files": 45,
-    "disk_bytes": 466238,
-    "unreferenced_files": 0
-   },
-   "data_unchanged": true,
-   "fingerprints": {
-    "main": [
-     1200,
-     "134732949075824715109"
-    ]
-   }
-  },
-  {
-   "table": "lake.kk_dev.promo_performance",
-   "before": {
-    "snapshots": 17,
-    "current_data_files": 4,
-    "current_data_bytes": 59346,
-    "all_data_files": 61,
-    "all_data_bytes": 914208,
-    "manifests": 2,
-    "disk_files": 160,
-    "disk_bytes": 4106579,
-    "unreferenced_files": 0
-   },
-   "operations": {
-    "rewrite_data_files": {
-     "rewritten_data_files_count": 4,
-     "added_data_files_count": 1,
-     "rewritten_bytes_count": 59346,
+     "rewritten_bytes_count": 23655,
      "failed_data_files_count": 0,
      "removed_delete_files_count": 0
     },
@@ -81333,7 +81361,7 @@ A rerun after a later build can therefore print different numbers from the evide
      "deleted_position_delete_files_count": 0,
      "deleted_equality_delete_files_count": 0,
      "deleted_manifest_files_count": 27,
-     "deleted_manifest_lists_count": 14,
+     "deleted_manifest_lists_count": 26,
      "deleted_statistics_files_count": 0
     }
    },
@@ -81341,33 +81369,653 @@ A rerun after a later build can therefore print different numbers from the evide
    "after": {
     "snapshots": 5,
     "current_data_files": 1,
-    "current_data_bytes": 24034,
-    "all_data_files": 13,
-    "all_data_bytes": 202068,
+    "current_data_bytes": 6227,
+    "all_data_files": 9,
+    "all_data_bytes": 53683,
     "manifests": 1,
-    "disk_files": 79,
-    "disk_bytes": 3154770,
+    "disk_files": 101,
+    "disk_bytes": 1824836,
     "unreferenced_files": 0
    },
    "data_unchanged": true,
    "fingerprints": {
     "main": [
-     74,
-     "5089588971394687673"
+     28,
+     "-25225426263964268493"
     ]
    }
   },
   {
-   "table": "lake.kk_dev.promo_windows",
+   "table": "lake.kk_dev.events",
+   "before": {
+    "snapshots": 18,
+    "current_data_files": 728,
+    "current_data_bytes": 40570388,
+    "all_data_files": 10976,
+    "all_data_bytes": 611948828,
+    "manifests": 2,
+    "disk_files": 11409,
+    "disk_bytes": 635742801,
+    "unreferenced_files": 312
+   },
+   "operations": {
+    "rewrite_data_files": [
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     }
+    ],
+    "rewrite_manifests": {
+     "rewritten_manifests_count": 2,
+     "added_manifests_count": 1
+    },
+    "expire_snapshots": {
+     "deleted_data_files_count": 8064,
+     "deleted_position_delete_files_count": 0,
+     "deleted_equality_delete_files_count": 0,
+     "deleted_manifest_files_count": 29,
+     "deleted_manifest_lists_count": 14,
+     "deleted_statistics_files_count": 0
+    }
+   },
+   "orphans": [
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-01/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00163.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-02/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00154.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-03/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00159.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-04/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00175.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-05/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00160.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-06/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00168.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-07/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00161.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-08/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00171.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-09/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00170.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-10/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00172.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-11/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00165.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-12/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00171.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-13/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00179.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-14/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00165.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-15/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00177.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-16/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00166.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-17/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00180.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-18/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00168.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-19/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00172.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-20/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00162.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-21/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00171.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-22/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00160.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-23/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00156.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-24/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00152.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-25/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00156.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-26/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00164.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-27/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00168.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-28/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00179.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-29/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00161.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-30/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00147.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-31/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00144.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-01/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00152.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-02/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00133.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-03/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00150.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-04/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00145.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-05/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00140.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-06/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00145.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-07/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00146.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-08/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00157.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-09/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00149.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-10/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00159.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-11/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00158.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-12/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00154.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-13/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00159.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-14/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00144.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-15/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00143.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-16/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00149.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-17/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00150.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-19/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00148.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-21/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00153.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-22/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00152.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-23/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00136.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-24/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00151.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-25/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00134.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-26/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00146.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-27/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00139.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-29/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00113.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-12-01/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00115.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-12-02/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00118.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-12-05/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00121.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-12-09/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00119.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-12-12/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00117.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-12-26/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00124.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-04-20/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00134.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-04-21/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00129.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-04-22/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00144.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-04-23/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00132.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-04-24/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00127.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-04-25/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00141.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-04-26/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00126.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-04-27/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00131.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-04-28/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00117.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-04-29/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00128.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-04-30/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00119.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-01/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00125.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-02/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00121.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-03/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00123.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-04/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00120.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-05/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00126.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-06/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00122.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-07/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00115.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-08/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00120.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-09/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00124.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-10/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00123.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-11/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00110.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-12/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00125.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-13/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00112.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-14/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00116.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-15/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00114.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-16/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00118.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-17/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00117.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-18/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00127.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-19/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00125.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-20/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00111.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-21/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00116.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-22/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00121.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-23/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00115.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-24/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00109.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-25/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00123.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-26/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00120.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-27/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00123.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-28/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00124.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-29/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00113.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-30/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00116.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-31/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00112.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-01/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00128.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-02/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00142.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-03/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00133.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-04/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00142.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-05/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00130.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-06/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00132.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-07/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00143.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-08/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00127.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-09/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00135.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-10/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00139.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-11/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00127.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-12/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00128.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-13/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00135.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-14/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00133.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-15/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00138.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-16/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00131.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-17/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00135.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-18/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00142.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-19/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00139.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-20/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00137.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-22/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00130.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-23/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00140.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-24/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00132.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-25/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00130.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-26/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00137.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-27/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00140.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-28/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00137.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-29/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00126.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-30/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00136.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-01/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00184.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-02/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00182.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-03/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00176.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-04/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00181.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-05/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00174.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-06/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00180.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-07/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00183.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-08/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00182.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-09/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00181.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-10/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00175.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-11/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00185.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-15/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00094.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-16/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00104.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-17/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00103.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-18/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00108.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-19/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00103.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-20/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00106.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-21/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00102.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-22/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00108.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-23/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00101.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-24/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00105.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-26/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00101.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-27/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00103.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-28/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00109.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-29/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00106.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-31/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00098.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-01/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00090.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-05/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00109.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-06/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00094.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-07/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00088.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-08/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00095.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-09/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00097.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-10/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00105.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-13/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00111.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-14/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00101.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-16/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00100.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-17/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00107.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-20/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00102.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-21/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00096.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-31/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00110.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-09-04/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00098.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-09-07/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00107.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-09-10/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00104.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-01/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00066.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-02/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00078.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-03/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00078.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-04/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00093.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-05/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00081.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-06/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00094.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-07/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00083.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-08/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00093.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-09/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00079.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-10/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00075.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-11/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00087.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-13/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00021.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-14/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00024.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-15/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00031.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-16/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00056.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-17/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00066.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-18/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00080.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-19/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00080.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-20/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00076.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-21/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00057.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-22/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00069.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-23/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00063.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-24/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00075.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-25/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00090.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-26/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00023.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-27/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00022.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-28/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00026.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-29/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00057.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-30/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00061.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-31/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00054.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-01/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00084.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-02/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00086.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-03/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00064.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-04/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00067.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-05/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00051.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-06/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00058.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-07/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00052.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-08/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00058.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-09/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00060.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-10/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00008.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-11/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00010.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-12/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00007.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-13/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00056.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-14/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00060.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-15/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00077.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-16/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00076.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-17/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00016.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-18/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00010.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-19/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00011.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-20/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00029.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-21/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00027.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-22/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00025.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-23/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00035.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-24/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00028.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-25/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00029.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-26/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00046.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-27/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00054.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-28/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00052.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-01/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00078.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-02/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00084.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-03/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00075.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-04/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00040.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-05/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00038.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-06/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00039.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-07/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00065.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-08/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00071.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-09/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00090.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-10/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00083.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-11/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00074.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-12/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00044.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-13/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00047.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-14/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00049.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-15/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00020.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-16/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00018.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-17/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00014.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-18/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00065.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-19/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00064.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-20/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00034.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-21/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00035.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-22/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00072.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-23/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00079.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-24/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00081.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-25/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00073.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-26/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00052.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-27/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00009.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-28/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00005.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-29/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00019.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-30/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00021.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-31/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00052.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-01/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00041.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-02/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00042.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-03/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00043.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-04/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00062.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-05/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00072.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-06/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00069.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-07/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00060.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-08/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00020.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-09/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00006.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-10/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00011.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-11/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00015.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-12/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00036.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-13/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00073.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-14/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00046.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-15/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00050.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-17/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00039.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-19/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00078.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-21/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00067.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-23/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00042.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-24/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00044.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-29/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00069.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-30/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00032.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-05-01/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00035.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-05-02/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00033.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-05-05/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00053.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-05-10/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00077.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-05-20/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00014.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-05-22/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00006.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-05-23/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00001.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-14/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00058.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-15/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00045.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-16/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00045.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-17/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00006.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-18/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00003.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-19/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00008.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-20/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00002.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-21/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00050.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-22/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00056.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-23/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00039.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-24/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00028.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-25/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00025.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-26/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00023.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-27/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00064.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-28/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00047.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-29/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00046.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-30/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00041.parquet"
+   ],
+   "after": {
+    "snapshots": 5,
+    "current_data_files": 728,
+    "current_data_bytes": 40570388,
+    "all_data_files": 2912,
+    "all_data_bytes": 162283308,
+    "manifests": 1,
+    "disk_files": 2994,
+    "disk_bytes": 165879749,
+    "unreferenced_files": 0
+   },
+   "data_unchanged": true,
+   "fingerprints": {
+    "main": [
+     2156785,
+     "-12363425569144845796607"
+    ]
+   }
+  },
+  {
+   "table": "lake.kk_dev.order_lines",
+   "before": {
+    "snapshots": 30,
+    "current_data_files": 24,
+    "current_data_bytes": 2457696,
+    "all_data_files": 351,
+    "all_data_bytes": 36009980,
+    "manifests": 2,
+    "disk_files": 584,
+    "disk_bytes": 41943420,
+    "unreferenced_files": 29
+   },
+   "operations": {
+    "rewrite_data_files": {
+     "rewritten_data_files_count": 0,
+     "added_data_files_count": 0,
+     "rewritten_bytes_count": 0,
+     "failed_data_files_count": 0,
+     "removed_delete_files_count": 0
+    },
+    "rewrite_manifests": {
+     "rewritten_manifests_count": 2,
+     "added_manifests_count": 1
+    },
+    "expire_snapshots": {
+     "deleted_data_files_count": 301,
+     "deleted_position_delete_files_count": 0,
+     "deleted_equality_delete_files_count": 0,
+     "deleted_manifest_files_count": 62,
+     "deleted_manifest_lists_count": 26,
+     "deleted_statistics_files_count": 0
+    }
+   },
+   "orphans": [
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v1.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v10.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v11.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v12.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v13.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v14.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v15.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v16.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v17.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v18.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v19.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v2.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v20.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v21.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v22.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v23.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v24.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v25.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v26.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v27.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v28.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v29.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v3.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v30.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v31.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v4.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v5.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v6.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v7.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v8.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v9.metadata.json"
+   ],
+   "after": {
+    "snapshots": 5,
+    "current_data_files": 24,
+    "current_data_bytes": 2457696,
+    "all_data_files": 50,
+    "all_data_bytes": 5136152,
+    "manifests": 1,
+    "disk_files": 168,
+    "disk_bytes": 9560538,
+    "unreferenced_files": 0
+   },
+   "data_unchanged": true,
+   "fingerprints": {
+    "main": [
+     101727,
+     "-264546481740970212138"
+    ],
+    "before_corrections": [
+     101727,
+     "-208594813111170341900"
+    ]
+   }
+  },
+  {
+   "table": "lake.kk_dev.products",
    "before": {
     "snapshots": 17,
     "current_data_files": 1,
-    "current_data_bytes": 24977,
+    "current_data_bytes": 21073,
     "all_data_files": 16,
-    "all_data_bytes": 399628,
+    "all_data_bytes": 337165,
     "manifests": 2,
-    "disk_files": 108,
-    "disk_bytes": 1567091,
+    "disk_files": 105,
+    "disk_bytes": 1185351,
     "unreferenced_files": 0
    },
    "operations": {
@@ -81395,33 +82043,141 @@ A rerun after a later build can therefore print different numbers from the evide
    "after": {
     "snapshots": 5,
     "current_data_files": 1,
-    "current_data_bytes": 24977,
+    "current_data_bytes": 21073,
     "all_data_files": 4,
-    "all_data_bytes": 99906,
+    "all_data_bytes": 84291,
     "manifests": 1,
-    "disk_files": 62,
-    "disk_bytes": 986762,
+    "disk_files": 59,
+    "disk_bytes": 713539,
+    "unreferenced_files": 0
+   },
+   "data_unchanged": true,
+   "fingerprints": {
+    "main": [
+     1200,
+     "147171960396602149825"
+    ]
+   }
+  },
+  {
+   "table": "lake.kk_dev.promo_performance",
+   "before": {
+    "snapshots": 18,
+    "current_data_files": 4,
+    "current_data_bytes": 59368,
+    "all_data_files": 65,
+    "all_data_bytes": 973616,
+    "manifests": 2,
+    "disk_files": 184,
+    "disk_bytes": 5313706,
+    "unreferenced_files": 0
+   },
+   "operations": {
+    "rewrite_data_files": {
+     "rewritten_data_files_count": 4,
+     "added_data_files_count": 1,
+     "rewritten_bytes_count": 59368,
+     "failed_data_files_count": 0,
+     "removed_delete_files_count": 0
+    },
+    "rewrite_manifests": {
+     "rewritten_manifests_count": 2,
+     "added_manifests_count": 1
+    },
+    "expire_snapshots": {
+     "deleted_data_files_count": 53,
+     "deleted_position_delete_files_count": 0,
+     "deleted_equality_delete_files_count": 0,
+     "deleted_manifest_files_count": 29,
+     "deleted_manifest_lists_count": 15,
+     "deleted_statistics_files_count": 0
+    }
+   },
+   "orphans": [],
+   "after": {
+    "snapshots": 5,
+    "current_data_files": 1,
+    "current_data_bytes": 24072,
+    "all_data_files": 13,
+    "all_data_bytes": 202128,
+    "manifests": 1,
+    "disk_files": 96,
+    "disk_bytes": 4274668,
+    "unreferenced_files": 0
+   },
+   "data_unchanged": true,
+   "fingerprints": {
+    "main": [
+     74,
+     "1295420541702224443"
+    ]
+   }
+  },
+  {
+   "table": "lake.kk_dev.promo_windows",
+   "before": {
+    "snapshots": 18,
+    "current_data_files": 190,
+    "current_data_bytes": 1203048,
+    "all_data_files": 584,
+    "all_data_bytes": 3958906,
+    "manifests": 2,
+    "disk_files": 695,
+    "disk_bytes": 5650915,
+    "unreferenced_files": 0
+   },
+   "operations": {
+    "rewrite_data_files": {
+     "rewritten_data_files_count": 190,
+     "added_data_files_count": 1,
+     "rewritten_bytes_count": 1203048,
+     "failed_data_files_count": 0,
+     "removed_delete_files_count": 0
+    },
+    "rewrite_manifests": {
+     "rewritten_manifests_count": 2,
+     "added_manifests_count": 1
+    },
+    "expire_snapshots": {
+     "deleted_data_files_count": 392,
+     "deleted_position_delete_files_count": 0,
+     "deleted_equality_delete_files_count": 0,
+     "deleted_manifest_files_count": 29,
+     "deleted_manifest_lists_count": 15,
+     "deleted_statistics_files_count": 0
+    }
+   },
+   "orphans": [],
+   "after": {
+    "snapshots": 5,
+    "current_data_files": 1,
+    "current_data_bytes": 27824,
+    "all_data_files": 193,
+    "all_data_bytes": 1280825,
+    "manifests": 1,
+    "disk_files": 268,
+    "disk_bytes": 2642479,
     "unreferenced_files": 0
    },
    "data_unchanged": true,
    "fingerprints": {
     "main": [
      666,
-     "228189747350216373103"
+     "94564482324549374144"
     ]
    }
   },
   {
    "table": "lake.kk_dev.promotions",
    "before": {
-    "snapshots": 13,
+    "snapshots": 17,
     "current_data_files": 1,
     "current_data_bytes": 5702,
-    "all_data_files": 12,
-    "all_data_bytes": 68423,
+    "all_data_files": 16,
+    "all_data_bytes": 91229,
     "manifests": 2,
-    "disk_files": 75,
-    "disk_bytes": 603422,
+    "disk_files": 105,
+    "disk_bytes": 956605,
     "unreferenced_files": 0
    },
    "operations": {
@@ -81437,11 +82193,11 @@ A rerun after a later build can therefore print different numbers from the evide
      "added_manifests_count": 1
     },
     "expire_snapshots": {
-     "deleted_data_files_count": 8,
+     "deleted_data_files_count": 12,
      "deleted_position_delete_files_count": 0,
      "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 17,
-     "deleted_manifest_lists_count": 9,
+     "deleted_manifest_files_count": 25,
+     "deleted_manifest_lists_count": 13,
      "deleted_statistics_files_count": 0
     }
    },
@@ -81453,36 +82209,36 @@ A rerun after a later build can therefore print different numbers from the evide
     "all_data_files": 4,
     "all_data_bytes": 22807,
     "manifests": 1,
-    "disk_files": 45,
-    "disk_bytes": 412873,
+    "disk_files": 59,
+    "disk_bytes": 663444,
     "unreferenced_files": 0
    },
    "data_unchanged": true,
    "fingerprints": {
     "main": [
      74,
-     "-31218141980148753087"
+     "-29620793288504033444"
     ]
    }
   },
   {
    "table": "lake.kk_dev.reconciliation",
    "before": {
-    "snapshots": 17,
-    "current_data_files": 39,
-    "current_data_bytes": 142004,
-    "all_data_files": 83,
-    "all_data_bytes": 298549,
+    "snapshots": 18,
+    "current_data_files": 49,
+    "current_data_bytes": 183256,
+    "all_data_files": 90,
+    "all_data_bytes": 331717,
     "manifests": 13,
-    "disk_files": 197,
-    "disk_bytes": 1726468,
+    "disk_files": 219,
+    "disk_bytes": 2166922,
     "unreferenced_files": 0
    },
    "operations": {
     "rewrite_data_files": {
-     "rewritten_data_files_count": 39,
+     "rewritten_data_files_count": 49,
      "added_data_files_count": 1,
-     "rewritten_bytes_count": 142004,
+     "rewritten_bytes_count": 183256,
      "failed_data_files_count": 0,
      "removed_delete_files_count": 0
     },
@@ -81491,11 +82247,11 @@ A rerun after a later build can therefore print different numbers from the evide
      "added_manifests_count": 1
     },
     "expire_snapshots": {
-     "deleted_data_files_count": 44,
+     "deleted_data_files_count": 41,
      "deleted_position_delete_files_count": 0,
      "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 31,
-     "deleted_manifest_lists_count": 14,
+     "deleted_manifest_files_count": 28,
+     "deleted_manifest_lists_count": 15,
      "deleted_statistics_files_count": 0
     }
    },
@@ -81503,34 +82259,34 @@ A rerun after a later build can therefore print different numbers from the evide
    "after": {
     "snapshots": 5,
     "current_data_files": 1,
-    "current_data_bytes": 8976,
-    "all_data_files": 40,
-    "all_data_bytes": 150980,
+    "current_data_bytes": 9460,
+    "all_data_files": 50,
+    "all_data_bytes": 192716,
     "manifests": 1,
-    "disk_files": 129,
-    "disk_bytes": 1455694,
+    "disk_files": 156,
+    "disk_bytes": 1935587,
     "unreferenced_files": 0
    },
    "data_unchanged": true,
    "fingerprints": {
     "main": [
-     1279,
-     "-156658039425617545614"
+     1927,
+     "13903261293024932309"
     ]
    }
   },
   {
    "table": "lake.kk_dev.rejects",
    "before": {
-    "snapshots": 82,
+    "snapshots": 105,
     "current_data_files": 3,
-    "current_data_bytes": 452207,
-    "all_data_files": 36,
-    "all_data_bytes": 5483037,
+    "current_data_bytes": 473262,
+    "all_data_files": 42,
+    "all_data_bytes": 6247722,
     "manifests": 3,
-    "disk_files": 407,
-    "disk_bytes": 18782075,
-    "unreferenced_files": 117
+    "disk_files": 431,
+    "disk_bytes": 21392037,
+    "unreferenced_files": 101
    },
    "operations": {
     "rewrite_data_files": {
@@ -81545,178 +82301,162 @@ A rerun after a later build can therefore print different numbers from the evide
      "added_manifests_count": 1
     },
     "expire_snapshots": {
-     "deleted_data_files_count": 32,
+     "deleted_data_files_count": 38,
      "deleted_position_delete_files_count": 0,
      "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 65,
-     "deleted_manifest_lists_count": 78,
+     "deleted_manifest_files_count": 76,
+     "deleted_manifest_lists_count": 101,
      "deleted_statistics_files_count": 0
     }
    },
    "orphans": [
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v100.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v101.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v102.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v103.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v104.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v105.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v106.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v107.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v108.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v109.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v110.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v111.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v112.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v113.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v114.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v115.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v116.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v117.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v118.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v119.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v120.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v121.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v122.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v123.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v124.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v125.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v126.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v127.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v128.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v129.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v130.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v131.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v132.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v133.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v134.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v135.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v136.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v137.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v138.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v20.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v21.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v22.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v23.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v24.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v25.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v26.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v27.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v28.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v29.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v30.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v31.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v32.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v33.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v34.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v35.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v36.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v37.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v38.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v39.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v40.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v41.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v42.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v43.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v44.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v45.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v46.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v47.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v48.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v49.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v50.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v51.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v52.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v53.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v54.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v55.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v56.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v57.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v58.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v59.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v60.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v61.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v62.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v63.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v64.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v65.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v66.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v67.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v68.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v69.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v70.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v71.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v72.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v73.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v74.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v75.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v76.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v77.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v78.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v79.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v80.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v81.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v82.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v83.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v84.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v85.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v86.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v87.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v88.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v89.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v90.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v91.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v92.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v93.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v94.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v95.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v96.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v97.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v98.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v99.metadata.json"
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v139.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v140.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v141.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v142.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v143.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v144.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v145.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v146.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v147.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v148.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v149.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v150.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v151.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v152.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v153.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v154.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v155.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v156.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v157.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v158.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v159.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v160.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v161.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v162.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v163.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v164.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v165.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v166.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v167.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v168.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v169.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v170.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v171.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v172.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v173.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v174.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v175.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v176.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v177.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v178.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v179.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v180.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v181.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v182.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v183.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v184.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v185.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v186.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v187.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v188.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v189.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v190.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v191.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v192.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v193.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v194.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v195.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v196.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v197.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v198.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v199.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v200.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v201.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v202.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v203.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v204.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v205.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v206.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v207.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v208.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v209.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v210.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v211.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v212.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v213.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v214.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v215.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v216.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v217.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v218.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v219.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v220.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v221.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v222.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v223.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v224.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v225.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v226.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v227.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v228.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v229.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v230.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v231.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v232.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v233.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v234.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v235.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v236.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v237.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v238.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v239.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v240.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v241.metadata.json"
    ],
    "after": {
     "snapshots": 5,
     "current_data_files": 3,
-    "current_data_bytes": 452207,
+    "current_data_bytes": 473262,
     "all_data_files": 4,
-    "all_data_bytes": 457645,
+    "all_data_bytes": 478700,
     "manifests": 1,
     "disk_files": 117,
-    "disk_bytes": 7078432,
+    "disk_bytes": 8018257,
     "unreferenced_files": 0
    },
    "data_unchanged": true,
    "fingerprints": {
     "main": [
      12591,
-     "1101257344548376049786"
+     "237063851626751043100"
     ]
    }
   },
   {
    "table": "lake.kk_dev.source_files",
    "before": {
-    "snapshots": 1,
-    "current_data_files": 4,
-    "current_data_bytes": 42345,
-    "all_data_files": 4,
-    "all_data_bytes": 42345,
+    "snapshots": 3,
+    "current_data_files": 1,
+    "current_data_bytes": 37131,
+    "all_data_files": 5,
+    "all_data_bytes": 79476,
     "manifests": 1,
-    "disk_files": 9,
-    "disk_bytes": 61237,
+    "disk_files": 17,
+    "disk_bytes": 143164,
     "unreferenced_files": 0
    },
    "operations": {
     "rewrite_data_files": {
-     "rewritten_data_files_count": 4,
-     "added_data_files_count": 1,
-     "rewritten_bytes_count": 42345,
+     "rewritten_data_files_count": 0,
+     "added_data_files_count": 0,
+     "rewritten_bytes_count": 0,
      "failed_data_files_count": 0,
      "removed_delete_files_count": 0
     },
     "rewrite_manifests": {
-     "rewritten_manifests_count": 2,
-     "added_manifests_count": 1
+     "rewritten_manifests_count": 0,
+     "added_manifests_count": 0
     },
     "expire_snapshots": {
      "deleted_data_files_count": 0,
@@ -81751,7 +82491,7 @@ A rerun after a later build can therefore print different numbers from the evide
 }
 ```
 
-*(end of `work/reports/maintenance_dev.json`, 672 lines)*
+*(end of `work/reports/maintenance_dev.json`, 1164 lines)*
 
 ---
 
