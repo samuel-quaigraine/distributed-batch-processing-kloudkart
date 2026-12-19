@@ -7,241 +7,21 @@
   {
    "table": "lake.kk_dev.corrections_applied",
    "before": {
-    "snapshots": 19,
+    "snapshots": 29,
     "current_data_files": 4,
-    "current_data_bytes": 23797,
-    "all_data_files": 37,
-    "all_data_bytes": 220398,
+    "current_data_bytes": 23655,
+    "all_data_files": 57,
+    "all_data_bytes": 338952,
     "manifests": 1,
-    "disk_files": 127,
-    "disk_bytes": 1337676,
+    "disk_files": 194,
+    "disk_bytes": 2335663,
     "unreferenced_files": 0
    },
    "operations": {
     "rewrite_data_files": {
      "rewritten_data_files_count": 4,
      "added_data_files_count": 1,
-     "rewritten_bytes_count": 23797,
-     "failed_data_files_count": 0,
-     "removed_delete_files_count": 0
-    },
-    "rewrite_manifests": {
-     "rewritten_manifests_count": 2,
-     "added_manifests_count": 1
-    },
-    "expire_snapshots": {
-     "deleted_data_files_count": 29,
-     "deleted_position_delete_files_count": 0,
-     "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 17,
-     "deleted_manifest_lists_count": 16,
-     "deleted_statistics_files_count": 0
-    }
-   },
-   "orphans": [],
-   "after": {
-    "snapshots": 5,
-    "current_data_files": 1,
-    "current_data_bytes": 6196,
-    "all_data_files": 9,
-    "all_data_bytes": 53794,
-    "manifests": 1,
-    "disk_files": 74,
-    "disk_bytes": 1052335,
-    "unreferenced_files": 0
-   },
-   "data_unchanged": true,
-   "fingerprints": {
-    "main": [
-     28,
-     "-17500801688590568697"
-    ]
-   }
-  },
-  {
-   "table": "lake.kk_dev.events",
-   "before": {
-    "snapshots": 17,
-    "current_data_files": 728,
-    "current_data_bytes": 40571630,
-    "all_data_files": 6697,
-    "all_data_bytes": 404498175,
-    "manifests": 3,
-    "disk_files": 7116,
-    "disk_bytes": 425841081,
-    "unreferenced_files": 312
-   },
-   "operations": {
-    "rewrite_data_files": {
-     "rewritten_data_files_count": 0,
-     "added_data_files_count": 0,
-     "rewritten_bytes_count": 0,
-     "failed_data_files_count": 0,
-     "removed_delete_files_count": 0
-    },
-    "rewrite_manifests": {
-     "rewritten_manifests_count": 3,
-     "added_manifests_count": 1
-    },
-    "expire_snapshots": {
-     "deleted_data_files_count": 4485,
-     "deleted_position_delete_files_count": 0,
-     "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 30,
-     "deleted_manifest_lists_count": 13,
-     "deleted_statistics_files_count": 0
-    }
-   },
-   "orphans": [],
-   "after": {
-    "snapshots": 5,
-    "current_data_files": 728,
-    "current_data_bytes": 40571630,
-    "all_data_files": 2212,
-    "all_data_bytes": 123405944,
-    "manifests": 1,
-    "disk_files": 2592,
-    "disk_bytes": 142357458,
-    "unreferenced_files": 312
-   },
-   "data_unchanged": true,
-   "fingerprints": {
-    "main": [
-     2156785,
-     "4778649499913493592855"
-    ]
-   }
-  },
-  {
-   "table": "lake.kk_dev.order_lines",
-   "before": {
-    "snapshots": 24,
-    "current_data_files": 24,
-    "current_data_bytes": 2458298,
-    "all_data_files": 230,
-    "all_data_bytes": 23623319,
-    "manifests": 2,
-    "disk_files": 406,
-    "disk_bytes": 27412076,
-    "unreferenced_files": 0
-   },
-   "operations": {
-    "rewrite_data_files": {
-     "rewritten_data_files_count": 0,
-     "added_data_files_count": 0,
-     "rewritten_bytes_count": 0,
-     "failed_data_files_count": 0,
-     "removed_delete_files_count": 0
-    },
-    "rewrite_manifests": {
-     "rewritten_manifests_count": 2,
-     "added_manifests_count": 1
-    },
-    "expire_snapshots": {
-     "deleted_data_files_count": 180,
-     "deleted_position_delete_files_count": 0,
-     "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 51,
-     "deleted_manifest_lists_count": 20,
-     "deleted_statistics_files_count": 0
-    }
-   },
-   "orphans": [],
-   "after": {
-    "snapshots": 5,
-    "current_data_files": 24,
-    "current_data_bytes": 2458298,
-    "all_data_files": 50,
-    "all_data_bytes": 5130862,
-    "manifests": 1,
-    "disk_files": 159,
-    "disk_bytes": 8191395,
-    "unreferenced_files": 0
-   },
-   "data_unchanged": true,
-   "fingerprints": {
-    "main": [
-     101727,
-     "-1493113848766039740048"
-    ],
-    "before_corrections": [
-     101727,
-     "-1495900762080887218235"
-    ]
-   }
-  },
-  {
-   "table": "lake.kk_dev.products",
-   "before": {
-    "snapshots": 13,
-    "current_data_files": 1,
-    "current_data_bytes": 21073,
-    "all_data_files": 12,
-    "all_data_bytes": 252875,
-    "manifests": 2,
-    "disk_files": 75,
-    "disk_bytes": 775980,
-    "unreferenced_files": 0
-   },
-   "operations": {
-    "rewrite_data_files": {
-     "rewritten_data_files_count": 0,
-     "added_data_files_count": 0,
-     "rewritten_bytes_count": 0,
-     "failed_data_files_count": 0,
-     "removed_delete_files_count": 0
-    },
-    "rewrite_manifests": {
-     "rewritten_manifests_count": 2,
-     "added_manifests_count": 1
-    },
-    "expire_snapshots": {
-     "deleted_data_files_count": 8,
-     "deleted_position_delete_files_count": 0,
-     "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 17,
-     "deleted_manifest_lists_count": 9,
-     "deleted_statistics_files_count": 0
-    }
-   },
-   "orphans": [],
-   "after": {
-    "snapshots": 5,
-    "current_data_files": 1,
-    "current_data_bytes": 21073,
-    "all_data_files": 4,
-    "all_data_bytes": 84291,
-    "manifests": 1,
-    "disk_files": 45,
-    "disk_bytes": 466238,
-    "unreferenced_files": 0
-   },
-   "data_unchanged": true,
-   "fingerprints": {
-    "main": [
-     1200,
-     "134732949075824715109"
-    ]
-   }
-  },
-  {
-   "table": "lake.kk_dev.promo_performance",
-   "before": {
-    "snapshots": 17,
-    "current_data_files": 4,
-    "current_data_bytes": 59346,
-    "all_data_files": 61,
-    "all_data_bytes": 914208,
-    "manifests": 2,
-    "disk_files": 160,
-    "disk_bytes": 4106579,
-    "unreferenced_files": 0
-   },
-   "operations": {
-    "rewrite_data_files": {
-     "rewritten_data_files_count": 4,
-     "added_data_files_count": 1,
-     "rewritten_bytes_count": 59346,
+     "rewritten_bytes_count": 23655,
      "failed_data_files_count": 0,
      "removed_delete_files_count": 0
     },
@@ -254,7 +34,7 @@
      "deleted_position_delete_files_count": 0,
      "deleted_equality_delete_files_count": 0,
      "deleted_manifest_files_count": 27,
-     "deleted_manifest_lists_count": 14,
+     "deleted_manifest_lists_count": 26,
      "deleted_statistics_files_count": 0
     }
    },
@@ -262,33 +42,653 @@
    "after": {
     "snapshots": 5,
     "current_data_files": 1,
-    "current_data_bytes": 24034,
-    "all_data_files": 13,
-    "all_data_bytes": 202068,
+    "current_data_bytes": 6227,
+    "all_data_files": 9,
+    "all_data_bytes": 53683,
     "manifests": 1,
-    "disk_files": 79,
-    "disk_bytes": 3154770,
+    "disk_files": 101,
+    "disk_bytes": 1824836,
     "unreferenced_files": 0
    },
    "data_unchanged": true,
    "fingerprints": {
     "main": [
-     74,
-     "5089588971394687673"
+     28,
+     "-25225426263964268493"
     ]
    }
   },
   {
-   "table": "lake.kk_dev.promo_windows",
+   "table": "lake.kk_dev.events",
+   "before": {
+    "snapshots": 18,
+    "current_data_files": 728,
+    "current_data_bytes": 40570388,
+    "all_data_files": 10976,
+    "all_data_bytes": 611948828,
+    "manifests": 2,
+    "disk_files": 11409,
+    "disk_bytes": 635742801,
+    "unreferenced_files": 312
+   },
+   "operations": {
+    "rewrite_data_files": [
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     },
+     {
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "rewritten_bytes_count": 0,
+      "failed_data_files_count": 0,
+      "removed_delete_files_count": 0
+     }
+    ],
+    "rewrite_manifests": {
+     "rewritten_manifests_count": 2,
+     "added_manifests_count": 1
+    },
+    "expire_snapshots": {
+     "deleted_data_files_count": 8064,
+     "deleted_position_delete_files_count": 0,
+     "deleted_equality_delete_files_count": 0,
+     "deleted_manifest_files_count": 29,
+     "deleted_manifest_lists_count": 14,
+     "deleted_statistics_files_count": 0
+    }
+   },
+   "orphans": [
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-01/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00163.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-02/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00154.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-03/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00159.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-04/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00175.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-05/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00160.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-06/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00168.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-07/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00161.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-08/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00171.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-09/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00170.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-10/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00172.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-11/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00165.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-12/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00171.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-13/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00179.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-14/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00165.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-15/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00177.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-16/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00166.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-17/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00180.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-18/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00168.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-19/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00172.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-20/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00162.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-21/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00171.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-22/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00160.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-23/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00156.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-24/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00152.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-25/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00156.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-26/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00164.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-27/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00168.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-28/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00179.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-29/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00161.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-30/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00147.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-10-31/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00144.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-01/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00152.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-02/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00133.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-03/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00150.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-04/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00145.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-05/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00140.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-06/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00145.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-07/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00146.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-08/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00157.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-09/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00149.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-10/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00159.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-11/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00158.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-12/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00154.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-13/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00159.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-14/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00144.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-15/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00143.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-16/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00149.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-17/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00150.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-19/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00148.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-21/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00153.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-22/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00152.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-23/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00136.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-24/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00151.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-25/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00134.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-26/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00146.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-27/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00139.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-11-29/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00113.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-12-01/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00115.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-12-02/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00118.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-12-05/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00121.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-12-09/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00119.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-12-12/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00117.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2024-12-26/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00124.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-04-20/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00134.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-04-21/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00129.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-04-22/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00144.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-04-23/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00132.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-04-24/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00127.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-04-25/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00141.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-04-26/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00126.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-04-27/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00131.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-04-28/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00117.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-04-29/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00128.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-04-30/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00119.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-01/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00125.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-02/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00121.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-03/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00123.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-04/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00120.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-05/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00126.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-06/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00122.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-07/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00115.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-08/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00120.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-09/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00124.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-10/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00123.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-11/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00110.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-12/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00125.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-13/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00112.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-14/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00116.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-15/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00114.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-16/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00118.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-17/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00117.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-18/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00127.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-19/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00125.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-20/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00111.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-21/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00116.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-22/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00121.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-23/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00115.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-24/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00109.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-25/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00123.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-26/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00120.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-27/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00123.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-28/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00124.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-29/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00113.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-30/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00116.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-05-31/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00112.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-01/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00128.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-02/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00142.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-03/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00133.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-04/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00142.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-05/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00130.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-06/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00132.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-07/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00143.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-08/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00127.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-09/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00135.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-10/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00139.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-11/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00127.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-12/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00128.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-13/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00135.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-14/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00133.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-15/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00138.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-16/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00131.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-17/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00135.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-18/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00142.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-19/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00139.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-20/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00137.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-22/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00130.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-23/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00140.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-24/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00132.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-25/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00130.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-26/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00137.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-27/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00140.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-28/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00137.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-29/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00126.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-06-30/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00136.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-01/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00184.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-02/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00182.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-03/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00176.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-04/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00181.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-05/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00174.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-06/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00180.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-07/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00183.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-08/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00182.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-09/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00181.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-10/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00175.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-11/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00185.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-15/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00094.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-16/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00104.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-17/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00103.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-18/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00108.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-19/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00103.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-20/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00106.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-21/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00102.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-22/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00108.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-23/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00101.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-24/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00105.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-26/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00101.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-27/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00103.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-28/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00109.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-29/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00106.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-07-31/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00098.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-01/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00090.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-05/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00109.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-06/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00094.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-07/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00088.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-08/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00095.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-09/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00097.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-10/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00105.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-13/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00111.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-14/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00101.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-16/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00100.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-17/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00107.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-20/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00102.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-21/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00096.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-08-31/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00110.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-09-04/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00098.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-09-07/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00107.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2025-09-10/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00104.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-01/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00066.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-02/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00078.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-03/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00078.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-04/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00093.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-05/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00081.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-06/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00094.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-07/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00083.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-08/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00093.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-09/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00079.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-10/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00075.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-11/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00087.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-13/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00021.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-14/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00024.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-15/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00031.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-16/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00056.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-17/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00066.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-18/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00080.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-19/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00080.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-20/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00076.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-21/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00057.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-22/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00069.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-23/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00063.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-24/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00075.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-25/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00090.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-26/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00023.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-27/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00022.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-28/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00026.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-29/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00057.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-30/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00061.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-01-31/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00054.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-01/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00084.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-02/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00086.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-03/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00064.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-04/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00067.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-05/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00051.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-06/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00058.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-07/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00052.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-08/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00058.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-09/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00060.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-10/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00008.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-11/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00010.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-12/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00007.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-13/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00056.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-14/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00060.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-15/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00077.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-16/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00076.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-17/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00016.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-18/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00010.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-19/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00011.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-20/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00029.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-21/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00027.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-22/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00025.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-23/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00035.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-24/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00028.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-25/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00029.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-26/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00046.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-27/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00054.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-02-28/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00052.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-01/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00078.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-02/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00084.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-03/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00075.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-04/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00040.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-05/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00038.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-06/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00039.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-07/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00065.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-08/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00071.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-09/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00090.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-10/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00083.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-11/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00074.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-12/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00044.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-13/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00047.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-14/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00049.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-15/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00020.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-16/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00018.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-17/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00014.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-18/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00065.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-19/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00064.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-20/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00034.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-21/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00035.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-22/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00072.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-23/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00079.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-24/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00081.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-25/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00073.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-26/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00052.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-27/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00009.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-28/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00005.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-29/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00019.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-30/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00021.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-03-31/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00052.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-01/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00041.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-02/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00042.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-03/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00043.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-04/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00062.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-05/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00072.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-06/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00069.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-07/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00060.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-08/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00020.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-09/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00006.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-10/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00011.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-11/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00015.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-12/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00036.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-13/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00073.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-14/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00046.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-15/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00050.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-17/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00039.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-19/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00078.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-21/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00067.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-23/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00042.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-24/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00044.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-29/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00069.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-04-30/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00032.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-05-01/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00035.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-05-02/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00033.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-05-05/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00053.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-05-10/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00077.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-05-20/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00014.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-05-22/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00006.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-05-23/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00001.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-14/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00058.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-15/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00045.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-16/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00045.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-17/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00006.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-18/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00003.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-19/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00008.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-20/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00002.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-21/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00050.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-22/00001-1188-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00056.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-23/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00039.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-24/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00028.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-25/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00025.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-26/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00023.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-27/00003-1190-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00064.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-28/00000-1187-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00047.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-29/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00046.parquet",
+    "file:/home/jovyan/lake/warehouse/kk_dev/events/data/event_ts_day=2026-09-30/00002-1189-62673094-d01f-453d-9356-0bc7ecb5bca7-0-00041.parquet"
+   ],
+   "after": {
+    "snapshots": 5,
+    "current_data_files": 728,
+    "current_data_bytes": 40570388,
+    "all_data_files": 2912,
+    "all_data_bytes": 162283308,
+    "manifests": 1,
+    "disk_files": 2994,
+    "disk_bytes": 165879749,
+    "unreferenced_files": 0
+   },
+   "data_unchanged": true,
+   "fingerprints": {
+    "main": [
+     2156785,
+     "-12363425569144845796607"
+    ]
+   }
+  },
+  {
+   "table": "lake.kk_dev.order_lines",
+   "before": {
+    "snapshots": 30,
+    "current_data_files": 24,
+    "current_data_bytes": 2457696,
+    "all_data_files": 351,
+    "all_data_bytes": 36009980,
+    "manifests": 2,
+    "disk_files": 584,
+    "disk_bytes": 41943420,
+    "unreferenced_files": 29
+   },
+   "operations": {
+    "rewrite_data_files": {
+     "rewritten_data_files_count": 0,
+     "added_data_files_count": 0,
+     "rewritten_bytes_count": 0,
+     "failed_data_files_count": 0,
+     "removed_delete_files_count": 0
+    },
+    "rewrite_manifests": {
+     "rewritten_manifests_count": 2,
+     "added_manifests_count": 1
+    },
+    "expire_snapshots": {
+     "deleted_data_files_count": 301,
+     "deleted_position_delete_files_count": 0,
+     "deleted_equality_delete_files_count": 0,
+     "deleted_manifest_files_count": 62,
+     "deleted_manifest_lists_count": 26,
+     "deleted_statistics_files_count": 0
+    }
+   },
+   "orphans": [
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v1.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v10.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v11.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v12.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v13.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v14.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v15.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v16.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v17.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v18.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v19.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v2.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v20.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v21.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v22.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v23.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v24.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v25.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v26.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v27.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v28.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v29.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v3.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v30.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v31.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v4.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v5.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v6.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v7.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v8.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/order_lines/metadata/v9.metadata.json"
+   ],
+   "after": {
+    "snapshots": 5,
+    "current_data_files": 24,
+    "current_data_bytes": 2457696,
+    "all_data_files": 50,
+    "all_data_bytes": 5136152,
+    "manifests": 1,
+    "disk_files": 168,
+    "disk_bytes": 9560538,
+    "unreferenced_files": 0
+   },
+   "data_unchanged": true,
+   "fingerprints": {
+    "main": [
+     101727,
+     "-264546481740970212138"
+    ],
+    "before_corrections": [
+     101727,
+     "-208594813111170341900"
+    ]
+   }
+  },
+  {
+   "table": "lake.kk_dev.products",
    "before": {
     "snapshots": 17,
     "current_data_files": 1,
-    "current_data_bytes": 24977,
+    "current_data_bytes": 21073,
     "all_data_files": 16,
-    "all_data_bytes": 399628,
+    "all_data_bytes": 337165,
     "manifests": 2,
-    "disk_files": 108,
-    "disk_bytes": 1567091,
+    "disk_files": 105,
+    "disk_bytes": 1185351,
     "unreferenced_files": 0
    },
    "operations": {
@@ -316,33 +716,141 @@
    "after": {
     "snapshots": 5,
     "current_data_files": 1,
-    "current_data_bytes": 24977,
+    "current_data_bytes": 21073,
     "all_data_files": 4,
-    "all_data_bytes": 99906,
+    "all_data_bytes": 84291,
     "manifests": 1,
-    "disk_files": 62,
-    "disk_bytes": 986762,
+    "disk_files": 59,
+    "disk_bytes": 713539,
+    "unreferenced_files": 0
+   },
+   "data_unchanged": true,
+   "fingerprints": {
+    "main": [
+     1200,
+     "147171960396602149825"
+    ]
+   }
+  },
+  {
+   "table": "lake.kk_dev.promo_performance",
+   "before": {
+    "snapshots": 18,
+    "current_data_files": 4,
+    "current_data_bytes": 59368,
+    "all_data_files": 65,
+    "all_data_bytes": 973616,
+    "manifests": 2,
+    "disk_files": 184,
+    "disk_bytes": 5313706,
+    "unreferenced_files": 0
+   },
+   "operations": {
+    "rewrite_data_files": {
+     "rewritten_data_files_count": 4,
+     "added_data_files_count": 1,
+     "rewritten_bytes_count": 59368,
+     "failed_data_files_count": 0,
+     "removed_delete_files_count": 0
+    },
+    "rewrite_manifests": {
+     "rewritten_manifests_count": 2,
+     "added_manifests_count": 1
+    },
+    "expire_snapshots": {
+     "deleted_data_files_count": 53,
+     "deleted_position_delete_files_count": 0,
+     "deleted_equality_delete_files_count": 0,
+     "deleted_manifest_files_count": 29,
+     "deleted_manifest_lists_count": 15,
+     "deleted_statistics_files_count": 0
+    }
+   },
+   "orphans": [],
+   "after": {
+    "snapshots": 5,
+    "current_data_files": 1,
+    "current_data_bytes": 24072,
+    "all_data_files": 13,
+    "all_data_bytes": 202128,
+    "manifests": 1,
+    "disk_files": 96,
+    "disk_bytes": 4274668,
+    "unreferenced_files": 0
+   },
+   "data_unchanged": true,
+   "fingerprints": {
+    "main": [
+     74,
+     "1295420541702224443"
+    ]
+   }
+  },
+  {
+   "table": "lake.kk_dev.promo_windows",
+   "before": {
+    "snapshots": 18,
+    "current_data_files": 190,
+    "current_data_bytes": 1203048,
+    "all_data_files": 584,
+    "all_data_bytes": 3958906,
+    "manifests": 2,
+    "disk_files": 695,
+    "disk_bytes": 5650915,
+    "unreferenced_files": 0
+   },
+   "operations": {
+    "rewrite_data_files": {
+     "rewritten_data_files_count": 190,
+     "added_data_files_count": 1,
+     "rewritten_bytes_count": 1203048,
+     "failed_data_files_count": 0,
+     "removed_delete_files_count": 0
+    },
+    "rewrite_manifests": {
+     "rewritten_manifests_count": 2,
+     "added_manifests_count": 1
+    },
+    "expire_snapshots": {
+     "deleted_data_files_count": 392,
+     "deleted_position_delete_files_count": 0,
+     "deleted_equality_delete_files_count": 0,
+     "deleted_manifest_files_count": 29,
+     "deleted_manifest_lists_count": 15,
+     "deleted_statistics_files_count": 0
+    }
+   },
+   "orphans": [],
+   "after": {
+    "snapshots": 5,
+    "current_data_files": 1,
+    "current_data_bytes": 27824,
+    "all_data_files": 193,
+    "all_data_bytes": 1280825,
+    "manifests": 1,
+    "disk_files": 268,
+    "disk_bytes": 2642479,
     "unreferenced_files": 0
    },
    "data_unchanged": true,
    "fingerprints": {
     "main": [
      666,
-     "228189747350216373103"
+     "94564482324549374144"
     ]
    }
   },
   {
    "table": "lake.kk_dev.promotions",
    "before": {
-    "snapshots": 13,
+    "snapshots": 17,
     "current_data_files": 1,
     "current_data_bytes": 5702,
-    "all_data_files": 12,
-    "all_data_bytes": 68423,
+    "all_data_files": 16,
+    "all_data_bytes": 91229,
     "manifests": 2,
-    "disk_files": 75,
-    "disk_bytes": 603422,
+    "disk_files": 105,
+    "disk_bytes": 956605,
     "unreferenced_files": 0
    },
    "operations": {
@@ -358,11 +866,11 @@
      "added_manifests_count": 1
     },
     "expire_snapshots": {
-     "deleted_data_files_count": 8,
+     "deleted_data_files_count": 12,
      "deleted_position_delete_files_count": 0,
      "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 17,
-     "deleted_manifest_lists_count": 9,
+     "deleted_manifest_files_count": 25,
+     "deleted_manifest_lists_count": 13,
      "deleted_statistics_files_count": 0
     }
    },
@@ -374,36 +882,36 @@
     "all_data_files": 4,
     "all_data_bytes": 22807,
     "manifests": 1,
-    "disk_files": 45,
-    "disk_bytes": 412873,
+    "disk_files": 59,
+    "disk_bytes": 663444,
     "unreferenced_files": 0
    },
    "data_unchanged": true,
    "fingerprints": {
     "main": [
      74,
-     "-31218141980148753087"
+     "-29620793288504033444"
     ]
    }
   },
   {
    "table": "lake.kk_dev.reconciliation",
    "before": {
-    "snapshots": 17,
-    "current_data_files": 39,
-    "current_data_bytes": 142004,
-    "all_data_files": 83,
-    "all_data_bytes": 298549,
+    "snapshots": 18,
+    "current_data_files": 49,
+    "current_data_bytes": 183256,
+    "all_data_files": 90,
+    "all_data_bytes": 331717,
     "manifests": 13,
-    "disk_files": 197,
-    "disk_bytes": 1726468,
+    "disk_files": 219,
+    "disk_bytes": 2166922,
     "unreferenced_files": 0
    },
    "operations": {
     "rewrite_data_files": {
-     "rewritten_data_files_count": 39,
+     "rewritten_data_files_count": 49,
      "added_data_files_count": 1,
-     "rewritten_bytes_count": 142004,
+     "rewritten_bytes_count": 183256,
      "failed_data_files_count": 0,
      "removed_delete_files_count": 0
     },
@@ -412,11 +920,11 @@
      "added_manifests_count": 1
     },
     "expire_snapshots": {
-     "deleted_data_files_count": 44,
+     "deleted_data_files_count": 41,
      "deleted_position_delete_files_count": 0,
      "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 31,
-     "deleted_manifest_lists_count": 14,
+     "deleted_manifest_files_count": 28,
+     "deleted_manifest_lists_count": 15,
      "deleted_statistics_files_count": 0
     }
    },
@@ -424,34 +932,34 @@
    "after": {
     "snapshots": 5,
     "current_data_files": 1,
-    "current_data_bytes": 8976,
-    "all_data_files": 40,
-    "all_data_bytes": 150980,
+    "current_data_bytes": 9460,
+    "all_data_files": 50,
+    "all_data_bytes": 192716,
     "manifests": 1,
-    "disk_files": 129,
-    "disk_bytes": 1455694,
+    "disk_files": 156,
+    "disk_bytes": 1935587,
     "unreferenced_files": 0
    },
    "data_unchanged": true,
    "fingerprints": {
     "main": [
-     1279,
-     "-156658039425617545614"
+     1927,
+     "13903261293024932309"
     ]
    }
   },
   {
    "table": "lake.kk_dev.rejects",
    "before": {
-    "snapshots": 82,
+    "snapshots": 105,
     "current_data_files": 3,
-    "current_data_bytes": 452207,
-    "all_data_files": 36,
-    "all_data_bytes": 5483037,
+    "current_data_bytes": 473262,
+    "all_data_files": 42,
+    "all_data_bytes": 6247722,
     "manifests": 3,
-    "disk_files": 407,
-    "disk_bytes": 18782075,
-    "unreferenced_files": 117
+    "disk_files": 431,
+    "disk_bytes": 21392037,
+    "unreferenced_files": 101
    },
    "operations": {
     "rewrite_data_files": {
@@ -466,178 +974,162 @@
      "added_manifests_count": 1
     },
     "expire_snapshots": {
-     "deleted_data_files_count": 32,
+     "deleted_data_files_count": 38,
      "deleted_position_delete_files_count": 0,
      "deleted_equality_delete_files_count": 0,
-     "deleted_manifest_files_count": 65,
-     "deleted_manifest_lists_count": 78,
+     "deleted_manifest_files_count": 76,
+     "deleted_manifest_lists_count": 101,
      "deleted_statistics_files_count": 0
     }
    },
    "orphans": [
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v100.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v101.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v102.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v103.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v104.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v105.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v106.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v107.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v108.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v109.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v110.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v111.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v112.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v113.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v114.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v115.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v116.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v117.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v118.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v119.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v120.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v121.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v122.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v123.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v124.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v125.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v126.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v127.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v128.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v129.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v130.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v131.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v132.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v133.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v134.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v135.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v136.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v137.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v138.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v20.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v21.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v22.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v23.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v24.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v25.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v26.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v27.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v28.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v29.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v30.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v31.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v32.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v33.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v34.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v35.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v36.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v37.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v38.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v39.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v40.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v41.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v42.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v43.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v44.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v45.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v46.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v47.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v48.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v49.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v50.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v51.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v52.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v53.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v54.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v55.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v56.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v57.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v58.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v59.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v60.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v61.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v62.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v63.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v64.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v65.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v66.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v67.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v68.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v69.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v70.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v71.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v72.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v73.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v74.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v75.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v76.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v77.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v78.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v79.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v80.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v81.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v82.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v83.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v84.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v85.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v86.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v87.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v88.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v89.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v90.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v91.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v92.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v93.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v94.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v95.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v96.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v97.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v98.metadata.json",
-    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v99.metadata.json"
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v139.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v140.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v141.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v142.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v143.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v144.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v145.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v146.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v147.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v148.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v149.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v150.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v151.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v152.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v153.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v154.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v155.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v156.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v157.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v158.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v159.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v160.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v161.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v162.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v163.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v164.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v165.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v166.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v167.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v168.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v169.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v170.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v171.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v172.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v173.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v174.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v175.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v176.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v177.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v178.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v179.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v180.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v181.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v182.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v183.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v184.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v185.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v186.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v187.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v188.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v189.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v190.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v191.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v192.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v193.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v194.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v195.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v196.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v197.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v198.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v199.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v200.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v201.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v202.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v203.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v204.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v205.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v206.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v207.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v208.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v209.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v210.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v211.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v212.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v213.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v214.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v215.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v216.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v217.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v218.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v219.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v220.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v221.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v222.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v223.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v224.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v225.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v226.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v227.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v228.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v229.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v230.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v231.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v232.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v233.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v234.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v235.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v236.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v237.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v238.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v239.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v240.metadata.json",
+    "file:/home/jovyan/lake/warehouse/kk_dev/rejects/metadata/v241.metadata.json"
    ],
    "after": {
     "snapshots": 5,
     "current_data_files": 3,
-    "current_data_bytes": 452207,
+    "current_data_bytes": 473262,
     "all_data_files": 4,
-    "all_data_bytes": 457645,
+    "all_data_bytes": 478700,
     "manifests": 1,
     "disk_files": 117,
-    "disk_bytes": 7078432,
+    "disk_bytes": 8018257,
     "unreferenced_files": 0
    },
    "data_unchanged": true,
    "fingerprints": {
     "main": [
      12591,
-     "1101257344548376049786"
+     "237063851626751043100"
     ]
    }
   },
   {
    "table": "lake.kk_dev.source_files",
    "before": {
-    "snapshots": 1,
-    "current_data_files": 4,
-    "current_data_bytes": 42345,
-    "all_data_files": 4,
-    "all_data_bytes": 42345,
+    "snapshots": 3,
+    "current_data_files": 1,
+    "current_data_bytes": 37131,
+    "all_data_files": 5,
+    "all_data_bytes": 79476,
     "manifests": 1,
-    "disk_files": 9,
-    "disk_bytes": 61237,
+    "disk_files": 17,
+    "disk_bytes": 143164,
     "unreferenced_files": 0
    },
    "operations": {
     "rewrite_data_files": {
-     "rewritten_data_files_count": 4,
-     "added_data_files_count": 1,
-     "rewritten_bytes_count": 42345,
+     "rewritten_data_files_count": 0,
+     "added_data_files_count": 0,
+     "rewritten_bytes_count": 0,
      "failed_data_files_count": 0,
      "removed_delete_files_count": 0
     },
     "rewrite_manifests": {
-     "rewritten_manifests_count": 2,
-     "added_manifests_count": 1
+     "rewritten_manifests_count": 0,
+     "added_manifests_count": 0
     },
     "expire_snapshots": {
      "deleted_data_files_count": 0,

@@ -264,3 +264,57 @@ pyspark.errors.exceptions.captured.IllegalArgumentException: Cannot remove orpha
 2026-12-18 02:40:00,118 INFO maintain_tables source_files snapshots=1->3 current_data_files=4->1 all_data_files=4->5 manifests=1->1 disk_files=9->17 disk_bytes=61237->143164 unreferenced_files=0->0 orphans=0
 2026-12-18 02:40:00,118 INFO maintain_tables END maintain source_files ok in 5.3s orphans=0
 2026-12-18 02:40:00,720 INFO maintain_tables report /home/jovyan/work/reports/maintenance_dev.json
+2026-12-19 15:04:44,848 INFO maintain_tables dataset=dev namespace=lake.kk_dev dry_run=False tables=['corrections_applied', 'events', 'order_lines', 'products', 'promo_performance', 'promo_windows', 'promotions', 'reconciliation', 'rejects', 'source_files'] keep=5 orphan_age=1 day, 0:00:00
+2026-12-19 15:04:44,852 INFO maintain_tables START maintain corrections_applied
+2026-12-19 15:05:00,211 ERROR maintain_tables FAIL maintain corrections_applied after 15.4s
+Traceback (most recent call last):
+  File "/home/jovyan/work/jobs/common/logs.py", line 40, in step
+    yield info
+  File "/home/jovyan/work/jobs/maintain_tables.py", line 215, in main
+    results.append(maintain_table(spark, f"{ns}.{name}", args.dry_run))
+                   ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jovyan/work/jobs/maintain_tables.py", line 182, in maintain_table
+    result["operations"] = operations(spark, table)
+                           ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/jovyan/work/jobs/maintain_tables.py", line 167, in operations
+    done = {"rewrite_data_files": compact(spark, table),
+                                  ~~~~~~~^^^^^^^^^^^^^^
+  File "/home/jovyan/work/jobs/maintain_tables.py", line 142, in compact
+    fields = spark.table(f"{table}.files").schema["partition"].dataType.fieldNames()
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/local/spark/python/lib/pyspark.zip/pyspark/sql/types.py", line 1581, in __getitem__
+    raise PySparkKeyError(errorClass="KEY_NOT_EXISTS", messageParameters={"key": str(key)})
+pyspark.errors.exceptions.base.PySparkKeyError: [KEY_NOT_EXISTS] Key `partition` is not exists.
+2026-12-19 15:05:00,850 INFO maintain_tables report /home/jovyan/work/reports/maintenance_dev.json
+2026-12-19 15:15:01,267 INFO maintain_tables dataset=dev namespace=lake.kk_dev dry_run=False tables=['corrections_applied', 'events', 'order_lines', 'products', 'promo_performance', 'promo_windows', 'promotions', 'reconciliation', 'rejects', 'source_files'] keep=5 orphan_age=1 day, 0:00:00
+2026-12-19 15:15:01,272 INFO maintain_tables START maintain corrections_applied
+2026-12-19 15:15:42,530 INFO maintain_tables corrections_applied snapshots=29->5 current_data_files=4->1 all_data_files=57->9 manifests=1->1 disk_files=194->101 disk_bytes=2335663->1824836 unreferenced_files=0->0 orphans=0
+2026-12-19 15:15:42,532 INFO maintain_tables END maintain corrections_applied ok in 41.3s orphans=0
+2026-12-19 15:15:42,535 INFO maintain_tables START maintain events
+2026-12-19 15:17:14,996 INFO maintain_tables events snapshots=18->5 current_data_files=728->728 all_data_files=10976->2912 manifests=2->1 disk_files=11409->2994 disk_bytes=635742801->165879749 unreferenced_files=312->0 orphans=312
+2026-12-19 15:17:14,997 INFO maintain_tables END maintain events ok in 92.5s orphans=312
+2026-12-19 15:17:14,999 INFO maintain_tables START maintain order_lines
+2026-12-19 15:17:33,031 INFO maintain_tables order_lines snapshots=30->5 current_data_files=24->24 all_data_files=351->50 manifests=2->1 disk_files=584->168 disk_bytes=41943420->9560538 unreferenced_files=29->0 orphans=31
+2026-12-19 15:17:33,034 INFO maintain_tables END maintain order_lines ok in 18.0s orphans=31
+2026-12-19 15:17:33,036 INFO maintain_tables START maintain products
+2026-12-19 15:17:46,421 INFO maintain_tables products snapshots=17->5 current_data_files=1->1 all_data_files=16->4 manifests=2->1 disk_files=105->59 disk_bytes=1185351->713539 unreferenced_files=0->0 orphans=0
+2026-12-19 15:17:46,425 INFO maintain_tables END maintain products ok in 13.4s orphans=0
+2026-12-19 15:17:46,432 INFO maintain_tables START maintain promo_performance
+2026-12-19 15:17:58,475 INFO maintain_tables promo_performance snapshots=18->5 current_data_files=4->1 all_data_files=65->13 manifests=2->1 disk_files=184->96 disk_bytes=5313706->4274668 unreferenced_files=0->0 orphans=0
+2026-12-19 15:17:58,477 INFO maintain_tables END maintain promo_performance ok in 12.0s orphans=0
+2026-12-19 15:17:58,479 INFO maintain_tables START maintain promo_windows
+2026-12-19 15:18:14,091 INFO maintain_tables promo_windows snapshots=18->5 current_data_files=190->1 all_data_files=584->193 manifests=2->1 disk_files=695->268 disk_bytes=5650915->2642479 unreferenced_files=0->0 orphans=0
+2026-12-19 15:18:14,094 INFO maintain_tables END maintain promo_windows ok in 15.6s orphans=0
+2026-12-19 15:18:14,096 INFO maintain_tables START maintain promotions
+2026-12-19 15:18:24,592 INFO maintain_tables promotions snapshots=17->5 current_data_files=1->1 all_data_files=16->4 manifests=2->1 disk_files=105->59 disk_bytes=956605->663444 unreferenced_files=0->0 orphans=0
+2026-12-19 15:18:24,595 INFO maintain_tables END maintain promotions ok in 10.5s orphans=0
+2026-12-19 15:18:24,598 INFO maintain_tables START maintain reconciliation
+2026-12-19 15:18:36,969 INFO maintain_tables reconciliation snapshots=18->5 current_data_files=49->1 all_data_files=90->50 manifests=13->1 disk_files=219->156 disk_bytes=2166922->1935587 unreferenced_files=0->0 orphans=0
+2026-12-19 15:18:36,971 INFO maintain_tables END maintain reconciliation ok in 12.4s orphans=0
+2026-12-19 15:18:36,973 INFO maintain_tables START maintain rejects
+2026-12-19 15:18:53,034 INFO maintain_tables rejects snapshots=105->5 current_data_files=3->3 all_data_files=42->4 manifests=3->1 disk_files=431->117 disk_bytes=21392037->8018257 unreferenced_files=101->0 orphans=103
+2026-12-19 15:18:53,035 INFO maintain_tables END maintain rejects ok in 16.1s orphans=103
+2026-12-19 15:18:53,037 INFO maintain_tables START maintain source_files
+2026-12-19 15:19:00,799 INFO maintain_tables source_files snapshots=3->3 current_data_files=1->1 all_data_files=5->5 manifests=1->1 disk_files=17->17 disk_bytes=143164->143164 unreferenced_files=0->0 orphans=0
+2026-12-19 15:19:00,802 INFO maintain_tables END maintain source_files ok in 7.8s orphans=0
+2026-12-19 15:19:01,593 INFO maintain_tables report /home/jovyan/work/reports/maintenance_dev.json

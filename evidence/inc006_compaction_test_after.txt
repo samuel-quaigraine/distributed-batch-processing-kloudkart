@@ -1,0 +1,21 @@
+check_compaction_keeps_old_spec: OK   1 old months keep spec 0
+check_compaction_keeps_old_spec: OK   2 old months compacted to 1 file each
+check_compaction_keeps_old_spec: OK   3 new month in the day spec, 1 file per day
+check_compaction_keeps_old_spec: OK   4 same rows
+check_compaction_keeps_old_spec: OK   5 single-file old month not rewritten
+check_compaction_keeps_old_spec: OK   6 old-spec-only table stays in spec 0: [('2026-01', 0)]
+check_compaction_keeps_old_spec: OK   7 unpartitioned table compacts: 1 file(s), rows unchanged True
+check_compaction_keeps_old_spec: PASS
+check_maintain_tables: OK   dry run: snapshots unchanged
+check_maintain_tables: OK   dry run: orphan_old still on disk
+check_maintain_tables: OK   dry run: orphan candidates ['orphan_old.parquet']
+check_maintain_tables: OK   unreferenced files counted 2 (both planted files, any age)
+check_maintain_tables: OK   data unchanged (28, '9384327721965046490')
+check_maintain_tables: OK   tag t1 readable and unchanged (4, '12753214831420581673')
+check_maintain_tables: OK   tagged and current snapshots kept
+check_maintain_tables: OK   snapshots left 6 = last 5 + tag
+check_maintain_tables: OK   current data files 14 -> 2
+check_maintain_tables: OK   orphan_old deleted
+check_maintain_tables: OK   orphan_new (younger than ORPHAN_AGE) kept
+check_maintain_tables: OK   effect recorded: snapshots 7 -> 6
+check_maintain_tables: PASS

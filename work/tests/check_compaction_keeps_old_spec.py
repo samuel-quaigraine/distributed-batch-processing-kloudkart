@@ -80,6 +80,24 @@ def run(spark, table: str) -> list[str]:
     return [n for n, ok in checks.items() if not ok]
 
 
+def run_unpartitioned(spark, table: str) -> list[str]:
+    """Check 7 (added 2026-12-19, INC-006): an unpartitioned table has no `partition` column in its
+    files table; compact() must still bin-pack it (it failed with KEY_NOT_EXISTS before the fix)."""
+    spark.sql(f"CREATE TABLE {table} (id BIGINT, ts TIMESTAMP) USING iceberg TBLPROPERTIES ('format-version' = '2')")
+    for day in ("2026-01-10", "2026-01-20"):
+        write(spark, table, day, 50)
+    before = fingerprint(spark, table)
+    try:
+        maintain_tables.compact(spark, table)
+    except Exception as exc:                       # any failure here is the bug under test
+        print(f"FAIL 7 unpartitioned table compacts: {type(exc).__name__}: {str(exc)[:120]}")
+        return ["7 unpartitioned table compacts"]
+    n = spark.table(f"{table}.files").count()
+    ok = n == 1 and fingerprint(spark, table) == before
+    print(f"{'OK  ' if ok else 'FAIL'} 7 unpartitioned table compacts: {n} file(s), rows unchanged {fingerprint(spark, table) == before}")
+    return [] if ok else ["7 unpartitioned table compacts"]
+
+
 def run_old_only(spark, table: str) -> list[str]:
     """Check 6: evolved, but every file still in the old spec (maintenance right after the ALTER)."""
     spark.sql(f"CREATE TABLE {table} (id BIGINT, ts TIMESTAMP) USING iceberg PARTITIONED BY (months(ts)) "
@@ -102,15 +120,17 @@ def main() -> int:
     spark.conf.set(f"spark.sql.catalog.{CATALOG}.warehouse", WAREHOUSE)
     table = f"{CATALOG}.db.t_{int(time.time())}"
     table_old = f"{table}_old_only"
+    table_flat = f"{table}_flat"
     try:
         spark.sql(f"CREATE NAMESPACE IF NOT EXISTS {CATALOG}.db")
         try:
-            fails = run(spark, table) + run_old_only(spark, table_old)
+            fails = run(spark, table) + run_old_only(spark, table_old) + run_unpartitioned(spark, table_flat)
         except AttributeError as e:                 # before the fix: no compact() to call
             fails = [f"maintain_tables has no compact(): {e}"]
     finally:
         spark.sql(f"DROP TABLE IF EXISTS {table} PURGE")
         spark.sql(f"DROP TABLE IF EXISTS {table_old} PURGE")
+        spark.sql(f"DROP TABLE IF EXISTS {table_flat} PURGE")
         spark.stop()
     print("PASS" if not fails else f"FAIL {fails}")
     return 1 if fails else 0
