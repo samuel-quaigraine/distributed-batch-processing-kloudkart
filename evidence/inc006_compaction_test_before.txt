@@ -1,0 +1,8 @@
+OK   1 old months keep spec 0
+OK   2 old months compacted to 1 file each
+OK   3 new month in the day spec, 1 file per day
+OK   4 same rows
+OK   5 single-file old month not rewritten
+OK   6 old-spec-only table stays in spec 0: [('2026-01', 0)]
+FAIL 7 unpartitioned table compacts: PySparkKeyError: [KEY_NOT_EXISTS] Key `partition` is not exists.
+FAIL ['7 unpartitioned table compacts']

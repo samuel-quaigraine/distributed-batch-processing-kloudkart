@@ -149,3 +149,22 @@ incidents:
     status: "closed 2026-12-18"
     follow_ups:
       - "Run work/run/tests.sh after every change to shared code, not only the step's own checks (PIPELINE.md, Tests)."
+
+  - id: INC-006
+    date: 2026-12-19
+    type: code_bug
+    drill: false
+    job: work/run/08_maintain.sh dev (maintain_tables.py)
+    table: lake.kk_dev.corrections_applied (first unpartitioned table in the run)
+    month: none
+    symptom: "Maintenance failed after 15.4 s: PySparkKeyError KEY_NOT_EXISTS `partition` in compact() (work/logs/run_maintain_dev_20261219T150415Z.log)."
+    root_cause: "[high] The 7.p7 rewrite of compact() read the partition column of {table}.files before checking it exists; an unpartitioned table has none. No test covered an unpartitioned table."
+    half_written_visible: false
+    half_written_detail: "compact() raised before any rewrite call; no table was changed."
+    recovery: "Guard added (unpartitioned -> one plain rewrite). Check 7 in work/tests/check_compaction_keeps_old_spec.py FAIL before, PASS after (evidence/inc006_compaction_test_before.txt, evidence/inc006_compaction_test_after.txt); check_maintain_tables PASS."
+    cleanup: "None."
+    reconciled: true
+    reconciled_detail: "No write."
+    status: "closed 2026-12-19; maintenance to be rerun by the student"
+    follow_ups:
+      - "Rerun bash work/run/08_maintain.sh dev (closes INC-003)."

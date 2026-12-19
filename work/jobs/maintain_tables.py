@@ -139,7 +139,10 @@ def compact(spark, table: str) -> list[dict]:
     evidence/phase7_two_spec_compaction_probe.txt, T3 against T4). A month is wholly in one spec,
     because a month reprocess replaces the whole month.
     """
-    fields = spark.table(f"{table}.files").schema["partition"].dataType.fieldNames()
+    schema = spark.table(f"{table}.files").schema
+    if "partition" not in schema.fieldNames():     # unpartitioned: no partition column (INC-006, check 7)
+        return _rewrite(spark, table)
+    fields = schema["partition"].dataType.fieldNames()
     time_fields = [f for f in fields for s in PARTITION_SUFFIXES if f.endswith(s)]
     specs = [r.spec_id for r in spark.sql(f"SELECT DISTINCT spec_id FROM {table}.files ORDER BY 1").collect()]
     if len(time_fields) <= 1 and len(specs) <= 1:
