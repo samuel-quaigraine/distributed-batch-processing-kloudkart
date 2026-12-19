@@ -510,7 +510,7 @@ Steps across the three measured states (median of each series; untuned is one ru
 - 4 months ended with 2 files instead of 1 (`evidence/phase5_history_events_files_after_maintenance.txt`).
 - Content is unchanged: every month's row count and hash, and the 90-day answer, match the capture taken before the change (check M2 PASS).
 
-**Cause, confirmed 2026-12-18 `[high]`:** a throwaway catalog under `work/scratch`, never the lake, with 3 single-file months and one 2-file month (`work/tests/probe_two_spec_compaction.py`; `evidence/phase7_two_spec_compaction_probe.txt`):
+**Cause, confirmed 2026-12-18 `[high]`:** a throwaway catalog under `work/scratch`, never the lake, with 3 single-file months and one 2-file month (`work/probes/probe_two_spec_compaction.py`; `evidence/phase7_two_spec_compaction_probe.txt`):
 - T1, one spec, one call: only the 2-file month is rewritten.
 - T3, two specs, one call per month: only the 2-file month is rewritten.
 - T4, two specs, one call per spec, with the time ranges joined by OR and `output-spec-id`: every old file is rewritten, single-file months included. This is what ran on the history. One call over several months plans them as one group, so a month with one file is rewritten with the others.

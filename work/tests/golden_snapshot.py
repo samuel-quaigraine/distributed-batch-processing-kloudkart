@@ -6,15 +6,15 @@
 Writes work/reports/golden/<dataset>.json (fingerprints, snapshot ids, schemas) and
 work/reports/golden/<dataset>_promo_performance.json (every row). Refuses to overwrite an existing
 golden file: the golden is taken once, from the tables built by the code at tag pre-redesign.
-Copy both to evidence/golden/ on the host (evidence/ is not mounted in the container).
+Copy both to evidence/golden/ with `bash work/run/golden_to_evidence.sh <dataset>` on the host (evidence/ is
+not mounted in the container); that script refuses to overwrite an existing golden.
 """
 
 import argparse
 import json
 import sys
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
-sys.path.insert(0, "/home/jovyan/work/tests")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 import config  # noqa: E402
 from golden_fingerprints import fingerprints, promo_rows  # noqa: E402
@@ -23,6 +23,11 @@ GOLDEN_DIR = config.REPORT_DIR / "golden"
 TABLES = ("events", "order_lines", "rejects", "corrections_applied", "promo_performance",
           "promo_windows", "promotions", "products")
 
+
+
+def main_snapshot(spark, ns: str, table: str) -> int:
+    """The snapshot id the table's `main` branch points at."""
+    return spark.sql(f"SELECT snapshot_id FROM {ns}.{table}.refs WHERE name = 'main'").first()[0]
 
 def main() -> int:
     ap = argparse.ArgumentParser()
@@ -35,8 +40,7 @@ def main() -> int:
     spark = config.spark_session(f"golden_snapshot_{ds}")
     ns = config.namespace(ds)
     data = {"dataset": ds, "namespace": ns,
-            "snapshots": {t: spark.sql(f"SELECT snapshot_id FROM {ns}.{t}.refs WHERE name = 'main'").first()[0]
-                          for t in TABLES},
+            "snapshots": {t: main_snapshot(spark, ns, t) for t in TABLES},
             "schemas": {t: [f"{f.name}:{f.dataType.simpleString()}" for f in spark.table(f"{ns}.{t}").schema.fields]
                         for t in TABLES},
             "fingerprints": fingerprints(spark, ns)}

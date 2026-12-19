@@ -1,3 +1,4 @@
+# suite: lake (reads a built lake; run on its own, PIPELINE.md "Tests")
 """Read-only check of a replicated copy against its source (PHASES.md item 4c).
 
     spark-submit /home/jovyan/work/tests/check_scale_copy.py --src history --dst scale_3.0x [--sample 40]
@@ -19,7 +20,7 @@ import sys
 
 import pyarrow.parquet as pq
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 import config  # noqa: E402
 import schema_gate  # noqa: E402

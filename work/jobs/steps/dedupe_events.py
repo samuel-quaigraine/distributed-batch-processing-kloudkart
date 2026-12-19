@@ -11,7 +11,7 @@ The table's write.distribution-mode is none and fanout is on (ddl/events_write_l
 adds no shuffle either, and no sort: each task holds whole days and writes them as they come.
 
 Why this keeps the same rows as the old rule (lowest (source_file, row_index) per event_id):
-  * precondition, checked once on the raw data (work/tests/probe_dedupe_precondition.py, evidence/
+  * precondition, checked once on the raw data (work/probes/probe_dedupe_precondition.py, evidence/
     step3_precondition_*.txt): copies of an event_id are identical in every business column, so one
     group per business row is one group per event_id;
   * min(raw_key) = min(file_id * 2^32 + row_index) is the lowest (file_id, row_index), and file_ids

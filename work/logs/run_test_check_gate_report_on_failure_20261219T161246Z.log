@@ -1,0 +1,88 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/19 16:12:49 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/19 16:12:52 INFO SparkContext: Running Spark version 4.1.2
+26/12/19 16:12:52 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/19 16:12:52 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/19 16:12:52 INFO ResourceUtils: ==============================================================
+26/12/19 16:12:52 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/19 16:12:52 INFO ResourceUtils: ==============================================================
+26/12/19 16:12:52 INFO SparkContext: Submitted application: check_gate_report_on_failure
+26/12/19 16:12:52 INFO SecurityManager: Changing view acls to: jovyan
+26/12/19 16:12:52 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/19 16:12:52 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/19 16:12:52 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/19 16:12:52 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/19 16:12:52 INFO Utils: Successfully started service 'sparkDriver' on port 41865.
+26/12/19 16:12:52 INFO SparkEnv: Registering MapOutputTracker
+26/12/19 16:12:52 INFO SparkEnv: Registering BlockManagerMaster
+26/12/19 16:12:52 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/19 16:12:52 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/19 16:12:52 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/19 16:12:52 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-51ff257c-e36e-4926-a2ae-d68202193a9d
+26/12/19 16:12:52 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/19 16:12:53 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/19 16:12:53 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/19 16:12:53 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:41865/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797696772294
+26/12/19 16:12:53 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/19 16:12:53 INFO ResourceProfile: Limiting resource is cpu
+26/12/19 16:12:53 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/19 16:12:53 INFO SecurityManager: Changing view acls to: jovyan
+26/12/19 16:12:53 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/19 16:12:53 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/19 16:12:53 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/19 16:12:53 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/19 16:12:53 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/19 16:12:53 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/19 16:12:53 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/19 16:12:53 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/19 16:12:53 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@4e65c85e for default.
+26/12/19 16:12:53 INFO Executor: Fetching spark://65bd0999553a:41865/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797696772294
+26/12/19 16:12:53 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:41865 after 26 ms (0 ms spent in bootstraps)
+26/12/19 16:12:53 INFO Utils: Fetching spark://65bd0999553a:41865/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-4a514cdc-9ec1-4cf0-8100-aae6bc3cd074/userFiles-266f686b-623c-494e-beb1-159678661bd1/fetchFileTemp11885913058481804795.tmp
+26/12/19 16:12:53 INFO Executor: Adding file:/tmp/spark-4a514cdc-9ec1-4cf0-8100-aae6bc3cd074/userFiles-266f686b-623c-494e-beb1-159678661bd1/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/19 16:12:53 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 43795.
+26/12/19 16:12:53 INFO NettyBlockTransferService: Server created on 65bd0999553a:43795
+26/12/19 16:12:53 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/19 16:12:53 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 43795, None)
+26/12/19 16:12:53 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:43795 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 43795, None)
+26/12/19 16:12:53 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 43795, None)
+26/12/19 16:12:53 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 43795, None)
+26/12/19 16:12:54 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797696773253/events_1_local-1797696773253.zstd
+2026-12-19 16:13:01,030 INFO build_history START schema gate
+2026-12-19 16:13:01,040 ERROR build_history gate FAILED: 1 problem(s); report /tmp/tmpgtpxjsxb/reports/schema_gate_t_failed.json
+2026-12-19 16:13:01,041 ERROR build_history FAIL schema gate after 0.0s
+Traceback (most recent call last):
+  File "/home/jovyan/work/jobs/common/logs.py", line 40, in step
+    yield info
+  File "/home/jovyan/work/jobs/build_history.py", line 171, in gate
+    checked, skipped = run_gate(root, include)
+                       ~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/jovyan/work/jobs/schema_gate.py", line 143, in run_gate
+    raise SchemaGateError(f"{len(problems)} raw file(s) failed the schema gate; nothing was "
+                          f"written. First {min(len(problems), 20)}:\n  {shown}",
+                          problems=problems, checked=checked, skipped=skipped)
+schema_gate.SchemaGateError: 1 raw file(s) failed the schema gate; nothing was written. First 1:
+  orders/export_date=2025-08-02/part-00000-e54240d9-cce2-4553-bf98-e583acf8b7e9-c000.snappy.parquet: does not match ORDERS_V2; missing ['discount_ghs:decimal128(12, 2)'], unexpected ['discount_amount_ghs:decimal128(12, 2)']
+2026-12-19 16:13:01,525 INFO build_history START schema gate
+2026-12-19 16:13:01,528 INFO build_history gate report /tmp/tmpgtpxjsxb/reports/schema_gate_t.json
+2026-12-19 16:13:01,529 WARNING build_history skipped hidden path (not an export): orders/export_date=2025-08-02/._SUCCESS.crc
+2026-12-19 16:13:01,531 WARNING build_history skipped hidden path (not an export): orders/export_date=2025-08-02/.part-00000-dceefa7d-9cc7-41ed-95d3-b22d23656564-c000.snappy.parquet.crc
+2026-12-19 16:13:01,534 WARNING build_history skipped hidden path (not an export): orders/export_date=2025-08-02/_SUCCESS
+2026-12-19 16:13:01,535 INFO build_history END schema gate ok in 0.0s files=1 skipped_hidden=3 order_lines=0
+2026-12-19 16:13:02,204 INFO build_history START schema gate
+2026-12-19 16:13:02,207 ERROR build_history gate FAILED: 1 problem(s); report /tmp/tmpgtpxjsxb/reports/schema_gate_t_2025-08_failed.json
+2026-12-19 16:13:02,208 ERROR build_history FAIL schema gate after 0.0s
+Traceback (most recent call last):
+  File "/home/jovyan/work/jobs/common/logs.py", line 40, in step
+    yield info
+  File "/home/jovyan/work/jobs/build_history.py", line 171, in gate
+    checked, skipped = run_gate(root, include)
+                       ~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/jovyan/work/jobs/schema_gate.py", line 143, in run_gate
+    raise SchemaGateError(f"{len(problems)} raw file(s) failed the schema gate; nothing was "
+                          f"written. First {min(len(problems), 20)}:\n  {shown}",
+                          problems=problems, checked=checked, skipped=skipped)
+schema_gate.SchemaGateError: 1 raw file(s) failed the schema gate; nothing was written. First 1:
+  orders/export_date=2025-08-02/part-00000-c979cdd4-ecaa-4509-a79e-75c7a8d37e2c-c000.snappy.parquet: does not match ORDERS_V2; missing ['discount_ghs:decimal128(12, 2)'], unexpected ['discount_amount_ghs:decimal128(12, 2)']
+PASS

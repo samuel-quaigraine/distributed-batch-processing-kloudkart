@@ -1,3 +1,4 @@
+# suite: no-lake (run by work/run/tests.sh)
 """Does maintenance compaction keep old months in their own partition spec after partition evolution?
 
 Writes only to a throwaway Iceberg catalog under work/scratch/phase5/testcat (never the lake); each
@@ -27,9 +28,8 @@ Added 2026-12-18 (Phase 7, A4; evidence/phase7_two_spec_compaction_probe.txt): m
 
 import sys
 import time
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import functions as F  # noqa: E402
 

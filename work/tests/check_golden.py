@@ -1,3 +1,4 @@
+# suite: lake (reads a built lake; run on its own, PIPELINE.md "Tests")
 """Compare the current curated tables with the golden fingerprints (read only). Exit 0 = PASS.
 
     spark-submit /home/jovyan/work/tests/check_golden.py --dataset dev [--skip-detail]
@@ -14,8 +15,7 @@ import argparse
 import json
 import sys
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
-sys.path.insert(0, "/home/jovyan/work/tests")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 import config  # noqa: E402
 from golden_fingerprints import fingerprints, promo_rows  # noqa: E402

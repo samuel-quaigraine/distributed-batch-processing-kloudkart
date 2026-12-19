@@ -28,7 +28,7 @@ import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+sys.path.insert(0, str(Path(__file__).resolve().parent))   # work/jobs
 
 import config  # noqa: E402
 from common.logs import get_logger  # noqa: E402

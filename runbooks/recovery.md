@@ -150,6 +150,8 @@ Use this only when a run **finished** but its numbers are wrong and a rerun cann
 
 **Rehearsed on dev, 2026-12-18** (`bash work/jobs/rehearse_rollback.sh`, log `evidence/phase7_rollback_rehearsal_dev.log`, report `work/reports/rollback_rehearsal_dev.json`): golden check PASS, capture of all 10 tables (snapshot, schema id, partition spec), a month run of 2026-02, then `rollback_to_snapshot` on the 6 tables that run changed (`events`, `rejects`, `order_lines`, `reconciliation`, `promo_windows`, `promo_performance`). All 10 tables came back to the captured snapshot, schema and spec, and the golden check passed again. The whole rehearsal took 3 min 50 s on 4 CPU / 6 GB. The `before_corrections` tag still pointed at the step-3 snapshot under `main`. A rollback leaves the rolled-back files on disk until snapshot expiry and orphan removal (section 7).
 
+**Unverified on the history.** This section has been run on dev only. On the history, `rollback_to_snapshot` itself is the same call, but its time, and whether a month run there changes exactly the same 6 tables, have not been checked. To verify it, repeat the dev rehearsal on a copy of the history, never on `lake.kk` itself: `work/jobs/rehearse_rollback.sh` is written for dev only, so it would first need a dataset argument.
+
 ## 7. After any recovery: reconcile and clean up
 
 1. **Reconcile.** Every run reconciles itself, and fails if anything does not balance. Check its rows:
@@ -213,6 +215,7 @@ sql "SELECT count(*) FROM lake.$NS.order_lines WHERE correction_reason IS NOT NU
 
 | Date | Change | Why |
 |---|---|---|
+| 2026-12-19 | Section 6: marked unverified on the history, with how to verify it on a copy | The professional hygiene review asked for the runbook itself, not only the README, to say the rollback was rehearsed on dev only. |
 | 2026-12-19 | Section 7: drill 1 dev clean-up marked done | Student ran `bash work/run/08_maintain.sh dev`: 312 orphans removed, data unchanged (`evidence/inc003_orphan_removal_dev.txt`). |
 | 2026-12-18 | Section 7: `--deep-reconcile` time on the history (468.3 s reconcile, about 24.5 min rebuild); known gap closed | Student run B5 (`evidence/phase7_deep_reconcile_history.log`). |
 | 2026-12-18 | Section 6: rollback rehearsed on dev, 10 of 10 tables back to the captured state; known gap closed | Rehearsal B3 (`evidence/phase7_rollback_rehearsal_dev.log`). |

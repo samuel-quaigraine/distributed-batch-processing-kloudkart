@@ -1,3 +1,4 @@
+# suite: no-lake (run by work/run/tests.sh)
 """Crafted-row test of steps.apply_corrections: typing, classification and stop rules. In memory only.
 
     spark-submit /home/jovyan/work/tests/check_classify_corrections.py     (exit 0 = pass)
@@ -35,7 +36,7 @@ Stop cases (each added alone -> CorrectionsStopError):
 
 import sys
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import functions as F  # noqa: E402
 

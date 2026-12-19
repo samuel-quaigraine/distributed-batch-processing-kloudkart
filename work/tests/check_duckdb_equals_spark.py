@@ -1,3 +1,4 @@
+# suite: lake (reads a built lake; run on its own, PIPELINE.md "Tests")
 """The single-machine competitor gives Spark's promotion table exactly (PHASES.md item 4d, decision 4.d1).
 
     spark-submit /home/jovyan/work/tests/check_duckdb_equals_spark.py --dataset dev \
@@ -19,7 +20,7 @@ import sys
 from decimal import Decimal
 from pathlib import Path
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 import config  # noqa: E402
 

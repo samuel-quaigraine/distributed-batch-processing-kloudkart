@@ -279,7 +279,10 @@ Recovery after a failed run is in [runbooks/recovery.md](runbooks/recovery.md).
 
 ## Tests
 
-- Run `bash work/run/tests.sh` for the checks that build their own rows and need no lake.
+- Run `bash work/run/tests.sh` for the checks that build their own rows and need no lake. It finds them itself: each
+  `check_*.py` starts with `# suite: no-lake` or `# suite: lake`, and a check with neither stops the run.
+- Every check finds `work/jobs` through `work/tests/jobs_path.py`, computed from the file's own location.
+- One-off probes are not checks; they live in [work/probes/](work/probes/), each mapped to its evidence file.
 - These checks read a built lake and take `--dataset`. Each script's header gives its usage:
   - `check_golden.py`
   - `check_month_equals_rebuild.py`

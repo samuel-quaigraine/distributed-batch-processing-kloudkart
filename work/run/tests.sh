@@ -9,10 +9,19 @@ set -euo pipefail
 # their own (PIPELINE.md, "Tests"). Runs every check, then fails if any failed.
 source "$(dirname "$0")/_lib.sh"
 
-CHECKS=(check_classify_events check_classify_order_lines check_classify_corrections check_merge_corrections
-        check_promo_performance check_promo_net_effect check_file_numbers check_file_fingerprints
-        check_maintain_tables check_compaction_keeps_old_spec check_replicate_history
-        check_build_order check_gate_report_on_failure)
+# Discovered, not listed: every work/tests/check_*.py says on its first line "# suite: no-lake" or
+# "# suite: lake". A check with neither stops the run, so a new check cannot be silently left out.
+unmarked=()
+CHECKS=()
+for f in work/tests/check_*.py; do
+  case $(head -n 1 "$f") in
+    "# suite: no-lake"*) CHECKS+=("$(basename "$f" .py)") ;;
+    "# suite: lake"*) ;;
+    *) unmarked+=("$f") ;;
+  esac
+done
+if (( ${#unmarked[@]} )); then log "ERROR: no '# suite:' first line in: ${unmarked[*]}"; exit 2; fi
+if (( ! ${#CHECKS[@]} )); then log "ERROR: no no-lake checks found under work/tests"; exit 2; fi
 no_spark_job
 failed=()
 for c in "${CHECKS[@]}"; do

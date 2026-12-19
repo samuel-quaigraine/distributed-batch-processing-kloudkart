@@ -23,7 +23,7 @@ export MSYS2_ARG_CONV_EXCL='*' MSYS_NO_PATHCONV=1
 root=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$root"
 J=/home/jovyan/work/jobs
-T=/home/jovyan/work/tests
+T=/home/jovyan/work/probes
 DS=history
 TEST_MONTH=2026-03          # the month of the final series (runtime_report.md, "Final timed series")
 CSV=evidence/measurements.csv

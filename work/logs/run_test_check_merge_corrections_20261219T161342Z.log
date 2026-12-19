@@ -1,0 +1,58 @@
+WARNING: Using incubator modules: jdk.incubator.vector
+26/12/19 16:13:45 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/19 16:13:47 INFO SparkContext: Running Spark version 4.1.2
+26/12/19 16:13:47 INFO SparkContext: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/19 16:13:47 INFO SparkContext: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/19 16:13:47 INFO ResourceUtils: ==============================================================
+26/12/19 16:13:47 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/19 16:13:47 INFO ResourceUtils: ==============================================================
+26/12/19 16:13:47 INFO SparkContext: Submitted application: check_merge_corrections
+26/12/19 16:13:47 INFO SecurityManager: Changing view acls to: jovyan
+26/12/19 16:13:47 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/19 16:13:47 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/19 16:13:47 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/19 16:13:47 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/19 16:13:47 INFO Utils: Successfully started service 'sparkDriver' on port 42341.
+26/12/19 16:13:47 INFO SparkEnv: Registering MapOutputTracker
+26/12/19 16:13:47 INFO SparkEnv: Registering BlockManagerMaster
+26/12/19 16:13:47 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/19 16:13:47 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/19 16:13:47 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/19 16:13:47 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-c61200d7-76e1-4985-81d0-facc913e003a
+26/12/19 16:13:48 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/19 16:13:48 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/19 16:13:48 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/12/19 16:13:48 INFO SparkContext: Added JAR file:///opt/iceberg/iceberg-spark-runtime-4.1_2.13-1.11.0.jar at spark://65bd0999553a:42341/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797696827543
+26/12/19 16:13:48 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/19 16:13:48 INFO ResourceProfile: Limiting resource is cpu
+26/12/19 16:13:48 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/19 16:13:48 INFO SecurityManager: Changing view acls to: jovyan
+26/12/19 16:13:48 INFO SecurityManager: Changing modify acls to: jovyan
+26/12/19 16:13:48 INFO SecurityManager: Changing view acls groups to: jovyan
+26/12/19 16:13:48 INFO SecurityManager: Changing modify acls groups to: jovyan
+26/12/19 16:13:48 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: jovyan groups with view permissions: EMPTY; users with modify permissions: jovyan; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/19 16:13:48 INFO Executor: Starting executor ID driver on host 65bd0999553a
+26/12/19 16:13:48 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/12/19 16:13:48 INFO Executor: Java version 21.0.11+10-1-24.04.2-Ubuntu
+26/12/19 16:13:48 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/19 16:13:48 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@4e65c85e for default.
+26/12/19 16:13:48 INFO Executor: Fetching spark://65bd0999553a:42341/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar with timestamp 1797696827543
+26/12/19 16:13:48 INFO TransportClientFactory: Successfully created connection to 65bd0999553a/172.20.0.2:42341 after 36 ms (0 ms spent in bootstraps)
+26/12/19 16:13:48 INFO Utils: Fetching spark://65bd0999553a:42341/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to /tmp/spark-21d649d6-c251-4f2c-9201-f49d48ab7c96/userFiles-c88cf14d-2670-4e8f-806c-d5d3e8182de2/fetchFileTemp9154731520434051887.tmp
+26/12/19 16:13:48 INFO Executor: Adding file:/tmp/spark-21d649d6-c251-4f2c-9201-f49d48ab7c96/userFiles-c88cf14d-2670-4e8f-806c-d5d3e8182de2/iceberg-spark-runtime-4.1_2.13-1.11.0.jar to class loader default
+26/12/19 16:13:48 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 39407.
+26/12/19 16:13:48 INFO NettyBlockTransferService: Server created on 65bd0999553a:39407
+26/12/19 16:13:48 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/19 16:13:48 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 65bd0999553a, 39407, None)
+26/12/19 16:13:48 INFO BlockManagerMasterEndpoint: Registering block manager 65bd0999553a:39407 with 2.2 GiB RAM, BlockManagerId(driver, 65bd0999553a, 39407, None)
+26/12/19 16:13:48 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 65bd0999553a, 39407, None)
+26/12/19 16:13:48 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 65bd0999553a, 39407, None)
+26/12/19 16:13:49 INFO RollingEventLogFilesWriter: Logging events to file:/home/jovyan/lake/spark-events/eventlog_v2_local-1797696828374/events_1_local-1797696828374.zstd
+SUMMARY {'corrections.applied': 3, 'corrections.INVALID_VALUE': 1, 'corrections.NO_MATCHING_LINE': 1, 'corrections.NO_CHANGE': 1, 'corrections.REPEATED_CORRECTION': 1, 'verify': {'rows_only_one_side': 0, 'other_columns_changed': 0, 'lines_changed': 3, 'discount_added': '75.00', 'applied_rows': 3, 'applied_change_sum': '75.00', 'changed_not_in_applied': 0, 'per_line_mismatches': 0, 'reason_mismatches': 0, 'duplicate_keys': 0, 'promo_lines_zero_discount_after': 0}, 'before': {'lines': 6, 'discount_ghs': '5.00', 'net_ghs': '415.00'}, 'after': {'lines': 6, 'discount_ghs': '80.00', 'net_ghs': '340.00'}}
+STOP second call with the old step-3 snapshot (4.2): lake.kk_test.order_lines is not at the snapshot step 3 wrote (4703610873022894099); rerun from order_lines (decision 4.2
+STOP conflicting values: one line has corrections with different values (first 2 rows ['order_id', 'line_no', 'correct_discount_ghs', 'source_row
+REFUSED per_line_mismatches: corrections verification failed ['per_line_mismatches']: {'rows_only_one_side': 0, 'other_columns_ch
+REFUSED other_columns_changed: corrections verification failed ['other_columns_changed']: {'rows_only_one_side': 0, 'other_columns_
+REFUSED reason_mismatches: corrections verification failed ['reason_mismatches']: {'rows_only_one_side': 0, 'other_columns_chan
+PASS

@@ -1,3 +1,4 @@
+# suite: no-lake (run by work/run/tests.sh)
 """A full build writes events before products and promotions (drill 1 follow-up). No lake access, no Spark job.
 
     spark-submit /home/jovyan/work/tests/check_build_order.py     (exit 0 = pass)
@@ -14,6 +15,8 @@ a full rebuild and as --from-step events / order_lines. Expected (written before
       (products and promotions came first)
   o2  --from-step events: products and promotions reused (not loaded), events then order_lines
   o3  --from-step order_lines: events, products and promotions all reused; order_lines loaded
+  o4  the cases cover every value of build_history.LOAD_STEPS, so a step added later fails this check
+      until its expected order is written here
 """
 
 import sys
@@ -21,7 +24,7 @@ from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 import build_history as bh  # noqa: E402
 
@@ -64,6 +67,9 @@ def main() -> int:
                                "promo"]),
     }
     failures = []
+    covered = {from_step for from_step, _ in cases.values()}
+    if covered != set(bh.LOAD_STEPS):
+        failures.append(f"o4: cases cover {sorted(covered)}, LOAD_STEPS is {list(bh.LOAD_STEPS)}")
     for name, (from_step, want) in cases.items():
         got = run(from_step)
         if got != want:

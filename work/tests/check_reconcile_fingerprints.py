@@ -1,3 +1,4 @@
+# suite: lake (reads a built lake; run on its own, PIPELINE.md "Tests")
 """The fingerprint reconcile of events gives the old exact check's answer, and catches a broken file (STEP 4).
 
 Read only (the lake is read, never written). Usage (exit 0 = pass):
@@ -19,9 +20,8 @@ Edge case: the dropped row is the first row of the busiest file, so the file has
 
 import argparse
 import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import functions as F  # noqa: E402
 

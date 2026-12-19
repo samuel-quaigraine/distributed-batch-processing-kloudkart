@@ -1,3 +1,4 @@
+# suite: no-lake (run by work/run/tests.sh)
 """Check of tools/replicate_history.py (PHASES.md item 4b), written before the tool.
 
     spark-submit /home/jovyan/work/tests/check_replicate_history.py      (exit 0 = pass; no Spark job runs)
@@ -28,7 +29,7 @@ import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 import config  # noqa: E402
 import schema_gate  # noqa: E402

@@ -1,6 +1,6 @@
 """Redesign probe P1: the cost of writing the events table on its own (WRITES lake.scratch only).
 
-    spark-submit /home/jovyan/work/tests/probe_write_floor.py --dataset history [--keep]
+    spark-submit /home/jovyan/work/probes/probe_write_floor.py --dataset history [--keep]
 
 Reads the already clean curated events ({ns}.events, every column) and writes every row into
 lake.scratch.write_probe, created empty with the same schema, partition spec and write.* table
@@ -15,9 +15,11 @@ the probe table for inspection and exits 1.
 
 import argparse
 import sys
+from pathlib import Path
 import time
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests"))
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 import config  # noqa: E402
 from common.lake import replace_all  # noqa: E402

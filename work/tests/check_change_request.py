@@ -1,3 +1,4 @@
+# suite: lake (reads a built lake; run on its own, PIPELINE.md "Tests")
 """Proof for Phase 5 (the mid-lab change): the tables change without rewriting history (read only).
 
     spark-submit /home/jovyan/work/tests/check_change_request.py <mode> --dataset dev|history [--month 2026-02]
@@ -35,7 +36,7 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import SparkSession  # noqa: E402
 from pyspark.sql import functions as F  # noqa: E402

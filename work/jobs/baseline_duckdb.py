@@ -42,7 +42,7 @@ from pathlib import Path
 
 import pyarrow.parquet as pq
 
-sys.path.insert(0, "/home/jovyan/work/.alt-libs")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".alt-libs"))   # work/.alt-libs
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import duckdb  # noqa: E402

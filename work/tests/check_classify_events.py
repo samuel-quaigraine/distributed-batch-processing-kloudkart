@@ -1,3 +1,4 @@
+# suite: no-lake (run by work/run/tests.sh)
 """Crafted-row test of steps.load_events.classify and the unknown-name guard. In memory only.
 
     spark-submit /home/jovyan/work/tests/check_classify_events.py     (exit 0 = pass)
@@ -29,7 +30,7 @@ Before fix 2a, classify takes no id_hash argument, so this test fails with a Typ
 
 import sys
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import functions as F  # noqa: E402
 

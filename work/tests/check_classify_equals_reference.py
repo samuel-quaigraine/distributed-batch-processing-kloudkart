@@ -1,3 +1,4 @@
+# suite: lake (reads a built lake; run on its own, PIPELINE.md "Tests")
 """Proof for tuning fix 2a: ranking only hash candidates gives the same outcome for every raw event.
 
 Read only (nothing written to the lake). Usage (exit 0 = pass):
@@ -37,9 +38,8 @@ reference is the old full sort (~15 min), so the history is covered by the build
 import argparse
 import re
 import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from functools import reduce  # noqa: E402
 

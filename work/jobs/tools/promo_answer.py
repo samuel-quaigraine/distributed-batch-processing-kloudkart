@@ -17,9 +17,10 @@ log (console and work/logs/promo_answer.log). Edge cases: promotions with no com
 import argparse
 import json
 import sys
+from pathlib import Path
 from decimal import Decimal
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # work/jobs
 
 import config  # noqa: E402
 from common.logs import get_logger  # noqa: E402

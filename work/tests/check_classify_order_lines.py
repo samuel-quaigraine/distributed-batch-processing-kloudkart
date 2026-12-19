@@ -1,3 +1,4 @@
+# suite: no-lake (run by work/run/tests.sh)
 """Crafted-row test of steps.load_order_lines.classify and its stop rules. In memory only.
 
     spark-submit /home/jovyan/work/tests/check_classify_order_lines.py     (exit 0 = pass)
@@ -29,7 +30,7 @@ Stop cases (each alone added to the kept rows -> OrderLinesStopError):
 
 import sys
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import functions as F  # noqa: E402
 

@@ -1,3 +1,4 @@
+# suite: no-lake (run by work/run/tests.sh)
 """A failed schema gate leaves a report file naming every problem (drill 2 follow-up). No lake access.
 
     spark-submit /home/jovyan/work/tests/check_gate_report_on_failure.py     (exit 0 = pass)
@@ -22,7 +23,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 import build_history  # noqa: E402
 import config  # noqa: E402

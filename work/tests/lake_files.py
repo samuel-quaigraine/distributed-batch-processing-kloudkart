@@ -14,7 +14,8 @@ from pyspark.sql import functions as F
 
 def month_label(n: int) -> str:
     """Iceberg months() partition value (months since 1970-01) as yyyy-MM."""
-    return f"{1970 + n // 12}-{n % 12 + 1:02d}"
+    years_since_1970, month_index = divmod(n, 12)          # month_index 0 = January
+    return f"{1970 + years_since_1970}-{month_index + 1:02d}"
 
 
 def _day_month(value) -> str:

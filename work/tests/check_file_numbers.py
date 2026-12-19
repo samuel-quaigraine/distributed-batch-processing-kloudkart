@@ -1,3 +1,4 @@
+# suite: no-lake (run by work/run/tests.sh)
 """Crafted-row test of the reconciliation's raw file numbering (tuning fix 3b). In memory only.
 
     spark-submit /home/jovyan/work/tests/check_file_numbers.py     (exit 0 = pass)
@@ -14,9 +15,8 @@ Cases (expected outcome written before running), through reconcile.scoped_id_che
 """
 
 import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import functions as F  # noqa: E402
 

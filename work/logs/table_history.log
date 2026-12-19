@@ -342,3 +342,39 @@
 2026-12-18 06:37:36,726 INFO table_history    2026-12-18 06:28:47.160000  3899928247426952129  overwrite +rec 74 -rec 74 +files 4 -files 4
 2026-12-18 06:37:36,727 INFO table_history    refs: main(BRANCH)=2050268173851404382
 2026-12-18 06:37:36,729 INFO table_history    unreferenced parquet files on disk: 0, 0 bytes
+2026-12-19 16:19:41,935 INFO table_history == lake.kk_dev.products: current 1105397619413500348
+2026-12-19 16:19:41,936 INFO table_history    2026-12-19 15:17:36.151000  1105397619413500348  replace   +rec None -rec None +files None -files None
+2026-12-19 16:19:41,937 INFO table_history    refs: main(BRANCH)=1105397619413500348
+2026-12-19 16:19:41,939 INFO table_history    unreferenced parquet files on disk: 0, 0 bytes
+2026-12-19 16:19:42,826 INFO table_history == lake.kk_dev.promotions: current 642795060285710568
+2026-12-19 16:19:42,827 INFO table_history    2026-12-19 15:18:16.981000  642795060285710568  replace   +rec None -rec None +files None -files None
+2026-12-19 16:19:42,828 INFO table_history    refs: main(BRANCH)=642795060285710568
+2026-12-19 16:19:42,829 INFO table_history    unreferenced parquet files on disk: 0, 0 bytes
+2026-12-19 16:19:44,021 INFO table_history == lake.kk_dev.events: current 6048759321513073376
+2026-12-19 16:19:44,022 INFO table_history    2026-12-19 15:16:07.994000  6048759321513073376  replace   +rec None -rec None +files None -files None
+2026-12-19 16:19:44,024 INFO table_history    refs: main(BRANCH)=6048759321513073376
+2026-12-19 16:19:44,025 INFO table_history    unreferenced parquet files on disk: 0, 0 bytes
+2026-12-19 16:19:44,577 INFO table_history == lake.kk_dev.rejects: current 1964639988764343330
+2026-12-19 16:19:44,578 INFO table_history    2026-12-19 15:18:41.317000  1964639988764343330  replace   +rec None -rec None +files None -files None
+2026-12-19 16:19:44,580 INFO table_history    refs: main(BRANCH)=1964639988764343330
+2026-12-19 16:19:44,593 INFO table_history    unreferenced parquet files on disk: 0, 0 bytes
+2026-12-19 16:19:45,518 INFO table_history == lake.kk_dev.order_lines: current 4507035845127414601
+2026-12-19 16:19:45,519 INFO table_history    2026-12-19 15:17:20.079000  4507035845127414601  replace   +rec None -rec None +files None -files None
+2026-12-19 16:19:45,521 INFO table_history    refs: before_corrections(TAG)=7148218430013946901, main(BRANCH)=4507035845127414601
+2026-12-19 16:19:45,522 INFO table_history    unreferenced parquet files on disk: 0, 0 bytes
+2026-12-19 16:19:46,227 INFO table_history == lake.kk_dev.corrections_applied: current 4142004928117204740
+2026-12-19 16:19:46,230 INFO table_history    2026-12-19 15:15:22.037000  4142004928117204740  replace   +rec None -rec None +files None -files None
+2026-12-19 16:19:46,231 INFO table_history    refs: main(BRANCH)=4142004928117204740
+2026-12-19 16:19:46,233 INFO table_history    unreferenced parquet files on disk: 0, 0 bytes
+2026-12-19 16:19:46,916 INFO table_history == lake.kk_dev.reconciliation: current 8509722141819474537
+2026-12-19 16:19:46,918 INFO table_history    2026-12-19 15:18:28.530000  8509722141819474537  replace   +rec None -rec None +files None -files None
+2026-12-19 16:19:46,919 INFO table_history    refs: main(BRANCH)=8509722141819474537
+2026-12-19 16:19:46,920 INFO table_history    unreferenced parquet files on disk: 0, 0 bytes
+2026-12-19 16:19:47,530 INFO table_history == lake.kk_dev.promo_windows: current 5001351474899162237
+2026-12-19 16:19:47,532 INFO table_history    2026-12-19 15:18:03.591000  5001351474899162237  replace   +rec None -rec None +files None -files None
+2026-12-19 16:19:47,533 INFO table_history    refs: main(BRANCH)=5001351474899162237
+2026-12-19 16:19:47,534 INFO table_history    unreferenced parquet files on disk: 0, 0 bytes
+2026-12-19 16:19:47,986 INFO table_history == lake.kk_dev.promo_performance: current 6682541653940788779
+2026-12-19 16:19:47,987 INFO table_history    2026-12-19 15:17:50.001000  6682541653940788779  replace   +rec None -rec None +files None -files None
+2026-12-19 16:19:47,988 INFO table_history    refs: main(BRANCH)=6682541653940788779
+2026-12-19 16:19:47,989 INFO table_history    unreferenced parquet files on disk: 0, 0 bytes

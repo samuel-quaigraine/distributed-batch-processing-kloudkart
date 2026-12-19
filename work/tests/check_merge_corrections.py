@@ -1,3 +1,4 @@
+# suite: no-lake (run by work/run/tests.sh)
 """Integration check of steps.apply_corrections: the real tag, MERGE, writes and time-travel verify.
 
     spark-submit /home/jovyan/work/tests/check_merge_corrections.py     (exit 0 = pass)
@@ -38,7 +39,7 @@ from collections import namedtuple
 from decimal import Decimal
 from pathlib import Path
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import functions as F  # noqa: E402
 

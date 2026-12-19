@@ -6213,3 +6213,60 @@ schema_gate.SchemaGateError: 1 raw file(s) failed the schema gate; nothing was w
 2026-12-18 10:35:37,627 INFO build_history END reconcile 2026-03 ok in 35.5s 
 2026-12-18 10:35:37,628 INFO build_history START promo performance
 2026-12-18 10:36:20,561 INFO build_history END promo performance ok in 42.9s promotions=74 comparison_windows_used=286 skips={'BEFORE_HISTORY': 28, 'OTHER_PROMOTION': 55, 'NOT_NEEDED': 212, 'BLACK_FRIDAY_WEEK': 10, 'LOW_TRAFFIC': 1} under_4_windows={'FS2410A': 0, 'FS2410B': 0, 'FS2410C': 2} coded_lines=288257 coded_lines_outside_window=1502 snapshots={'events': 1753316728024907087, 'order_lines': 3997475425505138617}
+2026-12-19 16:08:04,849 INFO build_history START events
+2026-12-19 16:08:04,851 INFO build_history END events ok in 0.0s 
+2026-12-19 16:08:04,852 INFO build_history START reference
+2026-12-19 16:08:04,855 INFO build_history END reference ok in 0.0s products=1 promotions=1
+2026-12-19 16:08:04,856 INFO build_history lineage {'from_step': 'reference', 'full_rebuild': True, 'reused_snapshots': {}, 'order_lines_from_events_snapshot': 1}
+2026-12-19 16:08:04,858 INFO build_history START reconcile
+2026-12-19 16:08:04,861 INFO build_history END reconcile ok in 0.0s 
+2026-12-19 16:08:04,865 INFO build_history START promo performance
+2026-12-19 16:08:04,874 INFO build_history END promo performance ok in 0.0s 
+2026-12-19 16:08:04,877 INFO build_history START events
+2026-12-19 16:08:04,879 INFO build_history END events ok in 0.0s 
+2026-12-19 16:08:04,880 INFO build_history lineage {'from_step': 'events', 'full_rebuild': False, 'reused_snapshots': {'products': 1, 'promotions': 1}, 'order_lines_from_events_snapshot': 1}
+2026-12-19 16:08:04,882 INFO build_history START reconcile
+2026-12-19 16:08:04,884 INFO build_history END reconcile ok in 0.0s 
+2026-12-19 16:08:04,889 INFO build_history START promo performance
+2026-12-19 16:08:04,891 INFO build_history END promo performance ok in 0.0s 
+2026-12-19 16:08:04,894 INFO build_history lineage {'from_step': 'order_lines', 'full_rebuild': False, 'reused_snapshots': {'events': 1, 'products': 1, 'promotions': 1}, 'order_lines_from_events_snapshot': 1}
+2026-12-19 16:08:04,896 INFO build_history START reconcile
+2026-12-19 16:08:04,898 INFO build_history END reconcile ok in 0.0s 
+2026-12-19 16:08:04,899 INFO build_history START promo performance
+2026-12-19 16:08:04,902 INFO build_history END promo performance ok in 0.0s 
+2026-12-19 16:13:01,030 INFO build_history START schema gate
+2026-12-19 16:13:01,040 ERROR build_history gate FAILED: 1 problem(s); report /tmp/tmpgtpxjsxb/reports/schema_gate_t_failed.json
+2026-12-19 16:13:01,041 ERROR build_history FAIL schema gate after 0.0s
+Traceback (most recent call last):
+  File "/home/jovyan/work/jobs/common/logs.py", line 40, in step
+    yield info
+  File "/home/jovyan/work/jobs/build_history.py", line 171, in gate
+    checked, skipped = run_gate(root, include)
+                       ~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/jovyan/work/jobs/schema_gate.py", line 143, in run_gate
+    raise SchemaGateError(f"{len(problems)} raw file(s) failed the schema gate; nothing was "
+                          f"written. First {min(len(problems), 20)}:\n  {shown}",
+                          problems=problems, checked=checked, skipped=skipped)
+schema_gate.SchemaGateError: 1 raw file(s) failed the schema gate; nothing was written. First 1:
+  orders/export_date=2025-08-02/part-00000-e54240d9-cce2-4553-bf98-e583acf8b7e9-c000.snappy.parquet: does not match ORDERS_V2; missing ['discount_ghs:decimal128(12, 2)'], unexpected ['discount_amount_ghs:decimal128(12, 2)']
+2026-12-19 16:13:01,525 INFO build_history START schema gate
+2026-12-19 16:13:01,528 INFO build_history gate report /tmp/tmpgtpxjsxb/reports/schema_gate_t.json
+2026-12-19 16:13:01,529 WARNING build_history skipped hidden path (not an export): orders/export_date=2025-08-02/._SUCCESS.crc
+2026-12-19 16:13:01,531 WARNING build_history skipped hidden path (not an export): orders/export_date=2025-08-02/.part-00000-dceefa7d-9cc7-41ed-95d3-b22d23656564-c000.snappy.parquet.crc
+2026-12-19 16:13:01,534 WARNING build_history skipped hidden path (not an export): orders/export_date=2025-08-02/_SUCCESS
+2026-12-19 16:13:01,535 INFO build_history END schema gate ok in 0.0s files=1 skipped_hidden=3 order_lines=0
+2026-12-19 16:13:02,204 INFO build_history START schema gate
+2026-12-19 16:13:02,207 ERROR build_history gate FAILED: 1 problem(s); report /tmp/tmpgtpxjsxb/reports/schema_gate_t_2025-08_failed.json
+2026-12-19 16:13:02,208 ERROR build_history FAIL schema gate after 0.0s
+Traceback (most recent call last):
+  File "/home/jovyan/work/jobs/common/logs.py", line 40, in step
+    yield info
+  File "/home/jovyan/work/jobs/build_history.py", line 171, in gate
+    checked, skipped = run_gate(root, include)
+                       ~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/jovyan/work/jobs/schema_gate.py", line 143, in run_gate
+    raise SchemaGateError(f"{len(problems)} raw file(s) failed the schema gate; nothing was "
+                          f"written. First {min(len(problems), 20)}:\n  {shown}",
+                          problems=problems, checked=checked, skipped=skipped)
+schema_gate.SchemaGateError: 1 raw file(s) failed the schema gate; nothing was written. First 1:
+  orders/export_date=2025-08-02/part-00000-c979cdd4-ecaa-4509-a79e-75c7a8d37e2c-c000.snappy.parquet: does not match ORDERS_V2; missing ['discount_ghs:decimal128(12, 2)'], unexpected ['discount_amount_ghs:decimal128(12, 2)']

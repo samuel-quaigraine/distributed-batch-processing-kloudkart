@@ -76,14 +76,16 @@ def rollback(spark, ns: str, out: Path) -> int:
         table, want = f"{ns}.{name}", before.get(name, {})
         now = current_snapshot(spark, table)
         if want.get("snapshot") is None or now is None:
-            failed.append(name); log.error("FAIL %s: missing (captured %s, now %s)", name, want.get("snapshot"), now)
+            failed.append(name)
+            log.error("FAIL %s: missing (captured %s, now %s)", name, want.get("snapshot"), now)
             continue
         if now != want["snapshot"]:
             try:
                 spark.sql(f"CALL {config.CATALOG}.system.rollback_to_snapshot('{table.split('.', 1)[1]}', {want['snapshot']})")
                 log.info("rolled back %s: %s -> %s", name, now, want["snapshot"])
             except Exception as err:  # noqa: BLE001 - any Iceberg error is a failed rehearsal, reported per table
-                failed.append(name); log.error("FAIL %s: rollback_to_snapshot raised %s", name, err)
+                failed.append(name)
+                log.error("FAIL %s: rollback_to_snapshot raised %s", name, err)
                 continue
         got = table_state(spark, table)
         ok = got == want

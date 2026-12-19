@@ -1,3 +1,4 @@
+# suite: no-lake (run by work/run/tests.sh)
 """Crafted-row test of the promotion lift (step 5): window choice, window measures, lift. In memory only.
 
     spark-submit /home/jovyan/work/tests/check_promo_performance.py     (exit 0 = pass)
@@ -44,7 +45,7 @@ import sys
 from datetime import date, datetime as dt, timedelta
 from decimal import Decimal as D
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 import config  # noqa: E402
 from steps.promo_performance import coded_measures, summarise, window_measures  # noqa: E402

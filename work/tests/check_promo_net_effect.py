@@ -1,3 +1,4 @@
+# suite: no-lake (run by work/run/tests.sh)
 """Crafted-row test of the improvement: does a promotion's gain survive outside its window? In memory only.
 
     spark-submit /home/jovyan/work/tests/check_promo_net_effect.py     (exit 0 = pass)
@@ -35,7 +36,7 @@ from datetime import date, datetime as dt
 from decimal import Decimal as D
 from pathlib import Path
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 import config  # noqa: E402
 from steps.promo_net_effect import net_effect  # noqa: E402

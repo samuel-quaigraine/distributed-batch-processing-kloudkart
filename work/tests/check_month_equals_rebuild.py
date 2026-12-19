@@ -1,3 +1,4 @@
+# suite: lake (reads a built lake; run on its own, PIPELINE.md "Tests")
 """Proof that a single-month reprocess gives the same result as a full rebuild (PHASES.md 6.8).
 
 Read only: it queries the lake and writes its own capture files to work/reports/. Usage, in order:
@@ -46,7 +47,7 @@ import argparse
 import json
 import sys
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import DataFrame, SparkSession  # noqa: E402
 from pyspark.sql import functions as F  # noqa: E402

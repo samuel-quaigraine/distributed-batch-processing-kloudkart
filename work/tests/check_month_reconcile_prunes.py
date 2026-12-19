@@ -1,3 +1,4 @@
+# suite: lake (reads a built lake; run on its own, PIPELINE.md "Tests")
 """Proof for tuning fix 1: the month reconcile reads only month M of the curated events (PHASES.md, Phase 4).
 
 Read only. Usage (exit 0 = pass):
@@ -20,9 +21,8 @@ a plan without an Iceberg BatchScan of the events table fails check 1 (nothing t
 
 import argparse
 import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import DataFrame  # noqa: E402
 from pyspark.sql import functions as F  # noqa: E402

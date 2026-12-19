@@ -21,11 +21,11 @@ In `SUBMISSION_BUNDLE.md`, each cited log file is inlined with `.txt` added to i
 |---|---|---|
 | Do promotions pay? | 72 of 72 promotions with a comparison earned more net revenue after discount than their ordinary windows. | `evidence/phase7_promo_answer_history.txt` |
 | How large is the gain? | Lift GHS 413.7 M against GHS 103.3 M of discount given in the windows. | `evidence/phase7_promo_answer_history.txt` |
-| Is the gain borrowed from the days around? | Over 5 days (the day before, the sale day, 3 days after), the 67 promotions with clean comparisons kept 101.8% of their window gain. | `evidence/phase7_net_effect_dry_run_history.txt` |
-| What margin must a sale clear? | Break-even margin, median 19.95% over the same 67 promotions. It assumes cost is a fixed share of list price ([ASSUMPTIONS.md](ASSUMPTIONS.md) A12). | `evidence/phase7_net_effect_dry_run_history.txt` |
+| Is the gain borrowed from the days around? | Over 5 days (the day before, the sale day, 3 days after), the 67 promotions with clean comparisons kept 101.8% of their window gain. Of the 74 promotions, 7 are left out by rule: 5 had another promotion of the same category (or a store-wide one) inside their comparison span, and 2 fall in the first weeks of the history with no clean span ([improvement.md, "What I built"](improvement.md#what-i-built)). | `evidence/phase7_net_effect_dry_run_history.txt` |
+| What margin must a sale clear? | Break-even margin, median 19.95% over the same 67 promotions; across them it ranges widely, with 32 of the 67 at or under 20% and 61 of the 67 at or under 41.6% ([improvement.md](improvement.md#what-it-is-worth-to-nana)). This is a threshold computed under an assumption, not a measured margin: it assumes cost is a fixed share of list price ([ASSUMPTIONS.md](ASSUMPTIONS.md) A12), and the history holds no cost data to test that. | `evidence/phase7_net_effect_dry_run_history.txt` |
 | Is a cluster needed? | No. DuckDB on 2 CPU / 2 GB builds the same 74-row promotion table as Spark in 221.6 s at today's volume and 818.3 s at triple (medians of 3 repeats). All 74 rows equal Spark's at 1× and on the first 3× run. | [ADR-005](decisions/ADR-005-is-distributed-justified.md), `evidence/measurements.csv` |
 | Does the analyst's script cope? | No. On 2 CPU / 2 GB it was killed out of memory (exit 137) in 3 of 3 runs on the full history. | `evidence/phase2_analyst_history_r1.log` |
-| Full rebuild under 20 min? | Missed by 40.5 s: median 1,240.5 s of 4 runs against 1,200 s, at 4 CPU / 6 GB (the submitted code, series final3; one run of four at 1,198 s). | `evidence/final3_rebuild_history_run1.log` |
+| Full rebuild under 20 min? | Missed by 40.5 s. Four full rebuilds of the submitted code (series final3, 4 CPU / 6 GB): their median is 1,240.5 s against the 1,200 s target. One of the four, at 1,198 s, came in under the target; the median did not. | `evidence/final3_rebuild_history_run1.log` |
 | One month under 3 min? | Missed: month 2026-03, median 259 s of 4 runs against 180 s, at 4 CPU / 6 GB (series final3). It rewrites no other month. | `evidence/final3_month_check.log` |
 | Is every raw row accounted for? | Yes. Every raw row is in a curated table or in `rejects` with a reason, checked after every build. | `work/reports/reconcile_history.json`; [data_findings.md](data_findings.md), "Reconciliation"; page [reports/reconcile_report.html](reports/reconcile_report.html) |
 | Finance's corrections | GHS 347,582.51 of discount added on 1,884 order lines, each with its reason. | `evidence/phase3_step4_state_history.txt`, `evidence/phase5_history_run.log` |
@@ -103,6 +103,7 @@ Code layout:
 | `work/jobs/tools/` | event-log readers, the business summary, the bundle builder |
 | `work/run/` | one script per stage, from starting the containers to the answer |
 | `work/tests/` | checks written before the code; each exits 0 on pass |
+| `work/probes/` | one-off investigations behind a design change, each mapped to its evidence file |
 
 ## Key decisions
 
@@ -115,10 +116,11 @@ Code layout:
 
 ## Known limits
 
-- **Both time targets are missed.** On the submitted code (series final3, 64 shuffle partitions) the full rebuild misses 20 min by 40.5 s at the median (1,240.5 s); one month 2026-03 misses 3 min by 79 s (259 s). Series final2 at 200 partitions: 1,217 s and 278 s. The gap and the fixes not built: [runtime_report.md, "Gap to the targets, and what would close it"](runtime_report.md#gap-to-the-targets-and-what-would-close-it).
+- **Full rebuild target missed.** On the submitted code, series final3 (64 shuffle partitions, `SERIES=final3 REBUILDS=4 MONTH_RUNS=4 bash work/jobs/run_final_series.sh`; logs `evidence/final3_rebuild_history_run1.log` to `run4`), the median of 4 rebuilds is 1,240.5 s, 40.5 s over 20 min.
+- **One-month target missed.** Same series final3: month 2026-03 has a median of 259 s over 4 runs, 79 s over 3 min (`evidence/final3_month_history_2026-03_run1.log` to `run4`).
+- **The earlier series, for comparison.** Series final2 (200 shuffle partitions, `SERIES=final2 REBUILDS=3 MONTH_RUNS=3 work/jobs/run_final_series.sh`; `evidence/final2_rebuild_history_run1.log` to `run3`, `evidence/final2_month_history_2026-03_run1.log` to `run3`): rebuild median 1,217 s, month median 278 s. The gap and the fixes not built: [runtime_report.md, "Gap to the targets, and what would close it"](runtime_report.md#gap-to-the-targets-and-what-would-close-it).
 - **No cost data.** The history holds no cost of goods, so the break-even margin rests on assumption A12.
-- **Drill 1 clean-up done (2026-12-19).** The 312 files (16,411,023 bytes) the killed write left were removed on dev after Iceberg's 24-hour guard, data unchanged; INC-003 closed (`evidence/inc003_orphan_removal_dev.txt`).
-- **Rollback rehearsed on dev only.** `rollback_to_snapshot` brought all 10 dev tables back after a month run (runbook section 6, `evidence/phase7_rollback_rehearsal_dev.log`); it has not been run on the history.
+- **Rollback rehearsed on dev only.** `rollback_to_snapshot` brought all 10 dev tables back after a month run (runbook section 6, `evidence/phase7_rollback_rehearsal_dev.log`); it has not been run on the history, and runbook section 6 marks that step unverified there.
 - **No history-server screenshots.** Spark UI evidence is stage and task metrics read from the event logs as text ([evidence/spark_ui/README.md](evidence/spark_ui/README.md)).
 
 ## Note on the lab material
@@ -260,7 +262,7 @@ docker compose exec -T spark pip install --no-cache-dir --target /home/jovyan/wo
 bash work/jobs/measure_laptop_run.sh duckdb history 1.0 repeat 1
 ```
 
-The install creates `work/.alt-libs`, which is git-ignored. [work/jobs/measure_laptop_run.sh](work/jobs/measure_laptop_run.sh) records the time, the peak memory and any out-of-memory kill in `evidence/measurements.csv`.
+The version is pinned in `work/requirements-alt.txt` (`duckdb==2.0.1`, the version measured: `evidence/phase4_duckdb_install.txt`), so the 221.6 s and 818.3 s figures rerun on the same library. The install creates `work/.alt-libs`, which is git-ignored. [work/jobs/measure_laptop_run.sh](work/jobs/measure_laptop_run.sh) records the time, the peak memory and any out-of-memory kill in `evidence/measurements.csv`.
 
 ### 6. Reset
 

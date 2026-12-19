@@ -8,7 +8,7 @@ so any truncation is visible.
 
 ## Contents
 
-- [README.md](#readme-md): 285 lines
+- [README.md](#readme-md): 287 lines
 - [client_memo.md](#client-memo-md): 42 lines
 - [ASSUMPTIONS.md](#assumptions-md): 18 lines
 - [CLAIMS.md](#claims-md): 99 lines
@@ -134,14 +134,18 @@ so any truncation is visible.
 - [work/jobs/steps/promo_windows.py](#work-jobs-steps-promo-windows-py): 124 lines
 - [work/jobs/steps/row_identity.py](#work-jobs-steps-row-identity-py): 58 lines
 - [work/jobs/steps/source_files.py](#work-jobs-steps-source-files-py): 110 lines
-- [work/jobs/tools/drill2_silent_read.py](#work-jobs-tools-drill2-silent-read-py): 49 lines
+- [work/jobs/tools/drill2_silent_read.py](#work-jobs-tools-drill2-silent-read-py): 50 lines
 - [work/jobs/tools/eventlog_stages.py](#work-jobs-tools-eventlog-stages-py): 129 lines
 - [work/jobs/tools/eventlog_tasks.py](#work-jobs-tools-eventlog-tasks-py): 74 lines
-- [work/jobs/tools/promo_answer.py](#work-jobs-tools-promo-answer-py): 93 lines
+- [work/jobs/tools/promo_answer.py](#work-jobs-tools-promo-answer-py): 94 lines
 - [work/jobs/tools/replicate_history.py](#work-jobs-tools-replicate-history-py): 189 lines
-- [work/jobs/tools/rollback_rehearsal.py](#work-jobs-tools-rollback-rehearsal-py): 113 lines
+- [work/jobs/tools/rollback_rehearsal.py](#work-jobs-tools-rollback-rehearsal-py): 115 lines
 - [work/jobs/tools/submission_bundle.py](#work-jobs-tools-submission-bundle-py): 99 lines
-- [work/jobs/tools/table_history.py](#work-jobs-tools-table-history-py): 79 lines
+- [work/jobs/tools/table_history.py](#work-jobs-tools-table-history-py): 80 lines
+- [work/probes/probe_dedupe_precondition.py](#work-probes-probe-dedupe-precondition-py): 60 lines
+- [work/probes/probe_row_identity.py](#work-probes-probe-row-identity-py): 90 lines
+- [work/probes/probe_two_spec_compaction.py](#work-probes-probe-two-spec-compaction-py): 108 lines
+- [work/probes/probe_write_floor.py](#work-probes-probe-write-floor-py): 69 lines
 - [work/run/00_start.sh](#work-run-00-start-sh): 17 lines
 - [work/run/01_generate.sh](#work-run-01-generate-sh): 20 lines
 - [work/run/02_profile.sh](#work-run-02-profile-sh): 18 lines
@@ -153,6 +157,7 @@ so any truncation is visible.
 - [work/run/09_alternative_duckdb.sh](#work-run-09-alternative-duckdb-sh): 20 lines
 - [work/run/10_answer.sh](#work-run-10-answer-sh): 15 lines
 - [work/run/_lib.sh](#work-run-lib-sh): 58 lines
+- [work/run/golden_to_evidence.sh](#work-run-golden-to-evidence-sh): 23 lines
 - [work/run/pipeline.sh](#work-run-pipeline-sh): 24 lines
 - [evidence/drill1_dev_golden_after_recovery.txt](#evidence-drill1-dev-golden-after-recovery-txt): 10 lines
 - [evidence/drill1_dev_kill.txt](#evidence-drill1-dev-kill-txt): 9 lines
@@ -527,47 +532,45 @@ so any truncation is visible.
 - [evidence/step4_rebuild_dev.log.txt](#evidence-step4-rebuild-dev-log-txt): 127 lines
 - [evidence/step4_test_after.txt](#evidence-step4-test-after-txt): 10 lines
 - [evidence/step4_test_before.txt](#evidence-step4-test-before-txt): 5 lines
-- [work/run/tests.sh](#work-run-tests-sh): 22 lines
-- [work/tests/check_build_order.py](#work-tests-check-build-order-py): 78 lines
-- [work/tests/check_change_request.py](#work-tests-check-change-request-py): 188 lines
-- [work/tests/check_classify_corrections.py](#work-tests-check-classify-corrections-py): 124 lines
+- [work/run/tests.sh](#work-run-tests-sh): 31 lines
+- [work/tests/check_build_order.py](#work-tests-check-build-order-py): 84 lines
+- [work/tests/check_change_request.py](#work-tests-check-change-request-py): 189 lines
+- [work/tests/check_classify_corrections.py](#work-tests-check-classify-corrections-py): 125 lines
 - [work/tests/check_classify_equals_reference.py](#work-tests-check-classify-equals-reference-py): 176 lines
-- [work/tests/check_classify_events.py](#work-tests-check-classify-events-py): 137 lines
-- [work/tests/check_classify_order_lines.py](#work-tests-check-classify-order-lines-py): 147 lines
+- [work/tests/check_classify_events.py](#work-tests-check-classify-events-py): 138 lines
+- [work/tests/check_classify_order_lines.py](#work-tests-check-classify-order-lines-py): 148 lines
 - [work/tests/check_compaction_keeps_old_spec.py](#work-tests-check-compaction-keeps-old-spec-py): 140 lines
-- [work/tests/check_duckdb_equals_spark.py](#work-tests-check-duckdb-equals-spark-py): 88 lines
+- [work/tests/check_duckdb_equals_spark.py](#work-tests-check-duckdb-equals-spark-py): 89 lines
 - [work/tests/check_file_fingerprints.py](#work-tests-check-file-fingerprints-py): 84 lines
 - [work/tests/check_file_numbers.py](#work-tests-check-file-numbers-py): 95 lines
-- [work/tests/check_gate_report_on_failure.py](#work-tests-check-gate-report-on-failure-py): 100 lines
+- [work/tests/check_gate_report_on_failure.py](#work-tests-check-gate-report-on-failure-py): 101 lines
 - [work/tests/check_golden.py](#work-tests-check-golden-py): 71 lines
-- [work/tests/check_golden_detects_changes.py](#work-tests-check-golden-detects-changes-py): 44 lines
-- [work/tests/check_maintain_tables.py](#work-tests-check-maintain-tables-py): 125 lines
-- [work/tests/check_merge_corrections.py](#work-tests-check-merge-corrections-py): 222 lines
-- [work/tests/check_month_equals_rebuild.py](#work-tests-check-month-equals-rebuild-py): 240 lines
-- [work/tests/check_promo_net_effect.py](#work-tests-check-promo-net-effect-py): 147 lines
-- [work/tests/check_promo_performance.py](#work-tests-check-promo-performance-py): 278 lines
+- [work/tests/check_golden_detects_changes.py](#work-tests-check-golden-detects-changes-py): 48 lines
+- [work/tests/check_maintain_tables.py](#work-tests-check-maintain-tables-py): 126 lines
+- [work/tests/check_merge_corrections.py](#work-tests-check-merge-corrections-py): 223 lines
+- [work/tests/check_month_equals_rebuild.py](#work-tests-check-month-equals-rebuild-py): 241 lines
+- [work/tests/check_promo_net_effect.py](#work-tests-check-promo-net-effect-py): 148 lines
+- [work/tests/check_promo_performance.py](#work-tests-check-promo-performance-py): 279 lines
 - [work/tests/check_read_lists_on_driver.py](#work-tests-check-read-lists-on-driver-py): 108 lines
-- [work/tests/check_replicate_history.py](#work-tests-check-replicate-history-py): 158 lines
-- [work/tests/check_scale_copy.py](#work-tests-check-scale-copy-py): 92 lines
+- [work/tests/check_replicate_history.py](#work-tests-check-replicate-history-py): 159 lines
+- [work/tests/check_scale_copy.py](#work-tests-check-scale-copy-py): 93 lines
 - [work/tests/data/merge_corrections.csv](#work-tests-data-merge-corrections-csv): 8 lines
 - [work/tests/data/merge_corrections_conflict.csv](#work-tests-data-merge-corrections-conflict-csv): 3 lines
 - [work/tests/golden_fingerprints.py](#work-tests-golden-fingerprints-py): 85 lines
-- [work/tests/golden_snapshot.py](#work-tests-golden-snapshot-py): 54 lines
-- [work/tests/lake_files.py](#work-tests-lake-files-py): 56 lines
-- [work/tests/probe_dedupe_precondition.py](#work-tests-probe-dedupe-precondition-py): 56 lines
-- [work/tests/probe_row_identity.py](#work-tests-probe-row-identity-py): 88 lines
-- [work/tests/probe_two_spec_compaction.py](#work-tests-probe-two-spec-compaction-py): 107 lines
-- [work/tests/probe_write_floor.py](#work-tests-probe-write-floor-py): 67 lines
-- [PHASES.md](#phases-md): 584 lines
-- [PIPELINE.md](#pipeline-md): 293 lines
+- [work/tests/golden_snapshot.py](#work-tests-golden-snapshot-py): 58 lines
+- [work/tests/jobs_path.py](#work-tests-jobs-path-py): 15 lines
+- [work/tests/lake_files.py](#work-tests-lake-files-py): 57 lines
+- [PHASES.md](#phases-md): 585 lines
+- [PIPELINE.md](#pipeline-md): 296 lines
 - [docker-compose.yml](#docker-compose-yml): 116 lines
 - [knowledge/data_hypotheses.md](#knowledge-data-hypotheses-md): 46 lines
 - [knowledge/incidents.yaml](#knowledge-incidents-yaml): 170 lines
 - [postmortems/2026-12-18-drill1-killed-events-write.md](#postmortems-2026-12-18-drill1-killed-events-write-md): 93 lines
 - [postmortems/2026-12-18-drill2-changed-column.md](#postmortems-2026-12-18-drill2-changed-column-md): 88 lines
-- [runbooks/recovery.md](#runbooks-recovery-md): 226 lines
+- [runbooks/recovery.md](#runbooks-recovery-md): 229 lines
 - [runtime_report.md](#runtime-report-md): 549 lines
 - [work/jobs/adhoc/README.md](#work-jobs-adhoc-readme-md): 20 lines
+- [work/probes/README.md](#work-probes-readme-md): 20 lines
 - [work/reports/layout_queries_dev.json](#work-reports-layout-queries-dev-json): 2558 lines
 - [work/reports/maintenance_dev.json](#work-reports-maintenance-dev-json): 1164 lines
 - [work/reports/order_ts_shift_history.json](#work-reports-order-ts-shift-history-json): 3807 lines
@@ -623,6 +626,7 @@ so any truncation is visible.
 - `evidence\phase7_conf_shuffle64m_2026-03_B_p2.log` (10,284 bytes)
 - `evidence\phase7_layout_queries_final_history_run1.log` (14,313 bytes)
 - `evidence\phase7_layout_queries_final_history_run2.log` (14,312 bytes)
+- `evidence\phase7_quality_check_after_7p13.log` (19,432 bytes)
 - `evidence\phase7_rollback_rehearsal_dev_failed_no_msys_exports.log` (1,857 bytes)
 - `evidence\raw_manifest_history.sha256` (1,167,167 bytes)
 - `evidence\step1_month_dev_2026-02.log` (9,525 bytes)
@@ -665,11 +669,11 @@ In `SUBMISSION_BUNDLE.md`, each cited log file is inlined with `.txt` added to i
 |---|---|---|
 | Do promotions pay? | 72 of 72 promotions with a comparison earned more net revenue after discount than their ordinary windows. | `evidence/phase7_promo_answer_history.txt` |
 | How large is the gain? | Lift GHS 413.7 M against GHS 103.3 M of discount given in the windows. | `evidence/phase7_promo_answer_history.txt` |
-| Is the gain borrowed from the days around? | Over 5 days (the day before, the sale day, 3 days after), the 67 promotions with clean comparisons kept 101.8% of their window gain. | `evidence/phase7_net_effect_dry_run_history.txt` |
-| What margin must a sale clear? | Break-even margin, median 19.95% over the same 67 promotions. It assumes cost is a fixed share of list price ([ASSUMPTIONS.md](ASSUMPTIONS.md) A12). | `evidence/phase7_net_effect_dry_run_history.txt` |
+| Is the gain borrowed from the days around? | Over 5 days (the day before, the sale day, 3 days after), the 67 promotions with clean comparisons kept 101.8% of their window gain. Of the 74 promotions, 7 are left out by rule: 5 had another promotion of the same category (or a store-wide one) inside their comparison span, and 2 fall in the first weeks of the history with no clean span ([improvement.md, "What I built"](improvement.md#what-i-built)). | `evidence/phase7_net_effect_dry_run_history.txt` |
+| What margin must a sale clear? | Break-even margin, median 19.95% over the same 67 promotions; across them it ranges widely, with 32 of the 67 at or under 20% and 61 of the 67 at or under 41.6% ([improvement.md](improvement.md#what-it-is-worth-to-nana)). This is a threshold computed under an assumption, not a measured margin: it assumes cost is a fixed share of list price ([ASSUMPTIONS.md](ASSUMPTIONS.md) A12), and the history holds no cost data to test that. | `evidence/phase7_net_effect_dry_run_history.txt` |
 | Is a cluster needed? | No. DuckDB on 2 CPU / 2 GB builds the same 74-row promotion table as Spark in 221.6 s at today's volume and 818.3 s at triple (medians of 3 repeats). All 74 rows equal Spark's at 1× and on the first 3× run. | [ADR-005](decisions/ADR-005-is-distributed-justified.md), `evidence/measurements.csv` |
 | Does the analyst's script cope? | No. On 2 CPU / 2 GB it was killed out of memory (exit 137) in 3 of 3 runs on the full history. | `evidence/phase2_analyst_history_r1.log` |
-| Full rebuild under 20 min? | Missed by 40.5 s: median 1,240.5 s of 4 runs against 1,200 s, at 4 CPU / 6 GB (the submitted code, series final3; one run of four at 1,198 s). | `evidence/final3_rebuild_history_run1.log` |
+| Full rebuild under 20 min? | Missed by 40.5 s. Four full rebuilds of the submitted code (series final3, 4 CPU / 6 GB): their median is 1,240.5 s against the 1,200 s target. One of the four, at 1,198 s, came in under the target; the median did not. | `evidence/final3_rebuild_history_run1.log` |
 | One month under 3 min? | Missed: month 2026-03, median 259 s of 4 runs against 180 s, at 4 CPU / 6 GB (series final3). It rewrites no other month. | `evidence/final3_month_check.log` |
 | Is every raw row accounted for? | Yes. Every raw row is in a curated table or in `rejects` with a reason, checked after every build. | `work/reports/reconcile_history.json`; [data_findings.md](data_findings.md), "Reconciliation"; page [reports/reconcile_report.html](reports/reconcile_report.html) |
 | Finance's corrections | GHS 347,582.51 of discount added on 1,884 order lines, each with its reason. | `evidence/phase3_step4_state_history.txt`, `evidence/phase5_history_run.log` |
@@ -747,6 +751,7 @@ Code layout:
 | `work/jobs/tools/` | event-log readers, the business summary, the bundle builder |
 | `work/run/` | one script per stage, from starting the containers to the answer |
 | `work/tests/` | checks written before the code; each exits 0 on pass |
+| `work/probes/` | one-off investigations behind a design change, each mapped to its evidence file |
 
 ## Key decisions
 
@@ -759,10 +764,11 @@ Code layout:
 
 ## Known limits
 
-- **Both time targets are missed.** On the submitted code (series final3, 64 shuffle partitions) the full rebuild misses 20 min by 40.5 s at the median (1,240.5 s); one month 2026-03 misses 3 min by 79 s (259 s). Series final2 at 200 partitions: 1,217 s and 278 s. The gap and the fixes not built: [runtime_report.md, "Gap to the targets, and what would close it"](runtime_report.md#gap-to-the-targets-and-what-would-close-it).
+- **Full rebuild target missed.** On the submitted code, series final3 (64 shuffle partitions, `SERIES=final3 REBUILDS=4 MONTH_RUNS=4 bash work/jobs/run_final_series.sh`; logs `evidence/final3_rebuild_history_run1.log` to `run4`), the median of 4 rebuilds is 1,240.5 s, 40.5 s over 20 min.
+- **One-month target missed.** Same series final3: month 2026-03 has a median of 259 s over 4 runs, 79 s over 3 min (`evidence/final3_month_history_2026-03_run1.log` to `run4`).
+- **The earlier series, for comparison.** Series final2 (200 shuffle partitions, `SERIES=final2 REBUILDS=3 MONTH_RUNS=3 work/jobs/run_final_series.sh`; `evidence/final2_rebuild_history_run1.log` to `run3`, `evidence/final2_month_history_2026-03_run1.log` to `run3`): rebuild median 1,217 s, month median 278 s. The gap and the fixes not built: [runtime_report.md, "Gap to the targets, and what would close it"](runtime_report.md#gap-to-the-targets-and-what-would-close-it).
 - **No cost data.** The history holds no cost of goods, so the break-even margin rests on assumption A12.
-- **Drill 1 clean-up done (2026-12-19).** The 312 files (16,411,023 bytes) the killed write left were removed on dev after Iceberg's 24-hour guard, data unchanged; INC-003 closed (`evidence/inc003_orphan_removal_dev.txt`).
-- **Rollback rehearsed on dev only.** `rollback_to_snapshot` brought all 10 dev tables back after a month run (runbook section 6, `evidence/phase7_rollback_rehearsal_dev.log`); it has not been run on the history.
+- **Rollback rehearsed on dev only.** `rollback_to_snapshot` brought all 10 dev tables back after a month run (runbook section 6, `evidence/phase7_rollback_rehearsal_dev.log`); it has not been run on the history, and runbook section 6 marks that step unverified there.
 - **No history-server screenshots.** Spark UI evidence is stage and task metrics read from the event logs as text ([evidence/spark_ui/README.md](evidence/spark_ui/README.md)).
 
 ## Note on the lab material
@@ -904,7 +910,7 @@ docker compose exec -T spark pip install --no-cache-dir --target /home/jovyan/wo
 bash work/jobs/measure_laptop_run.sh duckdb history 1.0 repeat 1
 ```
 
-The install creates `work/.alt-libs`, which is git-ignored. [work/jobs/measure_laptop_run.sh](work/jobs/measure_laptop_run.sh) records the time, the peak memory and any out-of-memory kill in `evidence/measurements.csv`.
+The version is pinned in `work/requirements-alt.txt` (`duckdb==2.0.1`, the version measured: `evidence/phase4_duckdb_install.txt`), so the 221.6 s and 818.3 s figures rerun on the same library. The install creates `work/.alt-libs`, which is git-ignored. [work/jobs/measure_laptop_run.sh](work/jobs/measure_laptop_run.sh) records the time, the peak memory and any out-of-memory kill in `evidence/measurements.csv`.
 
 ### 6. Reset
 
@@ -928,7 +934,7 @@ The student ran every job that wrote to the lake and every timed run, and review
 Every figure traces to a run recorded in [evidence/](evidence/) and [CLAIMS.md](CLAIMS.md).
 No personal data and no secrets were shared with the assistant beyond the repository.
 
-*(end of `README.md`, 285 lines)*
+*(end of `README.md`, 287 lines)*
 
 ---
 
@@ -1076,7 +1082,7 @@ Rows in a shorter shape (Phases 4 and 5): the value is part of the claim, and th
 | Phase 5 on dev: the two ALTERs rewrite no data file (events and order_lines keep their 24 files and main snapshot); the corrections step fills `correction_reason` on 28 lines, equal to the 28 corrections applied, with 0 mismatches; a month run after the change writes 2026-02 by day (28 files, spec 1) and leaves the other 23 months' files and spec untouched; maintenance re-partitions no old month; the 90-day answer and every month's content are unchanged throughout; after a full rebuild (every month by day, 728 files), a month run of 2026-02 equals the rebuild in every table | dev, 4 CPU / 6 GB; `check_change_request.py` after-alter / after-run / after-maintenance against the capture taken before the change; `check_month_equals_rebuild.py` compare; `check_merge_corrections.py` | `evidence/phase5_dev_run.log`, `evidence/phase5_dev_run2.log`, `evidence/phase5_dev_run3.log`, `work/reports/phase5_dev_before.json` | `[high]` for dev; history next |
 | Phase 5 on the history: the two ALTERs rewrite no data file (events keep 33 files, order_lines 24, main snapshots unchanged); the corrections step fills `correction_reason` on 1,884 lines, equal to the 1,884 corrections applied, 0 mismatches; a month run of 2026-02 writes it by day (28 files, spec 1) and leaves the other 23 months' files untouched; maintenance re-partitions no old month; the 90-day answer and every month's content are unchanged throughout | full history, 4 CPU / 6 GB; `check_change_request.py` against the capture taken before the change | `evidence/phase5_test_capture_history.txt`, `evidence/phase5_history_run.log`, `work/reports/phase5_history_before.json` | `[high]` |
 | Known limit found: with two partition specs, compaction rewrote all 32 old-spec event files (2.24 GB, 23 months) into 27, single-file months included, and took 613.8 s against 213.3 s in Phase 3 (16 files into 7, single-file months untouched); layout and content stay correct | history, 4 CPU / 6 GB; maintenance report rewrite counts; files and snapshots metadata tables | `evidence/phase5_history_run.log`, `evidence/phase5_history_events_files_after_maintenance.txt`, `evidence/phase3_step7_maintenance_history.json` | `[high]` for the counts; cause confirmed 2026-12-18 `[high]` (next row) |
-| Two-spec compaction cause confirmed and fixed: one call over several months rewrites single-file months (probe T4), one call per month does not (T3); a second path wrote old-spec files into the current spec when only old-spec files existed (T2, never run on the lake); after the fix checks 5 and 6 PASS (FAIL before) and T2, T4 rewrite only multi-file months | throwaway Iceberg catalog, never the lake (`work/tests/probe_two_spec_compaction.py`), 3 single-file months + one 2-file month; `work/tests/check_compaction_keeps_old_spec.py` before and after the change | `evidence/phase7_two_spec_compaction_probe.txt`, `evidence/phase7_two_spec_compaction_probe_after_fix.txt`, `evidence/phase7_compaction_test_before.txt`, `evidence/phase7_compaction_test_after.txt` | `[high]`; maintenance on the history not rerun |
+| Two-spec compaction cause confirmed and fixed: one call over several months rewrites single-file months (probe T4), one call per month does not (T3); a second path wrote old-spec files into the current spec when only old-spec files existed (T2, never run on the lake); after the fix checks 5 and 6 PASS (FAIL before) and T2, T4 rewrite only multi-file months | throwaway Iceberg catalog, never the lake (`work/probes/probe_two_spec_compaction.py`), 3 single-file months + one 2-file month; `work/tests/check_compaction_keeps_old_spec.py` before and after the change | `evidence/phase7_two_spec_compaction_probe.txt`, `evidence/phase7_two_spec_compaction_probe_after_fix.txt`, `evidence/phase7_compaction_test_before.txt`, `evidence/phase7_compaction_test_after.txt` | `[high]`; maintenance on the history not rerun |
 | Layout queries rerun on the final day-partitioned table (run 2, warm medians): q1 3.19 s, q2 0.28 s, q3 0.36 s, q4 16.86 s; month snappy copy q2 0.46 s, q4 14.39 s (full read 2.47 s slower by day); day copy q1 2.60 s; run 1 q4 28.16 s not repeated | `work/jobs/layout_queries.py --dataset history`, read-only, twice back to back, 4 CPU / 6 GB, 1 cold + 3 warm per query; answers equal across layouts (PASS, both runs) | `evidence/phase7_layout_queries_final_history_run1.json`, `evidence/phase7_layout_queries_final_history_run2.json`, `evidence/phase7_layout_file_shape.txt` | `[high]` for the times; run 1 outlier and the q1 gap to the day copy unexplained `[guess]` |
 | Shuffle and AQE before/after on dev full rebuilds: 64 shuffle partitions 225 s median against 255 s (−30 s, faster in 3 of 3 pairs); AQE off 272 s against 238 s (+34 s, slower in 2 of 3); AQE off wrote `promo_windows` as 190 files instead of 1 | `work/jobs/run_conf_ab.sh`, same commit 725e9eb, `--conf` only, 3 alternating pairs each, 4 CPU / 6 GB, host wall from HOST lines; all 12 runs reconciled with no mismatch | `evidence/phase7_conf_shuffle64_full_A_p1.log` … `_B_p3.log`, `evidence/phase7_conf_aqe_full_A_p1.log` … `_B_p3.log`, `evidence/phase7_rollback_rehearsal_dev.log` | `[high]` on dev; not measured on the history, so 64 is not adopted |
 | Rollback rehearsed on dev: after a 2026-02 month run, `rollback_to_snapshot` on the 6 changed tables brought 10 of 10 tables back to the captured snapshot, schema id and spec; golden PASS before and after; 3 min 50 s | `bash work/jobs/rehearse_rollback.sh`, `work/jobs/tools/rollback_rehearsal.py`, 4 CPU / 6 GB | `evidence/phase7_rollback_rehearsal_dev.log`, `work/reports/rollback_rehearsal_dev.json` | `[high]` on dev; not run on the history |
@@ -1104,7 +1110,7 @@ Rows in the full shape again (Phases 6 and 7):
 | Weakest promotion window had 1.96 times the best ordinary window it was compared with; ordinary windows spread by a median 95% of their median | 1.96; 0.95 | `work/jobs/adhoc/noise_probe.py (ad hoc check; its output is the evidence file)` query on `lake.kk.promo_windows` (read only) | 72 promotions with a comparison; net revenue in the 2-hour windows | evidence/phase7_noise_probe_history.txt | improvement.md, PHASES.md 7.i1 |
 | Over 5 days (day before, sale day, 3 after) the 67 OK promotions kept 101.8% of their window gain (GHS 416,376,004.52 against 408,933,741.67; memo: 102%) | 101.8% | `spark-submit work/jobs/build_promo_net_effect.py --dataset history --dry-run`, then the write (same rows); aggregates by `summarise()` over span_status OK | 67 of 74 promotions (5 another promotion near, 2 no comparison); 4 CPU / 6 GB, dry run 27.3 s | evidence/phase7_net_effect_dry_run_history.txt, work/reports/promo_net_effect_history.json | improvement.md, client_memo.md |
 | Appliances: 3 days after its sales GHS 16,939,304.47 below ordinary (memo: GHS 17 million); kept 94.7% | -16.94 M; 94.7% | `spark-submit work/jobs/build_promo_net_effect.py --dataset history --dry-run`, then the write (same rows); aggregates by `summarise()` over span_status OK | 18 Appliances promotions with status OK | evidence/phase7_net_effect_dry_run_history.txt | improvement.md, client_memo.md |
-| Break-even margin: median 19.95% (memo: about half pay above 20%: 32 of 67 at or under 20%); 61 of 67 at or under 41.6%; 3 with no extra sales; weak six FS2501A, FS2502A (66.3%), FS2504A (99.1%), FS2506A (723.6%), FS2512C, FS2601A with GHS 3,212,167.61 of 5-day discount, 3.1% of 103,013,050.35 | 19.95%; 32/67; 61/67; 6 | `spark-submit work/jobs/build_promo_net_effect.py --dataset history --dry-run`, then the write (same rows); aggregates by `summarise()` over span_status OK; counts from the rows in the report | assumption A12 (cost a fixed share of list price); no cost data | work/reports/promo_net_effect_history.json | improvement.md, client_memo.md |
+| Break-even margin: median 19.95% (memo: about half pay above 20%: 32 of 67 at or under 20%); 61 of 67 at or under 41.6%; 3 with no extra sales; weak six FS2501A, FS2502A (66.3%), FS2504A (99.1%), FS2506A (723.6%), FS2512C, FS2601A with GHS 3,212,167.61 of 5-day discount, 3.1% of 103,013,050.35 | 19.95%; 32/67; 61/67; 6 | `spark-submit work/jobs/build_promo_net_effect.py --dataset history --dry-run`, then the write (same rows); aggregates by `summarise()` over span_status OK; counts from the rows in the report | assumption A12 (cost a fixed share of list price); no cost data | work/reports/promo_net_effect_history.json | improvement.md, client_memo.md, README.md |
 | Worked rows: FS2603A 5-day lift GHS 2,299,964.08, kept 105.7%, break-even 21.1%; FS2512C 5-day lift GHS -972,437.90, kept -14.5% | as stated | `spark-submit work/jobs/build_promo_net_effect.py --dataset history --dry-run`, then the write (same rows); aggregates by `summarise()` over span_status OK | one row each | work/reports/promo_net_effect_history.json | improvement.md |
 | Memo rounded figures: 4 and 14 minutes (DuckDB 221.6 s and 818.3 s medians); 14% (FS2603A window lift up to GHS 307,125.81 higher without the corrections: 14.1% of its lift of 2,175,218.03); GHS 347,583 (347,582.51 of discount added by Finance's corrections); 10% (9.8% fewer flash-sale orders, F-02); 18 December 2026 is the memo date | 4; 14; 14%; 347,583; 10% | rounding of the figures in their own CLAIMS rows | as in those rows | data_findings.md; decisions/ADR-005-is-distributed-justified.md; evidence/measurements.csv | client_memo.md |
 | Memo, added after the cold read: 8 of the 67 OK sales kept under half their window gain; Black Friday 2025 read 2.8 times Black Friday 2024 instead of 1.4 times (30,064 / 10,792 and 15,032 / 10,792); Black Friday 2024 had 72% of its window revenue pending (71.8%) and turns negative counted delivered-only | 8 of 67; 2.8; 1.4; 72% | `kept_under_50_pct` in the net-effect summary; ratios of the F-01 line counts; F-10 and ADR-001 | 67 OK promotions; line counts; Black Friday 2024 window | evidence/phase7_net_effect_history_run.log; data_findings.md; decisions/ADR-001-net-revenue-definition.md | client_memo.md |
@@ -3770,6 +3776,7 @@ submit "reconcile_report_$1" "$JOBS/reconcile_report.py" --dataset "$1" --log "/
 ## FILE: `work/tests/check_month_reconcile_prunes.py`
 
 ```python
+# suite: lake (reads a built lake; run on its own, PIPELINE.md "Tests")
 """Proof for tuning fix 1: the month reconcile reads only month M of the curated events (PHASES.md, Phase 4).
 
 Read only. Usage (exit 0 = pass):
@@ -3792,9 +3799,8 @@ a plan without an Iceberg BatchScan of the events table fails check 1 (nothing t
 
 import argparse
 import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import DataFrame  # noqa: E402
 from pyspark.sql import functions as F  # noqa: E402
@@ -3867,6 +3873,7 @@ if __name__ == "__main__":
 ## FILE: `work/tests/check_reconcile_fingerprints.py`
 
 ```python
+# suite: lake (reads a built lake; run on its own, PIPELINE.md "Tests")
 """The fingerprint reconcile of events gives the old exact check's answer, and catches a broken file (STEP 4).
 
 Read only (the lake is read, never written). Usage (exit 0 = pass):
@@ -3888,9 +3895,8 @@ Edge case: the dropped row is the first row of the busiest file, so the file has
 
 import argparse
 import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import functions as F  # noqa: E402
 
@@ -5092,7 +5098,10 @@ Recovery after a failed run is in [runbooks/recovery.md](runbooks/recovery.md).
 
 ## Tests
 
-- Run `bash work/run/tests.sh` for the checks that build their own rows and need no lake.
+- Run `bash work/run/tests.sh` for the checks that build their own rows and need no lake. It finds them itself: each
+  `check_*.py` starts with `# suite: no-lake` or `# suite: lake`, and a check with neither stops the run.
+- Every check finds `work/jobs` through `work/tests/jobs_path.py`, computed from the file's own location.
+- One-off probes are not checks; they live in [work/probes/](work/probes/), each mapped to its evidence file.
 - These checks read a built lake and take `--dataset`. Each script's header gives its usage:
   - `check_golden.py`
   - `check_month_equals_rebuild.py`
@@ -5105,7 +5114,7 @@ Recovery after a failed run is in [runbooks/recovery.md](runbooks/recovery.md).
 - Each check exits 0 on pass.
 - Tests were written before the code they check. Their failing first runs are kept in evidence, for example `evidence/phase7_net_effect_tests_before.txt`.
 
-*(end of `PIPELINE.md`, 293 lines)*
+*(end of `PIPELINE.md`, 296 lines)*
 
 ---
 
@@ -5624,7 +5633,7 @@ Steps across the three measured states (median of each series; untuned is one ru
 - 4 months ended with 2 files instead of 1 (`evidence/phase5_history_events_files_after_maintenance.txt`).
 - Content is unchanged: every month's row count and hash, and the 90-day answer, match the capture taken before the change (check M2 PASS).
 
-**Cause, confirmed 2026-12-18 `[high]`:** a throwaway catalog under `work/scratch`, never the lake, with 3 single-file months and one 2-file month (`work/tests/probe_two_spec_compaction.py`; `evidence/phase7_two_spec_compaction_probe.txt`):
+**Cause, confirmed 2026-12-18 `[high]`:** a throwaway catalog under `work/scratch`, never the lake, with 3 single-file months and one 2-file month (`work/probes/probe_two_spec_compaction.py`; `evidence/phase7_two_spec_compaction_probe.txt`):
 - T1, one spec, one call: only the 2-file month is rewritten.
 - T3, two specs, one call per month: only the 2-file month is rewritten.
 - T4, two specs, one call per spec, with the time ranges joined by OR and `output-spec-id`: every old file is rewritten, single-file months included. This is what ran on the history. One call over several months plans them as one group, so a month with one file is rewritten with the others.
@@ -5821,6 +5830,8 @@ Use this only when a run **finished** but its numbers are wrong and a rerun cann
 
 **Rehearsed on dev, 2026-12-18** (`bash work/jobs/rehearse_rollback.sh`, log `evidence/phase7_rollback_rehearsal_dev.log`, report `work/reports/rollback_rehearsal_dev.json`): golden check PASS, capture of all 10 tables (snapshot, schema id, partition spec), a month run of 2026-02, then `rollback_to_snapshot` on the 6 tables that run changed (`events`, `rejects`, `order_lines`, `reconciliation`, `promo_windows`, `promo_performance`). All 10 tables came back to the captured snapshot, schema and spec, and the golden check passed again. The whole rehearsal took 3 min 50 s on 4 CPU / 6 GB. The `before_corrections` tag still pointed at the step-3 snapshot under `main`. A rollback leaves the rolled-back files on disk until snapshot expiry and orphan removal (section 7).
 
+**Unverified on the history.** This section has been run on dev only. On the history, `rollback_to_snapshot` itself is the same call, but its time, and whether a month run there changes exactly the same 6 tables, have not been checked. To verify it, repeat the dev rehearsal on a copy of the history, never on `lake.kk` itself: `work/jobs/rehearse_rollback.sh` is written for dev only, so it would first need a dataset argument.
+
 ## 7. After any recovery: reconcile and clean up
 
 1. **Reconcile.** Every run reconciles itself, and fails if anything does not balance. Check its rows:
@@ -5884,6 +5895,7 @@ sql "SELECT count(*) FROM lake.$NS.order_lines WHERE correction_reason IS NOT NU
 
 | Date | Change | Why |
 |---|---|---|
+| 2026-12-19 | Section 6: marked unverified on the history, with how to verify it on a copy | The professional hygiene review asked for the runbook itself, not only the README, to say the rollback was rehearsed on dev only. |
 | 2026-12-19 | Section 7: drill 1 dev clean-up marked done | Student ran `bash work/run/08_maintain.sh dev`: 312 orphans removed, data unchanged (`evidence/inc003_orphan_removal_dev.txt`). |
 | 2026-12-18 | Section 7: `--deep-reconcile` time on the history (468.3 s reconcile, about 24.5 min rebuild); known gap closed | Student run B5 (`evidence/phase7_deep_reconcile_history.log`). |
 | 2026-12-18 | Section 6: rollback rehearsed on dev, 10 of 10 tables back to the captured state; known gap closed | Rehearsal B3 (`evidence/phase7_rollback_rehearsal_dev.log`). |
@@ -5896,7 +5908,7 @@ sql "SELECT count(*) FROM lake.$NS.order_lines WHERE correction_reason IS NOT NU
 | 2026-12-16 | `spark-sql` checked; added the `refs` query (where `before_corrections` points) | The draft marked `spark-sql` untested; it works, `evidence/phase6_runbook_sparksql_check.txt`. |
 | 2026-12-16 | First draft | Phase 3 closed; drills can start any time. Includes the INC-001 lesson: a corrections failure leaves `order_lines` uncorrected but tagged; rerun from `order_lines`. |
 
-*(end of `runbooks/recovery.md`, 226 lines)*
+*(end of `runbooks/recovery.md`, 229 lines)*
 
 ---
 
@@ -6843,7 +6855,7 @@ Circle back further if: a fix breaks correctness (revert, keep the row); targets
 - **7.p7 Follow-ups toward the rubric gaps (2026-12-18, student: "yes do that"):** each change tested first, before and after kept.
   - **Drill 1 follow-up, run order:** a full build now loads events before products and promotions, so a kill in the events write leaves no table changed (`work/jobs/build_history.py`). `work/tests/check_build_order.py` FAILED 3 cases before and PASSES after (`evidence/phase7_followups_tests_before.txt`, `evidence/phase7_followups_tests_after.txt`). Alternative rejected: keep the order and document it (the post-mortem's first view, "low value"); the change is small and removes a recovery case. Not yet confirmed by a dev rebuild (the student runs it).
   - **Drill 2 follow-up, a failed gate writes a report:** `schema_gate_<dataset>[_<month>]_failed.json` with every problem, checked and skipped file; `work/tests/check_gate_report_on_failure.py` FAILED 2 checks before and PASSES after. Alternative rejected: leave the message in the log only (the runbook's step 1 then had no file to read).
-  - **Two-spec compaction:** cause confirmed in a throwaway catalog (`work/tests/probe_two_spec_compaction.py`): one call over several months rewrites single-file months. A second, latent path (an evolved table holding only old-spec files was compacted into the current spec) was found; it never ran on the lake. `compact()` now runs one call per spec and month. Checks 5 and 6 of `work/tests/check_compaction_keeps_old_spec.py` FAIL before and PASS after (`evidence/phase7_compaction_test_before.txt`, `evidence/phase7_compaction_test_after.txt`). Alternative rejected: keep it as a known limit (the 2026-12-16 decision); the latent path could re-partition old months, so it is fixed.
+  - **Two-spec compaction:** cause confirmed in a throwaway catalog (`work/probes/probe_two_spec_compaction.py`): one call over several months rewrites single-file months. A second, latent path (an evolved table holding only old-spec files was compacted into the current spec) was found; it never ran on the lake. `compact()` now runs one call per spec and month. Checks 5 and 6 of `work/tests/check_compaction_keeps_old_spec.py` FAIL before and PASS after (`evidence/phase7_compaction_test_before.txt`, `evidence/phase7_compaction_test_after.txt`). Alternative rejected: keep it as a known limit (the 2026-12-16 decision); the latent path could re-partition old months, so it is fixed.
   - **Layout queries rerun on the final day-partitioned table**, read-only, twice: decision 5.5 costs 2.47 s on the full read (16.86 against 14.39 s, run 2), promotions 0.28 against 0.46 s; written into `runtime_report.md` and ADR-004. Decision 5.5 is now an amendment of ADR-004 with its alternatives and cost if wrong, not a seventh ADR, because the brief asks for 4–6 ADRs (lab brief, line 81).
   - **Scripts written for the student to run** (they write the lake or need a quiet host): `work/jobs/run_conf_ab.sh` (shuffle-partition and AQE before/after, same commit, `--conf` only), `work/jobs/rehearse_rollback.sh` with `work/jobs/tools/rollback_rehearsal.py` (rollback rehearsal on dev).
   - The two new tests are part of `work/run/tests.sh` (`evidence/phase7_tests_all_after_7p7.txt`).
@@ -6861,11 +6873,12 @@ Circle back further if: a fix breaks correctness (revert, keep the row); targets
 - **7.p12 Docs-only pass (2026-12-18, student's instructions; no Spark runs):** contradictions fixed (README Known limits and REQUIREMENTS R7/R8 now quote final3, final2 labelled; final2 correctness bullets moved under the final2 table and a final3 correctness bullet added; the CLAIMS `work/scratch` reference now names the committed probe script). The 64-partition decision is defended in `runtime_report.md` ("Series final3") and in an ADR-006 amendment, with a new read-only stage table: at 64 the events write spilled 5,650 MB to disk and took 428.0 s, against no spill and 377.9 s at 200 (`evidence/final3_rebuild_history_run2_stages.txt`); kept as submitted, cost if wrong about 24–66 s per rebuild. One gap paragraph, [runtime_report.md, "Gap to the targets, and what would close it"](runtime_report.md#gap-to-the-targets-and-what-would-close-it), linked from README and ADR-005. Tomorrow's orphan removal prepared in runbook section 7 and INC-003 [done 2026-12-19, 7.p13].
   - **`--deep-reconcile` on the history:** reconcile 468.3 s against 121–129 s, rebuild about 24.5 min, every count 0. Runbook section 7 and the drill 1 post-mortem updated. The history tables now come from this rebuild (725e9eb); golden check PASS, 74 of 74 promotion rows equal (`evidence/phase7_golden_history_after_deep_reconcile.txt`).
 - **7.p13 Drill 1 clean-up (2026-12-19, student run):** `bash work/run/08_maintain.sh dev` after Iceberg's 24-hour guard (first attempt 15:04 UTC stopped on INC-006, fixed in e224daf; rerun 15:14 UTC every table ok). 312 orphan events files from the killed write removed (16,411,023 bytes, measured before removal), plus 31 order_lines and 103 rejects old metadata files; data unchanged on 10 of 10 tables. INC-003 and INC-006 closed, R26 ticked (`evidence/inc003_orphan_removal_dev.txt`).
+- **7.p14 Professional hygiene review, 4.36 points of sloppiness, fixed (2026-12-19, student: "correct the mistakes"):** readability: no `;`-joined lines in the checks and tools, `main_snapshot()` helper in `golden_snapshot.py`, `divmod` with named parts in `lake_files.month_label`. Structure: the four probes moved to `work/probes/` with a README mapping each to its evidence (evidence written earlier names the old path); one path helper `work/tests/jobs_path.py` replaces the hardcoded `/home/jovyan/work/jobs` in every check and probe, and the tools compute theirs from `__file__`; `tests.sh` discovers checks by a `# suite:` first line and stops on an unmarked one. Rigor: README states the 7 promotions left out and the rule, the break-even spread (32 of 67 at or under 20%, 61 at or under 41.6%) and that it is computed under A12, not measured; the dedupe precondition cites its run output. Reliability: runbook section 6 says the rollback is unverified on the history; `check_build_order` fails unless its cases cover every value of `LOAD_STEPS`. Reproducibility: README names the DuckDB pin; `work/run/golden_to_evidence.sh` copies a golden to `evidence/golden/` and refuses to overwrite. Docs: Known limits split one measurement per bullet, each series mapped to its command and evidence files; the resolved drill 1 item removed (it is in INC-003); the rebuild row says the median missed and one run of four met the target. The same rules were added to the global `quality-standards` skill (habits, references, checks PY07, PY08 and MD02) and to `graded-project-guard` (catalogue rows 26-32, a hygiene pass before the cold read).
 
 **Done when:** every deliverable is present and checked.
 **Status:** done (2026-12-18; final state in decisions 7.p7 to 7.p11): both time targets measured and missed (series final3, rebuild 1,240.5 s, month 259 s), independent grading 91.9 of 100 before the last fixes; INC-003 / R26 closed 2026-12-19 (7.p13). Read-only business summary `evidence/phase7_promo_answer_history.txt` (`work/jobs/tools/promo_answer.py`). Improvement built and tested; dry run on the history `evidence/phase7_net_effect_dry_run_history.txt` (74 promotions: 67 OK, 5 another promotion near, 2 no comparison). Table written by the student (run 20261218T031654Z-85c21882, 28.5 s, 4 CPU / 6 GB, `evidence/phase7_net_effect_history_run.log`): equal to the dry run, 74 rows, 27 columns all with a COMMENT, one snapshot. `improvement.md`, `client_memo.md`, REQUIREMENTS 31 of 31 ticked; audit 62 blockers to 20, all false positives (`evidence/phase7_audit_before.log`, `evidence/phase7_audit_after.log`); bundle built from the deliverables only (context, raw run outputs and logs left out), documents first. Cold read (fresh agent, bundle and rubric only): bands full for layout and reasoning, most for the rest. Fixed after it: the bundle (anchors one section off and the END marker mid-file, both from my reordering; cited logs and report JSON now inlined; built by `work/jobs/tools/submission_bundle.py`); the memo ("new, not borrowed" softened to "mostly new", 8 of 67 kept under half; the Black Friday 2024 pending caveat; the six weak sales named by date and category; plain wording for every reference); stale RISK_REGISTER rows (D-1, F-03, F-05, F-06 now measured); data_findings (eleven decoys; 2.8 instead of 1.4 times); ADR-004 consequences (day files); runbook status and known gaps; CLAIMS ratio and 14% bases; `evidence/spark_ui/README.md` maps the rubric's Spark UI folder to the event-log stage files. The 20 audit blockers left are false positives: file names with a dot inside (`scale_3.0x`, `scale_0.03`) cut by the audit's pattern, `spark.sql` read as a file, and references inside the lab's own material, raw stack traces and git-ignored scratch (`evidence/phase7_audit_after.log`). Not done: the history-server screenshots (the event-log text stands in) and a `rollback_to_snapshot` rehearsal. Phase 7 done; the INC-003 orphan removal done 2026-12-19 (7.p13).
 
-*(end of `PHASES.md`, 584 lines)*
+*(end of `PHASES.md`, 585 lines)*
 
 ---
 
@@ -9034,7 +9047,7 @@ from pathlib import Path
 
 import pyarrow.parquet as pq
 
-sys.path.insert(0, "/home/jovyan/work/.alt-libs")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".alt-libs"))   # work/.alt-libs
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import duckdb  # noqa: E402
@@ -10726,7 +10739,7 @@ import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+sys.path.insert(0, str(Path(__file__).resolve().parent))   # work/jobs
 
 import config  # noqa: E402
 from common.logs import get_logger  # noqa: E402
@@ -14128,7 +14141,7 @@ export MSYS2_ARG_CONV_EXCL='*' MSYS_NO_PATHCONV=1
 root=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$root"
 J=/home/jovyan/work/jobs
-T=/home/jovyan/work/tests
+T=/home/jovyan/work/probes
 DS=history
 TEST_MONTH=2026-03          # the month of the final series (runtime_report.md, "Final timed series")
 CSV=evidence/measurements.csv
@@ -14875,7 +14888,7 @@ The table's write.distribution-mode is none and fanout is on (ddl/events_write_l
 adds no shuffle either, and no sort: each task holds whole days and writes them as they come.
 
 Why this keeps the same rows as the old rule (lowest (source_file, row_index) per event_id):
-  * precondition, checked once on the raw data (work/tests/probe_dedupe_precondition.py, evidence/
+  * precondition, checked once on the raw data (work/probes/probe_dedupe_precondition.py, evidence/
     step3_precondition_*.txt): copies of an event_id are identical in every business column, so one
     group per business row is one group per event_id;
   * min(raw_key) = min(file_id * 2^32 + row_index) is the lowest (file_id, row_index), and file_ids
@@ -16660,10 +16673,11 @@ Writes nothing. Edge case: run drill2_make_export.py first, or both paths are mi
 """
 
 import sys
+from pathlib import Path
 
 from pyspark.sql import functions as F
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # work/jobs
 
 import config  # noqa: E402
 import schemas  # noqa: E402
@@ -16699,7 +16713,7 @@ if __name__ == "__main__":
     main()
 ```
 
-*(end of `work/jobs/tools/drill2_silent_read.py`, 49 lines)*
+*(end of `work/jobs/tools/drill2_silent_read.py`, 50 lines)*
 
 ---
 
@@ -16949,9 +16963,10 @@ log (console and work/logs/promo_answer.log). Edge cases: promotions with no com
 import argparse
 import json
 import sys
+from pathlib import Path
 from decimal import Decimal
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # work/jobs
 
 import config  # noqa: E402
 from common.logs import get_logger  # noqa: E402
@@ -17025,7 +17040,7 @@ if __name__ == "__main__":
     main()
 ```
 
-*(end of `work/jobs/tools/promo_answer.py`, 93 lines)*
+*(end of `work/jobs/tools/promo_answer.py`, 94 lines)*
 
 ---
 
@@ -17310,14 +17325,16 @@ def rollback(spark, ns: str, out: Path) -> int:
         table, want = f"{ns}.{name}", before.get(name, {})
         now = current_snapshot(spark, table)
         if want.get("snapshot") is None or now is None:
-            failed.append(name); log.error("FAIL %s: missing (captured %s, now %s)", name, want.get("snapshot"), now)
+            failed.append(name)
+            log.error("FAIL %s: missing (captured %s, now %s)", name, want.get("snapshot"), now)
             continue
         if now != want["snapshot"]:
             try:
                 spark.sql(f"CALL {config.CATALOG}.system.rollback_to_snapshot('{table.split('.', 1)[1]}', {want['snapshot']})")
                 log.info("rolled back %s: %s -> %s", name, now, want["snapshot"])
             except Exception as err:  # noqa: BLE001 - any Iceberg error is a failed rehearsal, reported per table
-                failed.append(name); log.error("FAIL %s: rollback_to_snapshot raised %s", name, err)
+                failed.append(name)
+                log.error("FAIL %s: rollback_to_snapshot raised %s", name, err)
                 continue
         got = table_state(spark, table)
         ok = got == want
@@ -17347,7 +17364,7 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-*(end of `work/jobs/tools/rollback_rehearsal.py`, 113 lines)*
+*(end of `work/jobs/tools/rollback_rehearsal.py`, 115 lines)*
 
 ---
 
@@ -17478,8 +17495,9 @@ not an error; an empty table has no current snapshot.
 import argparse
 import os
 import sys
+from pathlib import Path
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # work/jobs
 
 import config  # noqa: E402
 from common.logs import get_logger  # noqa: E402
@@ -17545,7 +17563,374 @@ if __name__ == "__main__":
     main()
 ```
 
-*(end of `work/jobs/tools/table_history.py`, 79 lines)*
+*(end of `work/jobs/tools/table_history.py`, 80 lines)*
+
+---
+
+<a id="work-probes-probe-dedupe-precondition-py"></a>
+## FILE: `work/probes/probe_dedupe_precondition.py`
+
+```python
+"""One-off precondition for the one-shuffle dedupe (redesign STEP 3). Read only; not part of the pipeline.
+
+    spark-submit /home/jovyan/work/probes/probe_dedupe_precondition.py --dataset dev|history   (exit 0 = holds)
+
+steps/dedupe_events.kept_rows groups valid raw events by every business column and keeps one row per
+group. That equals one row per event_id only if copies of an event_id never differ in a business column:
+    count(distinct event_id) == count(distinct business columns)        (valid rows: id and time not NULL)
+If they differ, the ids whose copies differ are printed with their variants (up to 20) and the exit is 1:
+the dedupe would keep two rows for such an id, so it must not be used until that is decided.
+Profiling saw 0 such ids (data_findings.md F-05: copies identical); this probe's own run output confirms it:
+evidence/step3_precondition_dev.txt and evidence/step3_precondition_history.txt (history: PASS, 107,493,893
+distinct business rows = 107,493,893 distinct event_id). Raw files: the schema gate's list.
+"""
+
+import argparse
+import sys
+from pathlib import Path
+from functools import reduce
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests"))
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
+
+from pyspark.sql import DataFrame  # noqa: E402
+from pyspark.sql import functions as F  # noqa: E402
+
+import config  # noqa: E402
+from schema_gate import run_gate  # noqa: E402
+from steps import dedupe_events, load_events  # noqa: E402
+
+SHOWN = 20
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dataset", required=True, choices=["dev", "history"])
+    args = parser.parse_args()
+    checked, _ = run_gate(config.dataset_dir(args.dataset))
+    files = load_events.files_by_platform(checked)
+    spark = config.spark_session("probe_dedupe_precondition")
+    try:
+        raw = reduce(DataFrame.unionByName,
+                     [load_events.read_platform(spark, files[p], p) for p in load_events.present(files)])
+        valid = raw.where(F.col("event_id").isNotNull() & F.col("event_ts").isNotNull())
+        variants = valid.select(*dedupe_events.BUSINESS).distinct()
+        row = variants.agg(F.count(F.lit(1)).alias("rows"), F.countDistinct("event_id").alias("ids")).first()
+        print(f"PRECONDITION {args.dataset}: distinct business rows {row.rows:,}, distinct event_id {row.ids:,}")
+        if row.rows == row.ids:
+            print("PASS copies of an event_id are identical in every business column")
+            return 0
+        bad = variants.groupBy("event_id").count().where(F.col("count") > 1).select("event_id").limit(SHOWN)
+        for r in variants.join(bad, "event_id").orderBy("event_id").collect():
+            print("DIFFERS", r.asDict())
+        print("FAIL the one-shuffle dedupe would keep more than one row for the ids above")
+        return 1
+    finally:
+        spark.stop()
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+*(end of `work/probes/probe_dedupe_precondition.py`, 60 lines)*
+
+---
+
+<a id="work-probes-probe-row-identity-py"></a>
+## FILE: `work/probes/probe_row_identity.py`
+
+```python
+"""Redesign probes P2 and P3 (read only). Exit 0 = both pass.
+
+    spark-submit /home/jovyan/work/probes/probe_row_identity.py --dataset history
+
+P2 row identity: on 3 raw event files (the largest old-platform file, the largest and the smallest
+new-platform file), read twice, _metadata.row_index must exist, start at 0, be contiguous (distinct
+count = rows = max + 1, equal to the gate's footer count) and give the same (row_index, row hash)
+pairs on both reads.
+P3 tie-break safety: file_id = row_number() over (order by source_file) on the gate's event-file list,
+computed by Spark so the order is Spark's string order. On the duplicate candidates only (valid rows
+whose xxhash64(event_id) is seen more than once), the old keep rule (order by source_file, source_row)
+and the new one (order by file_id, row_index) must keep exactly the same raw rows: 0 differences.
+"""
+
+import argparse
+import sys
+from pathlib import Path
+from functools import reduce
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests"))
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
+
+from pyspark.sql import DataFrame, Window  # noqa: E402
+from pyspark.sql import functions as F  # noqa: E402
+
+import config  # noqa: E402
+from schema_gate import run_gate  # noqa: E402
+from steps import load_events  # noqa: E402
+
+
+def p2(spark, checked) -> list[str]:
+    old = [c for c in checked if c.source == "events_old"]
+    new = sorted((c for c in checked if c.source == "events_new"), key=lambda c: c.rows)
+    picks = [("old", max(old, key=lambda c: c.rows)), ("new", new[-1]), ("new", new[0])]
+    fails = []
+    for platform, c in picks:
+        def read() -> DataFrame:
+            raw = spark.read.schema(load_events.RAW_SCHEMAS[platform]).parquet(c.path)
+            return raw.select(F.col("_metadata.row_index").alias("ri"), F.xxhash64(*raw.columns).alias("h"))
+        a, b = read(), read()
+        s = a.agg(F.count(F.lit(1)).alias("n"), F.countDistinct("ri").alias("d"),
+                  F.min("ri").alias("lo"), F.max("ri").alias("hi")).first()
+        differ = a.exceptAll(b).count() + b.exceptAll(a).count()
+        ok = s.lo == 0 and s.n == s.d == s.hi + 1 == c.rows and differ == 0
+        print(f"P2 {'PASS' if ok else 'FAIL'} {platform} {c.path.split('/data/', 1)[-1]}: rows {s.n} (gate {c.rows}), "
+              f"distinct row_index {s.d}, min {s.lo}, max {s.hi}, rows differing between reads {differ}")
+        if not ok:
+            fails.append(c.path)
+    return fails
+
+
+def p3(spark, checked) -> int:
+    files = spark.createDataFrame([("file:" + c.path,) for c in checked if c.source.startswith("events_")],
+                                  "source_file string")
+    ids = files.withColumn("file_id", F.row_number().over(Window.orderBy("source_file")))
+    by = load_events.files_by_platform(checked)
+    events = reduce(DataFrame.unionByName, [load_events.read_platform(spark, by[p], p)
+                                                        for p in load_events.present(by)])
+    valid = events.where(F.col("event_id").isNotNull() & F.col("event_ts").isNotNull())
+    h = valid.select(F.xxhash64("event_id").alias("_h"))
+    repeated = h.groupBy("_h").count().where("count > 1").select("_h")
+    pre = valid.withColumn("_h", F.xxhash64("event_id")).join(F.broadcast(repeated), "_h", "left_semi")
+    cand = pre.join(F.broadcast(ids), "source_file").select("event_id", "source_file", "source_row", "file_id")
+    unmatched = pre.count() - cand.count()          # a path missing from the file list would drop rows silently
+    old_w = Window.partitionBy("event_id").orderBy("source_file", "source_row")
+    new_w = Window.partitionBy("event_id").orderBy("file_id", "source_row")
+    ranked = cand.withColumn("o", F.row_number().over(old_w)).withColumn("n", F.row_number().over(new_w))
+    s = ranked.agg(F.count(F.lit(1)).alias("rows"), F.countDistinct("event_id").alias("ids"),
+                   F.sum(F.when(F.col("o") == 1, 1).otherwise(0)).alias("kept"),
+                   F.sum(F.when((F.col("o") == 1) != (F.col("n") == 1), 1).otherwise(0)).alias("diff")).first()
+    n_files = ids.count()
+    print(f"P3 {'PASS' if s['diff'] == 0 and unmatched == 0 else 'FAIL'}: {n_files} event files numbered; candidates {s['rows']:,} rows "
+          f"of {s['ids']:,} event_ids; kept {s['kept']:,}; rows kept by one rule and not the other {s['diff']}; candidate rows without a file_id {unmatched}")
+    return s["diff"] + unmatched
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dataset", required=True, choices=sorted(config.NAMESPACES))
+    ds = ap.parse_args().dataset
+    spark = config.spark_session(f"probe_row_identity_{ds}")
+    checked, _ = run_gate(config.dataset_dir(ds))
+    bad = p2(spark, checked)
+    diff = p3(spark, checked)
+    print("PASS" if not bad and diff == 0 else "FAIL")
+    return 0 if not bad and diff == 0 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+*(end of `work/probes/probe_row_identity.py`, 90 lines)*
+
+---
+
+<a id="work-probes-probe-two-spec-compaction-py"></a>
+## FILE: `work/probes/probe_two_spec_compaction.py`
+
+```python
+"""Probe: why does maintenance rewrite single-file old months once a table has two partition specs? (Phase 7, A4)
+
+Writes only to a throwaway Iceberg catalog under work/scratch/phase7/probecat (never the lake); each table
+is dropped with PURGE. Usage (prints its findings; exit 0 = the probe ran):
+
+    spark-submit /home/jovyan/work/probes/probe_two_spec_compaction.py
+
+Known (runtime_report.md, "Mid-lab change: maintenance with two partition specs"): on the history, the
+month-spec compaction rewrote all 32 old files into 27, months that already had one file included; in
+Phase 3 (one spec) single-file months were left alone. Cause was a [guess].
+
+Hypothesis H (written before running): with output-spec-id set to the old spec while the table's default
+spec is the new one, Iceberg plans the file groups by the partition of the table's default spec, not of
+each file's own spec. Old files then have no day value, fall into one group together, that group has
+>= min-input-files files, and every old file is rewritten.
+
+Same data in two tables: months 2025-11, 2025-12, 2026-01 with one file each, 2026-02 with two files.
+  T1 one spec (months) -> maintain_tables.compact()
+  T2 months, then REPLACE PARTITION FIELD months -> days, then maintain_tables.compact()
+  T3 as T2, but rewrite_data_files called once per old month (where = that month), output-spec-id 0
+  T4 as T2, plus two day-spec files on 2026-03-10 (both specs hold files: compact()'s two-spec path)
+Per table: the old months whose files changed (rewritten), and the files per month after.
+H predicts: T1 rewrites only 2026-02; T2 rewrites all four months; T3 rewrites only 2026-02; T4 rewrites
+all four old months (and 2026-03).
+Run 1 (2026-12-18) found more than H: in T2, with only old-spec files, compact() took its one-spec path
+and wrote every old month into the day spec (specs after [1]). T4 was added for the two-spec path.
+"""
+
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests"))
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
+
+from pyspark.sql import functions as F  # noqa: E402
+
+import config  # noqa: E402
+import lake_files  # noqa: E402
+import maintain_tables  # noqa: E402
+
+CATALOG, WAREHOUSE = "p7probe", "/home/jovyan/work/scratch/phase7/probecat"
+FILES = (("2025-11-10", 1), ("2025-12-10", 1), ("2026-01-10", 1), ("2026-02-10", 2))
+
+
+def build(spark, table: str, evolve: bool, new_files: int = 0) -> None:
+    spark.sql(f"CREATE TABLE {table} (id BIGINT, ts TIMESTAMP) USING iceberg PARTITIONED BY (months(ts)) "
+              f"TBLPROPERTIES ('format-version' = '2')")
+    for day, n_files in FILES:
+        for _ in range(n_files):
+            (spark.range(50).withColumn("ts", F.to_timestamp(F.lit(f"{day} 12:00:00")))
+             .coalesce(1).writeTo(table).append())
+    if evolve:
+        spark.sql(f"ALTER TABLE {table} REPLACE PARTITION FIELD months(ts) WITH days(ts)")
+    for _ in range(new_files):
+        (spark.range(50).withColumn("ts", F.to_timestamp(F.lit("2026-03-10 12:00:00")))
+         .coalesce(1).writeTo(table).append())
+
+
+def per_month_rewrite(spark, table: str) -> list[dict]:
+    """T3: one rewrite_data_files call per old month, into the old spec."""
+    out = []
+    for day, _ in FILES:
+        month = day[:7]
+        where = f"ts >= TIMESTAMP '{month}-01 00:00:00' AND ts <= TIMESTAMP '{month}-28 23:59:59'"   # data is on day 10
+        out += maintain_tables._rewrite(spark, table, where, 0)
+    return out
+
+
+def observe(spark, table: str, label: str, compact) -> None:
+    before = {f["file_path"]: f["month"] for f in lake_files.files(spark, table)}
+    result = compact(spark, table)
+    after = lake_files.files(spark, table)
+    kept = {f["file_path"] for f in after} & set(before)
+    rewritten = sorted({m for p, m in before.items() if p not in kept})
+    per_month = {}
+    for f in after:
+        per_month[f["month"]] = per_month.get(f["month"], 0) + 1
+    print(f"{label}: months rewritten {rewritten}; files per month after {dict(sorted(per_month.items()))}; "
+          f"specs after {sorted({f['spec_id'] for f in after})}; procedure result {result}")
+
+
+def main() -> int:
+    spark = config.spark_session("probe_two_spec_compaction")
+    spark.conf.set(f"spark.sql.catalog.{CATALOG}", "org.apache.iceberg.spark.SparkCatalog")
+    spark.conf.set(f"spark.sql.catalog.{CATALOG}.type", "hadoop")
+    spark.conf.set(f"spark.sql.catalog.{CATALOG}.warehouse", WAREHOUSE)
+    spark.sql(f"CREATE NAMESPACE IF NOT EXISTS {CATALOG}.db")
+    stamp = int(time.time())
+    tables = [f"{CATALOG}.db.t{i}_{stamp}" for i in (1, 2, 3, 4)]
+    try:
+        build(spark, tables[0], evolve=False)
+        observe(spark, tables[0], "T1 one spec, compact()", maintain_tables.compact)
+        build(spark, tables[1], evolve=True)
+        observe(spark, tables[1], "T2 two specs, compact()", maintain_tables.compact)
+        build(spark, tables[2], evolve=True)
+        observe(spark, tables[2], "T3 two specs, one call per month", per_month_rewrite)
+        build(spark, tables[3], evolve=True, new_files=2)
+        observe(spark, tables[3], "T4 both specs hold files, compact()", maintain_tables.compact)
+    finally:
+        for t in tables:
+            spark.sql(f"DROP TABLE IF EXISTS {t} PURGE")
+        spark.stop()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+*(end of `work/probes/probe_two_spec_compaction.py`, 108 lines)*
+
+---
+
+<a id="work-probes-probe-write-floor-py"></a>
+## FILE: `work/probes/probe_write_floor.py`
+
+```python
+"""Redesign probe P1: the cost of writing the events table on its own (WRITES lake.scratch only).
+
+    spark-submit /home/jovyan/work/probes/probe_write_floor.py --dataset history [--keep]
+
+Reads the already clean curated events ({ns}.events, every column) and writes every row into
+lake.scratch.write_probe, created empty with the same schema, partition spec and write.* table
+properties as {ns}.events, through the same call the build uses (common.lake.replace_all). Prints
+the write's wall seconds (the action only, Spark already started), the snapshot summary (records,
+files, bytes) and the Spark application id (for the event log). Then drops the probe table with
+PURGE, unless --keep (for the layout branch). Never touches {ns}: lake.scratch is created for probes.
+Decision rule (plan, risk controls): write <= 450 s proceed; > 450 s run the layout branch first.
+Edge cases: an existing write_probe (a failed earlier probe) is dropped first; a failed write leaves
+the probe table for inspection and exits 1.
+"""
+
+import argparse
+import sys
+from pathlib import Path
+import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests"))
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
+
+import config  # noqa: E402
+from common.lake import replace_all  # noqa: E402
+
+PROBE = "lake.scratch.write_probe"
+
+
+def create_like(spark, source: str) -> None:
+    props = {r.key: r.value for r in spark.sql(f"SHOW TBLPROPERTIES {source}").collect()
+             if r.key.startswith("write.") or r.key == "format-version"}
+    part = [r.data_type for r in spark.sql(f"DESCRIBE TABLE EXTENDED {source}").collect()
+            if r.col_name.startswith("Part ")]                     # e.g. ['days(event_ts)']
+    if not part:
+        raise RuntimeError(f"{source} reports no partition field; the probe would not match the build")
+    cols = ", ".join(f"`{f.name}` {f.dataType.simpleString()}" for f in spark.table(source).schema.fields)
+    tbl = ", ".join(f"'{k}' = '{v}'" for k, v in sorted(props.items()))
+    spark.sql("CREATE NAMESPACE IF NOT EXISTS lake.scratch")
+    spark.sql(f"DROP TABLE IF EXISTS {PROBE} PURGE")
+    spark.sql(f"CREATE TABLE {PROBE} ({cols}) USING iceberg PARTITIONED BY ({', '.join(part)}) "
+              f"TBLPROPERTIES ({tbl})")
+    print(f"P1 probe table: partitioned by {part}; properties {props}")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dataset", required=True, choices=sorted(config.NAMESPACES))
+    ap.add_argument("--keep", action="store_true", help="keep the probe table for the layout branch")
+    args = ap.parse_args()
+    spark = config.spark_session(f"probe_write_floor_{args.dataset}")
+    source = f"{config.namespace(args.dataset)}.events"
+    create_like(spark, source)
+    print(f"P1 application id {spark.sparkContext.applicationId}")
+    t0 = time.monotonic()
+    replace_all(spark.table(source), PROBE)
+    seconds = time.monotonic() - t0
+    summary = spark.sql(f"SELECT summary FROM {PROBE}.snapshots ORDER BY committed_at DESC LIMIT 1").first()[0]
+    keys = ("added-records", "added-data-files", "added-files-size")
+    print(f"P1 write seconds {seconds:.1f}; " + ", ".join(f"{k} {summary.get(k)}" for k in keys))
+    print(f"P1 {'PROCEED (<= 450 s)' if seconds <= 450 else 'LAYOUT BRANCH (> 450 s)'}")
+    if not args.keep:
+        spark.sql(f"DROP TABLE {PROBE} PURGE")
+        print(f"P1 dropped {PROBE}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+*(end of `work/probes/probe_write_floor.py`, 69 lines)*
 
 ---
 
@@ -17887,6 +18272,39 @@ submit() {
 ```
 
 *(end of `work/run/_lib.sh`, 58 lines)*
+
+---
+
+<a id="work-run-golden-to-evidence-sh"></a>
+## FILE: `work/run/golden_to_evidence.sh`
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+# golden_to_evidence.sh: copy a golden snapshot from work/reports/golden/ to evidence/golden/ (host only).
+#
+#   bash work/run/golden_to_evidence.sh dev|history
+#
+# work/tests/golden_snapshot.py writes the golden inside the container, where evidence/ is not mounted.
+# This copies both files of one dataset to evidence/golden/ and refuses to overwrite either: the golden
+# is taken once, and the copy in evidence/ is the one check_golden's results are judged against.
+source "$(dirname "$0")/_lib.sh"
+
+need_dataset "${1:-}"
+ds=$1
+mkdir -p evidence/golden
+for name in "$ds.json" "${ds}_promo_performance.json"; do
+  src="work/reports/golden/$name" dst="evidence/golden/$name"
+  [[ -f $src ]] || { log "ERROR: $src missing; run work/tests/golden_snapshot.py --dataset $ds first"; exit 1; }
+  [[ -e $dst ]] && { log "REFUSED: $dst exists; the golden is taken once"; exit 1; }
+done
+for name in "$ds.json" "${ds}_promo_performance.json"; do
+  cp -p "work/reports/golden/$name" "evidence/golden/$name"
+  log "copied work/reports/golden/$name -> evidence/golden/$name"
+done
+```
+
+*(end of `work/run/golden_to_evidence.sh`, 23 lines)*
 
 ---
 
@@ -74862,10 +75280,19 @@ set -euo pipefail
 # their own (PIPELINE.md, "Tests"). Runs every check, then fails if any failed.
 source "$(dirname "$0")/_lib.sh"
 
-CHECKS=(check_classify_events check_classify_order_lines check_classify_corrections check_merge_corrections
-        check_promo_performance check_promo_net_effect check_file_numbers check_file_fingerprints
-        check_maintain_tables check_compaction_keeps_old_spec check_replicate_history
-        check_build_order check_gate_report_on_failure)
+# Discovered, not listed: every work/tests/check_*.py says on its first line "# suite: no-lake" or
+# "# suite: lake". A check with neither stops the run, so a new check cannot be silently left out.
+unmarked=()
+CHECKS=()
+for f in work/tests/check_*.py; do
+  case $(head -n 1 "$f") in
+    "# suite: no-lake"*) CHECKS+=("$(basename "$f" .py)") ;;
+    "# suite: lake"*) ;;
+    *) unmarked+=("$f") ;;
+  esac
+done
+if (( ${#unmarked[@]} )); then log "ERROR: no '# suite:' first line in: ${unmarked[*]}"; exit 2; fi
+if (( ! ${#CHECKS[@]} )); then log "ERROR: no no-lake checks found under work/tests"; exit 2; fi
 no_spark_job
 failed=()
 for c in "${CHECKS[@]}"; do
@@ -74875,7 +75302,7 @@ if (( ${#failed[@]} )); then log "FAIL ${#failed[@]} of ${#CHECKS[@]}: ${failed[
 log "PASS ${#CHECKS[@]} of ${#CHECKS[@]}"
 ```
 
-*(end of `work/run/tests.sh`, 22 lines)*
+*(end of `work/run/tests.sh`, 31 lines)*
 
 ---
 
@@ -74883,6 +75310,7 @@ log "PASS ${#CHECKS[@]} of ${#CHECKS[@]}"
 ## FILE: `work/tests/check_build_order.py`
 
 ```python
+# suite: no-lake (run by work/run/tests.sh)
 """A full build writes events before products and promotions (drill 1 follow-up). No lake access, no Spark job.
 
     spark-submit /home/jovyan/work/tests/check_build_order.py     (exit 0 = pass)
@@ -74899,6 +75327,8 @@ a full rebuild and as --from-step events / order_lines. Expected (written before
       (products and promotions came first)
   o2  --from-step events: products and promotions reused (not loaded), events then order_lines
   o3  --from-step order_lines: events, products and promotions all reused; order_lines loaded
+  o4  the cases cover every value of build_history.LOAD_STEPS, so a step added later fails this check
+      until its expected order is written here
 """
 
 import sys
@@ -74906,7 +75336,7 @@ from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 import build_history as bh  # noqa: E402
 
@@ -74949,6 +75379,9 @@ def main() -> int:
                                "promo"]),
     }
     failures = []
+    covered = {from_step for from_step, _ in cases.values()}
+    if covered != set(bh.LOAD_STEPS):
+        failures.append(f"o4: cases cover {sorted(covered)}, LOAD_STEPS is {list(bh.LOAD_STEPS)}")
     for name, (from_step, want) in cases.items():
         got = run(from_step)
         if got != want:
@@ -74963,7 +75396,7 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-*(end of `work/tests/check_build_order.py`, 78 lines)*
+*(end of `work/tests/check_build_order.py`, 84 lines)*
 
 ---
 
@@ -74971,6 +75404,7 @@ if __name__ == "__main__":
 ## FILE: `work/tests/check_change_request.py`
 
 ```python
+# suite: lake (reads a built lake; run on its own, PIPELINE.md "Tests")
 """Proof for Phase 5 (the mid-lab change): the tables change without rewriting history (read only).
 
     spark-submit /home/jovyan/work/tests/check_change_request.py <mode> --dataset dev|history [--month 2026-02]
@@ -75008,7 +75442,7 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import SparkSession  # noqa: E402
 from pyspark.sql import functions as F  # noqa: E402
@@ -75161,7 +75595,7 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-*(end of `work/tests/check_change_request.py`, 188 lines)*
+*(end of `work/tests/check_change_request.py`, 189 lines)*
 
 ---
 
@@ -75169,6 +75603,7 @@ if __name__ == "__main__":
 ## FILE: `work/tests/check_classify_corrections.py`
 
 ```python
+# suite: no-lake (run by work/run/tests.sh)
 """Crafted-row test of steps.apply_corrections: typing, classification and stop rules. In memory only.
 
     spark-submit /home/jovyan/work/tests/check_classify_corrections.py     (exit 0 = pass)
@@ -75206,7 +75641,7 @@ Stop cases (each added alone -> CorrectionsStopError):
 
 import sys
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import functions as F  # noqa: E402
 
@@ -75295,7 +75730,7 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-*(end of `work/tests/check_classify_corrections.py`, 124 lines)*
+*(end of `work/tests/check_classify_corrections.py`, 125 lines)*
 
 ---
 
@@ -75303,6 +75738,7 @@ if __name__ == "__main__":
 ## FILE: `work/tests/check_classify_equals_reference.py`
 
 ```python
+# suite: lake (reads a built lake; run on its own, PIPELINE.md "Tests")
 """Proof for tuning fix 2a: ranking only hash candidates gives the same outcome for every raw event.
 
 Read only (nothing written to the lake). Usage (exit 0 = pass):
@@ -75342,9 +75778,8 @@ reference is the old full sort (~15 min), so the history is covered by the build
 import argparse
 import re
 import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from functools import reduce  # noqa: E402
 
@@ -75489,6 +75924,7 @@ if __name__ == "__main__":
 ## FILE: `work/tests/check_classify_events.py`
 
 ```python
+# suite: no-lake (run by work/run/tests.sh)
 """Crafted-row test of steps.load_events.classify and the unknown-name guard. In memory only.
 
     spark-submit /home/jovyan/work/tests/check_classify_events.py     (exit 0 = pass)
@@ -75520,7 +75956,7 @@ Before fix 2a, classify takes no id_hash argument, so this test fails with a Typ
 
 import sys
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import functions as F  # noqa: E402
 
@@ -75628,7 +76064,7 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-*(end of `work/tests/check_classify_events.py`, 137 lines)*
+*(end of `work/tests/check_classify_events.py`, 138 lines)*
 
 ---
 
@@ -75636,6 +76072,7 @@ if __name__ == "__main__":
 ## FILE: `work/tests/check_classify_order_lines.py`
 
 ```python
+# suite: no-lake (run by work/run/tests.sh)
 """Crafted-row test of steps.load_order_lines.classify and its stop rules. In memory only.
 
     spark-submit /home/jovyan/work/tests/check_classify_order_lines.py     (exit 0 = pass)
@@ -75667,7 +76104,7 @@ Stop cases (each alone added to the kept rows -> OrderLinesStopError):
 
 import sys
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import functions as F  # noqa: E402
 
@@ -75785,7 +76222,7 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-*(end of `work/tests/check_classify_order_lines.py`, 147 lines)*
+*(end of `work/tests/check_classify_order_lines.py`, 148 lines)*
 
 ---
 
@@ -75793,6 +76230,7 @@ if __name__ == "__main__":
 ## FILE: `work/tests/check_compaction_keeps_old_spec.py`
 
 ```python
+# suite: no-lake (run by work/run/tests.sh)
 """Does maintenance compaction keep old months in their own partition spec after partition evolution?
 
 Writes only to a throwaway Iceberg catalog under work/scratch/phase5/testcat (never the lake); each
@@ -75822,9 +76260,8 @@ Added 2026-12-18 (Phase 7, A4; evidence/phase7_two_spec_compaction_probe.txt): m
 
 import sys
 import time
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import functions as F  # noqa: E402
 
@@ -75943,6 +76380,7 @@ if __name__ == "__main__":
 ## FILE: `work/tests/check_duckdb_equals_spark.py`
 
 ```python
+# suite: lake (reads a built lake; run on its own, PIPELINE.md "Tests")
 """The single-machine competitor gives Spark's promotion table exactly (PHASES.md item 4d, decision 4.d1).
 
     spark-submit /home/jovyan/work/tests/check_duckdb_equals_spark.py --dataset dev \
@@ -75964,7 +76402,7 @@ import sys
 from decimal import Decimal
 from pathlib import Path
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 import config  # noqa: E402
 
@@ -76033,7 +76471,7 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-*(end of `work/tests/check_duckdb_equals_spark.py`, 88 lines)*
+*(end of `work/tests/check_duckdb_equals_spark.py`, 89 lines)*
 
 ---
 
@@ -76041,6 +76479,7 @@ if __name__ == "__main__":
 ## FILE: `work/tests/check_file_fingerprints.py`
 
 ```python
+# suite: no-lake (run by work/run/tests.sh)
 """Per-file fingerprints find every file whose landed rows differ from its raw rows (redesign STEP 4).
 
 No lake access. Usage (exit 0 = pass):
@@ -76067,9 +76506,8 @@ always for a file that does not balance) is the check for that case.
 """
 
 import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 import config  # noqa: E402
 from steps import file_fingerprints as fp  # noqa: E402
@@ -76135,6 +76573,7 @@ if __name__ == "__main__":
 ## FILE: `work/tests/check_file_numbers.py`
 
 ```python
+# suite: no-lake (run by work/run/tests.sh)
 """Crafted-row test of the reconciliation's raw file numbering (tuning fix 3b). In memory only.
 
     spark-submit /home/jovyan/work/tests/check_file_numbers.py     (exit 0 = pass)
@@ -76151,9 +76590,8 @@ Cases (expected outcome written before running), through reconcile.scoped_id_che
 """
 
 import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import functions as F  # noqa: E402
 
@@ -76240,6 +76678,7 @@ if __name__ == "__main__":
 ## FILE: `work/tests/check_gate_report_on_failure.py`
 
 ```python
+# suite: no-lake (run by work/run/tests.sh)
 """A failed schema gate leaves a report file naming every problem (drill 2 follow-up). No lake access.
 
     spark-submit /home/jovyan/work/tests/check_gate_report_on_failure.py     (exit 0 = pass)
@@ -76264,7 +76703,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 import build_history  # noqa: E402
 import config  # noqa: E402
@@ -76342,7 +76781,7 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-*(end of `work/tests/check_gate_report_on_failure.py`, 100 lines)*
+*(end of `work/tests/check_gate_report_on_failure.py`, 101 lines)*
 
 ---
 
@@ -76350,6 +76789,7 @@ if __name__ == "__main__":
 ## FILE: `work/tests/check_golden.py`
 
 ```python
+# suite: lake (reads a built lake; run on its own, PIPELINE.md "Tests")
 """Compare the current curated tables with the golden fingerprints (read only). Exit 0 = PASS.
 
     spark-submit /home/jovyan/work/tests/check_golden.py --dataset dev [--skip-detail]
@@ -76366,8 +76806,7 @@ import argparse
 import json
 import sys
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
-sys.path.insert(0, "/home/jovyan/work/tests")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 import config  # noqa: E402
 from golden_fingerprints import fingerprints, promo_rows  # noqa: E402
@@ -76431,6 +76870,7 @@ if __name__ == "__main__":
 ## FILE: `work/tests/check_golden_detects_changes.py`
 
 ```python
+# suite: lake (reads a built lake; run on its own, PIPELINE.md "Tests")
 """check_golden's comparison must FAIL on any changed count, hash, missing group or promo row (no Spark).
 
     spark-submit /home/jovyan/work/tests/check_golden_detects_changes.py --dataset dev   # exit 0 = every change caught
@@ -76440,8 +76880,7 @@ import copy
 import json
 import sys
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
-sys.path.insert(0, "/home/jovyan/work/tests")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from check_golden import compare_groups, compare_promo  # noqa: E402
 from golden_snapshot import GOLDEN_DIR  # noqa: E402
@@ -76451,20 +76890,24 @@ def cases(gold: dict) -> list[tuple[str, dict]]:
     key = sorted(gold["events"])[0]
     out = []
     for field, value in (("n", -1), ("business", "0"), ("lineage", "0"), ("detail", "x")):
-        c = copy.deepcopy(gold["events"]); c[key][field] = value
+        c = copy.deepcopy(gold["events"])
+        c[key][field] = value
         out.append((f"events {key} {field} changed", c))
-    c = copy.deepcopy(gold["events"]); del c[key]
+    c = copy.deepcopy(gold["events"])
+    del c[key]
     out.append((f"events {key} missing", c))
     return out
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(); ap.add_argument("--dataset", required=True)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dataset", required=True)
     ds = ap.parse_args().dataset
     gold = json.loads((GOLDEN_DIR / f"{ds}.json").read_text(encoding="utf-8"))["fingerprints"]
     promo = json.loads((GOLDEN_DIR / f"{ds}_promo_performance.json").read_text(encoding="utf-8"))
     missed = [name for name, now in cases(gold) if not compare_groups("events", gold["events"], now, False)]
-    changed = copy.deepcopy(promo); changed[0]["views"] = "-1"
+    changed = copy.deepcopy(promo)
+    changed[0]["views"] = "-1"
     if not compare_promo(promo, changed):
         missed.append("promo_performance row changed")
     if compare_groups("events", gold["events"], gold["events"], False) or compare_promo(promo, promo):
@@ -76477,7 +76920,7 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-*(end of `work/tests/check_golden_detects_changes.py`, 44 lines)*
+*(end of `work/tests/check_golden_detects_changes.py`, 48 lines)*
 
 ---
 
@@ -76485,6 +76928,7 @@ if __name__ == "__main__":
 ## FILE: `work/tests/check_maintain_tables.py`
 
 ```python
+# suite: no-lake (run by work/run/tests.sh)
 """Integration check of maintain_tables.py on a throwaway table (PHASES.md step 7).
 
     spark-submit /home/jovyan/work/tests/check_maintain_tables.py      (exit 0 = pass)
@@ -76509,7 +76953,7 @@ import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import functions as F  # noqa: E402
 
@@ -76612,7 +77056,7 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-*(end of `work/tests/check_maintain_tables.py`, 125 lines)*
+*(end of `work/tests/check_maintain_tables.py`, 126 lines)*
 
 ---
 
@@ -76620,6 +77064,7 @@ if __name__ == "__main__":
 ## FILE: `work/tests/check_merge_corrections.py`
 
 ```python
+# suite: no-lake (run by work/run/tests.sh)
 """Integration check of steps.apply_corrections: the real tag, MERGE, writes and time-travel verify.
 
     spark-submit /home/jovyan/work/tests/check_merge_corrections.py     (exit 0 = pass)
@@ -76660,7 +77105,7 @@ from collections import namedtuple
 from decimal import Decimal
 from pathlib import Path
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import functions as F  # noqa: E402
 
@@ -76844,7 +77289,7 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-*(end of `work/tests/check_merge_corrections.py`, 222 lines)*
+*(end of `work/tests/check_merge_corrections.py`, 223 lines)*
 
 ---
 
@@ -76852,6 +77297,7 @@ if __name__ == "__main__":
 ## FILE: `work/tests/check_month_equals_rebuild.py`
 
 ```python
+# suite: lake (reads a built lake; run on its own, PIPELINE.md "Tests")
 """Proof that a single-month reprocess gives the same result as a full rebuild (PHASES.md 6.8).
 
 Read only: it queries the lake and writes its own capture files to work/reports/. Usage, in order:
@@ -76900,7 +77346,7 @@ import argparse
 import json
 import sys
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import DataFrame, SparkSession  # noqa: E402
 from pyspark.sql import functions as F  # noqa: E402
@@ -77094,7 +77540,7 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-*(end of `work/tests/check_month_equals_rebuild.py`, 240 lines)*
+*(end of `work/tests/check_month_equals_rebuild.py`, 241 lines)*
 
 ---
 
@@ -77102,6 +77548,7 @@ if __name__ == "__main__":
 ## FILE: `work/tests/check_promo_net_effect.py`
 
 ```python
+# suite: no-lake (run by work/run/tests.sh)
 """Crafted-row test of the improvement: does a promotion's gain survive outside its window? In memory only.
 
     spark-submit /home/jovyan/work/tests/check_promo_net_effect.py     (exit 0 = pass)
@@ -77139,7 +77586,7 @@ from datetime import date, datetime as dt
 from decimal import Decimal as D
 from pathlib import Path
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 import config  # noqa: E402
 from steps.promo_net_effect import net_effect  # noqa: E402
@@ -77251,7 +77698,7 @@ print("PASS: net effect on 4 crafted promotions (clean, outside the history, no 
       "margin; DDL columns match")
 ```
 
-*(end of `work/tests/check_promo_net_effect.py`, 147 lines)*
+*(end of `work/tests/check_promo_net_effect.py`, 148 lines)*
 
 ---
 
@@ -77259,6 +77706,7 @@ print("PASS: net effect on 4 crafted promotions (clean, outside the history, no 
 ## FILE: `work/tests/check_promo_performance.py`
 
 ```python
+# suite: no-lake (run by work/run/tests.sh)
 """Crafted-row test of the promotion lift (step 5): window choice, window measures, lift. In memory only.
 
     spark-submit /home/jovyan/work/tests/check_promo_performance.py     (exit 0 = pass)
@@ -77305,7 +77753,7 @@ import sys
 from datetime import date, datetime as dt, timedelta
 from decimal import Decimal as D
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 import config  # noqa: E402
 from steps.promo_performance import coded_measures, summarise, window_measures  # noqa: E402
@@ -77539,7 +77987,7 @@ print("PASS: choose_windows 9 promotions + data starting late + 3 stops; measure
       "on 4 crafted promotions (empty and shared windows); unknown products stop; DDL columns match")
 ```
 
-*(end of `work/tests/check_promo_performance.py`, 278 lines)*
+*(end of `work/tests/check_promo_performance.py`, 279 lines)*
 
 ---
 
@@ -77547,6 +77995,7 @@ print("PASS: choose_windows 9 promotions + data starting late + 3 stops; measure
 ## FILE: `work/tests/check_read_lists_on_driver.py`
 
 ```python
+# suite: lake (reads a built lake; run on its own, PIPELINE.md "Tests")
 """Proof for tuning fix 3: reading the gate's file list starts no Spark listing job.
 
 Read only (nothing written to the lake). Usage (exit 0 = pass):
@@ -77571,9 +78020,8 @@ Checks, each printed OK or FAIL:
 import argparse
 import sys
 from functools import reduce
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import DataFrame  # noqa: E402
 from pyspark.sql import functions as F  # noqa: E402
@@ -77665,6 +78113,7 @@ if __name__ == "__main__":
 ## FILE: `work/tests/check_replicate_history.py`
 
 ```python
+# suite: no-lake (run by work/run/tests.sh)
 """Check of tools/replicate_history.py (PHASES.md item 4b), written before the tool.
 
     spark-submit /home/jovyan/work/tests/check_replicate_history.py      (exit 0 = pass; no Spark job runs)
@@ -77695,7 +78144,7 @@ import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 import config  # noqa: E402
 import schema_gate  # noqa: E402
@@ -77825,7 +78274,7 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-*(end of `work/tests/check_replicate_history.py`, 158 lines)*
+*(end of `work/tests/check_replicate_history.py`, 159 lines)*
 
 ---
 
@@ -77833,6 +78282,7 @@ if __name__ == "__main__":
 ## FILE: `work/tests/check_scale_copy.py`
 
 ```python
+# suite: lake (reads a built lake; run on its own, PIPELINE.md "Tests")
 """Read-only check of a replicated copy against its source (PHASES.md item 4c).
 
     spark-submit /home/jovyan/work/tests/check_scale_copy.py --src history --dst scale_3.0x [--sample 40]
@@ -77854,7 +78304,7 @@ import sys
 
 import pyarrow.parquet as pq
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 import config  # noqa: E402
 import schema_gate  # noqa: E402
@@ -77927,7 +78377,7 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-*(end of `work/tests/check_scale_copy.py`, 92 lines)*
+*(end of `work/tests/check_scale_copy.py`, 93 lines)*
 
 ---
 
@@ -78069,15 +78519,15 @@ def promo_rows(spark: SparkSession, ns: str) -> list[dict]:
 Writes work/reports/golden/<dataset>.json (fingerprints, snapshot ids, schemas) and
 work/reports/golden/<dataset>_promo_performance.json (every row). Refuses to overwrite an existing
 golden file: the golden is taken once, from the tables built by the code at tag pre-redesign.
-Copy both to evidence/golden/ on the host (evidence/ is not mounted in the container).
+Copy both to evidence/golden/ with `bash work/run/golden_to_evidence.sh <dataset>` on the host (evidence/ is
+not mounted in the container); that script refuses to overwrite an existing golden.
 """
 
 import argparse
 import json
 import sys
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
-sys.path.insert(0, "/home/jovyan/work/tests")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 import config  # noqa: E402
 from golden_fingerprints import fingerprints, promo_rows  # noqa: E402
@@ -78086,6 +78536,11 @@ GOLDEN_DIR = config.REPORT_DIR / "golden"
 TABLES = ("events", "order_lines", "rejects", "corrections_applied", "promo_performance",
           "promo_windows", "promotions", "products")
 
+
+
+def main_snapshot(spark, ns: str, table: str) -> int:
+    """The snapshot id the table's `main` branch points at."""
+    return spark.sql(f"SELECT snapshot_id FROM {ns}.{table}.refs WHERE name = 'main'").first()[0]
 
 def main() -> int:
     ap = argparse.ArgumentParser()
@@ -78098,8 +78553,7 @@ def main() -> int:
     spark = config.spark_session(f"golden_snapshot_{ds}")
     ns = config.namespace(ds)
     data = {"dataset": ds, "namespace": ns,
-            "snapshots": {t: spark.sql(f"SELECT snapshot_id FROM {ns}.{t}.refs WHERE name = 'main'").first()[0]
-                          for t in TABLES},
+            "snapshots": {t: main_snapshot(spark, ns, t) for t in TABLES},
             "schemas": {t: [f"{f.name}:{f.dataType.simpleString()}" for f in spark.table(f"{ns}.{t}").schema.fields]
                         for t in TABLES},
             "fingerprints": fingerprints(spark, ns)}
@@ -78117,7 +78571,32 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-*(end of `work/tests/golden_snapshot.py`, 54 lines)*
+*(end of `work/tests/golden_snapshot.py`, 58 lines)*
+
+---
+
+<a id="work-tests-jobs-path-py"></a>
+## FILE: `work/tests/jobs_path.py`
+
+```python
+"""Put work/jobs and work/tests on sys.path, found relative to this file, for every check and probe.
+
+Each check imports it for that side effect, before its other imports:
+    import jobs_path  # noqa: F401
+so no check hardcodes a container path, and a check runs the same from any working directory.
+The probes in work/probes reach it by adding work/tests first (see work/probes/README.md).
+"""
+
+import sys
+from pathlib import Path
+
+_WORK = Path(__file__).resolve().parents[1]
+for _folder in (_WORK / "tests", _WORK / "jobs"):      # jobs ends up first on the path
+    if str(_folder) not in sys.path:
+        sys.path.insert(0, str(_folder))
+```
+
+*(end of `work/tests/jobs_path.py`, 15 lines)*
 
 ---
 
@@ -78141,7 +78620,8 @@ from pyspark.sql import functions as F
 
 def month_label(n: int) -> str:
     """Iceberg months() partition value (months since 1970-01) as yyyy-MM."""
-    return f"{1970 + n // 12}-{n % 12 + 1:02d}"
+    years_since_1970, month_index = divmod(n, 12)          # month_index 0 = January
+    return f"{1970 + years_since_1970}-{month_index + 1:02d}"
 
 
 def _day_month(value) -> str:
@@ -78183,365 +78663,7 @@ def file_sets(spark: SparkSession, table: str) -> dict[str, list[str]]:
     return {m: sorted(p) for m, p in out.items()}
 ```
 
-*(end of `work/tests/lake_files.py`, 56 lines)*
-
----
-
-<a id="work-tests-probe-dedupe-precondition-py"></a>
-## FILE: `work/tests/probe_dedupe_precondition.py`
-
-```python
-"""One-off precondition for the one-shuffle dedupe (redesign STEP 3). Read only; not part of the pipeline.
-
-    spark-submit /home/jovyan/work/tests/probe_dedupe_precondition.py --dataset dev|history   (exit 0 = holds)
-
-steps/dedupe_events.kept_rows groups valid raw events by every business column and keeps one row per
-group. That equals one row per event_id only if copies of an event_id never differ in a business column:
-    count(distinct event_id) == count(distinct business columns)        (valid rows: id and time not NULL)
-If they differ, the ids whose copies differ are printed with their variants (up to 20) and the exit is 1:
-the dedupe would keep two rows for such an id, so it must not be used until that is decided.
-Profiling saw 0 such ids (data_findings.md F-05: copies identical). Raw files: the schema gate's list.
-"""
-
-import argparse
-import sys
-from functools import reduce
-
-sys.path.insert(0, "/home/jovyan/work/jobs")
-
-from pyspark.sql import DataFrame  # noqa: E402
-from pyspark.sql import functions as F  # noqa: E402
-
-import config  # noqa: E402
-from schema_gate import run_gate  # noqa: E402
-from steps import dedupe_events, load_events  # noqa: E402
-
-SHOWN = 20
-
-
-def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--dataset", required=True, choices=["dev", "history"])
-    args = parser.parse_args()
-    checked, _ = run_gate(config.dataset_dir(args.dataset))
-    files = load_events.files_by_platform(checked)
-    spark = config.spark_session("probe_dedupe_precondition")
-    try:
-        raw = reduce(DataFrame.unionByName,
-                     [load_events.read_platform(spark, files[p], p) for p in load_events.present(files)])
-        valid = raw.where(F.col("event_id").isNotNull() & F.col("event_ts").isNotNull())
-        variants = valid.select(*dedupe_events.BUSINESS).distinct()
-        row = variants.agg(F.count(F.lit(1)).alias("rows"), F.countDistinct("event_id").alias("ids")).first()
-        print(f"PRECONDITION {args.dataset}: distinct business rows {row.rows:,}, distinct event_id {row.ids:,}")
-        if row.rows == row.ids:
-            print("PASS copies of an event_id are identical in every business column")
-            return 0
-        bad = variants.groupBy("event_id").count().where(F.col("count") > 1).select("event_id").limit(SHOWN)
-        for r in variants.join(bad, "event_id").orderBy("event_id").collect():
-            print("DIFFERS", r.asDict())
-        print("FAIL the one-shuffle dedupe would keep more than one row for the ids above")
-        return 1
-    finally:
-        spark.stop()
-
-
-if __name__ == "__main__":
-    sys.exit(main())
-```
-
-*(end of `work/tests/probe_dedupe_precondition.py`, 56 lines)*
-
----
-
-<a id="work-tests-probe-row-identity-py"></a>
-## FILE: `work/tests/probe_row_identity.py`
-
-```python
-"""Redesign probes P2 and P3 (read only). Exit 0 = both pass.
-
-    spark-submit /home/jovyan/work/tests/probe_row_identity.py --dataset history
-
-P2 row identity: on 3 raw event files (the largest old-platform file, the largest and the smallest
-new-platform file), read twice, _metadata.row_index must exist, start at 0, be contiguous (distinct
-count = rows = max + 1, equal to the gate's footer count) and give the same (row_index, row hash)
-pairs on both reads.
-P3 tie-break safety: file_id = row_number() over (order by source_file) on the gate's event-file list,
-computed by Spark so the order is Spark's string order. On the duplicate candidates only (valid rows
-whose xxhash64(event_id) is seen more than once), the old keep rule (order by source_file, source_row)
-and the new one (order by file_id, row_index) must keep exactly the same raw rows: 0 differences.
-"""
-
-import argparse
-import sys
-from functools import reduce
-
-sys.path.insert(0, "/home/jovyan/work/jobs")
-
-from pyspark.sql import DataFrame, Window  # noqa: E402
-from pyspark.sql import functions as F  # noqa: E402
-
-import config  # noqa: E402
-from schema_gate import run_gate  # noqa: E402
-from steps import load_events  # noqa: E402
-
-
-def p2(spark, checked) -> list[str]:
-    old = [c for c in checked if c.source == "events_old"]
-    new = sorted((c for c in checked if c.source == "events_new"), key=lambda c: c.rows)
-    picks = [("old", max(old, key=lambda c: c.rows)), ("new", new[-1]), ("new", new[0])]
-    fails = []
-    for platform, c in picks:
-        def read() -> DataFrame:
-            raw = spark.read.schema(load_events.RAW_SCHEMAS[platform]).parquet(c.path)
-            return raw.select(F.col("_metadata.row_index").alias("ri"), F.xxhash64(*raw.columns).alias("h"))
-        a, b = read(), read()
-        s = a.agg(F.count(F.lit(1)).alias("n"), F.countDistinct("ri").alias("d"),
-                  F.min("ri").alias("lo"), F.max("ri").alias("hi")).first()
-        differ = a.exceptAll(b).count() + b.exceptAll(a).count()
-        ok = s.lo == 0 and s.n == s.d == s.hi + 1 == c.rows and differ == 0
-        print(f"P2 {'PASS' if ok else 'FAIL'} {platform} {c.path.split('/data/', 1)[-1]}: rows {s.n} (gate {c.rows}), "
-              f"distinct row_index {s.d}, min {s.lo}, max {s.hi}, rows differing between reads {differ}")
-        if not ok:
-            fails.append(c.path)
-    return fails
-
-
-def p3(spark, checked) -> int:
-    files = spark.createDataFrame([("file:" + c.path,) for c in checked if c.source.startswith("events_")],
-                                  "source_file string")
-    ids = files.withColumn("file_id", F.row_number().over(Window.orderBy("source_file")))
-    by = load_events.files_by_platform(checked)
-    events = reduce(DataFrame.unionByName, [load_events.read_platform(spark, by[p], p)
-                                                        for p in load_events.present(by)])
-    valid = events.where(F.col("event_id").isNotNull() & F.col("event_ts").isNotNull())
-    h = valid.select(F.xxhash64("event_id").alias("_h"))
-    repeated = h.groupBy("_h").count().where("count > 1").select("_h")
-    pre = valid.withColumn("_h", F.xxhash64("event_id")).join(F.broadcast(repeated), "_h", "left_semi")
-    cand = pre.join(F.broadcast(ids), "source_file").select("event_id", "source_file", "source_row", "file_id")
-    unmatched = pre.count() - cand.count()          # a path missing from the file list would drop rows silently
-    old_w = Window.partitionBy("event_id").orderBy("source_file", "source_row")
-    new_w = Window.partitionBy("event_id").orderBy("file_id", "source_row")
-    ranked = cand.withColumn("o", F.row_number().over(old_w)).withColumn("n", F.row_number().over(new_w))
-    s = ranked.agg(F.count(F.lit(1)).alias("rows"), F.countDistinct("event_id").alias("ids"),
-                   F.sum(F.when(F.col("o") == 1, 1).otherwise(0)).alias("kept"),
-                   F.sum(F.when((F.col("o") == 1) != (F.col("n") == 1), 1).otherwise(0)).alias("diff")).first()
-    n_files = ids.count()
-    print(f"P3 {'PASS' if s['diff'] == 0 and unmatched == 0 else 'FAIL'}: {n_files} event files numbered; candidates {s['rows']:,} rows "
-          f"of {s['ids']:,} event_ids; kept {s['kept']:,}; rows kept by one rule and not the other {s['diff']}; candidate rows without a file_id {unmatched}")
-    return s["diff"] + unmatched
-
-
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--dataset", required=True, choices=sorted(config.NAMESPACES))
-    ds = ap.parse_args().dataset
-    spark = config.spark_session(f"probe_row_identity_{ds}")
-    checked, _ = run_gate(config.dataset_dir(ds))
-    bad = p2(spark, checked)
-    diff = p3(spark, checked)
-    print("PASS" if not bad and diff == 0 else "FAIL")
-    return 0 if not bad and diff == 0 else 1
-
-
-if __name__ == "__main__":
-    sys.exit(main())
-```
-
-*(end of `work/tests/probe_row_identity.py`, 88 lines)*
-
----
-
-<a id="work-tests-probe-two-spec-compaction-py"></a>
-## FILE: `work/tests/probe_two_spec_compaction.py`
-
-```python
-"""Probe: why does maintenance rewrite single-file old months once a table has two partition specs? (Phase 7, A4)
-
-Writes only to a throwaway Iceberg catalog under work/scratch/phase7/probecat (never the lake); each table
-is dropped with PURGE. Usage (prints its findings; exit 0 = the probe ran):
-
-    spark-submit /home/jovyan/work/tests/probe_two_spec_compaction.py
-
-Known (runtime_report.md, "Mid-lab change: maintenance with two partition specs"): on the history, the
-month-spec compaction rewrote all 32 old files into 27, months that already had one file included; in
-Phase 3 (one spec) single-file months were left alone. Cause was a [guess].
-
-Hypothesis H (written before running): with output-spec-id set to the old spec while the table's default
-spec is the new one, Iceberg plans the file groups by the partition of the table's default spec, not of
-each file's own spec. Old files then have no day value, fall into one group together, that group has
->= min-input-files files, and every old file is rewritten.
-
-Same data in two tables: months 2025-11, 2025-12, 2026-01 with one file each, 2026-02 with two files.
-  T1 one spec (months) -> maintain_tables.compact()
-  T2 months, then REPLACE PARTITION FIELD months -> days, then maintain_tables.compact()
-  T3 as T2, but rewrite_data_files called once per old month (where = that month), output-spec-id 0
-  T4 as T2, plus two day-spec files on 2026-03-10 (both specs hold files: compact()'s two-spec path)
-Per table: the old months whose files changed (rewritten), and the files per month after.
-H predicts: T1 rewrites only 2026-02; T2 rewrites all four months; T3 rewrites only 2026-02; T4 rewrites
-all four old months (and 2026-03).
-Run 1 (2026-12-18) found more than H: in T2, with only old-spec files, compact() took its one-spec path
-and wrote every old month into the day spec (specs after [1]). T4 was added for the two-spec path.
-"""
-
-import sys
-import time
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
-
-from pyspark.sql import functions as F  # noqa: E402
-
-import config  # noqa: E402
-import lake_files  # noqa: E402
-import maintain_tables  # noqa: E402
-
-CATALOG, WAREHOUSE = "p7probe", "/home/jovyan/work/scratch/phase7/probecat"
-FILES = (("2025-11-10", 1), ("2025-12-10", 1), ("2026-01-10", 1), ("2026-02-10", 2))
-
-
-def build(spark, table: str, evolve: bool, new_files: int = 0) -> None:
-    spark.sql(f"CREATE TABLE {table} (id BIGINT, ts TIMESTAMP) USING iceberg PARTITIONED BY (months(ts)) "
-              f"TBLPROPERTIES ('format-version' = '2')")
-    for day, n_files in FILES:
-        for _ in range(n_files):
-            (spark.range(50).withColumn("ts", F.to_timestamp(F.lit(f"{day} 12:00:00")))
-             .coalesce(1).writeTo(table).append())
-    if evolve:
-        spark.sql(f"ALTER TABLE {table} REPLACE PARTITION FIELD months(ts) WITH days(ts)")
-    for _ in range(new_files):
-        (spark.range(50).withColumn("ts", F.to_timestamp(F.lit("2026-03-10 12:00:00")))
-         .coalesce(1).writeTo(table).append())
-
-
-def per_month_rewrite(spark, table: str) -> list[dict]:
-    """T3: one rewrite_data_files call per old month, into the old spec."""
-    out = []
-    for day, _ in FILES:
-        month = day[:7]
-        where = f"ts >= TIMESTAMP '{month}-01 00:00:00' AND ts <= TIMESTAMP '{month}-28 23:59:59'"   # data is on day 10
-        out += maintain_tables._rewrite(spark, table, where, 0)
-    return out
-
-
-def observe(spark, table: str, label: str, compact) -> None:
-    before = {f["file_path"]: f["month"] for f in lake_files.files(spark, table)}
-    result = compact(spark, table)
-    after = lake_files.files(spark, table)
-    kept = {f["file_path"] for f in after} & set(before)
-    rewritten = sorted({m for p, m in before.items() if p not in kept})
-    per_month = {}
-    for f in after:
-        per_month[f["month"]] = per_month.get(f["month"], 0) + 1
-    print(f"{label}: months rewritten {rewritten}; files per month after {dict(sorted(per_month.items()))}; "
-          f"specs after {sorted({f['spec_id'] for f in after})}; procedure result {result}")
-
-
-def main() -> int:
-    spark = config.spark_session("probe_two_spec_compaction")
-    spark.conf.set(f"spark.sql.catalog.{CATALOG}", "org.apache.iceberg.spark.SparkCatalog")
-    spark.conf.set(f"spark.sql.catalog.{CATALOG}.type", "hadoop")
-    spark.conf.set(f"spark.sql.catalog.{CATALOG}.warehouse", WAREHOUSE)
-    spark.sql(f"CREATE NAMESPACE IF NOT EXISTS {CATALOG}.db")
-    stamp = int(time.time())
-    tables = [f"{CATALOG}.db.t{i}_{stamp}" for i in (1, 2, 3, 4)]
-    try:
-        build(spark, tables[0], evolve=False)
-        observe(spark, tables[0], "T1 one spec, compact()", maintain_tables.compact)
-        build(spark, tables[1], evolve=True)
-        observe(spark, tables[1], "T2 two specs, compact()", maintain_tables.compact)
-        build(spark, tables[2], evolve=True)
-        observe(spark, tables[2], "T3 two specs, one call per month", per_month_rewrite)
-        build(spark, tables[3], evolve=True, new_files=2)
-        observe(spark, tables[3], "T4 both specs hold files, compact()", maintain_tables.compact)
-    finally:
-        for t in tables:
-            spark.sql(f"DROP TABLE IF EXISTS {t} PURGE")
-        spark.stop()
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
-```
-
-*(end of `work/tests/probe_two_spec_compaction.py`, 107 lines)*
-
----
-
-<a id="work-tests-probe-write-floor-py"></a>
-## FILE: `work/tests/probe_write_floor.py`
-
-```python
-"""Redesign probe P1: the cost of writing the events table on its own (WRITES lake.scratch only).
-
-    spark-submit /home/jovyan/work/tests/probe_write_floor.py --dataset history [--keep]
-
-Reads the already clean curated events ({ns}.events, every column) and writes every row into
-lake.scratch.write_probe, created empty with the same schema, partition spec and write.* table
-properties as {ns}.events, through the same call the build uses (common.lake.replace_all). Prints
-the write's wall seconds (the action only, Spark already started), the snapshot summary (records,
-files, bytes) and the Spark application id (for the event log). Then drops the probe table with
-PURGE, unless --keep (for the layout branch). Never touches {ns}: lake.scratch is created for probes.
-Decision rule (plan, risk controls): write <= 450 s proceed; > 450 s run the layout branch first.
-Edge cases: an existing write_probe (a failed earlier probe) is dropped first; a failed write leaves
-the probe table for inspection and exits 1.
-"""
-
-import argparse
-import sys
-import time
-
-sys.path.insert(0, "/home/jovyan/work/jobs")
-
-import config  # noqa: E402
-from common.lake import replace_all  # noqa: E402
-
-PROBE = "lake.scratch.write_probe"
-
-
-def create_like(spark, source: str) -> None:
-    props = {r.key: r.value for r in spark.sql(f"SHOW TBLPROPERTIES {source}").collect()
-             if r.key.startswith("write.") or r.key == "format-version"}
-    part = [r.data_type for r in spark.sql(f"DESCRIBE TABLE EXTENDED {source}").collect()
-            if r.col_name.startswith("Part ")]                     # e.g. ['days(event_ts)']
-    if not part:
-        raise RuntimeError(f"{source} reports no partition field; the probe would not match the build")
-    cols = ", ".join(f"`{f.name}` {f.dataType.simpleString()}" for f in spark.table(source).schema.fields)
-    tbl = ", ".join(f"'{k}' = '{v}'" for k, v in sorted(props.items()))
-    spark.sql("CREATE NAMESPACE IF NOT EXISTS lake.scratch")
-    spark.sql(f"DROP TABLE IF EXISTS {PROBE} PURGE")
-    spark.sql(f"CREATE TABLE {PROBE} ({cols}) USING iceberg PARTITIONED BY ({', '.join(part)}) "
-              f"TBLPROPERTIES ({tbl})")
-    print(f"P1 probe table: partitioned by {part}; properties {props}")
-
-
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--dataset", required=True, choices=sorted(config.NAMESPACES))
-    ap.add_argument("--keep", action="store_true", help="keep the probe table for the layout branch")
-    args = ap.parse_args()
-    spark = config.spark_session(f"probe_write_floor_{args.dataset}")
-    source = f"{config.namespace(args.dataset)}.events"
-    create_like(spark, source)
-    print(f"P1 application id {spark.sparkContext.applicationId}")
-    t0 = time.monotonic()
-    replace_all(spark.table(source), PROBE)
-    seconds = time.monotonic() - t0
-    summary = spark.sql(f"SELECT summary FROM {PROBE}.snapshots ORDER BY committed_at DESC LIMIT 1").first()[0]
-    keys = ("added-records", "added-data-files", "added-files-size")
-    print(f"P1 write seconds {seconds:.1f}; " + ", ".join(f"{k} {summary.get(k)}" for k in keys))
-    print(f"P1 {'PROCEED (<= 450 s)' if seconds <= 450 else 'LAYOUT BRANCH (> 450 s)'}")
-    if not args.keep:
-        spark.sql(f"DROP TABLE {PROBE} PURGE")
-        print(f"P1 dropped {PROBE}")
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
-```
-
-*(end of `work/tests/probe_write_floor.py`, 67 lines)*
+*(end of `work/tests/lake_files.py`, 57 lines)*
 
 ---
 
@@ -78750,6 +78872,34 @@ Most scripts read the history namespace `lake.kk` or the dev namespace `lake.kk_
 A rerun after a later build can therefore print different numbers from the evidence file, which records the state on its date.
 
 *(end of `work/jobs/adhoc/README.md`, 20 lines)*
+
+---
+
+<a id="work-probes-readme-md"></a>
+## FILE: `work/probes/README.md`
+
+# Probes
+
+One-off investigations, each run to answer one question before a design change. They are not checks:
+`work/run/tests.sh` never runs them, and no job imports them. They are kept so a reader can rerun how a
+cited figure was produced.
+
+| Probe | Question | Run output |
+|---|---|---|
+| `probe_dedupe_precondition.py` | Do copies of an `event_id` ever differ in a business column? (redesign STEP 3) | `evidence/step3_precondition_dev.txt`, `evidence/step3_precondition_history.txt` |
+| `probe_row_identity.py` | Redesign probes P2 and P3: is `_metadata.row_index` a stable row identity, and does the new duplicate tie-break keep the same raw rows as the old one? | `evidence/redesign_probes_p2_p3.txt` |
+| `probe_write_floor.py` | Redesign probe P1: the cost of writing the events table on its own (writes `lake.scratch` only) | `evidence/probe_p1_write_floor.log`, `evidence/probe_p1_write_floor_stages.txt` |
+| `probe_two_spec_compaction.py` | Why maintenance rewrote single-file old months once a table had two partition specs | `evidence/phase7_two_spec_compaction_probe.txt`, `evidence/phase7_two_spec_compaction_probe_after_fix.txt` |
+
+They moved here from `work/tests/` on 2026-12-19 (7.p14), so the tests folder holds only checks.
+Evidence files written before then name the old path `work/tests/probe_*.py`; the code is unchanged
+apart from how each probe finds `work/jobs` (through `work/tests/jobs_path.py`).
+
+They report with `print()`, not the project logger, because their printed output is what was saved as the
+evidence file; changing that would break the link. The quality check reports this as PY02 here (in
+`work/tests/` it was allowed), and it is accepted on purpose, as for `work/jobs/adhoc/`.
+
+*(end of `work/probes/README.md`, 20 lines)*
 
 ---
 

@@ -1,6 +1,6 @@
 """Redesign probes P2 and P3 (read only). Exit 0 = both pass.
 
-    spark-submit /home/jovyan/work/tests/probe_row_identity.py --dataset history
+    spark-submit /home/jovyan/work/probes/probe_row_identity.py --dataset history
 
 P2 row identity: on 3 raw event files (the largest old-platform file, the largest and the smallest
 new-platform file), read twice, _metadata.row_index must exist, start at 0, be contiguous (distinct
@@ -14,9 +14,11 @@ and the new one (order by file_id, row_index) must keep exactly the same raw row
 
 import argparse
 import sys
+from pathlib import Path
 from functools import reduce
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests"))
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import DataFrame, Window  # noqa: E402
 from pyspark.sql import functions as F  # noqa: E402

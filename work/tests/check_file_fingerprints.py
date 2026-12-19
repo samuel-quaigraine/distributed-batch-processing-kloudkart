@@ -1,3 +1,4 @@
+# suite: no-lake (run by work/run/tests.sh)
 """Per-file fingerprints find every file whose landed rows differ from its raw rows (redesign STEP 4).
 
 No lake access. Usage (exit 0 = pass):
@@ -24,9 +25,8 @@ always for a file that does not balance) is the check for that case.
 """
 
 import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 import config  # noqa: E402
 from steps import file_fingerprints as fp  # noqa: E402

@@ -1,3 +1,4 @@
+# suite: lake (reads a built lake; run on its own, PIPELINE.md "Tests")
 """Proof for tuning fix 3: reading the gate's file list starts no Spark listing job.
 
 Read only (nothing written to the lake). Usage (exit 0 = pass):
@@ -22,9 +23,8 @@ Checks, each printed OK or FAIL:
 import argparse
 import sys
 from functools import reduce
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import DataFrame  # noqa: E402
 from pyspark.sql import functions as F  # noqa: E402

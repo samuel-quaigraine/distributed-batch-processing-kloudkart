@@ -10,10 +10,11 @@ Writes nothing. Edge case: run drill2_make_export.py first, or both paths are mi
 """
 
 import sys
+from pathlib import Path
 
 from pyspark.sql import functions as F
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # work/jobs
 
 import config  # noqa: E402
 import schemas  # noqa: E402

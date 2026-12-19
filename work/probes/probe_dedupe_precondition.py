@@ -1,20 +1,24 @@
 """One-off precondition for the one-shuffle dedupe (redesign STEP 3). Read only; not part of the pipeline.
 
-    spark-submit /home/jovyan/work/tests/probe_dedupe_precondition.py --dataset dev|history   (exit 0 = holds)
+    spark-submit /home/jovyan/work/probes/probe_dedupe_precondition.py --dataset dev|history   (exit 0 = holds)
 
 steps/dedupe_events.kept_rows groups valid raw events by every business column and keeps one row per
 group. That equals one row per event_id only if copies of an event_id never differ in a business column:
     count(distinct event_id) == count(distinct business columns)        (valid rows: id and time not NULL)
 If they differ, the ids whose copies differ are printed with their variants (up to 20) and the exit is 1:
 the dedupe would keep two rows for such an id, so it must not be used until that is decided.
-Profiling saw 0 such ids (data_findings.md F-05: copies identical). Raw files: the schema gate's list.
+Profiling saw 0 such ids (data_findings.md F-05: copies identical); this probe's own run output confirms it:
+evidence/step3_precondition_dev.txt and evidence/step3_precondition_history.txt (history: PASS, 107,493,893
+distinct business rows = 107,493,893 distinct event_id). Raw files: the schema gate's list.
 """
 
 import argparse
 import sys
+from pathlib import Path
 from functools import reduce
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests"))
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import DataFrame  # noqa: E402
 from pyspark.sql import functions as F  # noqa: E402

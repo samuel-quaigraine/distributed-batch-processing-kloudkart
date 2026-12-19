@@ -12,8 +12,9 @@ not an error; an empty table has no current snapshot.
 import argparse
 import os
 import sys
+from pathlib import Path
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # work/jobs
 
 import config  # noqa: E402
 from common.logs import get_logger  # noqa: E402

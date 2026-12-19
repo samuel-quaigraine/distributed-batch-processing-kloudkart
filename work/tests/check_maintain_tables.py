@@ -1,3 +1,4 @@
+# suite: no-lake (run by work/run/tests.sh)
 """Integration check of maintain_tables.py on a throwaway table (PHASES.md step 7).
 
     spark-submit /home/jovyan/work/tests/check_maintain_tables.py      (exit 0 = pass)
@@ -22,7 +23,7 @@ import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, "/home/jovyan/work/jobs")
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import functions as F  # noqa: E402
 

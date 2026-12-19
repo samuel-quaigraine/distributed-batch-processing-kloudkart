@@ -3,7 +3,7 @@
 Writes only to a throwaway Iceberg catalog under work/scratch/phase7/probecat (never the lake); each table
 is dropped with PURGE. Usage (prints its findings; exit 0 = the probe ran):
 
-    spark-submit /home/jovyan/work/tests/probe_two_spec_compaction.py
+    spark-submit /home/jovyan/work/probes/probe_two_spec_compaction.py
 
 Known (runtime_report.md, "Mid-lab change: maintenance with two partition specs"): on the history, the
 month-spec compaction rewrote all 32 old files into 27, months that already had one file included; in
@@ -30,7 +30,8 @@ import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tests"))
+import jobs_path  # noqa: E402,F401  (work/jobs and work/tests on sys.path)
 
 from pyspark.sql import functions as F  # noqa: E402
 
