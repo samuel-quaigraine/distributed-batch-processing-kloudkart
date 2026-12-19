@@ -117,7 +117,7 @@ Code layout:
 
 - **Both time targets are missed.** On the submitted code (series final3, 64 shuffle partitions) the full rebuild misses 20 min by 40.5 s at the median (1,240.5 s); one month 2026-03 misses 3 min by 79 s (259 s). Series final2 at 200 partitions: 1,217 s and 278 s. The gap and the fixes not built: [runtime_report.md, "Gap to the targets, and what would close it"](runtime_report.md#gap-to-the-targets-and-what-would-close-it).
 - **No cost data.** The history holds no cost of goods, so the break-even margin rests on assumption A12.
-- **Drill 1 clean-up still open.** The 312 files the killed write left can be removed only on or after 2026-12-19 02:24 UTC, after Iceberg's 24-hour guard. INC-003 stays open until then.
+- **Drill 1 clean-up done (2026-12-19).** The 312 files (16,411,023 bytes) the killed write left were removed on dev after Iceberg's 24-hour guard, data unchanged; INC-003 closed (`evidence/inc003_orphan_removal_dev.txt`).
 - **Rollback rehearsed on dev only.** `rollback_to_snapshot` brought all 10 dev tables back after a month run (runbook section 6, `evidence/phase7_rollback_rehearsal_dev.log`); it has not been run on the history.
 - **No history-server screenshots.** Spark UI evidence is stage and task metrics read from the event logs as text ([evidence/spark_ui/README.md](evidence/spark_ui/README.md)).
 

@@ -97,10 +97,10 @@ incidents:
     cleanup: "312 unreferenced events data files, 16,411,023 bytes, all from write 62673094-d01f-453d-9356-0bc7ecb5bca7; 0 deletable under the 24-hour guard (evidence/drill1_dev_orphans_dry_run.txt). Removal by maintain_tables.py --dataset dev on or after 2026-12-19 02:24 UTC: not done yet."
     reconciled: true
     reconciled_detail: "every balance OK; events, order_lines, corrections 0 missing / 0 written twice / 0 no raw ancestor; files_unbalanced 0, every file also checked row by row; golden check PASS 10 of 10 (evidence/drill1_dev_golden_after_recovery.txt)."
-    status: "recovered 2026-12-18; open until the orphan removal runs"
+    status: "closed 2026-12-19: recovered 2026-12-18; 312 orphan files (16,411,023 bytes) removed on dev 2026-12-19 15:17 UTC by work/run/08_maintain.sh dev, data unchanged on 10 of 10 tables (evidence/inc003_orphan_removal_dev.txt)"
     runbook_gaps: "No row for a stop after the reference step; no single command for snapshots and unreferenced files; no --deep-reconcile cost; .inprogress event log not mentioned. All added 2026-12-18."
     follow_ups:
-      - "On or after 2026-12-19 02:24 UTC run `bash work/run/08_maintain.sh dev` (student); expect orphans=312 and 16,411,023 bytes freed. Record both in a new evidence file, CLAIMS.md, the drill 1 post-mortem, REQUIREMENTS R26, and here (status closed). Why wait: remove_orphan_files refuses an age under 24 hours, because a shorter age could delete files a running write still needs (runbook section 7)."
+      - "Done 2026-12-19 (evidence/inc003_orphan_removal_dev.txt): orphans=312 removed, 16,411,023 bytes. Was: on or after 2026-12-19 02:24 UTC run `bash work/run/08_maintain.sh dev` (student); expect orphans=312 and 16,411,023 bytes freed. Record both in a new evidence file, CLAIMS.md, the drill 1 post-mortem, REQUIREMENTS R26, and here (status closed). Why wait: remove_orphan_files refuses an age under 24 hours, because a shorter age could delete files a running write still needs (runbook section 7)."
       - "Measure --deep-reconcile once on the history (done 2026-12-18: reconcile 468.3 s; evidence/phase7_deep_reconcile_history.log)."
     postmortem: postmortems/2026-12-18-drill1-killed-events-write.md
 
@@ -165,6 +165,6 @@ incidents:
     cleanup: "None."
     reconciled: true
     reconciled_detail: "No write."
-    status: "closed 2026-12-19; maintenance to be rerun by the student"
+    status: "closed 2026-12-19; maintenance rerun done 2026-12-19 (work/logs/run_maintain_dev_20261219T151433Z.log, every table ok; evidence/inc003_orphan_removal_dev.txt)"
     follow_ups:
-      - "Rerun bash work/run/08_maintain.sh dev (closes INC-003)."
+      - "Rerun bash work/run/08_maintain.sh dev (closes INC-003). Done 2026-12-19 (evidence/inc003_orphan_removal_dev.txt)."

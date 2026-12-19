@@ -167,7 +167,7 @@ Use this only when a run **finished** but its numbers are wrong and a rerun cann
    ```bash
    docker compose exec -T spark spark-submit $J/maintain_tables.py --dataset $DS --dry-run   # lists candidates, changes nothing
    ```
-   and run it without `--dry-run` at least 24 hours after the failed run, while no other job is writing. Why wait: Iceberg's `remove_orphan_files` refuses an age under 24 hours, because a shorter age could delete files a write still running needs. **Drill 1 on dev:** on or after 2026-12-19 02:24 UTC, `bash work/run/08_maintain.sh dev`; record the orphans removed and the bytes freed in a new evidence file, CLAIMS.md, the drill 1 post-mortem (close its action), REQUIREMENTS R26 and INC-003. It fails the run if any table's data or tag would change.
+   and run it without `--dry-run` at least 24 hours after the failed run, while no other job is writing. Why wait: Iceberg's `remove_orphan_files` refuses an age under 24 hours, because a shorter age could delete files a write still running needs. **Drill 1 on dev (done 2026-12-19: 312 orphans, 16,411,023 bytes, removed; `evidence/inc003_orphan_removal_dev.txt`):** on or after 2026-12-19 02:24 UTC, `bash work/run/08_maintain.sh dev`; record the orphans removed and the bytes freed in a new evidence file, CLAIMS.md, the drill 1 post-mortem (close its action), REQUIREMENTS R26 and INC-003. It fails the run if any table's data or tag would change.
 3. **Log it.** Append the incident to `knowledge/incidents.yaml` (schema at the top of that file) and, within a day, write a blameless post-mortem in `postmortems/`. Add here anything this runbook got wrong.
 
 ## 8. The Phase 5 change: what it changes for recovery
@@ -213,6 +213,7 @@ sql "SELECT count(*) FROM lake.$NS.order_lines WHERE correction_reason IS NOT NU
 
 | Date | Change | Why |
 |---|---|---|
+| 2026-12-19 | Section 7: drill 1 dev clean-up marked done | Student ran `bash work/run/08_maintain.sh dev`: 312 orphans removed, data unchanged (`evidence/inc003_orphan_removal_dev.txt`). |
 | 2026-12-18 | Section 7: `--deep-reconcile` time on the history (468.3 s reconcile, about 24.5 min rebuild); known gap closed | Student run B5 (`evidence/phase7_deep_reconcile_history.log`). |
 | 2026-12-18 | Section 6: rollback rehearsed on dev, 10 of 10 tables back to the captured state; known gap closed | Rehearsal B3 (`evidence/phase7_rollback_rehearsal_dev.log`). |
 | 2026-12-18 | Section 8: maintenance with two specs now compacts per spec and month (fix tested first) | The cause of the slow two-spec maintenance was confirmed in a throwaway catalog and fixed. |
